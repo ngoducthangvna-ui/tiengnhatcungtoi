@@ -4,8 +4,8 @@
  */
 'use strict';
 
-const ASSET_VERSION = '20261121_19';
-const CACHE_VERSION = 'minna-pwa-v20261121_19';
+const ASSET_VERSION = '20261122_20';
+const CACHE_VERSION = 'minna-pwa-v20261122_20';
 
 const CORE_ASSETS = [
   './',

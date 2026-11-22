@@ -15,10 +15,357 @@
   const _loadedScriptUrls = new Set();
   const _loadingScriptPromises = new Map();
   const _moduleScrollPositions = new Map();
+  const _moduleRegistry = new Map();
+  let _registrySeq = 0;
   let _scrollRestoreTimeouts = [];
   let _isRestoringScroll = false;
 
+  const UNSAFE_REGISTRY_IDS = new Set(['__proto__', 'constructor', 'prototype']);
+
+  function _isSafePluginId(id) {
+    return typeof id === 'string' && id.trim().length > 0 && !UNSAFE_REGISTRY_IDS.has(id.trim());
+  }
+
+  function _isRegExp(val) {
+    return Boolean(val) && (val instanceof RegExp || Object.prototype.toString.call(val) === '[object RegExp]');
+  }
+
+  function _normalizeRouteId(routeId) {
+    if (!routeId || typeof routeId !== 'string') return '';
+    return routeId.trim().replace(/^#/, '').trim();
+  }
+
+  function _normalizeSearchAliases(raw) {
+    const out = [];
+    if (Array.isArray(raw.searchAliases)) {
+      raw.searchAliases.forEach(a => {
+        if (typeof a !== 'string') return;
+        const clean = a.trim().toLowerCase();
+        if (!clean) return;
+        const token = clean.startsWith('@') || clean.includes(':') ? clean : `@${clean}`;
+        if (!out.includes(token)) out.push(token);
+      });
+    }
+    return out;
+  }
+
+  function _cloneDescriptor(desc) {
+    if (!desc) return null;
+    const copy = Object.assign({}, desc);
+    copy.prefixes = Array.isArray(desc.prefixes) ? desc.prefixes.slice() : [];
+    copy.searchAliases = Array.isArray(desc.searchAliases) ? desc.searchAliases.slice() : [];
+    copy.meta = (desc.meta && typeof desc.meta === 'object') ? Object.assign({}, desc.meta) : null;
+    return copy;
+  }
+
+  function _normalizePrefixes(raw) {
+    const list = [];
+    if (typeof raw.prefix === 'string' && raw.prefix.trim()) {
+      list.push(raw.prefix.trim());
+    }
+    if (Array.isArray(raw.prefixes)) {
+      raw.prefixes.forEach(p => {
+        if (typeof p === 'string' && p.trim() && !list.includes(p.trim())) {
+          list.push(p.trim());
+        }
+      });
+    }
+    return list;
+  }
+
+  function _normalizeDescriptor(idOrDescriptor, maybeDescriptor) {
+    let raw = null;
+    if (typeof idOrDescriptor === 'string' && maybeDescriptor && typeof maybeDescriptor === 'object' && !Array.isArray(maybeDescriptor)) {
+      raw = Object.assign({}, maybeDescriptor, { id: idOrDescriptor });
+    } else if (idOrDescriptor && typeof idOrDescriptor === 'object' && !Array.isArray(idOrDescriptor)) {
+      raw = Object.assign({}, idOrDescriptor);
+    }
+    if (!raw || !_isSafePluginId(raw.id)) return null;
+
+    const id = raw.id.trim();
+    const priorityNum = Number(raw.priority);
+    const scriptResolver = typeof raw.scriptUrl === 'function'
+      ? raw.scriptUrl
+      : (typeof raw.scriptUrl === 'string' && raw.scriptUrl.trim()
+          ? raw.scriptUrl.trim()
+          : (typeof raw.getScriptUrl === 'function' ? raw.getScriptUrl : null));
+
+    return {
+      id,
+      prefixes: _normalizePrefixes(raw),
+      routePattern: _isRegExp(raw.routePattern) ? raw.routePattern : null,
+      match: typeof raw.match === 'function' ? raw.match : null,
+      priority: Number.isFinite(priorityNum) ? priorityNum : 0,
+      category: (typeof raw.category === 'string' && raw.category.trim()) ? raw.category.trim() : id,
+      scope: (typeof raw.scope === 'string' && raw.scope.trim()) ? raw.scope.trim() : 'all',
+      scopeLabel: (typeof raw.scopeLabel === 'string' && raw.scopeLabel.trim()) ? raw.scopeLabel.trim() : '',
+      searchAliases: _normalizeSearchAliases(raw),
+      title: typeof raw.title === 'string' ? raw.title : '',
+      loaderLabel: (typeof raw.loaderLabel === 'function' || typeof raw.loaderLabel === 'string') ? raw.loaderLabel : null,
+      scriptUrl: scriptResolver,
+      prefetchUrls: raw.prefetchUrls || null,
+      isDataReady: typeof raw.isDataReady === 'function' ? raw.isDataReady : null,
+      onSyncData: typeof raw.onSyncData === 'function'
+        ? raw.onSyncData
+        : (typeof raw.syncData === 'function' ? raw.syncData : null),
+      render: typeof raw.render === 'function' ? raw.render : null,
+      cleanup: typeof raw.cleanup === 'function' ? raw.cleanup : null,
+      searchProvider: typeof raw.searchProvider === 'function'
+        ? raw.searchProvider
+        : (typeof raw.search === 'function' ? raw.search : null),
+      scrollBehavior: raw.scrollBehavior === 'top' ? 'top' : 'restore',
+      overrideBuiltIn: Boolean(raw.overrideBuiltIn),
+      cleanupOnRouteChange: Boolean(raw.cleanupOnRouteChange),
+      meta: (raw.meta && typeof raw.meta === 'object') ? Object.assign({}, raw.meta) : null,
+      _seq: ++_registrySeq
+    };
+  }
+
+  function _matchesDescriptor(desc, cleanId) {
+    if (!desc || !cleanId) return false;
+    if (typeof desc.match === 'function') {
+      try {
+        return Boolean(desc.match(cleanId));
+      } catch (_err) {
+        return false;
+      }
+    }
+    if (_isRegExp(desc.routePattern)) {
+      desc.routePattern.lastIndex = 0;
+      if (desc.routePattern.test(cleanId)) return true;
+    }
+    if (desc.prefixes.length > 0 && desc.prefixes.some(p => cleanId.startsWith(p))) {
+      return true;
+    }
+    return cleanId === desc.id;
+  }
+
+  function _isBuiltInRoute(id) {
+    if (!id || typeof id !== 'string') return false;
+    return /^(?:bai|lesson|quiz|kaiwa|dokkai|kanji|radicals)-/.test(id)
+      || id.startsWith('dokkai')
+      || id.startsWith('radicals')
+      || id.startsWith('kanji')
+      || id === 'mazii-dict'
+      || id.startsWith('mazii-dict')
+      || id === 'master-hub'
+      || id === 'conjugation-lab'
+      || id === 'mistake-notebook'
+      || id === 'reference-hub'
+      || id === 'analytics-hub'
+      || id === 'streak-zen'
+      || id.startsWith('master-hub-')
+      || id.startsWith('ref-')
+      || id === 'exam'
+      || id.startsWith('exam-')
+      || id.startsWith('de-thi')
+      || id.startsWith('exam/');
+  }
+
   const NavigationEngine = {
+    registerModule(idOrDescriptor, maybeDescriptor) {
+      const normalized = _normalizeDescriptor(idOrDescriptor, maybeDescriptor);
+      if (!normalized) return null;
+      _moduleRegistry.set(normalized.id, normalized);
+      return _cloneDescriptor(normalized);
+    },
+
+    unregisterModule(id) {
+      if (!_isSafePluginId(id)) return false;
+      return _moduleRegistry.delete(id.trim());
+    },
+
+    getRegisteredModules() {
+      return Array.from(_moduleRegistry.values())
+        .sort((a, b) => (b.priority - a.priority) || (a._seq - b._seq))
+        .map(d => _cloneDescriptor(d));
+    },
+
+    _resolveDescriptorInternal(routeId) {
+      const cleanId = _normalizeRouteId(routeId);
+      if (!cleanId) return null;
+      const sorted = Array.from(_moduleRegistry.values())
+        .sort((a, b) => (b.priority - a.priority) || (a._seq - b._seq));
+      for (const desc of sorted) {
+        if (_matchesDescriptor(desc, cleanId)) {
+          return desc;
+        }
+      }
+      return null;
+    },
+
+    resolveModuleDescriptor(routeId) {
+      return _cloneDescriptor(this._resolveDescriptorInternal(routeId));
+    },
+
+    getRegisteredScriptUrl(routeId) {
+      const cleanId = _normalizeRouteId(routeId);
+      if (!cleanId) return null;
+      const desc = this._resolveDescriptorInternal(cleanId);
+      if (!desc || !desc.scriptUrl) return null;
+      if (_isBuiltInRoute(cleanId) && !desc.overrideBuiltIn) return null;
+      if (typeof desc.scriptUrl === 'function') {
+        try {
+          const url = desc.scriptUrl(cleanId);
+          return (typeof url === 'string' && url.trim()) ? url.trim() : null;
+        } catch (_err) {
+          return null;
+        }
+      }
+      return typeof desc.scriptUrl === 'string' ? desc.scriptUrl : null;
+    },
+
+    getRegisteredLoaderLabel(routeId) {
+      const cleanId = _normalizeRouteId(routeId);
+      if (!cleanId) return null;
+      const desc = this._resolveDescriptorInternal(cleanId);
+      if (!desc) return null;
+      if (_isBuiltInRoute(cleanId) && !desc.overrideBuiltIn) return null;
+      const num = this.extractLessonNumber(cleanId);
+      if (typeof desc.loaderLabel === 'function') {
+        try {
+          const label = desc.loaderLabel(cleanId, num);
+          if (typeof label === 'string' && label.trim()) return label.trim();
+        } catch (_err) {
+          return desc.category || cleanId;
+        }
+      }
+      if (typeof desc.loaderLabel === 'string' && desc.loaderLabel.trim()) {
+        return desc.loaderLabel.trim();
+      }
+      if (typeof desc.title === 'string' && desc.title.trim()) {
+        return desc.title.trim();
+      }
+      return desc.category || cleanId;
+    },
+
+    resolveSearchScope(token) {
+      if (!token || typeof token !== 'string') return null;
+      const cleanToken = token.trim().toLowerCase();
+      if (!cleanToken) return null;
+      const sorted = Array.from(_moduleRegistry.values())
+        .sort((a, b) => (b.priority - a.priority) || (a._seq - b._seq));
+      for (const desc of sorted) {
+        if (desc.scope && desc.scope !== 'all') {
+          if (`@${desc.scope.toLowerCase()}` === cleanToken) return desc.scope;
+        }
+        if (Array.isArray(desc.searchAliases) && desc.searchAliases.includes(cleanToken)) {
+          return (desc.scope && desc.scope !== 'all') ? desc.scope : desc.id;
+        }
+      }
+      return null;
+    },
+
+    getRegisteredSearchScopes() {
+      const seen = new Set();
+      const out = [];
+      const sorted = Array.from(_moduleRegistry.values())
+        .sort((a, b) => (b.priority - a.priority) || (a._seq - b._seq));
+      for (const desc of sorted) {
+        if (!desc.scope || desc.scope === 'all' || seen.has(desc.scope)) continue;
+        seen.add(desc.scope);
+        out.push({
+          id: desc.scope,
+          label: desc.scopeLabel || desc.title || desc.category || desc.scope
+        });
+      }
+      return out;
+    },
+
+    getRegisteredPrefetchUrls() {
+      const seen = new Set();
+      const sorted = Array.from(_moduleRegistry.values())
+        .sort((a, b) => (b.priority - a.priority) || (a._seq - b._seq));
+      for (const desc of sorted) {
+        let rawList = null;
+        if (typeof desc.prefetchUrls === 'function') {
+          try { rawList = desc.prefetchUrls(); } catch (_err) { rawList = null; }
+        } else if (Array.isArray(desc.prefetchUrls)) {
+          rawList = desc.prefetchUrls;
+        }
+        if (Array.isArray(rawList)) {
+          rawList.forEach(u => {
+            if (typeof u === 'string' && u.trim()) seen.add(u.trim());
+          });
+        }
+      }
+      return Array.from(seen);
+    },
+
+    runRegisteredDataSync(context) {
+      const ctx = context || root;
+      let count = 0;
+      const sorted = Array.from(_moduleRegistry.values())
+        .sort((a, b) => (b.priority - a.priority) || (a._seq - b._seq));
+      for (const desc of sorted) {
+        if (typeof desc.onSyncData !== 'function') continue;
+        try {
+          desc.onSyncData(ctx);
+          count++;
+        } catch (err) {
+          console.warn(`[ModuleRegistry] Lỗi đồng bộ dữ liệu cho ${desc.id}:`, err);
+        }
+      }
+      return count;
+    },
+
+    runRegisteredCleanups(nextRouteId, prevRouteId, context) {
+      const ctx = context || root;
+      const nextClean = _normalizeRouteId(nextRouteId);
+      const prevClean = _normalizeRouteId(prevRouteId);
+      if (!prevClean || prevClean === nextClean) return 0;
+
+      const nextDesc = nextClean ? this._resolveDescriptorInternal(nextClean) : null;
+      let count = 0;
+      const sorted = Array.from(_moduleRegistry.values())
+        .sort((a, b) => (b.priority - a.priority) || (a._seq - b._seq));
+
+      for (const desc of sorted) {
+        if (typeof desc.cleanup !== 'function') continue;
+        if (!_matchesDescriptor(desc, prevClean)) continue;
+        if (nextDesc && nextDesc.id === desc.id && !desc.cleanupOnRouteChange) continue;
+        try {
+          desc.cleanup(nextClean, prevClean, ctx);
+          count++;
+        } catch (err) {
+          console.warn(`[ModuleRegistry] Lỗi cleanup cho ${desc.id}:`, err);
+        }
+      }
+      return count;
+    },
+
+    runRegisteredSearchProviders(searchContext) {
+      if (!searchContext || typeof searchContext !== 'object') return [];
+      const collected = [];
+      const sorted = Array.from(_moduleRegistry.values())
+        .sort((a, b) => (b.priority - a.priority) || (a._seq - b._seq));
+
+      for (const desc of sorted) {
+        if (typeof desc.searchProvider !== 'function') continue;
+        let items = null;
+        try {
+          items = desc.searchProvider(searchContext);
+        } catch (err) {
+          console.warn(`[ModuleRegistry] Lỗi searchProvider cho ${desc.id}:`, err);
+          continue;
+        }
+        if (!Array.isArray(items)) continue;
+        for (const item of items) {
+          if (!item || typeof item !== 'object') continue;
+          if (!item.title || !item.targetId) continue;
+          collected.push({
+            category: item.category || desc.category || desc.title || 'Mở rộng',
+            scope: item.scope || desc.scope || 'all',
+            title: String(item.title),
+            sub: item.sub ? String(item.sub) : '',
+            targetId: String(item.targetId),
+            highlight: item.highlight ? String(item.highlight) : '',
+            score: Number.isFinite(Number(item.score)) ? Number(item.score) : 100
+          });
+        }
+      }
+      return collected;
+    },
     /**
      * Nạp một file script bất đồng bộ (tránh trùng lặp, hỗ trợ Promise)
      */
@@ -82,25 +429,35 @@
      * Bóc tách số thứ tự bài học từ chuỗi định danh (bai-1, quiz-25, dokkai-50, kanji-30)
      */
     extractLessonNumber(id) {
-      if (!id || typeof id !== 'string') return 1;
-      const m = id.match(/^(?:bai|lesson|quiz|kaiwa|dokkai|kanji|radicals)[^\d]*(\d+)/i);
-      return m ? parseInt(m[1], 10) : 1;
+      const cleanId = _normalizeRouteId(id);
+      if (!cleanId) return 1;
+      const m = cleanId.match(/^(?:bai|lesson|quiz|kaiwa|dokkai|kanji|radicals)[^\d]*(\d+)/i);
+      if (m) return parseInt(m[1], 10);
+      if (this._resolveDescriptorInternal(cleanId)) {
+        const pluginNum = cleanId.match(/-(\d+)$/);
+        if (pluginNum) return parseInt(pluginNum[1], 10);
+      }
+      return 1;
     },
 
     /**
      * Phân loại danh mục module
      */
     getModuleCategory(id) {
-      if (!id || typeof id !== 'string') return 'unknown';
-      if (id.startsWith('bai-') || id.startsWith('lesson-')) return 'lesson';
-      if (id.startsWith('quiz-')) return 'quiz';
-      if (id.startsWith('kaiwa-')) return 'kaiwa';
-      if (id.startsWith('dokkai-')) return 'dokkai';
-      if (id.startsWith('kanji-')) return 'kanji';
-      if (id.startsWith('radicals-')) return 'radicals';
-      if (id === 'mazii-dict') return 'mazii';
-      if (id === 'master-hub' || id === 'conjugation-lab' || id === 'mistake-notebook' || id === 'reference-hub') return 'master-hub';
-      if (id === 'exam' || id.startsWith('exam-') || id.startsWith('de-thi') || id.startsWith('exam/')) return 'exam';
+      const cleanId = _normalizeRouteId(id);
+      if (!cleanId) return 'unknown';
+      const desc = this._resolveDescriptorInternal(cleanId);
+      if (desc && desc.overrideBuiltIn && desc.category) return desc.category;
+      if (cleanId.startsWith('bai-') || cleanId.startsWith('lesson-')) return 'lesson';
+      if (cleanId.startsWith('quiz-')) return 'quiz';
+      if (cleanId.startsWith('kaiwa-')) return 'kaiwa';
+      if (cleanId.startsWith('dokkai-')) return 'dokkai';
+      if (cleanId.startsWith('kanji-')) return 'kanji';
+      if (cleanId.startsWith('radicals-')) return 'radicals';
+      if (cleanId === 'mazii-dict') return 'mazii';
+      if (cleanId === 'master-hub' || cleanId === 'conjugation-lab' || cleanId === 'mistake-notebook' || cleanId === 'reference-hub') return 'master-hub';
+      if (cleanId === 'exam' || cleanId.startsWith('exam-') || cleanId.startsWith('de-thi') || cleanId.startsWith('exam/')) return 'exam';
+      if (desc && desc.category) return desc.category;
       return 'other';
     },
 
@@ -108,49 +465,67 @@
      * Kiểm tra xem dữ liệu của module đã có sẵn trong bộ nhớ RAM hay chưa
      */
     isModuleDataReady(id, context) {
-      if (!id || typeof id !== 'string') return true;
+      const cleanId = _normalizeRouteId(id);
+      if (!cleanId) return true;
       const ctx = context || root;
+      const desc = this._resolveDescriptorInternal(cleanId);
 
-      const lm = id.match(/^(?:bai|lesson)-(\d+)$/);
+      if (desc && desc.overrideBuiltIn && typeof desc.isDataReady === 'function') {
+        try {
+          return Boolean(desc.isDataReady(cleanId, ctx));
+        } catch (_err) {
+          return false;
+        }
+      }
+
+      const lm = cleanId.match(/^(?:bai|lesson)-(\d+)$/);
       if (lm) {
         const list = Array.isArray(ctx.lessonsData) ? ctx.lessonsData : [];
         return list.some(l => l && (l.id === `bai-${lm[1]}` || l.id === `lesson-${lm[1]}`));
       }
 
-      const qm = id.match(/^quiz-(\d+)$/);
+      const qm = cleanId.match(/^quiz-(\d+)$/);
       if (qm) {
         const map = ctx.practiceQuizData || {};
-        return Boolean(map[id] && Array.isArray(map[id]) && map[id].length > 0);
+        return Boolean(map[cleanId] && Array.isArray(map[cleanId]) && map[cleanId].length > 0);
       }
 
-      const kwm = id.match(/^kaiwa-(\d+)$/);
+      const kwm = cleanId.match(/^kaiwa-(\d+)$/);
       if (kwm) {
         const kMap = ctx.KAIWA_DATA || {};
-        return Boolean(kMap[id] && Array.isArray(kMap[id].dialogue) && kMap[id].dialogue.length > 0);
+        return Boolean(kMap[cleanId] && Array.isArray(kMap[cleanId].dialogue) && kMap[cleanId].dialogue.length > 0);
       }
 
-      if (id.startsWith('dokkai')) {
+      if (cleanId.startsWith('dokkai')) {
         const dList = Array.isArray(ctx.dokkaiData) ? ctx.dokkaiData : [];
         return dList.length > 0;
       }
 
-      if (id.startsWith('radicals')) {
+      if (cleanId.startsWith('radicals')) {
         const rList = Array.isArray(ctx.radicalsData) ? ctx.radicalsData : [];
         return rList.length > 0;
       }
 
-      if (id.startsWith('kanji')) {
+      if (cleanId.startsWith('kanji')) {
         const kList = Array.isArray(ctx.kanjiLessonsData) ? ctx.kanjiLessonsData : [];
-        const km = id.match(/^(?:kanji)[^\d]*(\d+)/i);
+        const km = cleanId.match(/^(?:kanji)[^\d]*(\d+)/i);
         if (km) {
           const num = parseInt(km[1], 10);
-          return kList.some(k => k && (k.lesson === num || k.id === id || k.id === `kanji-${num}`));
+          return kList.some(k => k && (k.lesson === num || k.id === cleanId || k.id === `kanji-${num}`));
         }
         return kList.length > 0;
       }
 
-      if (id === 'exam' || id.startsWith('exam-') || id.startsWith('de-thi') || id.startsWith('exam/')) {
+      if (_isBuiltInRoute(cleanId)) {
         return true;
+      }
+
+      if (desc && typeof desc.isDataReady === 'function') {
+        try {
+          return Boolean(desc.isDataReady(cleanId, ctx));
+        } catch (_err) {
+          return false;
+        }
       }
 
       return true;
@@ -160,22 +535,39 @@
      * Đảm bảo gói dữ liệu của module đã được tải và sẵn sàng
      */
     ensureModuleDataLoaded(id, options = {}) {
-      if (this.isModuleDataReady(id, options.context)) {
+      const cleanId = _normalizeRouteId(id);
+      if (this.isModuleDataReady(cleanId, options.context)) {
         return Promise.resolve();
       }
 
       let url = null;
       if (typeof options.getUrl === 'function') {
-        url = options.getUrl(id);
-      } else if (root.CURRICULUM_MANIFEST && typeof root.CURRICULUM_MANIFEST.resolveChunkUrl === 'function') {
-        url = root.CURRICULUM_MANIFEST.resolveChunkUrl(id);
+        url = options.getUrl(cleanId);
+      } else {
+        url = this.getRegisteredScriptUrl(cleanId);
+        if (!url && root.CURRICULUM_MANIFEST) {
+          if (typeof root.CURRICULUM_MANIFEST.resolveChunkUrl === 'function') {
+            url = root.CURRICULUM_MANIFEST.resolveChunkUrl(cleanId);
+          } else if (typeof root.CURRICULUM_MANIFEST.getScriptUrl === 'function') {
+            url = root.CURRICULUM_MANIFEST.getScriptUrl(cleanId);
+          }
+        }
       }
 
       if (!url) {
         return Promise.resolve();
       }
 
-      return this.loadScriptAsync(url, options.onSync);
+      const syncCallback = () => {
+        if (typeof options.onSync === 'function') {
+          options.onSync();
+        }
+        if (!options.syncsPlugins) {
+          this.runRegisteredDataSync(options.context);
+        }
+      };
+
+      return this.loadScriptAsync(url, syncCallback);
     },
 
     /**
@@ -242,6 +634,22 @@
     isRestoringScroll() {
       return _isRestoringScroll;
     }
+  };
+
+  NavigationEngine.ModuleRegistry = {
+    registerModule: NavigationEngine.registerModule.bind(NavigationEngine),
+    unregisterModule: NavigationEngine.unregisterModule.bind(NavigationEngine),
+    getRegisteredModules: NavigationEngine.getRegisteredModules.bind(NavigationEngine),
+    resolveModuleDescriptor: NavigationEngine.resolveModuleDescriptor.bind(NavigationEngine),
+    getRegisteredScriptUrl: NavigationEngine.getRegisteredScriptUrl.bind(NavigationEngine),
+    getRegisteredLoaderLabel: NavigationEngine.getRegisteredLoaderLabel.bind(NavigationEngine),
+    getRegisteredPrefetchUrls: NavigationEngine.getRegisteredPrefetchUrls.bind(NavigationEngine),
+    resolveSearchScope: NavigationEngine.resolveSearchScope.bind(NavigationEngine),
+    getRegisteredSearchScopes: NavigationEngine.getRegisteredSearchScopes.bind(NavigationEngine),
+    runRegisteredDataSync: NavigationEngine.runRegisteredDataSync.bind(NavigationEngine),
+    runRegisteredCleanups: NavigationEngine.runRegisteredCleanups.bind(NavigationEngine),
+    runRegisteredSearchProviders: NavigationEngine.runRegisteredSearchProviders.bind(NavigationEngine),
+    clear() { _moduleRegistry.clear(); }
   };
 
   // Xuất bản đa môi trường UMD

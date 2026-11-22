@@ -1,4 +1,11 @@
 
+/**
+ * MỤC LỤC 12 VÙNG LOGIC (12 Logical Zones Table of Contents)
+ * Zone 01: Constants & Security | Zone 02: Storage Facade | Zone 03: Device & Furigana
+ * Zone 04: Data Sync & Lazy-Load | Zone 05: Audio & Prosody | Zone 06: Sidebar & Lesson Renderer
+ * Zone 07: Kanji & Flashcards | Zone 08: 191 Radicals SRS | Zone 09: Quiz & Dokkai
+ * Zone 10: Scroll, Router & Search | Zone 11: Practice Hub | Zone 12: Mazii, AI & Bootstrap | Zone 13: Auth UI
+ */
 // ZONE 01: GLOBAL CONSTANTS, STATE REGISTRY & SECURITY GUARDS (FNV-1a Checksum & Anti-Scraping)
 
 const STORAGE_COMPLETED_KEY = 'minna_completed_modules';
@@ -533,6 +540,7 @@ let pendingModuleId = null;
 let contentTransitionToken = 0;
 let contentTransitionTimer = null;
 let lastAnimatedRouteId = null;
+let _cleanedActiveRouteId = null;
 
 function extractLessonNumber(id) {
   if (!id) return null;
@@ -762,6 +770,10 @@ function syncLoadedData() {
       Object.assign(root.KAIWA_DATA, chunk);
     }
   });
+
+  if (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.runRegisteredDataSync === 'function') {
+    NavigationEngine.runRegisteredDataSync(root);
+  }
 }
 
 syncLoadedData();
@@ -770,46 +782,61 @@ const _loadedScriptUrls = new Set();
 const _loadingScriptPromises = new Map();
 
 function getScriptUrlForModule(id) {
-  if (typeof CURRICULUM_MANIFEST !== 'undefined' && typeof CURRICULUM_MANIFEST.getScriptUrl === 'function') {
-    const manifestUrl = CURRICULUM_MANIFEST.getScriptUrl(id);
-    if (manifestUrl) return manifestUrl;
-  }
   if (!id || typeof id !== 'string') return null;
-  const lessonMatch = id.match(/^(?:bai|lesson)-(\d+)$/);
+  const cleanId = id.trim().replace(/^#/, '').trim();
+  if (!cleanId) return null;
+  if (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.getRegisteredScriptUrl === 'function') {
+    const pluginUrl = NavigationEngine.getRegisteredScriptUrl(cleanId);
+    if (pluginUrl) return pluginUrl;
+  }
+  if (typeof CURRICULUM_MANIFEST !== 'undefined') {
+    if (typeof CURRICULUM_MANIFEST.resolveChunkUrl === 'function') {
+      const resolved = CURRICULUM_MANIFEST.resolveChunkUrl(cleanId);
+      if (resolved) return resolved;
+    } else if (typeof CURRICULUM_MANIFEST.getScriptUrl === 'function') {
+      const manifestUrl = CURRICULUM_MANIFEST.getScriptUrl(cleanId);
+      if (manifestUrl) return manifestUrl;
+    }
+  }
+  const lessonMatch = cleanId.match(/^(?:bai|lesson)-(\d+)$/);
   if (lessonMatch) {
     const num = parseInt(lessonMatch[1], 10);
+    if (!Number.isFinite(num) || num < 1 || num > 50) return null;
     const start = Math.floor((num - 1) / 5) * 5 + 1;
     const end = start + 4;
     return `data/lessons_${start}_${end}.js`;
   }
-  const quizMatch = id.match(/^quiz-(\d+)$/);
+  const quizMatch = cleanId.match(/^quiz-(\d+)$/);
   if (quizMatch) {
     const num = parseInt(quizMatch[1], 10);
+    if (!Number.isFinite(num) || num < 1 || num > 50) return null;
     const start = Math.floor((num - 1) / 5) * 5 + 1;
     const end = start + 4;
     return `data/quizzes_${start}_${end}.js`;
   }
-  const kaiwaMatch = id.match(/^kaiwa-(\d+)$/);
+  const kaiwaMatch = cleanId.match(/^kaiwa-(\d+)$/);
   if (kaiwaMatch) {
     const num = parseInt(kaiwaMatch[1], 10);
+    if (!Number.isFinite(num) || num < 1 || num > 50) return null;
     const start = Math.floor((num - 1) / 10) * 10 + 1;
     const end = start + 9;
     return `data/kaiwa_${start}_${end}.js`;
   }
-  if (id.startsWith('dokkai')) {
+  if (cleanId.startsWith('dokkai')) {
     return 'data/dokkai.js';
   }
-  if (id.startsWith('radicals')) {
+  if (cleanId.startsWith('radicals')) {
     return 'data/radicals_data.js';
   }
-  const kanjiMatch = id.match(/^(?:kanji)[^\d]*(\d+)/i);
+  const kanjiMatch = cleanId.match(/^(?:kanji)[^\d]*(\d+)/i);
   if (kanjiMatch) {
     const num = parseInt(kanjiMatch[1], 10);
+    if (!Number.isFinite(num) || num < 1 || num > 50) return null;
     const start = Math.floor((num - 1) / 5) * 5 + 1;
     const end = start + 4;
     return `data/kanji_${start}_${end}.js`;
   }
-  if (id.startsWith('kanji')) {
+  if (cleanId.startsWith('kanji')) {
     return 'data/kanji_data.js';
   }
   return null;
@@ -873,7 +900,7 @@ function loadScriptAsync(src) {
 function isModuleDataReady(id) {
   if (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.isModuleDataReady === 'function') {
     syncLoadedData();
-    return NavigationEngine.isModuleDataReady(id);
+    return NavigationEngine.isModuleDataReady(id, _rootScope);
   }
   if (!id || typeof id !== 'string') return true;
   syncLoadedData();
@@ -917,7 +944,9 @@ function ensureModuleDataLoaded(id) {
   if (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.ensureModuleDataLoaded === 'function') {
     return NavigationEngine.ensureModuleDataLoaded(id, {
       getUrl: getScriptUrlForModule,
-      onSync: syncLoadedData
+      onSync: syncLoadedData,
+      context: _rootScope,
+      syncsPlugins: true
     });
   }
   if (isModuleDataReady(id)) {
@@ -935,19 +964,38 @@ function ensureModuleDataLoaded(id) {
 function renderLazyLoader(id) {
   const content = document.getElementById('lesson-content');
   if (!content) return;
-  const num = extractLessonNumber(id);
-  const typeText = id.startsWith('quiz-') ? 'Bài tập Trắc nghiệm'
-    : id.startsWith('kaiwa-') ? 'Hội thoại & Luyện tập C'
-    : id.startsWith('dokkai-') ? 'Bài Đọc hiểu'
-    : id.startsWith('kanji-') ? 'Chữ Hán & Mẹo nhớ'
-    : id.startsWith('radicals-') ? 'Bộ thủ tiếng Nhật'
-    : 'Bài học Minna';
-  const label = num ? `${typeText} Bài ${num}` : typeText;
+  let label = '';
+  if (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.getRegisteredLoaderLabel === 'function') {
+    label = NavigationEngine.getRegisteredLoaderLabel(id) || '';
+  }
+  if (!label) {
+    const num = extractLessonNumber(id);
+    const typeText = id.startsWith('quiz-') ? 'Bài tập Trắc nghiệm'
+      : id.startsWith('kaiwa-') ? 'Hội thoại & Luyện tập C'
+      : id.startsWith('dokkai-') ? 'Bài Đọc hiểu'
+      : id.startsWith('kanji-') ? 'Chữ Hán & Mẹo nhớ'
+      : id.startsWith('radicals-') ? 'Bộ thủ tiếng Nhật'
+      : 'Bài học Minna';
+    label = num ? `${typeText} Bài ${num}` : typeText;
+  }
 
   content.innerHTML = `
     <div class="module-lazy-loader" role="status" aria-live="polite">
       <div class="lazy-loader-spinner" aria-hidden="true"></div>
-      <div class="lazy-loader-text">Đang tải dữ liệu ${label}...</div>
+      <div class="lazy-loader-text">Đang tải dữ liệu ${escapeHtml(label)}...</div>
+    </div>
+  `;
+}
+
+function renderLazyLoadError(id, content, message) {
+  const target = content || (typeof document !== 'undefined' && document.getElementById ? document.getElementById('lesson-content') : null);
+  if (!target) return;
+  const safeId = escapeHtml(String(id || 'bai-1'));
+  const msg = escapeHtml(message || `Không thể tải dữ liệu cho mục "${String(id || '')}".`);
+  target.innerHTML = `
+    <div class="module-lazy-loader module-lazy-error" role="alert">
+      <div class="lazy-loader-text">${msg}</div>
+      <button type="button" class="btn-redo" data-retry-module="${safeId}" onclick="switchModule(this.getAttribute('data-retry-module'))">↻ Thử lại</button>
     </div>
   `;
 }
@@ -957,19 +1005,31 @@ function prefetchRemainingDataForSearch() {
   if (_searchPrefetchStarted) return;
   _searchPrefetchStarted = true;
 
-  const allUrls = [
+  const fallbackUrls = [
     'data/reference_hub_data.js',
     'data/lessons_6_10.js', 'data/lessons_11_15.js', 'data/lessons_16_20.js',
     'data/lessons_21_25.js', 'data/lessons_26_30.js', 'data/lessons_31_35.js',
     'data/lessons_36_40.js', 'data/lessons_41_45.js', 'data/lessons_46_50.js',
-    'data/dokkai.js', 'data/quizzes_1_5.js', 'data/quizzes_6_10.js',
+    'data/dokkai.js',
+    'data/quizzes_1_5.js', 'data/quizzes_6_10.js', 'data/quizzes_11_15.js',
+    'data/quizzes_16_20.js', 'data/quizzes_21_25.js', 'data/quizzes_26_30.js',
+    'data/quizzes_31_35.js', 'data/quizzes_36_40.js', 'data/quizzes_41_45.js',
+    'data/quizzes_46_50.js',
     'data/radicals_data.js',
     'data/kanji_1_5.js', 'data/kanji_6_10.js', 'data/kanji_11_15.js',
     'data/kanji_16_20.js', 'data/kanji_21_25.js', 'data/kanji_26_30.js',
     'data/kanji_31_35.js', 'data/kanji_36_40.js', 'data/kanji_41_45.js',
     'data/kanji_46_50.js',
-    'data/kaiwa_1_25.js', 'data/kaiwa_26_50.js'
+    'data/kaiwa_1_10.js', 'data/kaiwa_11_20.js', 'data/kaiwa_21_30.js',
+    'data/kaiwa_31_40.js', 'data/kaiwa_41_50.js'
   ];
+  const baseUrls = (typeof CURRICULUM_MANIFEST !== 'undefined' && typeof CURRICULUM_MANIFEST.getAllPrefetchUrls === 'function')
+    ? CURRICULUM_MANIFEST.getAllPrefetchUrls()
+    : fallbackUrls;
+  const pluginUrls = (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.getRegisteredPrefetchUrls === 'function')
+    ? NavigationEngine.getRegisteredPrefetchUrls()
+    : [];
+  const allUrls = Array.from(new Set([...baseUrls, ...pluginUrls]));
 
   let i = 0;
   const scheduleNextSearch = () => {
@@ -994,7 +1054,7 @@ function prefetchRemainingDataForSearch() {
 
 function startIdlePrefetch() {
   if (typeof window === 'undefined') return;
-  const idleQueue = [
+  const fallbackQueue = [
     'data/lessons_6_10.js',
     'data/quizzes_1_5.js',
     'data/radicals_data.js',
@@ -1025,8 +1085,20 @@ function startIdlePrefetch() {
     'data/kanji_31_35.js',
     'data/kanji_36_40.js',
     'data/kanji_41_45.js',
-    'data/kanji_46_50.js'
+    'data/kanji_46_50.js',
+    'data/kaiwa_1_10.js',
+    'data/kaiwa_11_20.js',
+    'data/kaiwa_21_30.js',
+    'data/kaiwa_31_40.js',
+    'data/kaiwa_41_50.js'
   ];
+  const manifestQueue = (typeof CURRICULUM_MANIFEST !== 'undefined' && typeof CURRICULUM_MANIFEST.getAllPrefetchUrls === 'function')
+    ? CURRICULUM_MANIFEST.getAllPrefetchUrls()
+    : fallbackQueue;
+  const pluginUrls = (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.getRegisteredPrefetchUrls === 'function')
+    ? NavigationEngine.getRegisteredPrefetchUrls()
+    : [];
+  const idleQueue = Array.from(new Set([...manifestQueue, ...pluginUrls]));
 
   let queueIdx = 0;
   const scheduleNextIdle = () => {
@@ -2196,6 +2268,13 @@ function resolveNavigationDirection(prevId, nextId) {
       'analytics-hub': 13, 'streak-zen': 13,
       'mazii-dict': 14, 'exam': 6
     };
+    if (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.resolveModuleDescriptor === 'function') {
+      const desc = NavigationEngine.resolveModuleDescriptor(routeId);
+      if (desc) {
+        const numMatch = routeId.match(/-(\d+)$/);
+        return { prefix: `plugin:${desc.id}`, weight: 15, num: numMatch ? parseInt(numMatch[1], 10) : 0 };
+      }
+    }
     return { prefix: routeId, weight: tabWeights[routeId] ?? 20, num: 0 };
   };
   const p = getCategoryInfo(prevStr);
@@ -2209,11 +2288,42 @@ function resolveNavigationDirection(prevId, nextId) {
   return 'up';
 }
 
-function renderContent(id) {
+function renderRegisteredPluginView(id, content, registeredDesc, isCompleted) {
+  const extractRouteNumber = (routeId) => (
+    (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.extractLessonNumber === 'function')
+      ? NavigationEngine.extractLessonNumber(routeId)
+      : extractLessonNumber(routeId)
+  );
+  try {
+    registeredDesc.render(id, content, {
+      root: _rootScope,
+      escapeHtml,
+      isCompleted,
+      extractLessonNumber: extractRouteNumber,
+      renderModuleSyncBar,
+      renderModuleFooterNav,
+      restoreScrollPosition,
+      getModuleScroll
+    });
+  } catch (err) {
+    console.warn('[ModuleRegistry] Lỗi render plugin module:', id, err);
+    renderLazyLoadError(id, content, 'Không thể hiển thị nội dung phân hệ này.');
+  }
+  restoreScrollPosition(registeredDesc.scrollBehavior === 'top' ? 0 : getModuleScroll(id));
+}
+
+function renderContent(id, options = {}) {
   const content = document.getElementById('lesson-content');
   if (!content) return;
 
-  if (currentActiveId !== id) window.KaiwaEngine?.cancelRecording?.(false);
+  const prevActiveId = currentActiveId;
+  if (prevActiveId && prevActiveId !== id) {
+    window.KaiwaEngine?.cancelRecording?.(false);
+    if (_cleanedActiveRouteId !== prevActiveId && typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.runRegisteredCleanups === 'function') {
+      NavigationEngine.runRegisteredCleanups(id, prevActiveId, _rootScope);
+    }
+  }
+  _cleanedActiveRouteId = null;
   currentActiveId = id;
   if (pendingModuleId === id) pendingModuleId = null;
 
@@ -2240,15 +2350,20 @@ function renderContent(id) {
   syncMobileBottomNav(id);
 
   if (!isModuleDataReady(id)) {
+    if (options && options.skipLoadRetry) {
+      renderLazyLoadError(id, content);
+      return;
+    }
     renderLazyLoader(id);
     const navigationToken = moduleNavigationToken;
     ensureModuleDataLoaded(id).then(() => {
       if (navigationToken !== moduleNavigationToken || currentActiveId !== id) return;
-      renderContent(id);
+      renderContent(id, { skipLoadRetry: true });
       updateHeaderProgress();
     }).catch(err => {
       console.warn('[LazyLoader] Lỗi tải dữ liệu module:', id, err);
-      renderContent(id);
+      if (navigationToken !== moduleNavigationToken || currentActiveId !== id) return;
+      renderContent(id, { skipLoadRetry: true });
     });
     return;
   }
@@ -2271,6 +2386,14 @@ function renderContent(id) {
   }
 
   const isCompleted = isModuleCompleted(id);
+  const registeredDesc = (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.resolveModuleDescriptor === 'function')
+    ? NavigationEngine.resolveModuleDescriptor(id)
+    : null;
+
+  if (registeredDesc && registeredDesc.overrideBuiltIn && typeof registeredDesc.render === 'function') {
+    renderRegisteredPluginView(id, content, registeredDesc, isCompleted);
+    return;
+  }
 
   if (id === 'master-hub' || id === 'conjugation-lab' || id === 'mistake-notebook' || id === 'reference-hub' || id === 'analytics-hub' || id === 'streak-zen' || String(id).startsWith('master-hub-') || String(id).startsWith('ref-')) {
     let initialSub = 'kana';
@@ -2647,6 +2770,11 @@ function renderContent(id) {
       ExamEngine.render(content, id);
     }
     restoreScrollPosition(getModuleScroll(id));
+    return;
+  }
+
+  if (registeredDesc && typeof registeredDesc.render === 'function') {
+    renderRegisteredPluginView(id, content, registeredDesc, isCompleted);
     return;
   }
 }
@@ -6415,6 +6543,14 @@ function searchEverything(keyword, scopeOverride = null) {
     };
     if (scopeDefaults[activeScope]) {
       pushScored(Object.assign({ scope: activeScope, highlight: '', score: 1000 }, scopeDefaults[activeScope]));
+    } else if (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.runRegisteredSearchProviders === 'function') {
+      const scopePluginResults = NavigationEngine.runRegisteredSearchProviders({
+        keyword, effectiveRaw: ctx.effectiveRaw, queryLower: raw, queryNoTone: query,
+        hasTone: ctx.hasTone, phonetics: ctx.phonetics, deinflected: ctx.deinflected,
+        activeScope, dsl: ctx.dsl, scoreText: (txt, weight) => scoreMasterTextField(txt, ctx, weight),
+        root: _rootScope
+      });
+      if (Array.isArray(scopePluginResults)) scopePluginResults.forEach(item => pushScored(item));
     }
     return results;
   }
@@ -6609,38 +6745,48 @@ function searchEverything(keyword, scopeOverride = null) {
     });
   }
 
-  // 3. Quét 50 Bài Hội Thoại Kaiwa (kaiwaLessonsData)
+  // 3. Quét 50 Bài Hội Thoại Kaiwa (KAIWA_DATA / kaiwaLessonsData)
+  const kaiwaSearchMap = new Map();
   if (typeof kaiwaLessonsData !== 'undefined' && Array.isArray(kaiwaLessonsData)) {
-    kaiwaLessonsData.forEach(kl => {
+    kaiwaLessonsData.forEach(kl => { if (kl && (kl.id || kl.lesson)) kaiwaSearchMap.set(kl.id || `kaiwa-${kl.lesson}`, kl); });
+  }
+  if (_rootScope && _rootScope.KAIWA_DATA && typeof _rootScope.KAIWA_DATA === 'object') {
+    Object.values(_rootScope.KAIWA_DATA).forEach(kl => { if (kl && (kl.id || kl.lesson)) kaiwaSearchMap.set(kl.id || `kaiwa-${kl.lesson}`, kl); });
+  }
+  if (kaiwaSearchMap.size > 0) {
+    kaiwaSearchMap.forEach(kl => {
+      const cleanTitleJp = stripRubyText(kl.titleJp || '');
+      const cleanContext = stripRubyText(kl.context || '');
       const sTitle = Math.max(
-        scoreMasterTextField(kl.titleJp, ctx, 1.5),
+        scoreMasterTextField(cleanTitleJp, ctx, 1.5),
         scoreMasterTextField(kl.titleVi, ctx, 1.3),
-        scoreMasterTextField(kl.context, ctx, 1.0)
+        scoreMasterTextField(cleanContext, ctx, 1.0)
       );
       if (sTitle >= 45) {
         pushScored({
           category: 'Hội Thoại Kaiwa',
           scope: 'kaiwa',
-          title: `Kaiwa Bài ${kl.lesson}: ${kl.titleJp} (${kl.titleVi})`,
-          sub: `${(kl.context || '').slice(0, 56)}... • ${kl.level || 'Minna'}`,
+          title: kl.titleVi ? `Kaiwa Bài ${kl.lesson}: ${cleanTitleJp} (${kl.titleVi})` : `Kaiwa Bài ${kl.lesson}: ${cleanTitleJp}`,
+          sub: `${cleanContext.slice(0, 56)}... • ${kl.level || 'Minna'}`,
           targetId: kl.id || `kaiwa-${kl.lesson}`,
-          highlight: kl.titleJp,
+          highlight: cleanTitleJp,
           score: sTitle + 95
         });
       } else if (Array.isArray(kl.dialogue)) {
         for (const dLine of kl.dialogue) {
+          const cleanLineJp = dLine.rawJp || stripRubyText(dLine.jp || '');
           const sLine = Math.max(
-            scoreMasterTextField(dLine.rawJp, ctx, 1.3),
+            scoreMasterTextField(cleanLineJp, ctx, 1.3),
             scoreMasterTextField(dLine.vi, ctx, 1.1)
           );
           if (sLine >= 50) {
             pushScored({
               category: 'Hội Thoại Kaiwa',
               scope: 'kaiwa',
-              title: dLine.rawJp || stripRubyText(dLine.jp || ''),
+              title: cleanLineJp,
               sub: `${dLine.vi} • Kaiwa Bài ${kl.lesson}`,
               targetId: kl.id || `kaiwa-${kl.lesson}`,
-              highlight: dLine.rawJp || raw,
+              highlight: cleanLineJp || raw,
               score: sLine + 75
             });
             break;
@@ -6789,6 +6935,26 @@ function searchEverything(keyword, scopeOverride = null) {
         }
       }
     });
+  }
+
+  // 9. Quét các phân hệ mở rộng đã đăng ký qua ModuleRegistry (Plugin Architecture)
+  if (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.runRegisteredSearchProviders === 'function') {
+    const pluginResults = NavigationEngine.runRegisteredSearchProviders({
+      keyword,
+      effectiveRaw: ctx.effectiveRaw,
+      queryLower: raw,
+      queryNoTone: query,
+      hasTone: ctx.hasTone,
+      phonetics: ctx.phonetics,
+      deinflected: ctx.deinflected,
+      activeScope,
+      dsl: ctx.dsl,
+      scoreText: (txt, weight) => scoreMasterTextField(txt, ctx, weight),
+      root: _rootScope
+    });
+    if (Array.isArray(pluginResults)) {
+      pluginResults.forEach(item => pushScored(item));
+    }
   }
 
   results.sort((a, b) => (b.score || 0) - (a.score || 0));
@@ -7004,8 +7170,12 @@ function initQuickSearch() {
   ];
 
   const renderScopeChipsBar = (currentScope) => {
-    const chips = SEARCH_SCOPE_TABS.map(t => (
-      `<button type="button" class="search-scope-chip ${currentScope === t.id ? 'is-active' : ''}" data-search-scope="${t.id}">${t.label}</button>`
+    const pluginTabs = (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.getRegisteredSearchScopes === 'function')
+      ? NavigationEngine.getRegisteredSearchScopes().filter(p => !SEARCH_SCOPE_TABS.some(b => b.id === p.id))
+      : [];
+    const allTabs = pluginTabs.length > 0 ? [...SEARCH_SCOPE_TABS, ...pluginTabs] : SEARCH_SCOPE_TABS;
+    const chips = allTabs.map(t => (
+      `<button type="button" class="search-scope-chip ${currentScope === t.id ? 'is-active' : ''}" data-search-scope="${escapeHtml(t.id)}">${escapeHtml(t.label)}</button>`
     )).join('');
     return `<div class="search-scope-bar" role="tablist" aria-label="Bộ lọc chuyên mục tìm kiếm">${chips}</div>`;
   };
@@ -7917,6 +8087,10 @@ window.switchModule = function(targetId, updateHash = true) {
     const mainContent = document.getElementById('main-content');
     const curScroll = mainContent ? mainContent.scrollTop : (window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0);
     saveModuleScroll(currentActiveId, curScroll);
+    if (_cleanedActiveRouteId !== currentActiveId && typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.runRegisteredCleanups === 'function') {
+      NavigationEngine.runRegisteredCleanups(targetId, currentActiveId, _rootScope);
+      _cleanedActiveRouteId = currentActiveId;
+    }
   }
 
   if (quizTimerInterval) {
@@ -7985,12 +8159,12 @@ window.switchModule = function(targetId, updateHash = true) {
     renderLazyLoader(targetId);
     ensureModuleDataLoaded(targetId).then(() => {
       if (navigationToken !== moduleNavigationToken) return;
-      renderContent(targetId);
+      renderContent(targetId, { skipLoadRetry: true });
       updateHeaderProgress();
     }).catch(err => {
       if (navigationToken !== moduleNavigationToken) return;
       console.warn('[LazyLoader] Lỗi chuyển module:', targetId, err);
-      renderContent(targetId);
+      renderContent(targetId, { skipLoadRetry: true });
     });
     return;
   }
@@ -10031,9 +10205,22 @@ function scoreDictMatch(text, query, textNoTone, queryNoTone, hasTone) {
 
 function getMasterSearchContext(rawKeyword) {
   const de = typeof DictionaryEngine !== 'undefined' ? DictionaryEngine : null;
-  const dsl = (de && typeof de.parseSearchDSL === 'function')
-    ? de.parseSearchDSL(rawKeyword)
-    : { raw: String(rawKeyword || '').trim(), cleanQuery: String(rawKeyword || '').trim(), scope: 'all', directCommand: null };
+  let dsl;
+  if (de && typeof de.parseSearchDSL === 'function') {
+    dsl = de.parseSearchDSL(rawKeyword);
+  } else {
+    const trimmed = String(rawKeyword || '').trim();
+    const firstToken = trimmed.split(/\s+/)[0].toLowerCase();
+    const pluginScope = (firstToken.startsWith('@') && typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.resolveSearchScope === 'function')
+      ? NavigationEngine.resolveSearchScope(firstToken)
+      : null;
+    dsl = {
+      raw: trimmed,
+      cleanQuery: pluginScope ? trimmed.slice(firstToken.length).trim() : trimmed,
+      scope: pluginScope || 'all',
+      directCommand: null
+    };
+  }
   const effectiveRaw = dsl.cleanQuery || '';
   const queryLower = effectiveRaw.toLowerCase();
   const queryNoTone = removeVietnameseTones(effectiveRaw);

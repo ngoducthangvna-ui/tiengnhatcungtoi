@@ -724,6 +724,15 @@
       if (prefixMap[firstToken]) {
         scope = prefixMap[firstToken];
         cleanQuery = trimmed.slice(firstToken.length).trim();
+      } else if (firstToken.startsWith('@') || firstToken.includes(':')) {
+        const nav = (root && root.NavigationEngine) || (typeof NavigationEngine !== 'undefined' ? NavigationEngine : null);
+        if (nav && typeof nav.resolveSearchScope === 'function') {
+          const pluginScope = nav.resolveSearchScope(firstToken);
+          if (pluginScope) {
+            scope = pluginScope;
+            cleanQuery = trimmed.slice(firstToken.length).trim();
+          }
+        }
       }
 
       const norm = cleanQuery.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();

@@ -53,38 +53,82 @@
      */
     getScriptUrl(id) {
       if (!id || typeof id !== 'string') return null;
-      const lessonMatch = id.match(/^(?:bai|lesson)-(\d+)$/);
+      const cleanId = id.trim().replace(/^#/, '').trim();
+      if (!cleanId) return null;
+
+      const lessonMatch = cleanId.match(/^(?:bai|lesson)-(\d+)$/);
       if (lessonMatch) {
         const num = parseInt(lessonMatch[1], 10);
+        if (!Number.isFinite(num) || num < 1 || num > 50) return null;
         const start = Math.floor((num - 1) / 5) * 5 + 1;
         const end = start + 4;
         return `data/lessons_${start}_${end}.js`;
       }
-      const quizMatch = id.match(/^quiz-(\d+)$/);
+      const quizMatch = cleanId.match(/^quiz-(\d+)$/);
       if (quizMatch) {
         const num = parseInt(quizMatch[1], 10);
+        if (!Number.isFinite(num) || num < 1 || num > 50) return null;
         const start = Math.floor((num - 1) / 5) * 5 + 1;
         const end = start + 4;
         return `data/quizzes_${start}_${end}.js`;
       }
-      const kaiwaMatch = id.match(/^kaiwa-(\d+)$/);
+      const kaiwaMatch = cleanId.match(/^kaiwa-(\d+)$/);
       if (kaiwaMatch) {
         const num = parseInt(kaiwaMatch[1], 10);
+        if (!Number.isFinite(num) || num < 1 || num > 50) return null;
         const start = Math.floor((num - 1) / 10) * 10 + 1;
         const end = start + 9;
         return `data/kaiwa_${start}_${end}.js`;
       }
-      if (id.startsWith('dokkai')) return 'data/dokkai.js';
-      if (id.startsWith('radicals')) return 'data/radicals_data.js';
-      const kanjiMatch = id.match(/^(?:kanji)[^\d]*(\d+)/i);
+      if (cleanId.startsWith('dokkai')) return 'data/dokkai.js';
+      if (cleanId.startsWith('radicals')) return 'data/radicals_data.js';
+      const kanjiMatch = cleanId.match(/^(?:kanji)[^\d]*(\d+)/i);
       if (kanjiMatch) {
         const num = parseInt(kanjiMatch[1], 10);
+        if (!Number.isFinite(num) || num < 1 || num > 50) return null;
         const start = Math.floor((num - 1) / 5) * 5 + 1;
         const end = start + 4;
         return `data/kanji_${start}_${end}.js`;
       }
-      if (id.startsWith('kanji')) return 'data/kanji_data.js';
+      if (cleanId.startsWith('kanji')) return 'data/kanji_data.js';
       return null;
+    },
+
+    /**
+     * Chuẩn hóa & phân giải URL chunk dữ liệu theo module ID (Single Source of Truth)
+     */
+    resolveChunkUrl(id) {
+      if (!id || typeof id !== 'string') return null;
+      const cleanId = id.trim().replace(/^#/, '').trim();
+      if (!cleanId) return null;
+      return this.getScriptUrl(cleanId);
+    },
+
+    /**
+     * Trả về danh sách toàn bộ chunk URLs cần prefetch cho tìm kiếm & chạy nền
+     * (Sử dụng đúng 5 chunk kaiwa_1_10..kaiwa_41_50 & 10 chunk kanji_1_5..kanji_46_50 trên đĩa)
+     */
+    getAllPrefetchUrls(options = {}) {
+      const includeInitialLessons = Boolean(options && options.includeInitialLessons);
+      const urls = [
+        'data/reference_hub_data.js'
+      ];
+      const startLesson = includeInitialLessons ? 1 : 6;
+      for (let i = startLesson; i <= 46; i += 5) {
+        urls.push(`data/lessons_${i}_${i + 4}.js`);
+      }
+      urls.push('data/dokkai.js');
+      for (let i = 1; i <= 46; i += 5) {
+        urls.push(`data/quizzes_${i}_${i + 4}.js`);
+      }
+      urls.push('data/radicals_data.js');
+      for (let i = 1; i <= 46; i += 5) {
+        urls.push(`data/kanji_${i}_${i + 4}.js`);
+      }
+      for (let i = 1; i <= 41; i += 10) {
+        urls.push(`data/kaiwa_${i}_${i + 9}.js`);
+      }
+      return urls;
     }
   };
 
