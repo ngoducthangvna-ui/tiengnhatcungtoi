@@ -759,6 +759,11 @@
       } else if (dokkaiMatch) {
         const n = Math.max(1, Math.min(50, parseInt(dokkaiMatch[1], 10)));
         directCommand = { targetId: `dokkai-${n}`, title: `Mở nhanh: Đọc hiểu Dokkai Bài ${n}`, category: 'Điều Hướng Nhanh', badge: `Dokkai ${n}` };
+      } else {
+        const nav = (root && root.NavigationEngine) || (typeof NavigationEngine !== 'undefined' ? NavigationEngine : null);
+        if (nav && typeof nav.resolveRegisteredDirectCommand === 'function') {
+          directCommand = nav.resolveRegisteredDirectCommand(norm);
+        }
       }
 
       return { raw: trimmed, cleanQuery, scope, directCommand };

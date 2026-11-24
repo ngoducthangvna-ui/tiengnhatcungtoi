@@ -54,6 +54,8 @@
     const copy = Object.assign({}, desc);
     copy.prefixes = Array.isArray(desc.prefixes) ? desc.prefixes.slice() : [];
     copy.searchAliases = Array.isArray(desc.searchAliases) ? desc.searchAliases.slice() : [];
+    copy.sidebarGroup = (desc.sidebarGroup && typeof desc.sidebarGroup === 'object') ? Object.assign({}, desc.sidebarGroup) : null;
+    copy.mobileNav = (desc.mobileNav && typeof desc.mobileNav === 'object') ? Object.assign({}, desc.mobileNav) : null;
     copy.meta = (desc.meta && typeof desc.meta === 'object') ? Object.assign({}, desc.meta) : null;
     return copy;
   }
@@ -116,6 +118,31 @@
       scrollBehavior: raw.scrollBehavior === 'top' ? 'top' : 'restore',
       overrideBuiltIn: Boolean(raw.overrideBuiltIn),
       cleanupOnRouteChange: Boolean(raw.cleanupOnRouteChange),
+      sidebarGroup: (raw.sidebarGroup && typeof raw.sidebarGroup === 'object' && !Array.isArray(raw.sidebarGroup))
+        ? {
+            id: (typeof raw.sidebarGroup.id === 'string' && _isSafePluginId(raw.sidebarGroup.id))
+              ? raw.sidebarGroup.id.trim()
+              : `group-${id}`,
+            title: (typeof raw.sidebarGroup.title === 'string' && raw.sidebarGroup.title.trim())
+              ? raw.sidebarGroup.title.trim()
+              : ((typeof raw.title === 'string' && raw.title.trim()) ? raw.title.trim() : id),
+            icon: typeof raw.sidebarGroup.icon === 'string' ? raw.sidebarGroup.icon : '',
+            order: Number.isFinite(Number(raw.sidebarGroup.order)) ? Number(raw.sidebarGroup.order) : 100
+          }
+        : null,
+      sidebarItems: (typeof raw.sidebarItems === 'function' || Array.isArray(raw.sidebarItems)) ? raw.sidebarItems : null,
+      mobileNav: (raw.mobileNav && typeof raw.mobileNav === 'object' && !Array.isArray(raw.mobileNav))
+        ? Object.assign({}, raw.mobileNav)
+        : null,
+      progressCount: (Number.isFinite(Number(raw.progressCount)) && Number(raw.progressCount) >= 0)
+        ? Math.floor(Number(raw.progressCount))
+        : ((Number.isFinite(Number(raw.totalModules)) && Number(raw.totalModules) >= 0)
+            ? Math.floor(Number(raw.totalModules))
+            : 0),
+      directCommands: (typeof raw.directCommands === 'function' || Array.isArray(raw.directCommands)) ? raw.directCommands : null,
+      matchCommand: typeof raw.matchCommand === 'function' ? raw.matchCommand : null,
+      navWeight: Number.isFinite(Number(raw.navWeight)) ? Number(raw.navWeight) : null,
+      extractNumber: typeof raw.extractNumber === 'function' ? raw.extractNumber : null,
       meta: (raw.meta && typeof raw.meta === 'object') ? Object.assign({}, raw.meta) : null,
       _seq: ++_registrySeq
     };
@@ -366,6 +393,171 @@
       }
       return collected;
     },
+
+    getRegisteredSidebarGroups(currentActiveId, context) {
+      const ctx = context || root;
+      const groupsById = new Map();
+      const sorted = Array.from(_moduleRegistry.values())
+        .sort((a, b) => (b.priority - a.priority) || (a._seq - b._seq));
+
+      for (const desc of sorted) {
+        if (!desc.sidebarGroup && !desc.sidebarItems) continue;
+        let rawItems = null;
+        if (typeof desc.sidebarItems === 'function') {
+          try {
+            rawItems = desc.sidebarItems(currentActiveId, ctx);
+          } catch (err) {
+            console.warn(`[ModuleRegistry] Lỗi sidebarItems cho ${desc.id}:`, err);
+            continue;
+          }
+        } else if (Array.isArray(desc.sidebarItems)) {
+          rawItems = desc.sidebarItems;
+        }
+        if (!Array.isArray(rawItems) || rawItems.length === 0) continue;
+
+        const gConf = desc.sidebarGroup || {
+          id: `group-${desc.id}`,
+          title: desc.title || desc.category || desc.id,
+          icon: '',
+          order: 100
+        };
+        if (!groupsById.has(gConf.id)) {
+          groupsById.set(gConf.id, {
+            id: gConf.id,
+            title: gConf.title,
+            icon: gConf.icon,
+            order: gConf.order,
+            items: []
+          });
+        }
+        const targetGroup = groupsById.get(gConf.id);
+        const seenItemIds = new Set(targetGroup.items.map(it => it.id));
+        for (const rawItem of rawItems) {
+          if (!rawItem || typeof rawItem !== 'object' || !rawItem.id) continue;
+          const itemId = String(rawItem.id).trim();
+          if (!itemId || UNSAFE_REGISTRY_IDS.has(itemId) || seenItemIds.has(itemId)) continue;
+          seenItemIds.add(itemId);
+          targetGroup.items.push({
+            id: itemId,
+            label: String(rawItem.label || rawItem.title || itemId),
+            sub: String(rawItem.sub || desc.category || 'Mở rộng'),
+            icon: typeof rawItem.icon === 'string' ? rawItem.icon : '',
+            isCurrent: Boolean(rawItem.isCurrent) || (itemId === currentActiveId)
+          });
+        }
+      }
+
+      return Array.from(groupsById.values())
+        .filter(g => g.items.length > 0)
+        .sort((a, b) => (a.order - b.order));
+    },
+
+    getRegisteredSidebarSignature() {
+      const sorted = Array.from(_moduleRegistry.values())
+        .sort((a, b) => (b.priority - a.priority) || (a._seq - b._seq));
+      return sorted
+        .filter(d => d.sidebarGroup || d.sidebarItems)
+        .map(d => {
+          const itemSig = Array.isArray(d.sidebarItems)
+            ? d.sidebarItems.map(it => (it && it.id ? it.id : '')).join(',')
+            : (typeof d.sidebarItems === 'function' ? `fn:${d._seq}` : '0');
+          return `${d.id}:${d.sidebarGroup ? d.sidebarGroup.id : ''}:${itemSig}`;
+        })
+        .join('|');
+    },
+
+    getRegisteredProgressCount() {
+      let extra = 0;
+      for (const desc of _moduleRegistry.values()) {
+        if (desc.overrideBuiltIn) continue;
+        if (Number.isFinite(desc.progressCount) && desc.progressCount > 0) {
+          extra += desc.progressCount;
+        }
+      }
+      return extra;
+    },
+
+    getRegisteredMobileNavInfo(routeId, lastLessonNum = 1) {
+      const cleanId = _normalizeRouteId(routeId);
+      if (!cleanId) return null;
+      const desc = this._resolveDescriptorInternal(cleanId);
+      if (!desc) return null;
+      if (_isBuiltInRoute(cleanId) && !desc.overrideBuiltIn) return null;
+
+      const info = {
+        activeIndex: 0,
+        hideBottomNav: false,
+        navType: null,
+        desc
+      };
+
+      if (desc.mobileNav && typeof desc.mobileNav === 'object') {
+        if (desc.mobileNav.hideBottomNav) info.hideBottomNav = true;
+        if (Number.isInteger(desc.mobileNav.tabIndex) && desc.mobileNav.tabIndex >= 0 && desc.mobileNav.tabIndex <= 4) {
+          info.activeIndex = desc.mobileNav.tabIndex;
+        } else if (typeof desc.mobileNav.resolveIndex === 'function') {
+          try {
+            const idx = Number(desc.mobileNav.resolveIndex(cleanId, lastLessonNum));
+            if (Number.isInteger(idx) && idx >= 0 && idx <= 4) info.activeIndex = idx;
+          } catch (_err) {}
+        }
+        if (typeof desc.mobileNav.navType === 'string') {
+          info.navType = desc.mobileNav.navType;
+        }
+      }
+      return info;
+    },
+
+    resolveRegisteredDirectCommand(normQuery) {
+      if (!normQuery || typeof normQuery !== 'string') return null;
+      const cleanNorm = normQuery.trim().toLowerCase();
+      if (!cleanNorm) return null;
+      const sorted = Array.from(_moduleRegistry.values())
+        .sort((a, b) => (b.priority - a.priority) || (a._seq - b._seq));
+
+      for (const desc of sorted) {
+        if (typeof desc.matchCommand === 'function') {
+          try {
+            const cmd = desc.matchCommand(cleanNorm);
+            if (cmd && typeof cmd === 'object' && cmd.targetId && cmd.title) {
+              return {
+                targetId: String(cmd.targetId),
+                title: String(cmd.title),
+                category: String(cmd.category || desc.category || 'Điều Hướng Nhanh'),
+                badge: String(cmd.badge || desc.title || desc.id)
+              };
+            }
+          } catch (err) {
+            console.warn(`[ModuleRegistry] Lỗi matchCommand cho ${desc.id}:`, err);
+          }
+        }
+        const patterns = typeof desc.directCommands === 'function'
+          ? (() => { try { return desc.directCommands(cleanNorm); } catch (_e) { return null; } })()
+          : desc.directCommands;
+        if (Array.isArray(patterns)) {
+          for (const rule of patterns) {
+            if (!rule || !rule.pattern) continue;
+            if (_isRegExp(rule.pattern)) rule.pattern.lastIndex = 0;
+            const m = _isRegExp(rule.pattern) ? cleanNorm.match(rule.pattern) : null;
+            if (!m) continue;
+            if (typeof rule.build === 'function') {
+              try {
+                const cmd = rule.build(m, cleanNorm);
+                if (cmd && cmd.targetId && cmd.title) {
+                  return {
+                    targetId: String(cmd.targetId),
+                    title: String(cmd.title),
+                    category: String(cmd.category || desc.category || 'Điều Hướng Nhanh'),
+                    badge: String(cmd.badge || desc.title || desc.id)
+                  };
+                }
+              } catch (_e) {}
+            }
+          }
+        }
+      }
+      return null;
+    },
     /**
      * Nạp một file script bất đồng bộ (tránh trùng lặp, hỗ trợ Promise)
      */
@@ -433,9 +625,18 @@
       if (!cleanId) return 1;
       const m = cleanId.match(/^(?:bai|lesson|quiz|kaiwa|dokkai|kanji|radicals)[^\d]*(\d+)/i);
       if (m) return parseInt(m[1], 10);
-      if (this._resolveDescriptorInternal(cleanId)) {
-        const pluginNum = cleanId.match(/-(\d+)$/);
-        if (pluginNum) return parseInt(pluginNum[1], 10);
+      const desc = this._resolveDescriptorInternal(cleanId);
+      if (desc) {
+        if (typeof desc.extractNumber === 'function') {
+          try {
+            const customNum = parseInt(desc.extractNumber(cleanId), 10);
+            if (Number.isFinite(customNum) && customNum > 0) return customNum;
+          } catch (_err) {}
+        }
+        const pluginEndNum = cleanId.match(/-(\d+)$/);
+        if (pluginEndNum) return parseInt(pluginEndNum[1], 10);
+        const pluginMidNum = cleanId.match(/(?:^|-)(\d+)(?:-|$)/);
+        if (pluginMidNum) return parseInt(pluginMidNum[1], 10);
       }
       return 1;
     },
@@ -454,8 +655,12 @@
       if (cleanId.startsWith('dokkai-')) return 'dokkai';
       if (cleanId.startsWith('kanji-')) return 'kanji';
       if (cleanId.startsWith('radicals-')) return 'radicals';
-      if (cleanId === 'mazii-dict') return 'mazii';
-      if (cleanId === 'master-hub' || cleanId === 'conjugation-lab' || cleanId === 'mistake-notebook' || cleanId === 'reference-hub') return 'master-hub';
+      if (cleanId === 'mazii-dict' || cleanId.startsWith('mazii-dict')) return 'mazii';
+      if (
+        cleanId === 'master-hub' || cleanId === 'conjugation-lab' || cleanId === 'mistake-notebook'
+        || cleanId === 'reference-hub' || cleanId === 'analytics-hub' || cleanId === 'streak-zen'
+        || cleanId.startsWith('master-hub-') || cleanId.startsWith('ref-')
+      ) return 'master-hub';
       if (cleanId === 'exam' || cleanId.startsWith('exam-') || cleanId.startsWith('de-thi') || cleanId.startsWith('exam/')) return 'exam';
       if (desc && desc.category) return desc.category;
       return 'other';
@@ -649,6 +854,11 @@
     runRegisteredDataSync: NavigationEngine.runRegisteredDataSync.bind(NavigationEngine),
     runRegisteredCleanups: NavigationEngine.runRegisteredCleanups.bind(NavigationEngine),
     runRegisteredSearchProviders: NavigationEngine.runRegisteredSearchProviders.bind(NavigationEngine),
+    getRegisteredSidebarGroups: NavigationEngine.getRegisteredSidebarGroups.bind(NavigationEngine),
+    getRegisteredSidebarSignature: NavigationEngine.getRegisteredSidebarSignature.bind(NavigationEngine),
+    getRegisteredProgressCount: NavigationEngine.getRegisteredProgressCount.bind(NavigationEngine),
+    getRegisteredMobileNavInfo: NavigationEngine.getRegisteredMobileNavInfo.bind(NavigationEngine),
+    resolveRegisteredDirectCommand: NavigationEngine.resolveRegisteredDirectCommand.bind(NavigationEngine),
     clear() { _moduleRegistry.clear(); }
   };
 
