@@ -132,6 +132,21 @@
     },
 
     /**
+     * Tra cứu các chunk dữ liệu đi kèm (companion) như hội thoại mở rộng 問題 Bài 1 - 25
+     */
+    getCompanionUrls(id) {
+      if (!id || typeof id !== 'string') return [];
+      const cleanId = id.trim().replace(/^#/, '').trim();
+      const m = cleanId.match(/^kaiwa-(\d+)$/);
+      if (!m) return [];
+      const num = parseInt(m[1], 10);
+      if (!Number.isFinite(num) || num < 1 || num > 25) return [];
+      if (num <= 10) return ['data/kaiwa_mondai_1_10.js'];
+      if (num <= 20) return ['data/kaiwa_mondai_11_20.js'];
+      return ['data/kaiwa_mondai_21_25.js'];
+    },
+
+    /**
      * Trả về danh sách toàn bộ chunk URLs cần prefetch cho tìm kiếm & chạy nền
      * (Đọc động số bài từ sections manifest)
      */
@@ -159,6 +174,7 @@
       for (let i = 1; i <= kaiwaMax; i += 10) {
         urls.push(`data/kaiwa_${i}_${Math.min(i + 9, kaiwaMax)}.js`);
       }
+      urls.push('data/kaiwa_mondai_1_10.js', 'data/kaiwa_mondai_11_20.js', 'data/kaiwa_mondai_21_25.js');
       return urls;
     }
   };

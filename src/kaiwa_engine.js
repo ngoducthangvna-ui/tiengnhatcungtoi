@@ -13,7 +13,7 @@
 
   const STORAGE_KEY = 'minna_kaiwa_progress_v1';
   const MOBILE_MIC_MODE_KEY = 'minna_kaiwa_mobile_mic_mode_v1';
-  const ASSET_VERSION = '20261125_27';
+  const ASSET_VERSION = '20261125_28';
 
   function loadMobileMicMode() {
     try {
@@ -92,6 +92,7 @@
 
   const state = {
     currentLessonId: 'kaiwa-1',
+    activeScenarioByLesson: {}, // lessonId -> 'main' | scenario.id
     activeTab: 'dialogue', // 'dialogue' | 'renshuu'
     showFurigana: true,
     viewMode: 'full', // 'full' | 'compact'
@@ -147,7 +148,27 @@
   let bsTouchCurrentY = 0;
   const spriteAudioCache = {};
   const spriteBufferCache = {};
+  const spriteBufferLruOrder = [];
+  const MAX_SPRITE_BUFFERS = 6;
   const spriteBufferPending = {};
+
+  function touchSpriteBufferLru(audioSrc) {
+    const idx = spriteBufferLruOrder.indexOf(audioSrc);
+    if (idx !== -1) spriteBufferLruOrder.splice(idx, 1);
+    spriteBufferLruOrder.push(audioSrc);
+  }
+
+  function storeSpriteBufferLru(audioSrc, audioBuffer) {
+    if (!audioSrc || !audioBuffer) return;
+    spriteBufferCache[audioSrc] = audioBuffer;
+    touchSpriteBufferLru(audioSrc);
+    while (spriteBufferLruOrder.length > MAX_SPRITE_BUFFERS) {
+      const oldest = spriteBufferLruOrder.shift();
+      if (oldest && oldest !== audioSrc) {
+        delete spriteBufferCache[oldest];
+      }
+    }
+  }
   let spriteAudioCtx = null;
   let activeSpriteSource = null;
   let activeSpriteAudio = null;
@@ -745,10 +766,107 @@
     return db[moduleId] || null;
   }
 
+  /**
+   * Trả về danh sách đầy đủ các kịch bản của 1 bài học: [Hội thoại chính, ...Các bài 問題]
+   */
+  function getLessonScenarios(lessonData) {
+    if (!lessonData) return [];
+    const dialogue = Array.isArray(lessonData.dialogue) ? lessonData.dialogue : [];
+    const mainScenario = {
+      id: 'main',
+      mondaiNum: 0,
+      tabLabel: 'Hội thoại chính',
+      tabSub: `${dialogue.length} câu · Bài khóa`,
+      sceneType: lessonData.sceneType || 'dialogue',
+      disableRoleplay: false,
+      titleJp: lessonData.titleJp,
+      titleVi: lessonData.titleVi,
+      subtitleVi: lessonData.subtitleVi || lessonData.titleVi,
+      context: lessonData.context || '',
+      audioSrc: lessonData.audioSrc || null,
+      audioDuration: lessonData.audioDuration || 0,
+      characters: Array.isArray(lessonData.characters) ? lessonData.characters : [],
+      dialogue
+    };
+    const mondaiMap = root.KAIWA_MONDAI_DATA || {};
+    const externalExtras = Array.isArray(mondaiMap[lessonData.id]) ? mondaiMap[lessonData.id] : [];
+    const inlineExtras = Array.isArray(lessonData.scenarios) ? lessonData.scenarios : [];
+    const rawExtras = externalExtras.length > 0 ? externalExtras : inlineExtras;
+    const validExtras = rawExtras.filter(sc => sc && sc.id && Array.isArray(sc.dialogue) && sc.dialogue.length > 0);
+    return [mainScenario, ...validExtras];
+  }
+
+  /**
+   * Chuẩn hóa view dữ liệu của kịch bản đang được chọn cho bài học hiện hành
+   */
+  function resolveViewLessonData(lessonData, overrideScenarioId) {
+    if (!lessonData) return null;
+    const scenarios = getLessonScenarios(lessonData);
+    const chosenId = overrideScenarioId || (state.activeScenarioByLesson && state.activeScenarioByLesson[lessonData.id]) || 'main';
+    const activeSc = scenarios.find(sc => sc.id === chosenId) || scenarios[0];
+    if (!activeSc) return lessonData;
+    const chars = Array.isArray(activeSc.characters) ? activeSc.characters : [];
+    const nonMetaChars = chars.filter(c => c && c.id !== 'narrator' && c.id !== 'narrator_m');
+    const isRoleplayDisabled = Boolean(activeSc.disableRoleplay) || nonMetaChars.length === 0 && chars.length <= 1;
+    return Object.assign({}, lessonData, {
+      titleJp: activeSc.titleJp || lessonData.titleJp,
+      titleVi: activeSc.titleVi || lessonData.titleVi,
+      subtitleVi: activeSc.subtitleVi || activeSc.titleVi || lessonData.subtitleVi,
+      context: activeSc.context || lessonData.context,
+      audioSrc: activeSc.audioSrc || lessonData.audioSrc,
+      audioDuration: activeSc.audioDuration || lessonData.audioDuration,
+      sceneType: activeSc.sceneType || lessonData.sceneType,
+      characters: chars,
+      dialogue: Array.isArray(activeSc.dialogue) ? activeSc.dialogue : [],
+      disableRoleplay: isRoleplayDisabled,
+      activeScenarioId: activeSc.id,
+      scenarios
+    });
+  }
+
+  function resolveValidRoleplayCharId(viewData) {
+    const chars = (viewData && Array.isArray(viewData.characters)) ? viewData.characters : [];
+    if (chars.length === 0) return null;
+    const nonNarrators = chars.filter(c => c && c.id !== 'narrator' && c.id !== 'narrator_m');
+    const preferredPool = nonNarrators.length > 0 ? nonNarrators : chars;
+    if (state.roleplayCharId && preferredPool.some(c => c.id === state.roleplayCharId)) {
+      return state.roleplayCharId;
+    }
+    return preferredPool[0] ? preferredPool[0].id : null;
+  }
+
+  function resetTransientStageState() {
+    cancelRecording(false);
+    state.isPlayingAll = false;
+    state.isRoleplaying = false;
+    state.playingLineId = null;
+    state.loopingLineId = null;
+    state.playingUserVoiceLineId = null;
+    state.activeExpLineId = null;
+    state.openExpByLine = {};
+    state.openEvalByLine = {};
+    state.bsExpanded = false;
+    if (masterTimer) {
+      clearTimeout(masterTimer);
+      masterTimer = null;
+    }
+    if (roleplayTimer) {
+      clearTimeout(roleplayTimer);
+      roleplayTimer = null;
+    }
+    stopKaiwaAudioResources();
+  }
+
   function getPassedCount(lessonData) {
     if (!lessonData || !Array.isArray(lessonData.dialogue)) return 0;
     const scores = (state.progress && state.progress.scores) || {};
-    return lessonData.dialogue.filter(line => (scores[line.id] || 0) >= 70).length;
+    return lessonData.dialogue.filter(line => !line.isMetaPrompt && (scores[line.id] || 0) >= 70).length;
+  }
+
+  function getScorableLineCount(lessonData) {
+    if (!lessonData || !Array.isArray(lessonData.dialogue)) return 0;
+    const scorable = lessonData.dialogue.filter(line => !line.isMetaPrompt);
+    return scorable.length > 0 ? scorable.length : lessonData.dialogue.length;
   }
 
   function getTotalRenshuuSentences(lessonData) {
@@ -1638,7 +1756,10 @@
     const isFree = mode === 'free';
     const isShadowing = mode === 'shadowing';
     const isRoleplay = mode === 'roleplay';
-    const isUserRole = isRoleplay && line.speakerId === state.roleplayCharId;
+    const isMetaPrompt = Boolean(line.isMetaPrompt);
+    const isUserRole = isRoleplay && !isMetaPrompt && line.speakerId === state.roleplayCharId;
+    const rawJpAttr = String(line.rawJp || '').replace(/"/g, '&quot;');
+    const verifyAns = line.verifyAnswer === '○' || line.verifyAnswer === '×' ? line.verifyAnswer : '';
 
     const showInfoBtn = isFree;
     const showSpeakerBtn = true;
@@ -1646,16 +1767,26 @@
     const showMicBtn = isFree || (isRoleplay && isUserRole);
     const showScorePill = score !== null && (isFree || (isRoleplay && isUserRole));
 
+    const roleTagHtml = isRoleplay
+      ? (isMetaPrompt
+        ? '<span class="kaiwa-role-turn-tag is-partner">Lệnh dẫn</span>'
+        : `<span class="kaiwa-role-turn-tag ${isUserRole ? 'is-user' : 'is-partner'}">${isUserRole ? 'Vai của bạn' : 'Máy nói'}</span>`)
+      : '';
+    const verifyPillHtml = verifyAns
+      ? `<span class="kaiwa-verify-pill ${verifyAns === '○' ? 'is-true' : 'is-false'}" title="Câu chốt kiểm chứng đáp án nghe hiểu">Đáp án nghe: ${verifyAns}</span>`
+      : '';
+
     return `
-      <div class="kaiwa-line-card ${isPassed ? 'is-passed' : ''} ${isPlaying ? 'is-playing' : ''} ${isLooping ? 'is-looping-card' : ''} ${isRoleplay ? (isUserRole ? 'is-user-turn' : 'is-partner-turn') : ''} ${isOpenExp ? 'has-open-exp' : ''}" id="kaiwa-card-${line.id}">
+      <div class="kaiwa-line-card ${isPassed ? 'is-passed' : ''} ${isPlaying ? 'is-playing' : ''} ${isLooping ? 'is-looping-card' : ''} ${isMetaPrompt ? 'is-meta-prompt' : ''} ${isRoleplay ? (isUserRole ? 'is-user-turn' : 'is-partner-turn') : ''} ${isOpenExp ? 'has-open-exp' : ''}" id="kaiwa-card-${line.id}" data-raw-jp="${rawJpAttr}">
         <div class="kaiwa-line-top">
           <div class="kaiwa-line-top-left">
             <span class="${getSpkBadgeClass(line.speakerBadge, line.speakerColor)}">${line.speakerBadge}</span>
             ${showInfoBtn ? `<button type="button" class="kaiwa-info-icon-btn ${isOpenExp ? 'is-active' : ''}" title="Giải thích ngữ pháp & từ vựng" aria-label="Giải thích ngữ pháp và từ vựng" onclick="KaiwaEngine.toggleExp('${line.id}', event)">${KAIWA_ICONS.info}</button>` : ''}
-            ${isRoleplay ? `<span class="kaiwa-role-turn-tag ${isUserRole ? 'is-user' : 'is-partner'}">${isUserRole ? 'Vai của bạn' : 'Máy nói'}</span>` : ''}
+            ${roleTagHtml}
             ${isLooping ? `<span class="kaiwa-loop-pill" title="Đang phát lặp lại (Chạm loa để dừng)">${KAIWA_ICONS.repeat} <span>Lặp</span></span>` : ''}
           </div>
           <div class="kaiwa-line-top-right">
+            ${verifyPillHtml}
             ${isPassed && !isShadowing ? `<span class="kaiwa-pass-label">✓ Đọc đạt</span>` : ''}
           </div>
         </div>
@@ -1977,16 +2108,42 @@
     `;
   }
 
+  function buildScenarioStripHtml(scenarios, activeScenarioId) {
+    if (!Array.isArray(scenarios) || scenarios.length <= 1) return '';
+    const chipsHtml = scenarios.map(sc => {
+      const isActive = sc.id === activeScenarioId;
+      const scPassed = getPassedCount(sc);
+      const scTotal = getScorableLineCount(sc);
+      const subText = sc.tabSub || `${scPassed}/${scTotal} câu`;
+      return `
+        <button type="button" role="tab" aria-selected="${isActive ? 'true' : 'false'}"
+          class="kaiwa-scenario-chip ${isActive ? 'active' : ''}"
+          onclick="KaiwaEngine.setScenario('${sc.id}')">
+          <span class="kaiwa-scenario-chip-title">${sc.tabLabel || 'Hội thoại'}</span>
+          <span class="kaiwa-scenario-chip-sub">${subText}</span>
+        </button>
+      `;
+    }).join('');
+    return `
+      <div class="kaiwa-scenario-strip" role="tablist" aria-label="Chọn kịch bản hội thoại trong bài">
+        ${chipsHtml}
+      </div>
+    `;
+  }
+
   /**
    * Main HTML builder for a Kaiwa Lesson
    */
   function buildKaiwaHtml(lessonData) {
+    const viewData = resolveViewLessonData(lessonData);
     const num = lessonData.lesson;
-    const totalLines = (lessonData.dialogue || []).length;
-    const passedLines = getPassedCount(lessonData);
+    const totalLines = (viewData.dialogue || []).length;
+    const scorableTotal = getScorableLineCount(viewData);
+    const passedLines = getPassedCount(viewData);
     const totalRcSentences = getTotalRenshuuSentences(lessonData);
+    const scenarios = viewData.scenarios || [];
 
-    const charNamesJoined = (lessonData.characters || []).map(c => c.badgeJp).join(' · ');
+    const charNamesJoined = (viewData.characters || []).map(c => c.badgeJp).join(' · ');
 
     const objectivesHtml = (lessonData.objectives || []).map(obj => `
       <li class="kaiwa-obj-item">
@@ -1995,7 +2152,7 @@
       </li>
     `).join('');
 
-    const castCardsHtml = (lessonData.characters || []).map(c => `
+    const castCardsHtml = (viewData.characters || []).map(c => `
       <div class="kaiwa-cast-card">
         <span class="${getSpkBadgeClass(c.badgeJp, c.color)}">${c.badgeJp}</span>
         <div class="kaiwa-cast-info">
@@ -2005,15 +2162,20 @@
       </div>
     `).join('');
 
-    const activeMode = (state.practiceMode === 'shadowing' || state.practiceMode === 'roleplay')
+    const canRoleplay = !viewData.disableRoleplay;
+    let activeMode = (state.practiceMode === 'shadowing' || state.practiceMode === 'roleplay')
       ? state.practiceMode
       : 'free';
+    if (!canRoleplay && activeMode === 'roleplay') activeMode = 'free';
+
+    const roleplayChars = (viewData.characters || []).filter(c => c && c.id !== 'narrator' && c.id !== 'narrator_m');
+    const selectableChars = roleplayChars.length > 0 ? roleplayChars : (viewData.characters || []);
 
     const roleplayBarHtml = activeMode === 'roleplay' ? `
       <div class="kaiwa-roleplay-bar">
         <span class="kaiwa-roleplay-label">Chọn vai:</span>
         <div class="kaiwa-roleplay-chips">
-          ${(lessonData.characters || []).map(c => `
+          ${selectableChars.map(c => `
             <button type="button" class="kaiwa-role-chip ${state.roleplayCharId === c.id ? 'active' : ''}"
               onclick="KaiwaEngine.selectRoleplayCharacter('${c.id}')">
               ${c.badgeJp}
@@ -2030,18 +2192,24 @@
     if (state.activeTab === 'renshuu') {
       mainStageHtml = renderRenshuuCTab(lessonData);
     } else {
-      const dialogueCardsHtml = (lessonData.dialogue || []).map((line, idx) =>
-        renderDialogueLineCard(line, idx, lessonData)
-      ).join('');
+      let lastSegTitle = null;
+      const dialogueCardsHtml = (viewData.dialogue || []).map((line, idx) => {
+        let dividerHtml = '';
+        if (line.segmentTitle && line.segmentTitle !== lastSegTitle) {
+          lastSegTitle = line.segmentTitle;
+          dividerHtml = `<div class="kaiwa-segment-divider"><span class="kaiwa-segment-label">${line.segmentTitle}</span></div>`;
+        }
+        return dividerHtml + renderDialogueLineCard(line, idx, viewData);
+      }).join('');
 
-      const bounds = getDialogueTimeBounds(lessonData);
+      const bounds = getDialogueTimeBounds(viewData);
       const totalSec = bounds
         ? Math.max(1, Math.round(bounds.endSec - bounds.startSec))
         : Math.max(15, totalLines * 3 - 4);
       const totalTimeStr = formatClockSec(totalSec);
 
       const currentIdx = state.playingLineId
-        ? (lessonData.dialogue || []).findIndex(l => l.id === state.playingLineId)
+        ? (viewData.dialogue || []).findIndex(l => l.id === state.playingLineId)
         : -1;
       const progressPct = currentIdx >= 0 && totalLines > 0
         ? Math.min(100, Math.round(((currentIdx + 1) / totalLines) * 100))
@@ -2071,18 +2239,21 @@
         </div>
       ` : '';
 
+      const scenarioStripHtml = buildScenarioStripHtml(scenarios, viewData.activeScenarioId);
+
       mainStageHtml = `
         <div class="kaiwa-stage-card">
+          ${scenarioStripHtml}
           <div class="kaiwa-stage-banner">
             <h2 class="kaiwa-banner-title">
-              <span>${lessonData.titleJp}</span>
-              <span class="kaiwa-banner-sub">${lessonData.subtitleVi || lessonData.titleVi}</span>
+              <span>${viewData.titleJp}</span>
+              <span class="kaiwa-banner-sub">${viewData.subtitleVi || viewData.titleVi}</span>
             </h2>
-            <span class="kaiwa-banner-badge">Đọc đạt ${passedLines}/${totalLines}</span>
+            <span class="kaiwa-banner-badge">Đọc đạt ${passedLines}/${scorableTotal}</span>
           </div>
 
           <div class="kaiwa-stage-body">
-            <p class="kaiwa-context-text"><strong>Bối cảnh:</strong> ${lessonData.context}</p>
+            <p class="kaiwa-context-text"><strong>Bối cảnh:</strong> ${viewData.context}</p>
 
             <div class="kaiwa-cast-grid">
               ${castCardsHtml}
@@ -2100,11 +2271,12 @@
                   onclick="KaiwaEngine.setPracticeMode('shadowing')">
                   Shadowing
                 </button>
+                ${canRoleplay ? `
                 <button type="button" role="tab" aria-selected="${activeMode === 'roleplay' ? 'true' : 'false'}"
                   class="kaiwa-mode-pill ${activeMode === 'roleplay' ? 'active' : ''}"
                   onclick="KaiwaEngine.setPracticeMode('roleplay')">
                   Nhập vai
-                </button>
+                </button>` : ''}
               </div>
 
               ${playerBarHtml}
@@ -2192,20 +2364,7 @@
   function renderKaiwaModule(moduleId, containerEl) {
     ensureStylesheetLoaded();
     if (moduleId && moduleId !== state.currentLessonId) {
-      cancelRecording(false);
-      state.isPlayingAll = false;
-      state.playingLineId = null;
-      state.loopingLineId = null;
-      state.isRoleplaying = false;
-      if (masterTimer) {
-        clearTimeout(masterTimer);
-        masterTimer = null;
-      }
-      if (roleplayTimer) {
-        clearTimeout(roleplayTimer);
-        roleplayTimer = null;
-      }
-      stopKaiwaAudioResources();
+      resetTransientStageState();
     }
     if (moduleId) state.currentLessonId = moduleId;
     const lessonData = getLessonData(state.currentLessonId);
@@ -2218,8 +2377,10 @@
       return emptyHtml;
     }
 
-    if (!state.roleplayCharId && lessonData.characters && lessonData.characters.length > 0) {
-      state.roleplayCharId = lessonData.characters[0].id;
+    const viewData = resolveViewLessonData(lessonData);
+    state.roleplayCharId = resolveValidRoleplayCharId(viewData);
+    if (viewData.disableRoleplay && state.practiceMode === 'roleplay') {
+      state.practiceMode = 'free';
     }
 
     // Ensure first line has default sample score 100 on first visit if user wants immediate preview or keep clean
@@ -2395,6 +2556,7 @@
       return Promise.resolve(null);
     }
     if (spriteBufferCache[audioSrc]) {
+      touchSpriteBufferLru(audioSrc);
       return Promise.resolve(spriteBufferCache[audioSrc]);
     }
     if (spriteBufferPending[audioSrc]) {
@@ -2420,7 +2582,7 @@
         });
       })
       .then(function(audioBuffer) {
-        spriteBufferCache[audioSrc] = audioBuffer;
+        storeSpriteBufferLru(audioSrc, audioBuffer);
         delete spriteBufferPending[audioSrc];
         return audioBuffer;
       })
@@ -2831,14 +2993,18 @@
   function findLineById(lineId) {
     const lessonData = getLessonData(state.currentLessonId);
     if (!lessonData) return null;
-    if (Array.isArray(lessonData.dialogue)) {
-      const idx = lessonData.dialogue.findIndex(l => l.id === lineId);
+    const scenarios = getLessonScenarios(lessonData);
+    for (const sc of scenarios) {
+      if (!sc || !Array.isArray(sc.dialogue)) continue;
+      const idx = sc.dialogue.findIndex(l => l.id === lineId);
       if (idx >= 0) {
-        const found = lessonData.dialogue[idx];
-        const prev = idx > 0 ? lessonData.dialogue[idx - 1] : null;
+        const found = sc.dialogue[idx];
+        const prev = idx > 0 ? sc.dialogue[idx - 1] : null;
         return Object.assign({}, found, {
+          audioSrc: found.audioSrc || sc.audioSrc || lessonData.audioSrc,
+          scenarioCharacters: sc.characters || lessonData.characters || [],
           prevText: prev ? (prev.rawJp || prev.jp || '') : '',
-          sceneType: lessonData.sceneType || ''
+          sceneType: sc.sceneType || lessonData.sceneType || ''
         });
       }
     }
@@ -3001,7 +3167,8 @@
       }
     }
 
-    const data = lessonData || getLessonData(state.currentLessonId);
+    const rawData = lessonData || getLessonData(state.currentLessonId);
+    const data = resolveViewLessonData(rawData);
     const dialogue = (data && Array.isArray(data.dialogue)) ? data.dialogue : [];
     const totalLines = dialogue.length;
     const progressEl = activeContainer.querySelector('#kaiwa-master-progress');
@@ -3031,8 +3198,17 @@
     if (timerEl) {
       const totalStr = formatClockSec(totalSec);
       const elapsedStr = formatClockSec(elapsedSec);
+      let isThinkingPause = false;
+      if (state.isPlayingAll && currentIdx >= 0 && currentIdx < totalLines - 1 && typeof currentTimeSec === 'number') {
+        const currLine = dialogue[currentIdx];
+        if (currLine && Array.isArray(currLine.time) && currentTimeSec > Number(currLine.time[1]) + 0.6) {
+          isThinkingPause = true;
+        }
+      }
       timerEl.textContent = currentIdx >= 0
-        ? `Câu ${currentIdx + 1}/${totalLines} · ${elapsedStr} / ${totalStr}`
+        ? (isThinkingPause
+          ? `Câu ${currentIdx + 1}/${totalLines} · Đang chờ chuyển câu... · ${elapsedStr} / ${totalStr}`
+          : `Câu ${currentIdx + 1}/${totalLines} · ${elapsedStr} / ${totalStr}`)
         : `0:00 / ${totalStr}`;
     }
   }
@@ -3230,10 +3406,11 @@
     }
 
     state.playingLineId = lineId;
-    const lessonData = getLessonData(state.currentLessonId) || {};
+    const lessonData = resolveViewLessonData(getLessonData(state.currentLessonId)) || {};
     syncPlaybackDomState(lessonData);
 
-    const charObj = (lessonData.characters || []).find(c => c.id === line.speakerId) ||
+    const charPool = Array.isArray(line.scenarioCharacters) ? line.scenarioCharacters : (lessonData.characters || []);
+    const charObj = charPool.find(c => c.id === line.speakerId) ||
       (root.AudioEngine && typeof root.AudioEngine.getCharacterVoiceProfile === 'function'
         ? root.AudioEngine.getCharacterVoiceProfile(line.speakerId)
         : null);
@@ -3243,7 +3420,10 @@
     const speakerId = line.speakerId || (charObj && charObj.id) || null;
     const contextMeta = {
       prevText: line.prevText || '',
-      sceneType: line.sceneType || lessonData.sceneType || ''
+      sceneType: line.sceneType || lessonData.sceneType || '',
+      gender,
+      pitch,
+      rate
     };
 
     const handleLineEnded = function() {
@@ -3270,7 +3450,7 @@
   }
 
   function seekMasterPlayer(ev) {
-    const lessonData = getLessonData(state.currentLessonId);
+    const lessonData = resolveViewLessonData(getLessonData(state.currentLessonId));
     if (!lessonData || !Array.isArray(lessonData.dialogue) || lessonData.dialogue.length === 0) return;
     let ratio = 0;
     if (ev && ev.currentTarget && typeof ev.currentTarget.getBoundingClientRect === 'function') {
@@ -3364,7 +3544,7 @@
       return;
     }
 
-    const lessonData = getLessonData(state.currentLessonId);
+    const lessonData = resolveViewLessonData(getLessonData(state.currentLessonId));
     if (!lessonData || !lessonData.dialogue || lessonData.dialogue.length === 0) return;
 
     if (masterTimer) {
@@ -4365,13 +4545,42 @@
     rerender();
   }
 
+  function setScenario(scenarioId) {
+    const raw = getLessonData(state.currentLessonId);
+    if (!raw) return;
+    const scenarios = getLessonScenarios(raw);
+    const matched = scenarios.find(sc => sc.id === scenarioId);
+    const validId = matched ? matched.id : 'main';
+    resetTransientStageState();
+    if (!state.activeScenarioByLesson) state.activeScenarioByLesson = {};
+    state.activeScenarioByLesson[state.currentLessonId] = validId;
+    state.activeTab = 'dialogue';
+    const viewData = resolveViewLessonData(raw, validId);
+    if (viewData && viewData.disableRoleplay && state.practiceMode === 'roleplay') {
+      state.practiceMode = 'free';
+    }
+    state.roleplayCharId = resolveValidRoleplayCharId(viewData);
+    rerender();
+  }
+
+  function isBusy() {
+    return Boolean(
+      state.recordingLineId ||
+      state.stoppingRecordingLineId ||
+      state.isPlayingAll ||
+      state.isRoleplaying ||
+      state.playingLineId
+    );
+  }
+
   function startRoleplaySession() {
     if (state.isRoleplaying) {
       stopRoleplaySession();
       return;
     }
-    const lessonData = getLessonData(state.currentLessonId);
-    if (!lessonData || !lessonData.dialogue) return;
+    const lessonData = resolveViewLessonData(getLessonData(state.currentLessonId));
+    if (!lessonData || !lessonData.dialogue || lessonData.disableRoleplay) return;
+    state.roleplayCharId = resolveValidRoleplayCharId(lessonData);
     state.isRoleplaying = true;
     rerender();
     let idx = 0;
@@ -4384,7 +4593,7 @@
         return;
       }
       const line = lessonData.dialogue[idx++];
-      if (line.speakerId === state.roleplayCharId) {
+      if (!line.isMetaPrompt && line.speakerId === state.roleplayCharId) {
         let turnAdvanced = false;
         const advanceOnce = () => {
           if (turnAdvanced || !state.isRoleplaying) return;
@@ -4499,6 +4708,11 @@
     toggleHideVi,
     toggleMaskJp,
     setTab,
+    setScenario,
+    getLessonScenarios,
+    resolveViewLessonData,
+    findLineById,
+    isBusy,
     setPracticeMode,
     setMobileMicMode,
     toggleMobileMicMode,

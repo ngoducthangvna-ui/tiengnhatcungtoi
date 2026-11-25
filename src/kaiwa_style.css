@@ -2297,3 +2297,123 @@
   background: #b91c1c;
 }
 
+/* Scenario Switcher Strip (Hội thoại chính + 問題 1..N) */
+.kaiwa-scenario-strip {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  border-bottom: 1px solid var(--border-color);
+  background: transparent;
+}
+
+.kaiwa-scenario-chip {
+  min-height: 44px;
+  flex-shrink: 0 !important;
+  padding: 6px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-primary);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: left;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.kaiwa-scenario-chip:hover {
+  border-color: var(--primary);
+}
+
+.kaiwa-scenario-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.kaiwa-scenario-chip-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.kaiwa-scenario-chip-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.kaiwa-scenario-chip.active .kaiwa-scenario-chip-sub {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Flat Segment Divider inside Mondai Dialogue (Zero Nested Boxes) */
+.kaiwa-segment-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 4px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-color);
+  background: transparent;
+}
+
+.kaiwa-segment-divider:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.kaiwa-segment-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--primary);
+  background: transparent;
+}
+
+/* Verification Statement Pill (○ Đúng / × Sai) */
+.kaiwa-verify-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid var(--border-color);
+  background: transparent;
+}
+
+.kaiwa-verify-pill.is-true {
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.kaiwa-verify-pill.is-false {
+  color: #f43f5e;
+  border-color: rgba(244, 63, 94, 0.45);
+}
+
+[data-theme="light"] .kaiwa-verify-pill.is-true {
+  color: #047857;
+  border-color: rgba(4, 120, 87, 0.4);
+}
+
+[data-theme="light"] .kaiwa-verify-pill.is-false {
+  color: #be123c;
+  border-color: rgba(190, 18, 60, 0.4);
+}
+
+.kaiwa-line-card.is-meta-prompt {
+  opacity: 0.92;
+}
+

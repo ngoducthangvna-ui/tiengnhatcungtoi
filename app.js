@@ -792,6 +792,20 @@ function syncLoadedData() {
     }
   });
 
+  const mondaiChunks = [
+    typeof kaiwa_mondai_1_10 !== 'undefined' ? kaiwa_mondai_1_10 : null,
+    typeof kaiwa_mondai_11_20 !== 'undefined' ? kaiwa_mondai_11_20 : null,
+    typeof kaiwa_mondai_21_25 !== 'undefined' ? kaiwa_mondai_21_25 : null
+  ];
+  if (!root.KAIWA_MONDAI_DATA || typeof root.KAIWA_MONDAI_DATA !== 'object') {
+    root.KAIWA_MONDAI_DATA = {};
+  }
+  mondaiChunks.forEach(chunk => {
+    if (chunk && typeof chunk === 'object') {
+      Object.assign(root.KAIWA_MONDAI_DATA, chunk);
+    }
+  });
+
   if (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.runRegisteredDataSync === 'function') {
     NavigationEngine.runRegisteredDataSync(root);
   }
@@ -961,25 +975,63 @@ function isModuleDataReady(id) {
   return true;
 }
 
+const _attemptedCompanionUrls = new Set();
+
+function getKaiwaCompanionUrls(id) {
+  if (!id || typeof id !== 'string') return [];
+  const cleanId = id.trim().replace(/^#/, '').trim();
+  if (typeof CURRICULUM_MANIFEST !== 'undefined' && typeof CURRICULUM_MANIFEST.getCompanionUrls === 'function') {
+    return CURRICULUM_MANIFEST.getCompanionUrls(cleanId) || [];
+  }
+  const m = cleanId.match(/^kaiwa-(\d+)$/);
+  if (!m) return [];
+  const num = parseInt(m[1], 10);
+  if (!Number.isFinite(num) || num < 1 || num > 25) return [];
+  if (num <= 10) return ['data/kaiwa_mondai_1_10.js'];
+  if (num <= 20) return ['data/kaiwa_mondai_11_20.js'];
+  return ['data/kaiwa_mondai_21_25.js'];
+}
+
+function ensureKaiwaCompanionLoaded(id) {
+  const urls = getKaiwaCompanionUrls(id);
+  if (!urls || urls.length === 0) return Promise.resolve();
+  const pending = urls.filter(u => !_loadedScriptUrls.has(u) && !_attemptedCompanionUrls.has(u));
+  if (pending.length === 0) {
+    syncLoadedData();
+    return Promise.resolve();
+  }
+  return Promise.all(
+    pending.map(u => {
+      _attemptedCompanionUrls.add(u);
+      return loadScriptAsync(u).catch(() => null);
+    })
+  ).then(() => {
+    syncLoadedData();
+  });
+}
+
 function ensureModuleDataLoaded(id) {
   if (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.ensureModuleDataLoaded === 'function') {
     return NavigationEngine.ensureModuleDataLoaded(id, {
       getUrl: getScriptUrlForModule,
+      getCompanionUrls: getKaiwaCompanionUrls,
       onSync: syncLoadedData,
       context: _rootScope,
       syncsPlugins: true
     });
   }
+  const companionPromise = ensureKaiwaCompanionLoaded(id);
   if (isModuleDataReady(id)) {
-    return Promise.resolve();
+    return companionPromise;
   }
   const url = getScriptUrlForModule(id);
   if (!url) {
-    return Promise.resolve();
+    return companionPromise;
   }
-  return loadScriptAsync(url).then(() => {
-    syncLoadedData();
-  });
+  return Promise.all([
+    loadScriptAsync(url).then(() => { syncLoadedData(); }),
+    companionPromise
+  ]);
 }
 
 function renderLazyLoader(id) {
@@ -1042,7 +1094,8 @@ function prefetchRemainingDataForSearch() {
     'data/kanji_31_35.js', 'data/kanji_36_40.js', 'data/kanji_41_45.js',
     'data/kanji_46_50.js',
     'data/kaiwa_1_10.js', 'data/kaiwa_11_20.js', 'data/kaiwa_21_30.js',
-    'data/kaiwa_31_40.js', 'data/kaiwa_41_50.js'
+    'data/kaiwa_31_40.js', 'data/kaiwa_41_50.js',
+    'data/kaiwa_mondai_1_10.js', 'data/kaiwa_mondai_11_20.js', 'data/kaiwa_mondai_21_25.js'
   ];
   const baseUrls = (typeof CURRICULUM_MANIFEST !== 'undefined' && typeof CURRICULUM_MANIFEST.getAllPrefetchUrls === 'function')
     ? CURRICULUM_MANIFEST.getAllPrefetchUrls()
@@ -1111,7 +1164,10 @@ function startIdlePrefetch() {
     'data/kaiwa_11_20.js',
     'data/kaiwa_21_30.js',
     'data/kaiwa_31_40.js',
-    'data/kaiwa_41_50.js'
+    'data/kaiwa_41_50.js',
+    'data/kaiwa_mondai_1_10.js',
+    'data/kaiwa_mondai_11_20.js',
+    'data/kaiwa_mondai_21_25.js'
   ];
   const manifestQueue = (typeof CURRICULUM_MANIFEST !== 'undefined' && typeof CURRICULUM_MANIFEST.getAllPrefetchUrls === 'function')
     ? CURRICULUM_MANIFEST.getAllPrefetchUrls()
@@ -2524,6 +2580,18 @@ function renderContent(id, options = {}) {
         renderLazyLoadError(id, content, 'Không tìm thấy nội dung hội thoại cho bài này.');
         return;
       }
+      const kNum = parseInt(id.replace('kaiwa-', ''), 10);
+      const hasMondai = Boolean(_rootScope.KAIWA_MONDAI_DATA && _rootScope.KAIWA_MONDAI_DATA[id]);
+      if (Number.isFinite(kNum) && kNum >= 1 && kNum <= 25 && !hasMondai) {
+        ensureKaiwaCompanionLoaded(id).then(() => {
+          if (currentActiveId !== id) return;
+          if (!(_rootScope.KAIWA_MONDAI_DATA && _rootScope.KAIWA_MONDAI_DATA[id])) return;
+          const isBusy = typeof KaiwaEngine.isBusy === 'function' ? KaiwaEngine.isBusy() : false;
+          if (!isBusy) {
+            KaiwaEngine.renderKaiwaModule(id, content);
+          }
+        });
+      }
     } else {
       renderLazyLoadError(id, content, 'Trình luyện hội thoại Kaiwa chưa sẵn sàng.');
       return;
@@ -3874,6 +3942,40 @@ function searchEverything(keyword, scopeOverride = null) {
     });
   }
 
+  // 3b. Quét các kịch bản Hội thoại Mở rộng 問題 (KAIWA_MONDAI_DATA)
+  if (_rootScope && _rootScope.KAIWA_MONDAI_DATA && typeof _rootScope.KAIWA_MONDAI_DATA === 'object') {
+    Object.entries(_rootScope.KAIWA_MONDAI_DATA).forEach(([lessonId, scenarios]) => {
+      if (!Array.isArray(scenarios)) return;
+      const lMatch = String(lessonId).match(/^kaiwa-(\d+)$/);
+      const lessonNum = lMatch ? parseInt(lMatch[1], 10) : 0;
+      for (const sc of scenarios) {
+        if (!sc || !Array.isArray(sc.dialogue)) continue;
+        const scLabel = sc.tabLabel || `問題 ${sc.mondaiNum || ''}`;
+        for (const dLine of sc.dialogue) {
+          if (!dLine || dLine.isMetaPrompt) continue;
+          const cleanLineJp = dLine.rawJp || stripRubyText(dLine.jp || '');
+          const sLine = Math.max(
+            scoreMasterTextField(cleanLineJp, ctx, 1.35),
+            scoreMasterTextField(dLine.vi, ctx, 1.15)
+          );
+          if (sLine >= 50) {
+            pushScored({
+              category: 'Hội Thoại 問題',
+              scope: 'kaiwa',
+              title: cleanLineJp,
+              sub: `${dLine.vi} • Kaiwa Bài ${lessonNum} (${scLabel})`,
+              targetId: lessonId,
+              scenarioId: sc.id,
+              highlight: cleanLineJp || raw,
+              score: sLine + 78
+            });
+            break;
+          }
+        }
+      }
+    });
+  }
+
   // 4. Quét Chữ Hán & Mẹo Nhớ (kanjiLessonsData)
   if (typeof kanjiLessonsData !== 'undefined' && Array.isArray(kanjiLessonsData)) {
     kanjiLessonsData.forEach(kl => {
@@ -4504,8 +4606,9 @@ function initQuickSearch() {
 
       const targetId = item.getAttribute('data-target');
       const highlight = decodeURIComponent(item.getAttribute('data-highlight') || '');
+      const scenarioId = item.getAttribute('data-scenario') || '';
       if (container) container.classList.remove('mobile-active');
-      handleSearchClick(targetId, highlight);
+      handleSearchClick(targetId, highlight, { scenarioId });
     });
   }
 
@@ -4707,7 +4810,7 @@ function initQuickSearch() {
           `;
 
           html += lessonResults.slice(0, 15).map((r, idx) => `
-            <div class="search-result-item" data-index="${idx}" data-target="${escapeHtml(r.targetId)}" data-highlight="${encodeURIComponent(r.highlight || '')}">
+            <div class="search-result-item" data-index="${idx}" data-target="${escapeHtml(r.targetId)}" data-scenario="${escapeHtml(r.scenarioId || '')}" data-highlight="${encodeURIComponent(r.highlight || '')}">
               <div class="search-item-left">
                 <div class="search-item-main">${highlightMatchedSnippet(r.title, effectiveQuery)}</div>
                 <div class="search-item-sub">${highlightMatchedSnippet(r.sub, effectiveQuery)}</div>
@@ -4806,7 +4909,7 @@ function initQuickSearch() {
   }
 }
 
-window.handleSearchClick = function(targetId, highlightText = '') {
+window.handleSearchClick = function(targetId, highlightText = '', options = {}) {
   const dropdown = document.getElementById('search-dropdown');
   const input = document.getElementById('quick-search-input');
   const container = document.getElementById('header-search-container');
@@ -4819,7 +4922,21 @@ window.handleSearchClick = function(targetId, highlightText = '') {
     if (input.blur) input.blur();
   }
 
+  const targetScenarioId = options && options.scenarioId ? String(options.scenarioId) : '';
+  if (targetScenarioId && typeof KaiwaEngine !== 'undefined' && KaiwaEngine.state) {
+    if (!KaiwaEngine.state.activeScenarioByLesson) KaiwaEngine.state.activeScenarioByLesson = {};
+    KaiwaEngine.state.activeScenarioByLesson[targetId] = targetScenarioId;
+  }
+
   switchModule(targetId);
+
+  if (targetScenarioId) {
+    ensureKaiwaCompanionLoaded(targetId).then(() => {
+      if (currentActiveId === targetId && typeof KaiwaEngine !== 'undefined' && typeof KaiwaEngine.setScenario === 'function') {
+        KaiwaEngine.setScenario(targetScenarioId);
+      }
+    });
+  }
 
   if (highlightText && highlightText.trim().length > 1) {
     const rawTarget = highlightText.trim().toLowerCase();
@@ -4827,10 +4944,19 @@ window.handleSearchClick = function(targetId, highlightText = '') {
     const locateAndReveal = () => {
       const mainContainer = document.getElementById('main-content');
       if (!mainContainer || !mainContainer.querySelectorAll) return;
-      if (mainContainer.querySelector && mainContainer.querySelector('.module-lazy-loader') && attempts < 25) {
+      const missingCompanion = Boolean(
+        targetScenarioId &&
+        (!_rootScope.KAIWA_MONDAI_DATA || !_rootScope.KAIWA_MONDAI_DATA[targetId])
+      );
+      if (((mainContainer.querySelector && mainContainer.querySelector('.module-lazy-loader')) || missingCompanion) && attempts < 25) {
         attempts++;
         setTimeout(locateAndReveal, 100);
         return;
+      }
+
+      if (typeof cancelScrollRestoration === 'function') cancelScrollRestoration();
+      if (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.clearScrollRestoreTimers === 'function') {
+        NavigationEngine.clearScrollRestoreTimers();
       }
 
       let foundEl = null;
@@ -4846,7 +4972,15 @@ window.handleSearchClick = function(targetId, highlightText = '') {
       if (!foundEl) {
         const candidates = mainContainer.querySelectorAll('tr, .grammar-item-card, .radical-card, .kanji-study-card, .quiz-card, .example-card, .dokkai-passage-sticky-card, details.ms-topic-card, .kaiwa-line-card');
         for (const el of candidates) {
-          if ((el.textContent || '').toLowerCase().includes(rawTarget)) {
+          const rawAttr = (el.getAttribute && el.getAttribute('data-raw-jp') || '').toLowerCase();
+          if (rawAttr && rawAttr.includes(rawTarget)) {
+            foundEl = el;
+            break;
+          }
+          const cloneTxt = (el.innerHTML
+            ? el.innerHTML.replace(/<rt>[\s\S]*?<\/rt>/g, '').replace(/<[^>]+>/g, '')
+            : (el.textContent || '')).toLowerCase();
+          if (cloneTxt.includes(rawTarget)) {
             foundEl = el;
             break;
           }

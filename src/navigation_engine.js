@@ -737,12 +737,31 @@
     },
 
     /**
-     * Đảm bảo gói dữ liệu của module đã được tải và sẵn sàng
+     * Đảm bảo gói dữ liệu của module (cùng các companion chunk nếu có) đã được tải
      */
     ensureModuleDataLoaded(id, options = {}) {
       const cleanId = _normalizeRouteId(id);
+      const syncCallback = () => {
+        if (typeof options.onSync === 'function') {
+          options.onSync();
+        }
+        if (!options.syncsPlugins) {
+          this.runRegisteredDataSync(options.context);
+        }
+      };
+
+      const companionUrls = (typeof options.getCompanionUrls === 'function')
+        ? (options.getCompanionUrls(cleanId) || []).filter(Boolean)
+        : [];
+      const loadCompanions = () => {
+        if (companionUrls.length === 0) return Promise.resolve();
+        return Promise.all(
+          companionUrls.map(u => this.loadScriptAsync(u, syncCallback).catch(() => null))
+        );
+      };
+
       if (this.isModuleDataReady(cleanId, options.context)) {
-        return Promise.resolve();
+        return loadCompanions();
       }
 
       let url = null;
@@ -760,19 +779,13 @@
       }
 
       if (!url) {
-        return Promise.resolve();
+        return loadCompanions();
       }
 
-      const syncCallback = () => {
-        if (typeof options.onSync === 'function') {
-          options.onSync();
-        }
-        if (!options.syncsPlugins) {
-          this.runRegisteredDataSync(options.context);
-        }
-      };
-
-      return this.loadScriptAsync(url, syncCallback);
+      return Promise.all([
+        this.loadScriptAsync(url, syncCallback),
+        loadCompanions()
+      ]);
     },
 
     /**
@@ -831,6 +844,12 @@
       }, 260);
 
       _scrollRestoreTimeouts.push(t1, t2, t3);
+    },
+
+    clearScrollRestoreTimers() {
+      _scrollRestoreTimeouts.forEach(t => clearTimeout(t));
+      _scrollRestoreTimeouts = [];
+      _isRestoringScroll = false;
     },
 
     /**

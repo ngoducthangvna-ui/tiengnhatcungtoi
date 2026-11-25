@@ -56,8 +56,16 @@
     driver:    { gender: 'male',   voice: 'ja-JP-KeitaNeural',              speechGenVoice: 'Keita',     pitch: 0.96, rate: 0.97, voiceName: 'Keita-Driver (Tài xế năng động)' },
     realtor:   { gender: 'male',   voice: 'ja-JP-KeitaNeural',              speechGenVoice: 'Keita',     pitch: 0.98, rate: 0.96, voiceName: 'Keita-Realtor (Chuyên viên tư vấn)' },
     schmidt:   { gender: 'male',   voice: 'de-DE-FlorianMultilingualNeural', speechGenVoice: 'Florian',   pitch: 0.95, rate: 0.94, voiceName: 'Florian-Engineer (Kỹ sư trầm chắc)' },
-    gupta:     { gender: 'male',   voice: 'fr-FR-RemyMultilingualNeural',   speechGenVoice: 'Remy',      pitch: 1.03, rate: 0.96, voiceName: 'Remy (Nam nhiệt tình)' },
-    thang:     { gender: 'male',   voice: 'it-IT-GiuseppeMultilingualNeural', speechGenVoice: 'Giuseppe',  pitch: 1.05, rate: 0.97, voiceName: 'Giuseppe (Nam kỹ sư trẻ)' }
+    gupta:      { gender: 'male',   voice: 'fr-FR-RemyMultilingualNeural',    speechGenVoice: 'Remy',      pitch: 1.03, rate: 0.96, voiceName: 'Remy (Nam nhiệt tình)' },
+    thang:      { gender: 'male',   voice: 'it-IT-GiuseppeMultilingualNeural', speechGenVoice: 'Giuseppe',  pitch: 1.05, rate: 0.97, voiceName: 'Giuseppe (Nam kỹ sư trẻ)' },
+    narrator:   { gender: 'female', voice: 'ja-JP-NanamiNeural',              speechGenVoice: 'Nanami',    pitch: 1.00, rate: 0.96, voiceHints: /nanami|kyoko/i, voiceName: 'Nanami (Người dẫn CD)' },
+    narrator_m: { gender: 'male',   voice: 'ja-JP-KeitaNeural',               speechGenVoice: 'Keita',     pitch: 0.96, rate: 0.96, voiceHints: /keita|otoya/i, voiceName: 'Keita (Giọng đọc câu hỏi CD)' },
+    man:        { gender: 'male',   voice: 'ja-JP-TakumiNeural',              speechGenVoice: 'Takumi',    pitch: 0.96, rate: 0.96, voiceHints: /takumi|keita/i, voiceName: 'Takumi (Nhân vật nam)' },
+    woman:      { gender: 'female', voice: 'ja-JP-MayuNeural',                speechGenVoice: 'Mayu',      pitch: 1.02, rate: 0.96, voiceHints: /mayu|nanami/i, voiceName: 'Mayu (Nhân vật nữ)' },
+    boy:        { gender: 'male',   voice: 'en-US-BrianMultilingualNeural',   speechGenVoice: 'Brian JP',  pitch: 1.12, rate: 0.98, voiceHints: /brian|takumi/i, voiceName: 'Brian (Bé trai)' },
+    girl:       { gender: 'female', voice: 'ja-JP-AoiNeural',                 speechGenVoice: 'Aoi',       pitch: 1.08, rate: 0.97, voiceHints: /aoi|mayu/i, voiceName: 'Aoi (Bé gái)' },
+    nakamura:   { gender: 'female', voice: 'ja-JP-MayuNeural',                speechGenVoice: 'Mayu',      pitch: 1.04, rate: 0.96, voiceHints: /mayu|nanami/i, voiceName: 'Mayu (Chị Nakamura)' },
+    yoshida:    { gender: 'male',   voice: 'ja-JP-TakumiNeural',              speechGenVoice: 'Takumi',    pitch: 0.98, rate: 0.96, voiceHints: /takumi|keita/i, voiceName: 'Takumi (Anh Yoshida)' }
   };
 
   // Danh sách 6 nhân vật cốt lõi cho chế độ "Lớp học Minna (Tự động xoay tua đa giọng)"
@@ -503,7 +511,10 @@
      * Tính toán hệ số điều chỉnh Pitch & Rate cho câu hội thoại dựa trên hồ sơ nhân vật + cảm xúc ngữ cảnh
      */
     computeExpressiveProsody(text, speakerId = DEFAULT_SPEAKER_ID, slowAudio = false, contextMeta = null) {
-      const profile = AudioEngine.getCharacterVoiceProfile(speakerId);
+      const hasKnownProfile = Boolean(speakerId && Object.prototype.hasOwnProperty.call(CHARACTER_VOICE_PROFILES, String(speakerId).toLowerCase()));
+      const profile = hasKnownProfile
+        ? AudioEngine.getCharacterVoiceProfile(speakerId)
+        : AudioEngine.getCharacterVoiceProfile(speakerId, contextMeta && contextMeta.gender ? contextMeta.gender : 'female');
       const emotionKey = contextMeta
         ? AudioEngine.classifyContextualEmotion(text, contextMeta)
         : AudioEngine.classifyClauseEmotion(text);
@@ -511,8 +522,10 @@
       const emotionMap = (rules && rules.emotionProsodyProfiles) || {};
       const emo = emotionMap[emotionKey] || { webPitchFactor: 1.0, webRateFactor: 1.0, pitchDeltaHz: 0, rateDeltaPct: 0, volumeDeltaPct: 0 };
 
-      const baseRate = slowAudio ? 0.78 : (profile.rate || 0.96);
-      const basePitch = profile.pitch || 1.0;
+      const profileRate = (!hasKnownProfile && contextMeta && Number(contextMeta.rate)) ? Number(contextMeta.rate) : (profile.rate || 0.96);
+      const profilePitch = (!hasKnownProfile && contextMeta && Number(contextMeta.pitch)) ? Number(contextMeta.pitch) : (profile.pitch || 1.0);
+      const baseRate = slowAudio ? 0.78 : profileRate;
+      const basePitch = profilePitch;
 
       const finalRate = Math.max(0.70, Math.min(1.18, Number((baseRate * (emo.webRateFactor || 1.0)).toFixed(3))));
       const finalPitch = Math.max(0.72, Math.min(1.28, Number((basePitch * (emo.webPitchFactor || 1.0)).toFixed(3))));
