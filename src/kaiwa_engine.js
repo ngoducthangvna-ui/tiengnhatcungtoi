@@ -13,7 +13,7 @@
 
   const STORAGE_KEY = 'minna_kaiwa_progress_v1';
   const MOBILE_MIC_MODE_KEY = 'minna_kaiwa_mobile_mic_mode_v1';
-  const ASSET_VERSION = '20261125_28';
+  const ASSET_VERSION = '20261126_29';
 
   function loadMobileMicMode() {
     try {
@@ -182,8 +182,11 @@
   let activeContinuousAudio = null;
   let activeContinuousRafId = null;
   let activeContinuousLoadTimer = null;
+  let activeContinuousUnmuteTimer = null;
   let activeContinuousHandlers = null;
   let activeContinuousBounds = null;
+  let activeContinuousSource = null;
+  let activeContinuousBufferState = null;
   let lastMountContainer = null;
   let lastSyncedActiveLineId = null;
   let currentKaiwaSessionId = 0;
@@ -2429,6 +2432,19 @@
       clearTimeout(activeContinuousLoadTimer);
       activeContinuousLoadTimer = null;
     }
+    if (activeContinuousUnmuteTimer) {
+      clearTimeout(activeContinuousUnmuteTimer);
+      activeContinuousUnmuteTimer = null;
+    }
+    if (activeContinuousSource) {
+      try {
+        activeContinuousSource.onended = null;
+        activeContinuousSource.stop(0);
+        activeContinuousSource.disconnect();
+      } catch (e) {}
+      activeContinuousSource = null;
+    }
+    activeContinuousBufferState = null;
     if (activeContinuousAudio) {
       try {
         if (activeContinuousHandlers && typeof activeContinuousAudio.removeEventListener === 'function') {
@@ -2438,6 +2454,7 @@
           if (activeContinuousHandlers.loadedmetadata) activeContinuousAudio.removeEventListener('loadedmetadata', activeContinuousHandlers.loadedmetadata);
           if (activeContinuousHandlers.seeked) activeContinuousAudio.removeEventListener('seeked', activeContinuousHandlers.seeked);
         }
+        activeContinuousAudio.muted = false;
         activeContinuousAudio.pause();
       } catch (e) {}
       activeContinuousAudio = null;
@@ -3213,6 +3230,105 @@
     }
   }
 
+  function playContinuousBufferStream(lessonData, bounds, seekStart, sessionId, onHardFailure) {
+    const ctx = (typeof root.fetch === 'function') ? getOrCreateSpriteAudioContext() : null;
+    if (!ctx || !lessonData || !lessonData.audioSrc || !bounds) {
+      if (typeof onHardFailure === 'function') onHardFailure();
+      return;
+    }
+
+    fetchAndDecodeSpriteBuffer(lessonData.audioSrc, ctx).then(function(buf) {
+      if (sessionId !== currentKaiwaSessionId || !state.isPlayingAll) return;
+      if (!buf) {
+        if (typeof onHardFailure === 'function') onHardFailure();
+        return;
+      }
+
+      const dialogue = lessonData.dialogue || [];
+      const bufDur = Number(buf.duration);
+      const safeEnd = Number.isFinite(bufDur) && bufDur > 0 ? Math.min(bufDur, bounds.endSec) : bounds.endSec;
+      const safeSeek = Math.max(0, Math.min(seekStart, Math.max(0, safeEnd - 0.1)));
+      const streamDur = Math.max(0.1, safeEnd - safeSeek);
+
+      const launchStream = function() {
+        if (sessionId !== currentKaiwaSessionId || !state.isPlayingAll) return;
+        try {
+          const rate = state.slowAudio ? 0.78 : 1.0;
+          const source = ctx.createBufferSource();
+          source.buffer = buf;
+          if (source.playbackRate) source.playbackRate.value = rate;
+          source.connect(ctx.destination);
+
+          activeContinuousSource = source;
+          activeContinuousBounds = bounds;
+          activeContinuousBufferState = {
+            ctx,
+            baseAudioTime: safeSeek,
+            startCtxTime: Number(ctx.currentTime) || 0,
+            rate
+          };
+
+          let endedByGuard = false;
+          const finishBufferStream = function() {
+            if (endedByGuard || sessionId !== currentKaiwaSessionId) return;
+            endedByGuard = true;
+            state.isPlayingAll = false;
+            state.playingLineId = null;
+            stopContinuousPlaybackResources();
+            syncPlaybackDomState(lessonData, bounds.startSec);
+          };
+
+          const tickBufferFrame = function() {
+            if (
+              endedByGuard ||
+              sessionId !== currentKaiwaSessionId ||
+              !state.isPlayingAll ||
+              activeContinuousSource !== source ||
+              !activeContinuousBufferState
+            ) {
+              return;
+            }
+            const bs = activeContinuousBufferState;
+            const nowCtx = Number(bs.ctx.currentTime) || 0;
+            const curTime = bs.baseAudioTime + Math.max(0, nowCtx - bs.startCtxTime) * bs.rate;
+            if (curTime >= safeEnd) {
+              finishBufferStream();
+              return;
+            }
+            const lineIdx = resolveActiveLineIndexAtTime(dialogue, curTime);
+            if (lineIdx >= 0 && dialogue[lineIdx]) {
+              state.playingLineId = dialogue[lineIdx].id;
+            }
+            syncPlaybackDomState(lessonData, curTime);
+            if (typeof root.requestAnimationFrame === 'function') {
+              activeContinuousRafId = root.requestAnimationFrame(tickBufferFrame);
+            }
+          };
+
+          source.onended = finishBufferStream;
+          source.start(0, safeSeek, streamDur);
+          if (typeof root.requestAnimationFrame === 'function') {
+            activeContinuousRafId = root.requestAnimationFrame(tickBufferFrame);
+          }
+        } catch (e) {
+          if (typeof onHardFailure === 'function') onHardFailure();
+        }
+      };
+
+      if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+        try {
+          const resPromise = ctx.resume();
+          if (resPromise && typeof resPromise.then === 'function') {
+            resPromise.then(launchStream, launchStream);
+            return;
+          }
+        } catch (e) {}
+      }
+
+      launchStream();
+    });
+  }
+
   function playContinuousDialogue(lessonData, startIndex, fallbackToSegmented) {
     const bounds = getDialogueTimeBounds(lessonData);
     if (!lessonData || !lessonData.audioSrc || !bounds || typeof root.Audio !== 'function') {
@@ -3229,13 +3345,20 @@
     const sessionId = ++currentKaiwaSessionId;
 
     let audio = spriteAudioCache[audioSrc];
+    if (audio && audio.error) {
+      delete spriteAudioCache[audioSrc];
+      audio = null;
+    }
     if (!audio) {
       try {
         audio = new root.Audio(resolveSpriteRuntimeUrl(audioSrc));
         audio.preload = 'auto';
         spriteAudioCache[audioSrc] = audio;
       } catch (err) {
-        if (typeof fallbackToSegmented === 'function') fallbackToSegmented();
+        state.isPlayingAll = true;
+        state.playingLineId = dialogue[safeStartIdx].id;
+        syncPlaybackDomState(lessonData, seekStart);
+        playContinuousBufferStream(lessonData, bounds, seekStart, sessionId, fallbackToSegmented);
         return;
       }
     }
@@ -3247,8 +3370,15 @@
     state.playingLineId = dialogue[safeStartIdx].id;
     syncPlaybackDomState(lessonData, seekStart);
 
+    const COLD_LOAD_TIMEOUT_MS = 15000;
+    const isColdAudio = typeof audio.readyState === 'number' && audio.readyState === 0;
+    const needsDeferredSeek = isColdAudio && seekStart > 0.25;
+    let deferredSeekDone = false;
+    let layer2Attempted = false;
     let settled = false;
-    let seekSettled = Math.abs((Number(audio.currentTime) || 0) - seekStart) <= 0.35;
+    let seekSettled = isColdAudio
+      ? !needsDeferredSeek
+      : Math.abs((Number(audio.currentTime) || 0) - seekStart) <= 0.35;
 
     const finishStream = function() {
       if (settled || sessionId !== currentKaiwaSessionId) return;
@@ -3263,11 +3393,30 @@
       if (settled || sessionId !== currentKaiwaSessionId) return;
       settled = true;
       stopContinuousPlaybackResources();
+      if (!layer2Attempted) {
+        layer2Attempted = true;
+        playContinuousBufferStream(lessonData, bounds, seekStart, sessionId, function() {
+          if (sessionId !== currentKaiwaSessionId) return;
+          if (typeof fallbackToSegmented === 'function') fallbackToSegmented();
+        });
+        return;
+      }
       if (typeof fallbackToSegmented === 'function') fallbackToSegmented();
+    };
+
+    const unmuteSafely = function() {
+      if (activeContinuousUnmuteTimer) {
+        clearTimeout(activeContinuousUnmuteTimer);
+        activeContinuousUnmuteTimer = null;
+      }
+      if (sessionId === currentKaiwaSessionId && activeContinuousAudio === audio) {
+        try { audio.muted = false; } catch (e) {}
+      }
     };
 
     const onSeeked = function() {
       seekSettled = true;
+      unmuteSafely();
     };
 
     const handleTimeTick = function() {
@@ -3276,6 +3425,7 @@
       if (!seekSettled) {
         if (curTime >= seekStart - 0.15 && curTime < bounds.endSec) {
           seekSettled = true;
+          unmuteSafely();
         } else {
           return false;
         }
@@ -3315,24 +3465,64 @@
       failToFallback();
     };
 
-    const startPlayback = function() {
+    const performDeferredSeek = function() {
       if (settled || sessionId !== currentKaiwaSessionId || activeContinuousAudio !== audio) return;
-      activeContinuousLoadTimer = setTimeout(failToFallback, 6000);
+      if (deferredSeekDone) return;
+      deferredSeekDone = true;
+      if (activeContinuousLoadTimer) {
+        clearTimeout(activeContinuousLoadTimer);
+        activeContinuousLoadTimer = null;
+      }
       try {
         applyPreservePitch(audio);
         audio.playbackRate = state.slowAudio ? 0.78 : 1.0;
-        audio.currentTime = seekStart;
-        if (Math.abs((Number(audio.currentTime) || 0) - seekStart) <= 0.35 && !audio.seeking) {
-          seekSettled = true;
+        if (needsDeferredSeek) {
+          audio.currentTime = seekStart;
+          if (Math.abs((Number(audio.currentTime) || 0) - seekStart) <= 0.35 && !audio.seeking) {
+            seekSettled = true;
+            unmuteSafely();
+          } else {
+            activeContinuousUnmuteTimer = setTimeout(function() {
+              seekSettled = true;
+              unmuteSafely();
+            }, 220);
+          }
+        } else {
+          unmuteSafely();
+        }
+      } catch (e) {
+        unmuteSafely();
+      }
+    };
+
+    const startPlayback = function(isColdGestureStart) {
+      if (settled || sessionId !== currentKaiwaSessionId || activeContinuousAudio !== audio) return;
+      activeContinuousLoadTimer = setTimeout(failToFallback, COLD_LOAD_TIMEOUT_MS);
+      try {
+        applyPreservePitch(audio);
+        audio.playbackRate = state.slowAudio ? 0.78 : 1.0;
+        if (isColdGestureStart) {
+          audio.muted = needsDeferredSeek;
+        } else {
+          audio.muted = false;
+          audio.currentTime = seekStart;
+          if (Math.abs((Number(audio.currentTime) || 0) - seekStart) <= 0.35 && !audio.seeking) {
+            seekSettled = true;
+          }
         }
         const playPromise = audio.play();
         const afterStart = function() {
           if (settled || sessionId !== currentKaiwaSessionId || activeContinuousAudio !== audio) return;
           applyPreservePitch(audio);
           audio.playbackRate = state.slowAudio ? 0.78 : 1.0;
-          if (activeContinuousLoadTimer) {
-            clearTimeout(activeContinuousLoadTimer);
-            activeContinuousLoadTimer = null;
+          if (isColdGestureStart && typeof audio.readyState === 'number' && audio.readyState >= 1) {
+            performDeferredSeek();
+          }
+          if (!isColdGestureStart || deferredSeekDone) {
+            if (activeContinuousLoadTimer) {
+              clearTimeout(activeContinuousLoadTimer);
+              activeContinuousLoadTimer = null;
+            }
           }
           if (typeof root.requestAnimationFrame === 'function') {
             activeContinuousRafId = root.requestAnimationFrame(syncFrame);
@@ -3350,11 +3540,7 @@
 
     const onLoadedMetadata = function() {
       if (settled || sessionId !== currentKaiwaSessionId || activeContinuousAudio !== audio) return;
-      if (activeContinuousLoadTimer) {
-        clearTimeout(activeContinuousLoadTimer);
-        activeContinuousLoadTimer = null;
-      }
-      startPlayback();
+      performDeferredSeek();
     };
 
     activeContinuousHandlers = {
@@ -3366,19 +3552,16 @@
     };
 
     if (typeof audio.addEventListener === 'function') {
+      if (isColdAudio) {
+        audio.addEventListener('loadedmetadata', onLoadedMetadata, { once: true });
+      }
       audio.addEventListener('seeked', onSeeked, { once: true });
       audio.addEventListener('timeupdate', onTimeUpdate);
       audio.addEventListener('ended', onEnded, { once: true });
       audio.addEventListener('error', onError, { once: true });
     }
 
-    if (typeof audio.readyState === 'number' && audio.readyState === 0 && typeof audio.addEventListener === 'function') {
-      activeContinuousLoadTimer = setTimeout(failToFallback, 6000);
-      audio.addEventListener('loadedmetadata', onLoadedMetadata, { once: true });
-      return;
-    }
-
-    startPlayback();
+    startPlayback(isColdAudio);
   }
 
   function playLine(lineId, onComplete) {
@@ -4464,6 +4647,18 @@
         activeContinuousAudio.playbackRate = nextRate;
       } catch (e) {}
     }
+    if (activeContinuousSource && activeContinuousBufferState && activeContinuousBufferState.ctx) {
+      try {
+        const nowCtx = Number(activeContinuousBufferState.ctx.currentTime) || 0;
+        const prevRate = activeContinuousBufferState.rate || 1.0;
+        activeContinuousBufferState.baseAudioTime += Math.max(0, nowCtx - activeContinuousBufferState.startCtxTime) * prevRate;
+        activeContinuousBufferState.startCtxTime = nowCtx;
+        activeContinuousBufferState.rate = nextRate;
+        if (activeContinuousSource.playbackRate) {
+          activeContinuousSource.playbackRate.value = nextRate;
+        }
+      } catch (e) {}
+    }
     if (activeSpriteAudio) {
       try {
         applyPreservePitch(activeSpriteAudio);
@@ -4471,7 +4666,7 @@
       } catch (e) {}
     }
     const activeContainer = getActiveContainer();
-    if ((activeContinuousAudio || activeSpriteAudio) && activeContainer && typeof activeContainer.querySelectorAll === 'function') {
+    if ((activeContinuousAudio || activeContinuousSource || activeSpriteAudio) && activeContainer && typeof activeContainer.querySelectorAll === 'function') {
       const slowBtns = activeContainer.querySelectorAll('button[onclick*="toggleSlowAudio"]');
       slowBtns.forEach(btn => btn.classList.toggle('active', state.slowAudio));
       return;
