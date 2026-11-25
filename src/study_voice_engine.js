@@ -2,6 +2,7 @@
   'use strict';
 
   const ASSET_VERSION = '20261126_29';
+  const STUDY_AUDIO_VERSION = '20261126_30';
   const currentScriptSrc = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src)
     ? document.currentScript.src
     : (typeof location !== 'undefined' ? location.href : '');
@@ -9,15 +10,15 @@
     ? new URL('study-voice/v1/synth-worker.js', currentScriptSrc)
     : 'src/study-voice/v1/synth-worker.js';
   const manifestUrl = currentScriptSrc
-    ? new URL(`../data/study_audio_manifest.json?v=${ASSET_VERSION}`, currentScriptSrc).href
-    : `data/study_audio_manifest.json?v=${ASSET_VERSION}`;
+    ? new URL(`../data/study_audio_manifest.json?v=${STUDY_AUDIO_VERSION}`, currentScriptSrc).href
+    : `data/study_audio_manifest.json?v=${STUDY_AUDIO_VERSION}`;
   const baseRootUrl = currentScriptSrc
     ? new URL('../', currentScriptSrc).href
     : '';
 
   const pending = new Map();
-  const packBufferCache = new Map(); // LRU cache (max 8 decoded AudioBuffers)
-  const MAX_CACHED_PACKS = 8;
+  const packBufferCache = new Map(); // LRU cache (max 10 decoded AudioBuffers)
+  const MAX_CACHED_PACKS = 10;
 
   let worker;
   let context;
@@ -89,16 +90,17 @@
     return null;
   }
 
-  async function loadPackAudioBuffer(ctx, packRelPath) {
+  async function loadPackAudioBuffer(ctx, packRelPath, packVersion) {
     if (packBufferCache.has(packRelPath)) {
       const cached = packBufferCache.get(packRelPath);
       packBufferCache.delete(packRelPath);
       packBufferCache.set(packRelPath, cached);
       return cached;
     }
+    const ver = packVersion || STUDY_AUDIO_VERSION;
     const url = baseRootUrl
-      ? new URL(`${packRelPath}?v=${ASSET_VERSION}`, baseRootUrl).href
-      : `${packRelPath}?v=${ASSET_VERSION}`;
+      ? new URL(`${packRelPath}?v=${ver}`, baseRootUrl).href
+      : `${packRelPath}?v=${ver}`;
     const res = await fetch(url, { cache: 'default' });
     if (!res || !res.ok) throw new Error(`Không tải được gói âm thanh ${packRelPath}`);
     const arrBuf = await res.arrayBuffer();
@@ -117,7 +119,7 @@
     const packRelPath = manifest.packs[packIdx];
     if (!packRelPath || endSec <= startSec) return false;
 
-    const audioBuf = await loadPackAudioBuffer(ctx, packRelPath);
+    const audioBuf = await loadPackAudioBuffer(ctx, packRelPath, manifest.version);
     signal?.throwIfAborted?.();
 
     const safeStart = Math.max(0, Math.min(startSec, Math.max(0, audioBuf.duration - 0.05)));
@@ -215,6 +217,114 @@
     });
   }
 
+  function selectFemaleJapaneseWebVoice(voices) {
+    if (!Array.isArray(voices) || voices.length === 0) return null;
+    if (root.AudioEngine && typeof root.AudioEngine.selectBestJapaneseVoice === 'function') {
+      const best = root.AudioEngine.selectBestJapaneseVoice(voices, 'female', 'sato');
+      if (best) return best;
+    }
+    const jaVoices = voices.filter(v => v && /^ja(?:[-_]|$)/i.test(String(v.lang || '')));
+    if (jaVoices.length === 0) return null;
+    return jaVoices.find(v => /nanami|kyoko|haruka|ayumi|sayaka|aoi|mayu|shiori|female|mizuki|google\s*日本語/i.test(String(v.name || ''))) || jaVoices[0];
+  }
+
+  function playWebSpeechFemaleFallback(text, { speed, pitch, signal, onPlaying } = {}) {
+    signal?.throwIfAborted?.();
+    const cleanText = String(text || '').trim();
+    if (!cleanText) return Promise.resolve(false);
+    if (!root.speechSynthesis || typeof root.SpeechSynthesisUtterance !== 'function') {
+      return Promise.resolve(false);
+    }
+
+    const voices = typeof root.speechSynthesis.getVoices === 'function'
+      ? (root.speechSynthesis.getVoices() || [])
+      : [];
+    const jpVoice = selectFemaleJapaneseWebVoice(voices);
+    if (!jpVoice) return Promise.resolve(false);
+
+    return new Promise(resolve => {
+      let settled = false;
+      let started = false;
+      let startHintTimer = null;
+      let safetyTimer = null;
+
+      const cleanup = () => {
+        if (startHintTimer) {
+          clearTimeout(startHintTimer);
+          startHintTimer = null;
+        }
+        if (safetyTimer) {
+          clearTimeout(safetyTimer);
+          safetyTimer = null;
+        }
+        signal?.removeEventListener?.('abort', onAbort);
+      };
+
+      const done = (ok) => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        resolve(ok);
+      };
+
+      const onAbort = () => {
+        try { root.speechSynthesis.cancel(); } catch (_) {}
+        done(false);
+      };
+
+      if (signal?.aborted) {
+        done(false);
+        return;
+      }
+
+      try {
+        root.speechSynthesis.cancel();
+      } catch (_) {}
+
+      const utter = new root.SpeechSynthesisUtterance(cleanText);
+      utter.lang = 'ja-JP';
+      utter.voice = jpVoice;
+      utter.rate = Math.max(0.6, Math.min(1.6, Number(speed) || 0.96));
+      utter.pitch = Math.max(0.8, Math.min(1.3, Number(pitch) || 1.0));
+
+      const markPlaying = () => {
+        if (settled || started) return;
+        started = true;
+        if (startHintTimer) {
+          clearTimeout(startHintTimer);
+          startHintTimer = null;
+        }
+        ready = true;
+        onPlaying?.();
+      };
+
+      utter.onstart = markPlaying;
+      utter.onend = () => done(true);
+      utter.onerror = (ev) => {
+        const errCode = (ev && ev.error) || '';
+        if (signal?.aborted || errCode === 'interrupted' || errCode === 'canceled') {
+          done(false);
+          return;
+        }
+        done(false);
+      };
+
+      signal?.addEventListener?.('abort', onAbort, { once: true });
+      startHintTimer = setTimeout(markPlaying, 180);
+      const maxMs = Math.max(15000, Math.min(90000, cleanText.length * 450 + 8000));
+      safetyTimer = setTimeout(() => done(false), maxMs);
+
+      try {
+        if (root.speechSynthesis.paused && typeof root.speechSynthesis.resume === 'function') {
+          root.speechSynthesis.resume();
+        }
+        root.speechSynthesis.speak(utter);
+      } catch (_) {
+        done(false);
+      }
+    });
+  }
+
   async function play(text, { speed = 1.0, pitch = 1.0, signal, onPlaying } = {}) {
     signal?.throwIfAborted?.();
     const AudioContextType = root.AudioContext || root.webkitAudioContext;
@@ -222,7 +332,7 @@
     // Mở AudioContext trong thao tác bấm để Safari cho phát sau khi tải/tổng hợp xong.
     await context.resume();
 
-    // Ưu tiên 1: Phát âm thanh Studio mô phỏng CD gốc từ Audio Sprite (audio/study/*.mp3)
+    // Ưu tiên 1: Phát âm thanh Studio nữ Gemini 3.8 từ Audio Sprite (audio/study/*.mp3)
     try {
       const manifest = await loadStudyManifest();
       signal?.throwIfAborted?.();
@@ -233,10 +343,19 @@
       }
     } catch (spriteErr) {
       if (signal?.aborted) throw spriteErr;
-      // Fallback âm thầm về Open JTalk nếu tệp sprite chưa khả dụng
+      // Fallback sang Web Speech nữ nếu tệp sprite chưa khả dụng
     }
 
-    // Ưu tiên 2 (Fallback): Open JTalk WASM cho câu tự do ngoài bộ 50 bài
+    // Ưu tiên 2: Giọng nữ Neural của trình duyệt cho từ điển / câu tự do / phần chờ quota
+    try {
+      const wsPlayed = await playWebSpeechFemaleFallback(text, { speed, pitch, signal, onPlaying });
+      signal?.throwIfAborted?.();
+      if (wsPlayed) return;
+    } catch (wsErr) {
+      if (signal?.aborted) throw wsErr;
+    }
+
+    // Ưu tiên 3 (Dự phòng cuối): Open JTalk WASM khi thiết bị hoàn toàn không có giọng ja-JP
     let started = false;
     for (const chunk of splitText(text)) {
       signal?.throwIfAborted?.();
