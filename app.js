@@ -3781,7 +3781,7 @@ function searchEverything(keyword, scopeOverride = null) {
             title: g.structure,
             sub: `${(g.explanation || '').slice(0, 52)}...`,
             targetId: l.id,
-            highlight: raw,
+            highlight: g.structure || raw,
             score: bestG + 90
           });
         } else if (g.examples && Array.isArray(g.examples)) {
@@ -4009,7 +4009,7 @@ function searchEverything(keyword, scopeOverride = null) {
       } else if (type === 'g') {
         const sG = Math.max(scoreMasterTextField(text1, ctx, 1.5), scoreMasterTextField(meaning, ctx, 1.1));
         if (sG >= 40) {
-          pushScored({ category: 'Ngữ Pháp', scope: 'grammar', title: text1, sub: `${(meaning || '').slice(0, 45)}... • Bài ${lessonNum}`, targetId: lessonId, highlight: raw, score: sG + 85 });
+          pushScored({ category: 'Ngữ Pháp', scope: 'grammar', title: text1, sub: `${(meaning || '').slice(0, 45)}... • Bài ${lessonNum}`, targetId: lessonId, highlight: text1 || raw, score: sG + 85 });
         }
       }
     });
@@ -4823,17 +4823,36 @@ window.handleSearchClick = function(targetId, highlightText = '') {
 
   if (highlightText && highlightText.trim().length > 1) {
     const rawTarget = highlightText.trim().toLowerCase();
-    setTimeout(() => {
+    let attempts = 0;
+    const locateAndReveal = () => {
       const mainContainer = document.getElementById('main-content');
       if (!mainContainer || !mainContainer.querySelectorAll) return;
-      const candidates = mainContainer.querySelectorAll('tr, .grammar-item-card, .radical-card, .kanji-study-card, .quiz-card, .example-card, .dokkai-passage-sticky-card, details.ms-topic-card, .kaiwa-line-card');
+      if (mainContainer.querySelector && mainContainer.querySelector('.module-lazy-loader') && attempts < 25) {
+        attempts++;
+        setTimeout(locateAndReveal, 100);
+        return;
+      }
+
       let foundEl = null;
-      for (const el of candidates) {
-        if ((el.textContent || '').toLowerCase().includes(rawTarget)) {
-          foundEl = el;
+      const formulaEls = mainContainer.querySelectorAll('.grammar-formula');
+      for (const fEl of formulaEls) {
+        const txt = (fEl.textContent || '').trim().toLowerCase();
+        if (txt && (txt === rawTarget || txt.includes(rawTarget))) {
+          foundEl = (fEl.closest && fEl.closest('.grammar-item-card')) || fEl;
           break;
         }
       }
+
+      if (!foundEl) {
+        const candidates = mainContainer.querySelectorAll('tr, .grammar-item-card, .radical-card, .kanji-study-card, .quiz-card, .example-card, .dokkai-passage-sticky-card, details.ms-topic-card, .kaiwa-line-card');
+        for (const el of candidates) {
+          if ((el.textContent || '').toLowerCase().includes(rawTarget)) {
+            foundEl = el;
+            break;
+          }
+        }
+      }
+
       if (foundEl) {
         if (foundEl.tagName === 'DETAILS') {
           foundEl.open = true;
@@ -4852,13 +4871,19 @@ window.handleSearchClick = function(targetId, highlightText = '') {
         }
         if (foundEl.scrollIntoView) {
           foundEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          setTimeout(() => {
+            if (foundEl && foundEl.isConnected !== false && foundEl.scrollIntoView) {
+              foundEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            }
+          }, 320);
         }
         foundEl.classList.add('search-highlight-target');
         setTimeout(() => {
           foundEl.classList.remove('search-highlight-target');
         }, 3200);
       }
-    }, 300);
+    };
+    setTimeout(locateAndReveal, 120);
   }
 };
 

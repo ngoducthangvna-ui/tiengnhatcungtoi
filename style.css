@@ -11247,7 +11247,10 @@ html[data-device="mobile"] .voice-modal-backdrop:not(.confirm-modal-backdrop) .v
   background: rgba(99, 102, 241, 0.10);
   color: var(--accent-indigo, #4f46e5);
   border: 1px solid rgba(99, 102, 241, 0.22);
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
 }
 
 .grammar-formation {
