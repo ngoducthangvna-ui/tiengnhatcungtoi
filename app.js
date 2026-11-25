@@ -4841,6 +4841,15 @@ window.handleSearchClick = function(targetId, highlightText = '') {
           const parentDetails = foundEl.closest('details.ms-topic-card');
           if (parentDetails) parentDetails.open = true;
         }
+        const parentGrammar = (foundEl.classList && foundEl.classList.contains('grammar-item-card'))
+          ? foundEl
+          : (foundEl.closest ? foundEl.closest('.grammar-item-card') : null);
+        if (parentGrammar && parentGrammar.classList && parentGrammar.classList.contains('is-collapsed')) {
+          parentGrammar.classList.remove('is-collapsed');
+          parentGrammar.classList.add('is-open');
+          const bar = parentGrammar.querySelector ? parentGrammar.querySelector('.grammar-formula-bar') : null;
+          if (bar && bar.setAttribute) bar.setAttribute('aria-expanded', 'true');
+        }
         if (foundEl.scrollIntoView) {
           foundEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
         }

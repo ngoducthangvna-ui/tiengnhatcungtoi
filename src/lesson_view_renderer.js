@@ -107,6 +107,151 @@
     return `<span class="type-pill ${colorClass}" title="${fullTitle}">${shortText}</span>`;
   }
 
+  function sanitizeGrammarMarkup(raw) {
+    if (raw === null || raw === undefined) return '';
+    const escaped = escAttr(String(raw));
+    const restored = escaped
+      .replace(/&lt;span\s+class=(?:&quot;|&#39;)furigana(?:&quot;|&#39;)&gt;/gi, '<span class="furigana">')
+      .replace(/&lt;\/span&gt;/gi, '</span>')
+      .replace(/&lt;ruby&gt;/gi, '<ruby>')
+      .replace(/&lt;\/ruby&gt;/gi, '</ruby>')
+      .replace(/&lt;rt&gt;/gi, '<rt>')
+      .replace(/&lt;\/rt&gt;/gi, '</rt>')
+      .replace(/&lt;rp&gt;/gi, '<rp>')
+      .replace(/&lt;\/rp&gt;/gi, '</rp>')
+      .replace(/&lt;mark(?:\s+class=(?:&quot;|&#39;)grammar-hl(?:&quot;|&#39;))?&gt;/gi, '<mark class="grammar-hl">')
+      .replace(/&lt;\/mark&gt;/gi, '</mark>')
+      .replace(/&lt;strong&gt;/gi, '<strong>')
+      .replace(/&lt;\/strong&gt;/gi, '</strong>')
+      .replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+
+    const tags = [
+      ['<span ', '</span>'],
+      ['<ruby>', '</ruby>'],
+      ['<rt>', '</rt>'],
+      ['<rp>', '</rp>'],
+      ['<mark ', '</mark>'],
+      ['<strong>', '</strong>']
+    ];
+    for (const [openTok, closeTok] of tags) {
+      const openCount = restored.split(openTok).length - 1;
+      const closeCount = restored.split(closeTok).length - 1;
+      if (openCount !== closeCount) return escaped;
+    }
+    if (/<ruby>(?:(?!<\/ruby>)[\s\S])*?<mark\b/i.test(restored)) {
+      return escaped;
+    }
+    return restored;
+  }
+
+  function renderGrammarAcademicBlocks(g, icons) {
+    const formation = Array.isArray(g.formation) ? g.formation : [];
+    const usagePoints = Array.isArray(g.usagePoints) ? g.usagePoints : [];
+    const commonMistakes = Array.isArray(g.commonMistakes) ? g.commonMistakes : [];
+    const comparisons = Array.isArray(g.comparisons) ? g.comparisons : [];
+    const isV2 = formation.length > 0 || usagePoints.length > 0;
+
+    if (!isV2) {
+      return `
+        <div class="grammar-usage">
+          <div class="usage-title">
+            ${icons.lightbulb}
+            <strong>Ý nghĩa &amp; Cách dùng:</strong>
+          </div>
+          <div class="usage-text">${escAttr(g.explanation || '').replace(/\n/g, '<br>')}</div>
+        </div>
+        ${g.caution ? `
+          <div class="grammar-note">
+            <div class="note-title">
+              ${icons.alert}
+              <strong>Lưu ý tránh bẫy trong đề thi:</strong>
+            </div>
+            <div class="note-text">${escAttr(g.caution || '').replace(/\n/g, '<br>')}</div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    const formationHtml = formation.length > 0 ? `
+      <div class="grammar-formation">
+        <div class="formation-title">
+          ${icons.book || icons.lightbulb}
+          <strong>Công thức &amp; Cách kết hợp:</strong>
+        </div>
+        <div class="formation-grid">
+          ${formation.map(f => `
+            <div class="formation-row">
+              <span class="formation-label">${sanitizeGrammarMarkup(f.label)}</span>
+              <span class="formation-rule">${sanitizeGrammarMarkup(f.rule)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    ` : '';
+
+    const explText = String(g.explanation || '').trim();
+    const showSummary = explText && (!usagePoints.length || usagePoints[0].trim() !== explText);
+    const usageHtml = `
+      <div class="grammar-usage">
+        <div class="usage-title">
+          ${icons.lightbulb}
+          <strong>Ý nghĩa &amp; Ngữ cảnh sử dụng:</strong>
+        </div>
+        <div class="usage-text">
+          ${showSummary ? `<p class="usage-summary">${escAttr(explText)}</p>` : ''}
+          ${usagePoints.length > 0 ? `
+            <ul class="grammar-usage-list">
+              ${usagePoints.map(u => `<li>${sanitizeGrammarMarkup(u)}</li>`).join('')}
+            </ul>
+          ` : ''}
+        </div>
+      </div>
+    `;
+
+    const mistakesHtml = commonMistakes.length > 0 ? `
+      <div class="grammar-mistakes">
+        <div class="mistakes-title">
+          ${icons.xCircle || icons.alert}
+          <strong>Lỗi sai thường gặp:</strong>
+        </div>
+        <div class="mistakes-list">
+          ${commonMistakes.map(m => `
+            <div class="mistake-item">
+              <div class="mistake-wrong"><span class="mistake-badge wrong-badge">✗ Sai</span><span>${sanitizeGrammarMarkup(m.wrong)}</span></div>
+              <div class="mistake-right"><span class="mistake-badge right-badge">✓ Đúng</span><span>${sanitizeGrammarMarkup(m.right)}</span></div>
+              ${m.reason ? `<div class="mistake-reason">${sanitizeGrammarMarkup(m.reason)}</div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    ` : '';
+
+    const hasBlock4 = comparisons.length > 0 || Boolean(g.caution);
+    const comparisonsAndTrapHtml = hasBlock4 ? `
+      <div class="grammar-note">
+        <div class="note-title">
+          ${icons.alert}
+          <strong>Phân biệt dễ nhầm &amp; Bẫy thi JLPT:</strong>
+        </div>
+        <div class="note-text">
+          ${comparisons.length > 0 ? `
+            <div class="grammar-comparisons">
+              ${comparisons.map(c => `
+                <div class="comparison-item">
+                  <span class="comparison-vs">${sanitizeGrammarMarkup(c.vs)}</span>
+                  <span class="comparison-diff">${sanitizeGrammarMarkup(c.diff)}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+          ${g.caution ? `<div class="grammar-caution-line">${escAttr(g.caution).replace(/\n/g, '<br>')}</div>` : ''}
+        </div>
+      </div>
+    ` : '';
+
+    return `${formationHtml}${usageHtml}${mistakesHtml}${comparisonsAndTrapHtml}`;
+  }
+
   function renderGrammarExamples(examples, fallbackHtml, deps) {
     const cleanSpeech = (deps && deps.cleanSpeechText) || root.cleanSpeechText || (t => String(t || '').trim());
     const speakerIcon = getSpeakerHtml(deps);
@@ -120,20 +265,22 @@
               <div class="example-card-badge">
                 <span class="ex-badge-num">Ví dụ ${exNum}</span>
                 <span class="ex-badge-tag dialogue-tag">Hội thoại thực tế</span>
-                ${ex.context ? `<span class="ex-badge-context">${ex.context}</span>` : ''}
+                ${ex.context ? `<span class="ex-badge-context">${escAttr(ex.context)}</span>` : ''}
               </div>
               <div class="dialogue-lines">
                 ${(ex.lines || ex.dialogue || []).map(line => {
-                  const targetSpeech = cleanSpeech(line.rawJp || line.jp);
+                  const targetSpeech = cleanSpeech(line.jp || line.rawJp);
+                  const spk = String(line.speaker || 'A').trim();
+                  const spkClass = spk.toLowerCase().replace(/[^a-z0-9_-]/g, '') || 'a';
                   return `
-                    <div class="dialogue-line dialogue-speaker-${line.speaker.toLowerCase()}">
-                      <div class="speaker-badge speaker-${line.speaker.toLowerCase()}">${line.speaker}</div>
+                    <div class="dialogue-line dialogue-speaker-${spkClass}">
+                      <div class="speaker-badge speaker-${spkClass}">${escAttr(spk)}</div>
                       <div class="dialogue-bubble">
                         <div class="dialogue-jp">
                           <button class="speak-btn" data-speak="${escAttr(targetSpeech)}" onclick="speakJapanese(this.getAttribute('data-speak'), this, event)" title="Nghe câu này">${speakerIcon}</button>
-                          <span class="jp-sentence">${line.jp}</span>
+                          <span class="jp-sentence">${sanitizeGrammarMarkup(line.jp)}</span>
                         </div>
-                        <div class="dialogue-vi">${line.vi}</div>
+                        <div class="dialogue-vi">${escAttr(line.vi)}</div>
                       </div>
                     </div>
                   `;
@@ -142,21 +289,21 @@
             </div>
           `;
         }
-        const targetSpeech = cleanSpeech(ex.rawJp || ex.jp);
+        const targetSpeech = cleanSpeech(ex.jp || ex.rawJp);
         return `
           <div class="example-card example-card-sentence">
             <div class="example-card-badge">
               <span class="ex-badge-num">Ví dụ ${exNum}</span>
               <span class="ex-badge-tag sentence-tag">Mẫu câu</span>
-              ${ex.context ? `<span class="ex-badge-context">${ex.context}</span>` : ''}
+              ${ex.context ? `<span class="ex-badge-context">${escAttr(ex.context)}</span>` : ''}
             </div>
             <div class="sentence-box">
               <div class="sentence-jp">
                 <button class="speak-btn" data-speak="${escAttr(targetSpeech)}" onclick="speakJapanese(this.getAttribute('data-speak'), this, event)" title="Nghe câu này">${speakerIcon}</button>
-                <span class="jp-sentence">${ex.jp}</span>
+                <span class="jp-sentence">${sanitizeGrammarMarkup(ex.jp)}</span>
               </div>
               <div class="sentence-vi">
-                <span class="vi-text">${ex.vi}</span>
+                <span class="vi-text">${escAttr(ex.vi)}</span>
               </div>
             </div>
           </div>
@@ -297,26 +444,12 @@
             <div class="grammar-item-card ${gIdx === 0 ? 'is-open' : 'is-collapsed'}" id="grammar-card-${gIdx}">
               <div class="grammar-formula-bar" role="button" tabindex="0" aria-expanded="${gIdx === 0 ? 'true' : 'false'}" onclick="toggleGrammarCard(${gIdx}, this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleGrammarCard(${gIdx}, this);}">
                 <span class="grammar-index-pill">Ngữ pháp ${String(gIdx + 1).padStart(2, '0')}</span>
-                <div class="grammar-formula">${g.structure || g.pattern || g.title || ''}</div>
+                <div class="grammar-formula">${escAttr(g.structure || g.pattern || g.title || '')}</div>
+                ${g.register ? `<span class="grammar-register-pill">${escAttr(g.register)}</span>` : ''}
                 <span class="grammar-accordion-arrow" aria-hidden="true">${icons.chevronDown || '<svg class="icon-svg accordion-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>'}</span>
               </div>
               <div class="grammar-card-body">
-                <div class="grammar-usage">
-                  <div class="usage-title">
-                    ${icons.lightbulb}
-                    <strong>Ý nghĩa &amp; Cách dùng:</strong>
-                  </div>
-                  <div class="usage-text">${(g.explanation || '').replace(/\n/g, '<br>')}</div>
-                </div>
-                ${g.caution ? `
-                  <div class="grammar-note">
-                    <div class="note-title">
-                      ${icons.alert}
-                      <strong>Lưu ý tránh bẫy trong đề thi:</strong>
-                    </div>
-                    <div class="note-text">${(g.caution || '').replace(/\n/g, '<br>')}</div>
-                  </div>
-                ` : ''}
+                ${renderGrammarAcademicBlocks(g, icons)}
 
                 <div class="grammar-examples-section">
                   <div class="examples-header">
@@ -834,6 +967,8 @@
 
   const LessonViewRenderer = {
     cancelPendingTimers,
+    sanitizeGrammarMarkup,
+    renderGrammarAcademicBlocks,
     getWordCategoryKey,
     formatWordTypeBadge,
     renderGrammarExamples,

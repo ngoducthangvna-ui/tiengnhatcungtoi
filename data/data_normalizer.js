@@ -18,6 +18,22 @@
     return Array.isArray(arr) ? arr : [];
   }
 
+  function stripGrammarHtmlToPlain(val) {
+    if (val === null || val === undefined) return '';
+    return String(val)
+      .replace(/<rt[\s\S]*?<\/rt>/gi, '')
+      .replace(/<rp[\s\S]*?<\/rp>/gi, '')
+      .replace(/<[^>]+>/g, '')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&nbsp;/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
   const DataNormalizer = {
     /**
      * Chuẩn hóa mục từ vựng trong bài học Minna
@@ -43,55 +59,92 @@
     },
 
     /**
-     * Chuẩn hóa điểm ngữ pháp trong bài học Minna
+     * Chuẩn hóa điểm ngữ pháp trong bài học Minna (hỗ trợ cả Schema V1 và V2)
      */
     normalizeGrammarItem(raw, idx = 0) {
       if (!raw || typeof raw !== 'object') {
+        const fallbackTitle = `Ngữ pháp #${idx + 1}`;
         return {
-          structure: `Ngữ pháp #${idx + 1}`,
-          title: `Ngữ pháp #${idx + 1}`,
-          pattern: `Ngữ pháp #${idx + 1}`,
+          structure: fallbackTitle,
+          title: fallbackTitle,
+          pattern: fallbackTitle,
+          register: '',
+          formation: [],
           explanation: '[Giải thích đang được cập nhật]',
+          usagePoints: [],
+          commonMistakes: [],
+          comparisons: [],
           caution: '',
           examples: []
         };
       }
 
-      const struct = safeTrim(raw.structure || raw.pattern || raw.formula || raw.title || `Ngữ pháp #${idx + 1}`);
-      const expl = safeTrim(raw.explanation || raw.desc || raw.meaning || '');
-      const caution = safeTrim(raw.caution || raw.note || '');
-      const rawExamples = safeArray(raw.examples || raw.ex);
+      const struct = stripGrammarHtmlToPlain(raw.structure || raw.pattern || raw.formula || raw.title) || `Ngữ pháp #${idx + 1}`;
+      const expl = stripGrammarHtmlToPlain(raw.explanation || raw.desc || raw.meaning || '');
+      const caution = stripGrammarHtmlToPlain(raw.caution || raw.note || '');
+      const register = stripGrammarHtmlToPlain(raw.register || '');
 
-      const examples = rawExamples.map((e, eIdx) => {
+      const formation = safeArray(raw.formation)
+        .filter(f => f && typeof f === 'object')
+        .map(f => ({ label: safeTrim(f.label), rule: safeTrim(f.rule) }))
+        .filter(f => f.label || f.rule);
+
+      const usagePoints = safeArray(raw.usagePoints)
+        .map(u => safeTrim(u))
+        .filter(Boolean);
+
+      const commonMistakes = safeArray(raw.commonMistakes)
+        .filter(m => m && typeof m === 'object')
+        .map(m => ({
+          wrong: safeTrim(m.wrong),
+          right: safeTrim(m.right),
+          reason: safeTrim(m.reason)
+        }))
+        .filter(m => m.wrong || m.right);
+
+      const comparisons = safeArray(raw.comparisons)
+        .filter(c => c && typeof c === 'object')
+        .map(c => ({ vs: safeTrim(c.vs), diff: safeTrim(c.diff) }))
+        .filter(c => c.vs || c.diff);
+
+      const rawExamples = safeArray(raw.examples || raw.ex);
+      const examples = rawExamples.map((e) => {
         if (!e) return { type: 'sentence', jp: '', vi: '', rawJp: '' };
-        if (typeof e === 'string') return { type: 'sentence', jp: e, vi: '', rawJp: e };
+        if (typeof e === 'string') {
+          const cleanStr = stripGrammarHtmlToPlain(e);
+          return { type: 'sentence', jp: safeTrim(e), vi: '', rawJp: cleanStr };
+        }
         if (typeof e === 'object') {
           const type = e.type === 'dialogue' ? 'dialogue' : 'sentence';
           if (type === 'dialogue') {
             const rawLines = safeArray(e.lines || e.dialogue);
-            const lines = rawLines.map(l => ({
-              ...l,
-              speaker: safeTrim(l.speaker || 'A'),
-              jp: safeTrim(l.jp || l.japanese || ''),
-              rawJp: safeTrim(l.rawJp || l.jp || ''),
-              vi: safeTrim(l.vi || l.vietnamese || '')
-            }));
+            const lines = rawLines.map(l => {
+              const lineObj = (l && typeof l === 'object') ? l : {};
+              const lineJp = safeTrim(lineObj.jp || lineObj.japanese || '');
+              return {
+                ...lineObj,
+                speaker: stripGrammarHtmlToPlain(lineObj.speaker || 'A') || 'A',
+                jp: lineJp,
+                rawJp: stripGrammarHtmlToPlain(lineObj.rawJp || lineJp),
+                vi: stripGrammarHtmlToPlain(lineObj.vi || lineObj.vietnamese || '')
+              };
+            });
             return {
               ...e,
               type: 'dialogue',
-              context: safeTrim(e.context || ''),
+              context: stripGrammarHtmlToPlain(e.context || ''),
               lines
             };
-          } else {
-            return {
-              ...e,
-              type: 'sentence',
-              context: safeTrim(e.context || ''),
-              jp: safeTrim(e.jp || e.japanese || ''),
-              rawJp: safeTrim(e.rawJp || e.jp || ''),
-              vi: safeTrim(e.vi || e.vietnamese || '')
-            };
           }
+          const sentJp = safeTrim(e.jp || e.japanese || '');
+          return {
+            ...e,
+            type: 'sentence',
+            context: stripGrammarHtmlToPlain(e.context || ''),
+            jp: sentJp,
+            rawJp: stripGrammarHtmlToPlain(e.rawJp || sentJp),
+            vi: stripGrammarHtmlToPlain(e.vi || e.vietnamese || '')
+          };
         }
         return { type: 'sentence', jp: '', vi: '', rawJp: '' };
       });
@@ -101,9 +154,14 @@
         structure: struct,
         title: struct,
         pattern: struct,
+        register,
+        formation,
         explanation: expl,
-        caution: caution,
-        examples: examples
+        usagePoints,
+        commonMistakes,
+        comparisons,
+        caution,
+        examples
       };
     },
 

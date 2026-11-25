@@ -6,775 +6,91 @@ const lessons_11_15 = [
     "badge": "Căn bản N5",
     "description": "Nắm vững hệ thống số đếm đồ vật chung (ひとつ〜とお), đếm người (〜人), đếm đồ vật mỏng (〜枚), máy móc (〜台), vị trí lượng từ trong câu và tần suất thời gian.",
     "vocabulary": [
-      {
-        "kanji": "います",
-        "hiragana": "います",
-        "meaning": "Có (con cái, thú cưng: 子どもがいます)",
-        "type": "ĐT (II)",
-        "example": "子どもが 2人 います。(Có 2 người con.)"
-      },
-      {
-        "kanji": "かかります",
-        "hiragana": "かかります",
-        "meaning": "Mất, tốn (thời gian, tiền bạc)",
-        "type": "ĐT (I)",
-        "example": "1時間 かかります。(Mất 1 tiếng.)"
-      },
-      {
-        "kanji": "ひとつ",
-        "hiragana": "ひとつ",
-        "meaning": "1 cái",
-        "type": "Lượng từ",
-        "example": "りんごを 3つ 買いました。(Mua 3 quả táo.)"
-      },
-      {
-        "kanji": "ふたつ",
-        "hiragana": "ふたつ",
-        "meaning": "2 cái",
-        "type": "Lượng từ",
-        "example": "りんごを 3つ 買いました。(Mua 3 quả táo.)"
-      },
-      {
-        "kanji": "みっつ",
-        "hiragana": "みっつ",
-        "meaning": "3 cái (đếm chung)",
-        "type": "Lượng từ",
-        "example": "りんごを 3つ 買いました。(Mua 3 quả táo.)"
-      },
-      {
-        "kanji": "よっつ",
-        "hiragana": "よっつ",
-        "meaning": "4 cái",
-        "type": "Lượng từ",
-        "example": "みかんを 4つ ください。(Cho tôi 4 quả quýt.)"
-      },
-      {
-        "kanji": "いつつ",
-        "hiragana": "いつつ",
-        "meaning": "5 cái",
-        "type": "Lượng từ",
-        "example": "みかんを 4つ ください。(Cho tôi 4 quả quýt.)"
-      },
-      {
-        "kanji": "むっつ",
-        "hiragana": "むっつ",
-        "meaning": "6 cái",
-        "type": "Lượng từ",
-        "example": "みかんを 4つ ください。(Cho tôi 4 quả quýt.)"
-      },
-      {
-        "kanji": "ななつ",
-        "hiragana": "ななつ",
-        "meaning": "7 cái",
-        "type": "Lượng từ",
-        "example": "全部で 10あります。(Tổng cộng có 10 cái.)"
-      },
-      {
-        "kanji": "やっつ",
-        "hiragana": "やっつ",
-        "meaning": "8 cái",
-        "type": "Lượng từ",
-        "example": "全部で 10あります。(Tổng cộng có 10 cái.)"
-      },
-      {
-        "kanji": "ここのつ",
-        "hiragana": "ここのつ",
-        "meaning": "9 cái",
-        "type": "Lượng từ",
-        "example": "全部で 10あります。(Tổng cộng có 10 cái.)"
-      },
-      {
-        "kanji": "とお",
-        "hiragana": "とお",
-        "meaning": "10 cái",
-        "type": "Lượng từ",
-        "example": "全部で 10あります。(Tổng cộng có 10 cái.)"
-      },
-      {
-        "kanji": "いくつ",
-        "hiragana": "いくつ",
-        "meaning": "Mấy cái, bao nhiêu cái",
-        "type": "Nghi vấn từ",
-        "example": "卵を いくつ 買いましたか。(Bạn mua mấy quả trứng?)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>一人<rt>ひとり</rt></ruby></span>",
-        "hiragana": "ひとり",
-        "meaning": "1 người",
-        "type": "Lượng từ",
-        "example": "学生が 2人 います。(Có 2 học sinh.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>二人<rt>ふたり</rt></ruby></span>",
-        "hiragana": "ふたり",
-        "meaning": "2 người",
-        "type": "Lượng từ",
-        "example": "学生が 2人 います。(Có 2 học sinh.)"
-      },
-      {
-        "kanji": "〜<span class=\"furigana\"><ruby>人<rt>にん</rt></ruby></span>",
-        "hiragana": "〜にん",
-        "meaning": "Mấy người",
-        "type": "Lượng từ",
-        "example": "4人 (よにん: 4 người)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>何人<rt>なんにん</rt></ruby></span>",
-        "hiragana": "なんにん",
-        "meaning": "Bao nhiêu người",
-        "type": "Lượng từ",
-        "example": "4人 (よにん: 4 người)"
-      },
-      {
-        "kanji": "〜<span class=\"furigana\"><ruby>台<rt>だい</rt></ruby></span>",
-        "hiragana": "〜だい",
-        "meaning": "Chiếc, cái (đếm máy móc, xe cộ)",
-        "type": "Lượng từ",
-        "example": "車が 1台 あります。(Có 1 chiếc ô tô.)"
-      },
-      {
-        "kanji": "〜<span class=\"furigana\"><ruby>枚<rt>まい</rt></ruby></span>",
-        "hiragana": "〜まい",
-        "meaning": "Tờ, tấm (đếm vật mỏng, phẳng: áo, giấy, vé)",
-        "type": "Lượng từ",
-        "example": "切手を 2枚 買います。(Mua 2 con tem.)"
-      },
-      {
-        "kanji": "〜<span class=\"furigana\"><ruby>回<rt>かい</rt></ruby></span>",
-        "hiragana": "〜かい",
-        "meaning": "Lần (số lần)",
-        "type": "Lượng từ",
-        "example": "1週間に 1回 (1 tuần 1 lần)"
-      },
-      {
-        "kanji": "りんご",
-        "hiragana": "りんご",
-        "meaning": "Quả táo",
-        "type": "Danh từ",
-        "example": "サンドイッチを 食べます。"
-      },
-      {
-        "kanji": "みかん",
-        "hiragana": "みかん",
-        "meaning": "Quả quýt",
-        "type": "Danh từ",
-        "example": "サンドイッチを 食べます。"
-      },
-      {
-        "kanji": "サンドイッチ",
-        "hiragana": "サンドイッチ",
-        "meaning": "Bánh kẹp sandwich",
-        "type": "Danh từ",
-        "example": "サンドイッチを 食べます。"
-      },
-      {
-        "kanji": "カレー[ライス]",
-        "hiragana": "カレー[ライス]",
-        "meaning": "Cơm cà ri",
-        "type": "Danh từ",
-        "example": "カレーを 注文します。(Gọi món cà ri.)"
-      },
-      {
-        "kanji": "アイスクリーム",
-        "hiragana": "アイスクリーム",
-        "meaning": "Kem",
-        "type": "Danh từ",
-        "example": "カレーを 注文します。(Gọi món cà ri.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>切手<rt>きって</rt></ruby></span>",
-        "hiragana": "きって",
-        "meaning": "Con tem",
-        "type": "Danh từ",
-        "example": "70円の 切手 (Tem 70 Yên)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>葉書<rt>はがき</rt></ruby></span>",
-        "hiragana": "はがき",
-        "meaning": "Bưu thiếp",
-        "type": "Danh từ",
-        "example": "70円の 切手 (Tem 70 Yên)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>封筒<rt>ふうとう</rt></ruby></span>",
-        "hiragana": "ふうとう",
-        "meaning": "Phong bì",
-        "type": "Danh từ",
-        "example": "70円の 切手 (Tem 70 Yên)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>両親<rt>りょうしん</rt></ruby></span>",
-        "hiragana": "りょうしん",
-        "meaning": "Bố mẹ (song thân)",
-        "type": "Danh từ",
-        "example": "両親は 田舎に います。(Bố mẹ tôi ở quê.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>兄弟<rt>きょうだい</rt></ruby></span>",
-        "hiragana": "きょうだい",
-        "meaning": "Anh chị em",
-        "type": "Danh từ",
-        "example": "両親は 田舎に います。(Bố mẹ tôi ở quê.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>兄<rt>あに</rt></ruby></span>",
-        "hiragana": "あに",
-        "meaning": "Anh trai tôi",
-        "type": "Danh từ",
-        "example": "兄が 1人 います。(Tôi có 1 anh trai.)"
-      },
-      {
-        "kanji": "お<span class=\"furigana\"><ruby>兄<rt>にい</rt></ruby>さん</span>",
-        "hiragana": "おにいさん",
-        "meaning": "Anh trai bạn",
-        "type": "Danh từ",
-        "example": "兄が 1人 います。(Tôi có 1 anh trai.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>姉<rt>あね</rt></ruby></span>",
-        "hiragana": "あね",
-        "meaning": "Chị gái tôi",
-        "type": "Danh từ",
-        "example": "姉は 結婚しています。(Chị tôi đã kết hôn.)"
-      },
-      {
-        "kanji": "お<span class=\"furigana\"><ruby>姉<rt>ねえ</rt></ruby>さん</span>",
-        "hiragana": "おねえさん",
-        "meaning": "Chị gái bạn",
-        "type": "Danh từ",
-        "example": "姉は 結婚しています。(Chị tôi đã kết hôn.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>弟<rt>おとうと</rt></ruby></span>",
-        "hiragana": "おとうと",
-        "meaning": "Em trai tôi",
-        "type": "Danh từ",
-        "example": "妹が 2人 います。(Có 2 em gái.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>妹<rt>いもうと</rt></ruby></span>",
-        "hiragana": "いもうと",
-        "meaning": "Em gái tôi",
-        "type": "Danh từ",
-        "example": "妹が 2人 います。(Có 2 em gái.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>外国<rt>がいこく</rt></ruby></span>",
-        "hiragana": "がいこく",
-        "meaning": "Nước ngoài",
-        "type": "Danh từ",
-        "example": "ベトナムの 留学生 (Du học sinh Việt Nam)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>留学生<rt>りゅうがくせい</rt></ruby></span>",
-        "hiragana": "りゅうがくせい",
-        "meaning": "Du học sinh",
-        "type": "Danh từ",
-        "example": "ベトナムの 留学生 (Du học sinh Việt Nam)"
-      },
-      {
-        "kanji": "〜<span class=\"furigana\"><ruby>時間<rt>じかん</rt></ruby></span>",
-        "hiragana": "〜じかん",
-        "meaning": "~Tiếng đồng hồ",
-        "type": "Thời gian",
-        "example": "毎日 8時間 働きます。(Làm 8 tiếng mỗi ngày.)"
-      },
-      {
-        "kanji": "〜<span class=\"furigana\"><ruby>週間<rt>しゅうかん</rt></ruby></span>",
-        "hiragana": "〜しゅうかん",
-        "meaning": "~Tuần lễ",
-        "type": "Thời gian",
-        "example": "毎日 8時間 働きます。(Làm 8 tiếng mỗi ngày.)"
-      },
-      {
-        "kanji": "〜か<span class=\"furigana\"><ruby>月<rt>げつ</rt></ruby></span>",
-        "hiragana": "〜かげつ",
-        "meaning": "~Tháng (khoảng thời gian)",
-        "type": "Thời gian",
-        "example": "3か月 日本語を 勉強しました。"
-      },
-      {
-        "kanji": "〜<span class=\"furigana\"><ruby>年<rt>ねん</rt></ruby></span>",
-        "hiragana": "〜ねん",
-        "meaning": "~Năm",
-        "type": "Thời gian",
-        "example": "3か月 日本語を 勉強しました。"
-      },
-      {
-        "kanji": "どのくらい",
-        "hiragana": "どのくらい",
-        "meaning": "Bao lâu, khoảng bao nhiêu",
-        "type": "Nghi vấn từ",
-        "example": "どのくらい かかりますか。(Mất bao lâu?)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>全部で<rt>ぜんぶで</rt></ruby></span>",
-        "hiragana": "ぜんぶで",
-        "meaning": "Tổng cộng",
-        "type": "Phó từ / Trợ từ",
-        "example": "全部で 500円です。(Tổng cộng 500 Yên.)"
-      },
-      {
-        "kanji": "〜だけ",
-        "hiragana": "〜だけ",
-        "meaning": "Chỉ ~",
-        "type": "Phó từ / Trợ từ",
-        "example": "全部で 500円です。(Tổng cộng 500 Yên.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>一つ<rt>ひとつ</rt></ruby></span>",
-        "hiragana": "ひとつ",
-        "meaning": "1 cái",
-        "type": "Động từ",
-        "example": "一つを べんきょうします。(Học từ 一つ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>二つ<rt>ふたつ</rt></ruby></span>",
-        "hiragana": "ふたつ",
-        "meaning": "2 cái",
-        "type": "Động từ",
-        "example": "二つを べんきょうします。(Học từ 二つ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>三つ<rt>みっつ</rt></ruby></span>",
-        "hiragana": "みっつ",
-        "meaning": "3 cái",
-        "type": "Động từ",
-        "example": "三つを べんきょうします。(Học từ 三つ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>四つ<rt>よっつ</rt></ruby></span>",
-        "hiragana": "よっつ",
-        "meaning": "4 cái",
-        "type": "Động từ",
-        "example": "四つを べんきょうします。(Học từ 四つ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>五つ<rt>いつつ</rt></ruby></span>",
-        "hiragana": "いつつ",
-        "meaning": "5 cái",
-        "type": "Động từ",
-        "example": "五つを べんきょうします。(Học từ 五つ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>六つ<rt>むっつ</rt></ruby></span>",
-        "hiragana": "むっつ",
-        "meaning": "6 cái",
-        "type": "Động từ",
-        "example": "六つを べんきょうします。(Học từ 六つ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>七つ<rt>ななつ</rt></ruby></span>",
-        "hiragana": "ななつ",
-        "meaning": "7 cái",
-        "type": "Động từ",
-        "example": "七つを べんきょうします。(Học từ 七つ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>八つ<rt>やっつ</rt></ruby></span>",
-        "hiragana": "やっつ",
-        "meaning": "8 cái",
-        "type": "Động từ",
-        "example": "八つを べんきょうします。(Học từ 八つ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>九つ<rt>ここのつ</rt></ruby></span>",
-        "hiragana": "ここのつ",
-        "meaning": "9 cái",
-        "type": "Động từ",
-        "example": "九つを べんきょうします。(Học từ 九つ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>十<rt>じゅう</rt></ruby></span>",
-        "hiragana": "とお",
-        "meaning": "10 cái",
-        "type": "Danh từ",
-        "example": "十を べんきょうします。(Học từ 十.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>日本にいる<rt>にほんにいる</rt></ruby></span>",
-        "hiragana": "にほんにいる",
-        "meaning": "Sống ở Nhật",
-        "type": "Động từ",
-        "example": "日本にいるを べんきょうします。(Học từ 日本にいる.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>休<rt>やす</rt></ruby>む</span>",
-        "hiragana": "やすむ",
-        "meaning": "Nghỉ",
-        "type": "Động từ",
-        "example": "休むを べんきょうします。(Học từ 休む.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>～人<rt>～にん</rt></ruby></span>",
-        "hiragana": "～にん",
-        "meaning": "~ người",
-        "type": "Danh từ",
-        "example": "～人を べんきょうします。(Học từ ～人.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>～台<rt>～だい</rt></ruby></span>",
-        "hiragana": "～だい",
-        "meaning": "~ chiếc",
-        "type": "Danh từ",
-        "example": "～台を べんきょうします。(Học từ ～台.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>～枚<rt>～まい</rt></ruby></span>",
-        "hiragana": "～まい",
-        "meaning": "~ tờ",
-        "type": "Danh từ",
-        "example": "～枚を べんきょうします。(Học từ ～枚.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>～回<rt>～かい</rt></ruby></span>",
-        "hiragana": "～かい",
-        "meaning": "~ lần",
-        "type": "Danh từ",
-        "example": "～回を べんきょうします。(Học từ ～回.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>速達<rt>そくたつ</rt></ruby></span>",
-        "hiragana": "そくたつ",
-        "meaning": "Gửi phát nhanh",
-        "type": "Danh từ",
-        "example": "速達を べんきょうします。(Học từ 速達.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>書留<rt>かきとめ</rt></ruby></span>",
-        "hiragana": "かきとめ",
-        "meaning": "Gửi bảo đảm",
-        "type": "Danh từ",
-        "example": "書留を べんきょうします。(Học từ 書留.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>船便<rt>ふなびん</rt></ruby></span>",
-        "hiragana": "ふなびん",
-        "meaning": "Gửi đường biển",
-        "type": "Danh từ",
-        "example": "船便を べんきょうします。(Học từ 船便.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>弟さん<rt>おとうとさん</rt></ruby></span>",
-        "hiragana": "おとうとさん",
-        "meaning": "Em trai người ta",
-        "type": "Danh từ",
-        "example": "弟さんを べんきょうします。(Học từ 弟さん.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>妹さん<rt>いもうとさん</rt></ruby></span>",
-        "hiragana": "いもうとさん",
-        "meaning": "Em gái người ta",
-        "type": "Danh từ",
-        "example": "妹さんを べんきょうします。(Học từ 妹さん.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>～時間<rt>～じかん</rt></ruby></span>",
-        "hiragana": "～じかん",
-        "meaning": "~ tiếng",
-        "type": "Danh từ",
-        "example": "～時間を べんきょうします。(Học từ ～時間.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>～週間<rt>～しゅうかん</rt></ruby></span>",
-        "hiragana": "～しゅうかん",
-        "meaning": "~ tuần",
-        "type": "Danh từ",
-        "example": "～週間を べんきょうします。(Học từ ～週間.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>～か月<rt>～かげつ</rt></ruby></span>",
-        "hiragana": "～かげつ",
-        "meaning": "~ tháng",
-        "type": "Danh từ",
-        "example": "～か月を べんきょうします。(Học từ ～か月.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>～年<rt>～ねん</rt></ruby></span>",
-        "hiragana": "～ねん",
-        "meaning": "~ năm",
-        "type": "Danh từ",
-        "example": "～年を べんきょうします。(Học từ ～年.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>皆<rt>みな</rt></ruby></span>",
-        "hiragana": "みんな",
-        "meaning": "Mọi người",
-        "type": "Danh từ",
-        "example": "皆を べんきょうします。(Học từ 皆.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>荷物<rt>にもつ</rt></ruby></span>",
-        "hiragana": "にもつ",
-        "meaning": "Hàng hóa",
-        "type": "Danh từ",
-        "example": "荷物を べんきょうします。(Học từ 荷物.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>いい天気ですね<rt>いいてんきですね</rt></ruby></span>",
-        "hiragana": "いいてんきですね",
-        "meaning": "Trời đẹp quá nhỉ",
-        "type": "Danh từ",
-        "example": "いい天気ですねを べんきょうします。(Học từ いい天気ですね.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>行ってらっしゃい<rt>いってらっしゃい</rt></ruby></span>",
-        "hiragana": "いってらっしゃい",
-        "meaning": "Anh đi nhé",
-        "type": "Tính từ",
-        "example": "行ってらっしゃいを べんきょうします。(Học từ 行ってらっしゃい.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>行ってまいります<rt>いってまいります</rt></ruby></span>",
-        "hiragana": "いってまいります",
-        "meaning": "Tôi đi đây",
-        "type": "Động từ",
-        "example": "行ってまいりますを べんきょうします。(Học từ 行ってまいります.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>行ってきます<rt>いってきます</rt></ruby></span>",
-        "hiragana": "いってきます",
-        "meaning": "Tôi đi đây",
-        "type": "Động từ",
-        "example": "行ってきますを べんきょうします。(Học từ 行ってきます.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>お出かけですか<rt>おでかけですか</rt></ruby></span>",
-        "hiragana": "おでかけですか",
-        "meaning": "Đi ra ngoài đấy à ?",
-        "type": "Động từ",
-        "example": "お出かけですかを べんきょうします。(Học từ お出かけですか.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>行っていらっしゃい<rt>いっていらっしゃい</rt></ruby></span>",
-        "hiragana": "いっていらっしゃい",
-        "meaning": "Anh đi nhé",
-        "type": "Tính từ",
-        "example": "行っていらっしゃいを べんきょうします。(Học từ 行っていらっしゃい.)"
-      }
+      {"kanji":"います","hiragana":"います","meaning":"Có (con cái, thú cưng: 子どもがいます)","type":"ĐT (II)","example":"子どもが 2人 います。(Có 2 người con.)"},
+      {"kanji":"かかります","hiragana":"かかります","meaning":"Mất, tốn (thời gian, tiền bạc)","type":"ĐT (I)","example":"1時間 かかります。(Mất 1 tiếng.)"},
+      {"kanji":"ひとつ","hiragana":"ひとつ","meaning":"1 cái","type":"Lượng từ","example":"りんごを 3つ 買いました。(Mua 3 quả táo.)"},
+      {"kanji":"ふたつ","hiragana":"ふたつ","meaning":"2 cái","type":"Lượng từ","example":"りんごを 3つ 買いました。(Mua 3 quả táo.)"},
+      {"kanji":"みっつ","hiragana":"みっつ","meaning":"3 cái (đếm chung)","type":"Lượng từ","example":"りんごを 3つ 買いました。(Mua 3 quả táo.)"},
+      {"kanji":"よっつ","hiragana":"よっつ","meaning":"4 cái","type":"Lượng từ","example":"みかんを 4つ ください。(Cho tôi 4 quả quýt.)"},
+      {"kanji":"いつつ","hiragana":"いつつ","meaning":"5 cái","type":"Lượng từ","example":"みかんを 4つ ください。(Cho tôi 4 quả quýt.)"},
+      {"kanji":"むっつ","hiragana":"むっつ","meaning":"6 cái","type":"Lượng từ","example":"みかんを 4つ ください。(Cho tôi 4 quả quýt.)"},
+      {"kanji":"ななつ","hiragana":"ななつ","meaning":"7 cái","type":"Lượng từ","example":"全部で 10あります。(Tổng cộng có 10 cái.)"},
+      {"kanji":"やっつ","hiragana":"やっつ","meaning":"8 cái","type":"Lượng từ","example":"全部で 10あります。(Tổng cộng có 10 cái.)"},
+      {"kanji":"ここのつ","hiragana":"ここのつ","meaning":"9 cái","type":"Lượng từ","example":"全部で 10あります。(Tổng cộng có 10 cái.)"},
+      {"kanji":"とお","hiragana":"とお","meaning":"10 cái","type":"Lượng từ","example":"全部で 10あります。(Tổng cộng có 10 cái.)"},
+      {"kanji":"いくつ","hiragana":"いくつ","meaning":"Mấy cái, bao nhiêu cái","type":"Nghi vấn từ","example":"卵を いくつ 買いましたか。(Bạn mua mấy quả trứng?)"},
+      {"kanji":"<span class=\"furigana\"><ruby>一人<rt>ひとり</rt></ruby></span>","hiragana":"ひとり","meaning":"1 người","type":"Lượng từ","example":"学生が 2人 います。(Có 2 học sinh.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>二人<rt>ふたり</rt></ruby></span>","hiragana":"ふたり","meaning":"2 người","type":"Lượng từ","example":"学生が 2人 います。(Có 2 học sinh.)"},
+      {"kanji":"〜<span class=\"furigana\"><ruby>人<rt>にん</rt></ruby></span>","hiragana":"〜にん","meaning":"Mấy người","type":"Lượng từ","example":"4人 (よにん: 4 người)"},
+      {"kanji":"<span class=\"furigana\"><ruby>何人<rt>なんにん</rt></ruby></span>","hiragana":"なんにん","meaning":"Bao nhiêu người","type":"Lượng từ","example":"4人 (よにん: 4 người)"},
+      {"kanji":"〜<span class=\"furigana\"><ruby>台<rt>だい</rt></ruby></span>","hiragana":"〜だい","meaning":"Chiếc, cái (đếm máy móc, xe cộ)","type":"Lượng từ","example":"車が 1台 あります。(Có 1 chiếc ô tô.)"},
+      {"kanji":"〜<span class=\"furigana\"><ruby>枚<rt>まい</rt></ruby></span>","hiragana":"〜まい","meaning":"Tờ, tấm (đếm vật mỏng, phẳng: áo, giấy, vé)","type":"Lượng từ","example":"切手を 2枚 買います。(Mua 2 con tem.)"},
+      {"kanji":"〜<span class=\"furigana\"><ruby>回<rt>かい</rt></ruby></span>","hiragana":"〜かい","meaning":"Lần (số lần)","type":"Lượng từ","example":"1週間に 1回 (1 tuần 1 lần)"},
+      {"kanji":"りんご","hiragana":"りんご","meaning":"Quả táo","type":"Danh từ","example":"サンドイッチを 食べます。"},
+      {"kanji":"みかん","hiragana":"みかん","meaning":"Quả quýt","type":"Danh từ","example":"サンドイッチを 食べます。"},
+      {"kanji":"サンドイッチ","hiragana":"サンドイッチ","meaning":"Bánh kẹp sandwich","type":"Danh từ","example":"サンドイッチを 食べます。"},
+      {"kanji":"カレー[ライス]","hiragana":"カレー[ライス]","meaning":"Cơm cà ri","type":"Danh từ","example":"カレーを 注文します。(Gọi món cà ri.)"},
+      {"kanji":"アイスクリーム","hiragana":"アイスクリーム","meaning":"Kem","type":"Danh từ","example":"カレーを 注文します。(Gọi món cà ri.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>切手<rt>きって</rt></ruby></span>","hiragana":"きって","meaning":"Con tem","type":"Danh từ","example":"70円の 切手 (Tem 70 Yên)"},
+      {"kanji":"<span class=\"furigana\"><ruby>葉書<rt>はがき</rt></ruby></span>","hiragana":"はがき","meaning":"Bưu thiếp","type":"Danh từ","example":"70円の 切手 (Tem 70 Yên)"},
+      {"kanji":"<span class=\"furigana\"><ruby>封筒<rt>ふうとう</rt></ruby></span>","hiragana":"ふうとう","meaning":"Phong bì","type":"Danh từ","example":"70円の 切手 (Tem 70 Yên)"},
+      {"kanji":"<span class=\"furigana\"><ruby>両親<rt>りょうしん</rt></ruby></span>","hiragana":"りょうしん","meaning":"Bố mẹ (song thân)","type":"Danh từ","example":"両親は 田舎に います。(Bố mẹ tôi ở quê.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>兄弟<rt>きょうだい</rt></ruby></span>","hiragana":"きょうだい","meaning":"Anh chị em","type":"Danh từ","example":"両親は 田舎に います。(Bố mẹ tôi ở quê.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>兄<rt>あに</rt></ruby></span>","hiragana":"あに","meaning":"Anh trai tôi","type":"Danh từ","example":"兄が 1人 います。(Tôi có 1 anh trai.)"},
+      {"kanji":"お<span class=\"furigana\"><ruby>兄<rt>にい</rt></ruby>さん</span>","hiragana":"おにいさん","meaning":"Anh trai bạn","type":"Danh từ","example":"兄が 1人 います。(Tôi có 1 anh trai.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>姉<rt>あね</rt></ruby></span>","hiragana":"あね","meaning":"Chị gái tôi","type":"Danh từ","example":"姉は 結婚しています。(Chị tôi đã kết hôn.)"},
+      {"kanji":"お<span class=\"furigana\"><ruby>姉<rt>ねえ</rt></ruby>さん</span>","hiragana":"おねえさん","meaning":"Chị gái bạn","type":"Danh từ","example":"姉は 結婚しています。(Chị tôi đã kết hôn.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>弟<rt>おとうと</rt></ruby></span>","hiragana":"おとうと","meaning":"Em trai tôi","type":"Danh từ","example":"妹が 2人 います。(Có 2 em gái.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>妹<rt>いもうと</rt></ruby></span>","hiragana":"いもうと","meaning":"Em gái tôi","type":"Danh từ","example":"妹が 2人 います。(Có 2 em gái.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>外国<rt>がいこく</rt></ruby></span>","hiragana":"がいこく","meaning":"Nước ngoài","type":"Danh từ","example":"ベトナムの 留学生 (Du học sinh Việt Nam)"},
+      {"kanji":"<span class=\"furigana\"><ruby>留学生<rt>りゅうがくせい</rt></ruby></span>","hiragana":"りゅうがくせい","meaning":"Du học sinh","type":"Danh từ","example":"ベトナムの 留学生 (Du học sinh Việt Nam)"},
+      {"kanji":"〜<span class=\"furigana\"><ruby>時間<rt>じかん</rt></ruby></span>","hiragana":"〜じかん","meaning":"~Tiếng đồng hồ","type":"Thời gian","example":"毎日 8時間 働きます。(Làm 8 tiếng mỗi ngày.)"},
+      {"kanji":"〜<span class=\"furigana\"><ruby>週間<rt>しゅうかん</rt></ruby></span>","hiragana":"〜しゅうかん","meaning":"~Tuần lễ","type":"Thời gian","example":"毎日 8時間 働きます。(Làm 8 tiếng mỗi ngày.)"},
+      {"kanji":"〜か<span class=\"furigana\"><ruby>月<rt>げつ</rt></ruby></span>","hiragana":"〜かげつ","meaning":"~Tháng (khoảng thời gian)","type":"Thời gian","example":"3か月 日本語を 勉強しました。"},
+      {"kanji":"〜<span class=\"furigana\"><ruby>年<rt>ねん</rt></ruby></span>","hiragana":"〜ねん","meaning":"~Năm","type":"Thời gian","example":"3か月 日本語を 勉強しました。"},
+      {"kanji":"どのくらい","hiragana":"どのくらい","meaning":"Bao lâu, khoảng bao nhiêu","type":"Nghi vấn từ","example":"どのくらい かかりますか。(Mất bao lâu?)"},
+      {"kanji":"<span class=\"furigana\"><ruby>全部で<rt>ぜんぶで</rt></ruby></span>","hiragana":"ぜんぶで","meaning":"Tổng cộng","type":"Phó từ / Trợ từ","example":"全部で 500円です。(Tổng cộng 500 Yên.)"},
+      {"kanji":"〜だけ","hiragana":"〜だけ","meaning":"Chỉ ~","type":"Phó từ / Trợ từ","example":"全部で 500円です。(Tổng cộng 500 Yên.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>一つ<rt>ひとつ</rt></ruby></span>","hiragana":"ひとつ","meaning":"1 cái","type":"Động từ","example":"一つを べんきょうします。(Học từ 一つ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>二つ<rt>ふたつ</rt></ruby></span>","hiragana":"ふたつ","meaning":"2 cái","type":"Động từ","example":"二つを べんきょうします。(Học từ 二つ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>三つ<rt>みっつ</rt></ruby></span>","hiragana":"みっつ","meaning":"3 cái","type":"Động từ","example":"三つを べんきょうします。(Học từ 三つ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>四つ<rt>よっつ</rt></ruby></span>","hiragana":"よっつ","meaning":"4 cái","type":"Động từ","example":"四つを べんきょうします。(Học từ 四つ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>五つ<rt>いつつ</rt></ruby></span>","hiragana":"いつつ","meaning":"5 cái","type":"Động từ","example":"五つを べんきょうします。(Học từ 五つ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>六つ<rt>むっつ</rt></ruby></span>","hiragana":"むっつ","meaning":"6 cái","type":"Động từ","example":"六つを べんきょうします。(Học từ 六つ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>七つ<rt>ななつ</rt></ruby></span>","hiragana":"ななつ","meaning":"7 cái","type":"Động từ","example":"七つを べんきょうします。(Học từ 七つ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>八つ<rt>やっつ</rt></ruby></span>","hiragana":"やっつ","meaning":"8 cái","type":"Động từ","example":"八つを べんきょうします。(Học từ 八つ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>九つ<rt>ここのつ</rt></ruby></span>","hiragana":"ここのつ","meaning":"9 cái","type":"Động từ","example":"九つを べんきょうします。(Học từ 九つ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>十<rt>じゅう</rt></ruby></span>","hiragana":"とお","meaning":"10 cái","type":"Danh từ","example":"十を べんきょうします。(Học từ 十.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>日本にいる<rt>にほんにいる</rt></ruby></span>","hiragana":"にほんにいる","meaning":"Sống ở Nhật","type":"Động từ","example":"日本にいるを べんきょうします。(Học từ 日本にいる.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>休<rt>やす</rt></ruby>む</span>","hiragana":"やすむ","meaning":"Nghỉ","type":"Động từ","example":"休むを べんきょうします。(Học từ 休む.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>～人<rt>～にん</rt></ruby></span>","hiragana":"～にん","meaning":"~ người","type":"Danh từ","example":"～人を べんきょうします。(Học từ ～人.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>～台<rt>～だい</rt></ruby></span>","hiragana":"～だい","meaning":"~ chiếc","type":"Danh từ","example":"～台を べんきょうします。(Học từ ～台.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>～枚<rt>～まい</rt></ruby></span>","hiragana":"～まい","meaning":"~ tờ","type":"Danh từ","example":"～枚を べんきょうします。(Học từ ～枚.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>～回<rt>～かい</rt></ruby></span>","hiragana":"～かい","meaning":"~ lần","type":"Danh từ","example":"～回を べんきょうします。(Học từ ～回.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>速達<rt>そくたつ</rt></ruby></span>","hiragana":"そくたつ","meaning":"Gửi phát nhanh","type":"Danh từ","example":"速達を べんきょうします。(Học từ 速達.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>書留<rt>かきとめ</rt></ruby></span>","hiragana":"かきとめ","meaning":"Gửi bảo đảm","type":"Danh từ","example":"書留を べんきょうします。(Học từ 書留.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>船便<rt>ふなびん</rt></ruby></span>","hiragana":"ふなびん","meaning":"Gửi đường biển","type":"Danh từ","example":"船便を べんきょうします。(Học từ 船便.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>弟さん<rt>おとうとさん</rt></ruby></span>","hiragana":"おとうとさん","meaning":"Em trai người ta","type":"Danh từ","example":"弟さんを べんきょうします。(Học từ 弟さん.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>妹さん<rt>いもうとさん</rt></ruby></span>","hiragana":"いもうとさん","meaning":"Em gái người ta","type":"Danh từ","example":"妹さんを べんきょうします。(Học từ 妹さん.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>～時間<rt>～じかん</rt></ruby></span>","hiragana":"～じかん","meaning":"~ tiếng","type":"Danh từ","example":"～時間を べんきょうします。(Học từ ～時間.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>～週間<rt>～しゅうかん</rt></ruby></span>","hiragana":"～しゅうかん","meaning":"~ tuần","type":"Danh từ","example":"～週間を べんきょうします。(Học từ ～週間.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>～か月<rt>～かげつ</rt></ruby></span>","hiragana":"～かげつ","meaning":"~ tháng","type":"Danh từ","example":"～か月を べんきょうします。(Học từ ～か月.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>～年<rt>～ねん</rt></ruby></span>","hiragana":"～ねん","meaning":"~ năm","type":"Danh từ","example":"～年を べんきょうします。(Học từ ～年.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>皆<rt>みな</rt></ruby></span>","hiragana":"みんな","meaning":"Mọi người","type":"Danh từ","example":"皆を べんきょうします。(Học từ 皆.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>荷物<rt>にもつ</rt></ruby></span>","hiragana":"にもつ","meaning":"Hàng hóa","type":"Danh từ","example":"荷物を べんきょうします。(Học từ 荷物.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>いい天気ですね<rt>いいてんきですね</rt></ruby></span>","hiragana":"いいてんきですね","meaning":"Trời đẹp quá nhỉ","type":"Danh từ","example":"いい天気ですねを べんきょうします。(Học từ いい天気ですね.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>行ってらっしゃい<rt>いってらっしゃい</rt></ruby></span>","hiragana":"いってらっしゃい","meaning":"Anh đi nhé","type":"Tính từ","example":"行ってらっしゃいを べんきょうします。(Học từ 行ってらっしゃい.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>行ってまいります<rt>いってまいります</rt></ruby></span>","hiragana":"いってまいります","meaning":"Tôi đi đây","type":"Động từ","example":"行ってまいりますを べんきょうします。(Học từ 行ってまいります.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>行ってきます<rt>いってきます</rt></ruby></span>","hiragana":"いってきます","meaning":"Tôi đi đây","type":"Động từ","example":"行ってきますを べんきょうします。(Học từ 行ってきます.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>お出かけですか<rt>おでかけですか</rt></ruby></span>","hiragana":"おでかけですか","meaning":"Đi ra ngoài đấy à ?","type":"Động từ","example":"お出かけですかを べんきょうします。(Học từ お出かけですか.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>行っていらっしゃい<rt>いっていらっしゃい</rt></ruby></span>","hiragana":"いっていらっしゃい","meaning":"Anh đi nhé","type":"Tính từ","example":"行っていらっしゃいを べんきょうします。(Học từ 行っていらっしゃい.)"}
     ],
     "grammar": [
-      {
-        "structure": "1. Vị trí của lượng từ trong câu",
-        "explanation": "Vị trí đặt lượng từ (số từ + lượng từ đếm): Thường đặt ngay trước động từ mà nó bổ nghĩa, sau trợ từ.",
-        "caution": "BẪY THI: Lượng từ thường đặt SAU trợ từ và đứng NGAY TRƯỚC động từ (りんごを ２つ 買いました). Tuyệt đối không đặt lượng từ trước trợ từ tân ngữ.",
-        "examples": [
-          {
-            "type": "sentence",
-            "context": "Đếm hoa quả đồ vật nhỏ",
-            "jp": "りんごを ４つ かいました。",
-            "rawJp": "りんごを ４つ かいました。",
-            "vi": "Tôi đã mua 4 quả táo."
-          },
-          {
-            "type": "sentence",
-            "context": "Đếm sinh viên người nước ngoài",
-            "jp": "がいこくじんの がくせいが ２にん います。",
-            "rawJp": "がいこくじんの がくせいが ２にん います。",
-            "vi": "Có 2 bạn sinh viên nước ngoài."
-          },
-          {
-            "type": "sentence",
-            "context": "Đếm bưu thiếp tờ mỏng",
-            "jp": "はがきを ５まい ください。",
-            "rawJp": "はがきを ５まい ください。",
-            "vi": "Cho tôi 5 tấm bưu thiếp."
-          },
-          {
-            "type": "sentence",
-            "context": "Đếm xe máy ô tô máy móc",
-            "jp": "くるまが １だい あります。",
-            "rawJp": "くるまが １だい あります。",
-            "vi": "Có 1 chiếc ô tô."
-          },
-          {
-            "type": "sentence",
-            "context": "Đếm số lần",
-            "jp": "きょう ３かい コーヒーを のみました。",
-            "rawJp": "きょう ３かい コーヒーを のみました。",
-            "vi": "Hôm nay tôi đã uống cà phê 3 lần."
-          }
-        ]
-      },
-      {
-        "structure": "2. Lượng từ (thời gian) に ～回 V",
-        "explanation": "Làm V bao nhiêu lần trong một khoảng thời gian (Chỉ tần suất thực hiện hành động).",
-        "caution": "Trợ từ đi với khoảng thời gian làm mốc tần suất BẮT BUỘC là に (Ví dụ: １しゅうかんに ２かい). Không dùng で.",
-        "examples": [
-          {
-            "type": "sentence",
-            "context": "Tần suất xem phim trong tháng",
-            "jp": "１か月に ２回 えいがを 見ます。",
-            "rawJp": "１か月に ２回 えいがを 見ます。",
-            "vi": "Mỗi tháng tôi xem phim 2 lần."
-          },
-          {
-            "type": "sentence",
-            "context": "Tần suất uống thuốc",
-            "jp": "１にちに ３かい くすりを のみます。",
-            "rawJp": "１にちに ３かい くすりを のみます。",
-            "vi": "Một ngày tôi uống thuốc 3 lần."
-          },
-          {
-            "type": "sentence",
-            "context": "Tần suất chơi quần vợt trong tuần",
-            "jp": "１しゅうかんに １かい テニスを します。",
-            "rawJp": "１しゅうかんに １かい テニスを します。",
-            "vi": "Mỗi tuần tôi chơi tennis 1 lần."
-          },
-          {
-            "type": "sentence",
-            "context": "Tần suất về nước trong năm",
-            "jp": "１ねんに １かい くにへ かえります。",
-            "rawJp": "１ねんに １かい くにへ かえります。",
-            "vi": "Mỗi năm tôi về nước 1 lần."
-          },
-          {
-            "type": "sentence",
-            "context": "Tần suất học tiếng Nhật",
-            "jp": "１しゅうかんに ４かい にほんごを べんきょうします。",
-            "rawJp": "１しゅうかんに ４かい にほんごを べんきょうします。",
-            "vi": "Một tuần tôi học tiếng Nhật 4 lần."
-          }
-        ]
-      },
-      {
-        "structure": "3. Lượng từ (thời gian) V",
-        "explanation": "Làm hành động V trong suốt một khoảng thời gian (Không dùng trợ từ sau lượng từ thời gian).",
-        "caution": "Sau khoảng thời gian kéo dài (ví dụ: 3 tiếng, 2 năm) KHÔNG gắn trợ từ に hay で (nói: 3時間 勉強しました, không nói: 3時間に).",
-        "examples": [
-          {
-            "type": "sentence",
-            "context": "Thời gian học tiếng Nhật",
-            "jp": "まいにち ３じかん にほんごを べんきょうします。",
-            "rawJp": "まいにち ３じかん にほんごを べんきょうします。",
-            "vi": "Mỗi ngày tôi học tiếng Nhật trong 3 tiếng."
-          },
-          {
-            "type": "sentence",
-            "context": "Khoảng thời gian sống ở Nhật",
-            "jp": "にほんに ２ねん いました。",
-            "rawJp": "にほんに ２ねん いました。",
-            "vi": "Tôi đã ở Nhật Bản 2 năm."
-          },
-          {
-            "type": "sentence",
-            "context": "Thời gian ngủ mỗi ngày",
-            "jp": "まいばん ７じかん ねます。",
-            "rawJp": "まいばん ７じかん ねます。",
-            "vi": "Mỗi tối tôi ngủ 7 tiếng."
-          },
-          {
-            "type": "sentence",
-            "context": "Thời gian làm việc một ngày",
-            "jp": "きのう ８じかん はたらきました。",
-            "rawJp": "きのう ８じかん はたらきました。",
-            "vi": "Hôm qua tôi đã làm việc 8 tiếng."
-          },
-          {
-            "type": "sentence",
-            "context": "Thời gian nghỉ hè",
-            "jp": "２しゅうかん やすみました。",
-            "rawJp": "２しゅうかん やすみました。",
-            "vi": "Tôi đã nghỉ trong 2 tuần."
-          }
-        ]
-      },
-      {
-        "structure": "4. どのくらい / どれくらい V",
-        "explanation": "Làm V mất khoảng bao lâu? (Hỏi về độ dài thời gian hoặc khoảng cách, chi phí).",
-        "caution": "Dùng để hỏi độ dài thời gian hoặc tiêu tốn chi phí. Khi trả lời thường đi kèm phó từ ぐらい (khoảng: 2時間ぐらい).",
-        "examples": [
-          {
-            "type": "dialogue",
-            "context": "Hỏi thời gian di chuyển bằng máy bay",
-            "lines": [
-              {
-                "speaker": "A",
-                "jp": "ハノイから ホーチミンまで ひこうきで どのくらい かかりますか。",
-                "rawJp": "ハノイから ホーチミンまで ひこうきで どのくらい かかりますか。",
-                "vi": "Từ Hà Nội đến TP.HCM bằng máy bay mất bao lâu?"
-              },
-              {
-                "speaker": "B",
-                "jp": "２じかん かかります。",
-                "rawJp": "２じかん かかります。",
-                "vi": "Mất 2 tiếng."
-              }
-            ]
-          },
-          {
-            "type": "sentence",
-            "context": "Hỏi thời gian học tiếng Nhật",
-            "jp": "どのくらい にほんごを べんきょうしましたか。… ６か月です。",
-            "rawJp": "どのくらい にほんごを べんきょうしましたか。… ６か月です。",
-            "vi": "Bạn đã học tiếng Nhật bao lâu rồi? ...6 tháng."
-          },
-          {
-            "type": "sentence",
-            "context": "Hỏi thời gian đi bộ đến nhà ga",
-            "jp": "えきまで どのくらい かかりますか。… あるいて １５ふんです。",
-            "rawJp": "えきまで どのくらい かかりますか。… あるいて １５ふんです。",
-            "vi": "Đến nhà ga mất bao lâu? ...Đi bộ 15 phút."
-          },
-          {
-            "type": "sentence",
-            "context": "Hỏi chi phí đi taxi",
-            "jp": "タクシーで いくら かかりますか。… 2,000えんぐらいです。",
-            "rawJp": "タクシーで いくら かかりますか。… 2,000えんぐらいです。",
-            "vi": "Đi taxi hết khoảng bao nhiêu tiền? ...Khoảng 2.000 yên."
-          },
-          {
-            "type": "sentence",
-            "context": "Hỏi thời gian ở lại",
-            "jp": "どのくらい にほんに いますか。… ３ねん います。",
-            "rawJp": "どのくらい にほんに いますか。… ３ねん います。",
-            "vi": "Bạn ở Nhật bao lâu? ...Tôi ở 3 năm."
-          }
-        ]
-      },
-      {
-        "structure": "5. Lượng từ / Danh từ + だけ",
-        "explanation": "Chỉ ~ (Biểu thị giới hạn số lượng hoặc phạm vi tối thiểu, mang tính khẳng định).",
-        "caution": "Phân biệt: だけ đi với câu KHẲNG ĐỊNH mang nghĩa 'chỉ có...', còn しか đi với câu PHỦ ĐỊNH mang nghĩa 'chỉ vỏn vẹn...' (Bài 27).",
-        "examples": [
-          {
-            "type": "sentence",
-            "context": "Giới hạn ngày nghỉ",
-            "jp": "やすみは にちようびだけです。",
-            "rawJp": "やすみは にちようびだけです。",
-            "vi": "Ngày nghỉ chỉ có Chủ Nhật thôi."
-          },
-          {
-            "type": "sentence",
-            "context": "Giới hạn số lượng người",
-            "jp": "かいぎしつに ミラーさんだけ います。",
-            "rawJp": "かいぎしつに ミラーさんだけ います。",
-            "vi": "Trong phòng họp chỉ có mỗi anh Miller."
-          },
-          {
-            "type": "sentence",
-            "context": "Số lượng quả còn lại",
-            "jp": "りんごが １つだけ あります。",
-            "rawJp": "りんごが １つだけ あります。",
-            "vi": "Chỉ còn duy nhất một quả táo."
-          },
-          {
-            "type": "sentence",
-            "context": "Biết một chút ít",
-            "jp": "ひらがなだけ わかります。",
-            "rawJp": "ひらがなだけ わかります。",
-            "vi": "Tôi chỉ biết mỗi chữ Hiragana thôi."
-          },
-          {
-            "type": "sentence",
-            "context": "Nghỉ ngơi chút xíu",
-            "jp": "５ふんだけ やすみましょう。",
-            "rawJp": "５ふんだけ やすみましょう。",
-            "vi": "Chúng ta nghỉ 5 phút thôi nhé."
-          }
-        ]
-      }
+      {"structure":"1. Vị trí của lượng từ trong câu","register":"Lịch sự (Thường dùng trong văn nói và văn viết chuẩn mực dạng -masu).","formation":[{"label":"Danh từ + Trợ từ + Lượng từ","rule":"N + Trợ từ (を/が/に...) + Lượng từ (Số đếm + Đơn vị đếm) + Động từ."}],"explanation":"Lượng từ (số từ kèm đơn vị đếm) thường được đặt ngay trước động từ mà nó bổ nghĩa và đứng sau các trợ từ chỉ đối tượng.","usagePoints":["Ý 1: Lượng từ đứng ngay trước động từ, KHÔNG đi kèm trợ từ phía sau (không nói *ひとつを/ふたりが).","Ý 2: Trợ từ chỉ đối tượng (を, が, に) vẫn giữ nguyên vị trí ngay sau danh từ.","Ý 3: Riêng lượng từ chỉ thời gian/khoảng thời gian cũng tuân theo vị trí đứng trước động từ tương tự."],"commonMistakes":[{"wrong":"りんごを <ruby>一<rt>ひと</rt></ruby>つを <ruby>買<rt>か</rt></ruby>いました。","right":"りんごを <ruby>一<rt>ひと</rt></ruby>つ <ruby>買<rt>か</rt></ruby>いました。","reason":"Thêm trợ từ を vào sau lượng từ ひとつ là sai quy tắc."},{"wrong":"みかん <ruby>三<rt>みっ</rt></ruby>つを <ruby>食<rt>た</rt></ruby>べました。","right":"みかんを <ruby>三<rt>みっ</rt></ruby>つ <ruby>食<rt>た</rt></ruby>べました。","reason":"Đặt lượng từ trước trợ từ を là không đúng vị trí tiêu chuẩn."}],"comparisons":[{"vs":"Lượng từ + の + Danh từ","diff":"Dạng 「Lượng từ + の + N」 dùng khi lượng từ đóng vai trò bổ nghĩa cho danh từ làm chủ ngữ/tân ngữ (VD: 3つのりんご), còn dạng 「N + Trợ từ + Lượng từ + V」 bổ nghĩa trực tiếp cho động từ chỉ hành động số lượng."}],"caution":"Trong đề thi JLPT N5, bài thi hay bẫy gài trợ từ thừa sau lượng từ (như ひとつを, 二人 (ふたり) が). Hãy nhớ lượng từ đứng ngay trước động từ và KHÔNG có trợ từ theo sau.","examples":[{"type":"sentence","context":"Nói về việc mua trái cây ở cửa hàng","jp":"みかんを <mark class=\"grammar-hl\"><ruby>五<rt>いつ</rt></ruby>つ</mark> <ruby>買<rt>か</rt></ruby>いました。","vi":"Tôi đã mua 5 quả quýt.","rawJp":"みかんを 五つ 買いました。"},{"type":"sentence","context":"Diễn tả số lượng máy móc hiện có","jp":"<ruby>部屋<rt>へや</rt></ruby>に <ruby>パソコン<rt>ぱそこん</rt></ruby>が <mark class=\"grammar-hl\"><ruby>二<rt>に</rt></ruby><ruby>台<rt>だい</rt></ruby></mark> あります。","vi":"Trong phòng có 2 cái máy tính.","rawJp":"部屋に パソコンが 二台 あります。"},{"type":"sentence","context":"Nói về số lượng người trong gia đình/nhóm","jp":"<ruby>教室<rt>きょうしつ</rt></ruby>に <ruby>学生<rt>がくせい</rt></ruby>が <mark class=\"grammar-hl\"><ruby>四<rt>よん</rt></ruby><ruby>人<rt>にん</rt></ruby></mark> います。","vi":"Trong lớp học có 4 học sinh.","rawJp":"教室に 学生が 四人 います。"},{"type":"dialogue","context":"Hỏi và đáp về số lượng đồ vật đã mua","lines":[{"speaker":"A","jp":"りんごを <mark class=\"grammar-hl\">いくつ</mark> <ruby>買<rt>か</rt></ruby>いましたか。","vi":"Bạn đã mua bao nhiêu quả táo?","rawJp":"りんごを いくつ 買いましたか。"},{"speaker":"B","jp":"<mark class=\"grammar-hl\"><ruby>八<rt>やっ</rt></ruby>つ</mark> <ruby>買<rt>か</rt></ruby>いました。","vi":"Tôi đã mua 8 quả.","rawJp":"八つ 買いました。"}]},{"type":"dialogue","context":"Hỏi về số lượng nhân sự trong công ty","lines":[{"speaker":"A","jp":"<ruby>会社<rt>かいしゃ</rt></ruby>に <ruby>外国<rt>がいこく</rt></ruby><ruby>人<rt>じん</rt></ruby>が <mark class=\"grammar-hl\"><ruby>何<rt>なん</rt></ruby><ruby>人<rt>にん</rt></ruby></mark> いますか。","vi":"Trong công ty có bao nhiêu người nước ngoài?","rawJp":"会社に 外国人が 何人 いますか。"},{"speaker":"B","jp":"<mark class=\"grammar-hl\"><ruby>一<rt>ひと</rt></ruby><ruby>人<rt>り</rt></ruby></mark> います。","vi":"Có 1 người.","rawJp":"一人 います。"}]}]},
+      {"structure":"2. Lượng từ (thời gian) に ～回 V","register":"Lịch sự (Thường dùng với hình thức ます)","formation":[{"label":"Lượng từ thời gian + に + Lượng từ số lần (～回) + Động từ","rule":"Lượng từ chỉ thời gian (1 ngày, 1 tuần, 1 tháng, 1 năm...) kết hợp trực tiếp với trợ từ に, theo sau là số lần (～かい) và động từ thể ます. Không thêm trợ từ を hay の sau lượng từ thời gian."}],"explanation":"Diễn tả tần suất thực hiện một hành động trong một khoảng thời gian nhất định (làm việc gì bao nhiêu lần trong bao lâu).","usagePoints":["Ý 1: Trợ từ に đóng vai trò biểu thị đơn vị thời gian chuẩn làm mốc để tính tần suất.","Ý 2: Cấu trúc số lần biểu thị bằng số đếm + 回 (かい). Để hỏi tần suất, dùng từ hỏi 何回 (なんかい).","Ý 3: Giữa lượng từ thời gian và lượng từ số lần tuyệt đối không dùng trợ từ を hay の."],"commonMistakes":[{"wrong":"<ruby>一<rt>いち</rt></ruby><ruby>週間<rt>しゅうかん</rt></ruby> <mark class=\"grammar-hl\">を</mark> <ruby>一<rt>いっ</rt></ruby><ruby>回<rt>かい</rt></ruby> <ruby>映画<rt>えいが</rt></ruby> を <ruby>見<rt>み</rt></ruby>ます。","right":"<ruby>一<rt>いち</rt></ruby><ruby>週間<rt>しゅうかん</rt></ruby> <mark class=\"grammar-hl\">に</mark> <ruby>一<rt>いっ</rt></ruby><ruby>回<rt>かい</rt></ruby> <ruby>映画<rt>えいが</rt></ruby> を <ruby>見<rt>み</rt></ruby>ます。","reason":"Dùng sai trợ từ. Biểu thị đơn vị thời gian cho tần suất phải dùng trợ từ に, không dùng を."}],"comparisons":[{"vs":"Lượng từ thời gian + Động từ (Ví dụ: 2時間勉強します)","diff":"Lượng từ thời gian đi kèm に + số lần dùng để chỉ tần suất (làm mấy lần trong khoảng thời gian đó), còn lượng từ thời gian đứng trực tiếp trước động từ chỉ tổng thời lượng (làm trong bao lâu)."}],"caution":"Trong các bài thi JLPT N5, thí sinh dễ nhầm lẫn giữa trợ từ に (chỉ tần suất) với trợ từ で hoặc を. Hãy nhớ công thức cố định: [Thời gian] に [Số lần] V.","examples":[{"type":"sentence","context":"Nói về thói quen xem phim hàng tuần","jp":"<ruby>一<rt>いち</rt></ruby><ruby>週間<rt>しゅうかん</rt></ruby> <mark class=\"grammar-hl\">に <ruby>一<rt>いっ</rt></ruby><ruby>回<rt>かい</rt></ruby></mark> <ruby>映画<rt>えいが</rt></ruby> を <ruby>見<rt>み</rt></ruby>ます。","vi":"Một tuần tôi xem phim một lần.","rawJp":"一週間 に 一回 映画 を 見ます。"},{"type":"sentence","context":"Nói về tần suất đi thư viện hàng tháng","jp":"<ruby>一<rt>いっ</rt></ruby><ruby>ヶ月<rt>かげつ</rt></ruby> <mark class=\"grammar-hl\">に <ruby>二<rt>に</rt></ruby><ruby>回<rt>かい</rt></ruby></mark> <ruby>図書館<rt>としょかん</rt></ruby> へ <ruby>行<rt>い</rt></ruby>きます。","vi":"Một tháng tôi đi thư viện hai lần.","rawJp":"一ヶ月 に 二回 図書館 へ 行きます。"},{"type":"sentence","context":"Nói về thói quen uống thuốc hàng ngày","jp":"<ruby>一<rt>いち</rt></ruby><ruby>日<rt>にち</rt></ruby> <mark class=\"grammar-hl\">に <ruby>三<rt>さん</rt></ruby><ruby>回<rt>かい</rt></ruby></mark> <ruby>薬<rt>くすり</rt></ruby> を <ruby>飲<rt>の</rt></ruby>みます。","vi":"Một ngày tôi uống thuốc ba lần.","rawJp":"一日 に 三回 薬 を 飲みます。"},{"type":"dialogue","context":"Hỏi đáp về tần suất tập thể thao","lines":[{"speaker":"A","jp":"<ruby>一<rt>いち</rt></ruby><ruby>週間<rt>しゅうかん</rt></ruby> に <mark class=\"grammar-hl\"><ruby>何<rt>なん</rt></ruby><ruby>回<rt>かい</rt></ruby></mark> スポーツ を します か。","vi":"Một tuần bạn tập thể thao mấy lần?","rawJp":"一週間 に 何回 スポーツ を します か。"},{"speaker":"B","jp":"<ruby>二<rt>に</rt></ruby><ruby>回<rt>かい</rt></ruby> します。","vi":"Tôi tập 2 lần.","rawJp":"二回 します。"}]},{"type":"dialogue","context":"Hỏi đáp về tần suất về quê trong một năm","lines":[{"speaker":"A","jp":"<ruby>一<rt>いち</rt></ruby><ruby>年<rt>ねん</rt></ruby> に <ruby>何<rt>なん</rt></ruby><ruby>回<rt>かい</rt></ruby> <ruby>国<rt>くに</rt></ruby> へ <ruby>帰<rt>かえ</rt></ruby>ります か。","vi":"Một năm bạn về nước mấy lần?","rawJp":"一年 に 何回 国 へ 帰ります か。"},{"speaker":"B","jp":"<ruby>一<rt>いち</rt></ruby><ruby>年<rt>ねん</rt></ruby> <mark class=\"grammar-hl\">に <ruby>一<rt>いっ</rt></ruby><ruby>回<rt>かい</rt></ruby></mark> <ruby>帰<rt>かえ</rt></ruby>ります。","vi":"Một năm tôi về một lần.","rawJp":"一年 に 一回 帰ります。"}]}]},
+      {"structure":"3. Lượng từ (thời gian) V","register":"Lịch sự (Thường dùng trong đời sống hàng ngày, giao tiếp công sở, học tập)","formation":[{"label":"Lượng từ thời gian + Động từ","rule":"Lượng từ chỉ khoảng thời gian (khoảng bao nhiêu giờ, ngày, tuần, tháng, năm) đứng trực tiếp trước động từ mà KHÔNG đi kèm trợ từ に, で, hay を."}],"explanation":"Biểu thị việc thực hiện một hành động hoặc duy trì một trạng thái liên tục trong suốt một khoảng thời gian nhất định.","usagePoints":["Ý 1: Dùng để nói về độ dài thời gian mà một hành động diễn ra (VD: học 2 tiếng, sống ở Nhật 1 năm).","Ý 2: Lượng từ chỉ khoảng thời gian đóng vai trò như một phó từ bổ nghĩa trực tiếp cho động từ đứng sau.","Ý 3: Tuyệt đối không thêm trợ từ (như に hay で) ngay sau lượng từ thời gian để chỉ độ dài thời gian."],"commonMistakes":[{"wrong":"<ruby>私<rt>わたし</rt></ruby>は<ruby>毎日<rt>まいにち</rt></ruby><ruby>２時間<rt>にじかん</rt></ruby><mark class=\"grammar-hl\">に</mark><ruby>勉強<rt>べんきょう</rt></ruby>します。","right":"<ruby>私<rt>わたし</rt></ruby>は<ruby>毎日<rt>まいにち</rt></ruby><mark class=\"grammar-hl\"><ruby>２時間<rt>にじかん</rt></ruby></mark><ruby>勉強<rt>べんきょう</rt></ruby>します。","reason":"Nhầm lẫn giữa khoảng thời gian (không dùng に) và thời điểm xác định (đi với に)."}],"comparisons":[{"vs":"Thời điểm に V (Bài 4)","diff":"Thời điểm + に chỉ mốc thời gian hành động xảy ra (VD: 9時に寝ます - Ngủ lúc 9 giờ). Lượng từ thời gian V chỉ độ dài khoảng thời gian diễn ra hành động (VD: 9時間寝ます - Ngủ suốt 9 tiếng)."}],"caution":"Trong đề thi JLPT N5, người ta hay gài bẫy điền trợ từ vào khoảng trống sau lượng từ thời gian (VD: ２時間 ___ 勉強しました). Đáp án đúng là KHÔNG điền trợ từ nào (dấu ✖).","examples":[{"type":"sentence","context":"Nói về thói quen học tập hàng ngày","jp":"<ruby>私<rt>わたし</rt></ruby>は<ruby>毎日<rt>まいにち</rt></ruby><mark class=\"grammar-hl\"><ruby>２時間<rt>にじかん</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>します</mark>。","vi":"Tôi học 2 tiếng mỗi ngày.","rawJp":"私は毎日２時間勉強します。"},{"type":"sentence","context":"Kể về khoảng thời gian đã sống ở nước ngoài","jp":"<ruby>田中<rt>たなか</rt></ruby>さんは<ruby>日本<rt>にほん</rt></ruby>に<mark class=\"grammar-hl\"><ruby>１年<rt>いちねん</rt></ruby>いました</mark>。","vi":"Anh Tanaka đã ở Nhật 1 năm.","rawJp":"田中さんは日本に１年いました。"},{"type":"sentence","context":"Nói về thời gian nghỉ ngơi trưa","jp":"<ruby>昨日<rt>きのう</rt></ruby><ruby>昼<rt>ひる</rt></ruby><mark class=\"grammar-hl\"><ruby>１時間<rt>いちじかん</rt></ruby><ruby>休<rt>やす</rt></ruby>みました</mark>。","vi":"Hôm qua tôi đã nghỉ trưa 1 tiếng.","rawJp":"昨日昼１時間休みました。"},{"type":"sentence","context":"Nói về thời gian làm việc trong ngày","jp":"<ruby>会社<rt>かいしゃ</rt></ruby>で<mark class=\"grammar-hl\"><ruby>８時間<rt>はちじかん</rt></ruby><ruby>働<rt>はたら</rt></ruby>きます</mark>。","vi":"Tôi làm việc 8 tiếng tại công ty.","rawJp":"会社で８時間働きます。"},{"type":"dialogue","context":"Hỏi đáp về thời gian học tiếng Nhật","lines":[{"speaker":"A","jp":"どのくらい<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>しましたか。","vi":"Bạn đã học tiếng Nhật khoảng bao lâu rồi?","rawJp":"どのくらい日本語を勉強しましたか。"},{"speaker":"B","jp":"<mark class=\"grammar-hl\"><ruby>３か月<rt>さんかけつ</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>しました</mark>。","vi":"Tôi đã học 3 tháng.","rawJp":"３か月勉強しました。"}]}]},
+      {"structure":"4. どのくらい / どれくらい V","register":"Lịch sự / Trang trọng (Dùng trong đời sống hằng ngày và giao tiếp công sở, đi lại, mua sắm)","formation":[{"label":"Động từ","rule":"どのくらい / どれくらい + Động từ (đặt trước động từ để hỏi về khoảng thời gian, chi phí hoặc khoảng cách thực hiện hành động)"}],"explanation":"Dùng để hỏi về khoảng thời gian (mất bao lâu), chi phí (khoảng bao nhiêu tiền) hoặc khoảng cách cần thiết để hoàn tất một hành động.","usagePoints":["Ý 1: どのくらい và どれくらい có ý nghĩa và cách dùng hoàn toàn giống nhau, trong đó どのくらい phổ biến hơn trong văn nói hằng ngày.","Ý 2: Thường kết hợp với động từ かかります (tốn/mất thời gian, tiền bạc) hoặc các động từ chỉ hành động diễn ra trong một khoảng thời gian như べんきょうします, やすみます, いきます.","Ý 3: Trả lời cho câu hỏi này thường là một lượng từ chỉ thời gian (hoặc tiền bạc) kèm theo ぐらい / くらい (khoảng)."],"commonMistakes":[{"wrong":"すずきさんは <ruby>何時間<rt>なんじかん</rt></ruby> <mark class=\"grammar-hl\">どのくらい</mark> <ruby>日本語<rt>にほんご</rt></ruby>を <ruby>勉強<rt>べんきょう</rt></ruby>しましたか。","right":"すずきさんは <mark class=\"grammar-hl\">どのくらい</mark> <ruby>日本語<rt>にほんご</rt></ruby>を <ruby>勉強<rt>べんきょう</rt></ruby>しましたか。","reason":"Không dùng kết hợp từ hỏi đơn vị cụ thể (何時間) với どのくらい trong cùng một vị trí bổ nghĩa."}],"comparisons":[{"vs":"なんじかん / なんふん / なんにしち","diff":"なんじかん/なんふん hỏi chính xác về số giờ/số phút cụ thể, trong đó どのくらい/どれくらい hỏi ước lượng tổng quát về khoảng thời gian, chi phí hoặc khoảng cách nói chung."}],"caution":"Trong đề thi JLPT N5, trả lời cho どのくらい V thường đi kèm với từ chỉ khoảng ぐらい (ví dụ: ２時間ぐらい). Hãy chú ý không nhầm lẫn どのくらい (từ hỏi) với ぐらい (hậu tố chỉ khoảng).","examples":[{"type":"sentence","context":"Hỏi thời gian học tiếng Nhật mỗi ngày","jp":"<ruby>毎日<rt>まいにち</rt></ruby> <mark class=\"grammar-hl\">どのくらい</mark> <ruby>日本語<rt>にほんご</rt></ruby>を <ruby>勉強<rt>べんきょう</rt></ruby>しますか。","vi":"Mỗi ngày bạn học tiếng Nhật khoảng bao lâu?","rawJp":"毎日 どのくらい 日本語を 勉強しますか。"},{"type":"sentence","context":"Hỏi thời gian nghỉ ngơi trong kỳ nghỉ","jp":"<ruby>会社<rt>かいしゃ</rt></ruby>を <mark class=\"grammar-hl\">どれくらい</mark> <ruby>休<rt>やす</rt></ruby>みましたか。","vi":"Bạn đã nghỉ làm khoảng bao lâu?","rawJp":"会社を どれくらい 休みましたか。"},{"type":"sentence","context":"Hỏi thời gian đi bộ từ nhà đến ga","jp":"<ruby>家<rt>うち</rt></ruby>から <ruby>駅<rt>えき</rt></ruby>まで <mark class=\"grammar-hl\">どのくらい</mark> <ruby>歩<rt>ある</rt></ruby>きますか。","vi":"Từ nhà đến ga bạn đi bộ khoảng bao lâu?","rawJp":"家から 駅まで どのくらい 歩きますか。"},{"type":"dialogue","context":"Hỏi đáp về thời gian và chi phí đi từ Tokyo đến Osaka bằng tàu Shinkansen","lines":[{"speaker":"A","jp":"<ruby>東京<rt>とうきょう</rt></ruby>から <ruby>大阪<rt>おおさか</rt></ruby>まで <ruby>新幹線<rt>しんかんせん</rt></ruby>で <mark class=\"grammar-hl\">どのくらい</mark> かかりますか。","vi":"Từ Tokyo đến Osaka đi bằng Shinkansen mất khoảng bao lâu?","rawJp":"東京から 大阪まで 新幹線で どのくらい かかりますか。"},{"speaker":"B","jp":"<ruby>２時間半<rt>にじかんはん</rt></ruby>ぐらい かかります。","vi":"Mất khoảng 2 tiếng rưỡi.","rawJp":"２時間半ぐらい かかります。"}]},{"type":"dialogue","context":"Hỏi đáp về thời gian ở lại Nhật Bản","lines":[{"speaker":"A","jp":"<ruby>日本<rt>にほん</rt></ruby>に <mark class=\"grammar-hl\">どれくらい</mark> いますか。","vi":"Bạn ở Nhật Bản khoảng bao lâu?","rawJp":"日本に どれくらい いますか。"},{"speaker":"B","jp":"<ruby>１年<rt>いちねん</rt></ruby>ぐらい います。","vi":"Tôi ở khoảng 1 năm.","rawJp":"１年ぐらい います。"}]}]},
+      {"structure":"5. Lượng từ / Danh từ + だけ","register":"Lịch sự (Thường đi với đuôi ます/です ở cuối câu)","formation":[{"label":"Lượng từ + だけ","rule":"Lượng từ (Số đếm + Đơn vị) + だけ + Động từ/Tính từ (Không cần trợ từ như が, を phía sau だけ)"},{"label":"Danh từ + だけ","rule":"N + だけ (Có thể thay thế cho trợ từ が, を hoặc đứng trước các trợ từ khác như に, で)"}],"explanation":"Đứng sau lượng từ hoặc danh từ để biểu thị sự giới hạn chỉ bấy nhiêu đó, không có thêm cái khác.","usagePoints":["Ý 1: Biểu thị sự giới hạn về số lượng hoặc phạm vi tối thiểu đúng với thực tế hoặc mong muốn của người nói.","Ý 2: Đi với câu ở dạng khẳng định (khác với しか luôn đi với dạng phủ định ở Bài 32/N4).","Ý 3: Khi đi với các trợ từ chỉ vị trí/thời gian như に, で thì だけ có thể đứng trước trợ từ (VD: だけに)."],"commonMistakes":[{"wrong":"<ruby>一<rt>ひと</rt></ruby>つだけを<ruby>下<rt>くだ</rt></ruby>さい。","right":"<ruby>一<rt>ひと</rt></ruby>つだけ<ruby>下<rt>くだ</rt></ruby>さい。","reason":"Sau 「Lượng từ + だけ」 không dùng trợ từ を."},{"wrong":"<ruby>一<rt>ひと</rt></ruby>つだけはありません。","right":"<ruby>一<rt>ひと</rt></ruby>つだけあります。","reason":"Mẫu câu 「だけ」 đi với câu khẳng định, không đi với phủ định để mang nghĩa 'chỉ có'."}],"comparisons":[{"vs":"Lượng từ (Không có だけ)","diff":"Lượng từ thông thường diễn tả số lượng trung tính; khi thêm だけ sẽ nhấn mạnh sự giới hạn (chỉ có bấy nhiêu, không hơn)."}],"caution":"Trong đề thi JLPT N5, lưu ý không thêm trợ từ を hoặc が ngay sau だけ khi đi với lượng từ.","examples":[{"type":"sentence","context":"Nói về số lượng máy vi tính có ở văn phòng","jp":"<ruby>会社<rt>かいしゃ</rt></ruby>にパソコンが<mark class=\"grammar-hl\"><ruby>一<rt>いち</rt></ruby><ruby>台<rt>だい</rt></ruby>だけ</mark>あります。","vi":"Ở công ty chỉ có duy nhất 1 chiếc máy tính.","rawJp":"会社にパソコンが一台だけあります。"},{"type":"sentence","context":"Nói về số lượng người nghỉ làm hôm nay","jp":"<ruby>今日<rt>きょう</rt></ruby>は<mark class=\"grammar-hl\"><ruby>一<rt>ひと</rt></ruby><ruby>人<rt>り</rt></ruby>だけ</mark><ruby>休<rt>やす</rt></ruby>みました。","vi":"Hôm nay chỉ có đúng 1 người nghỉ học/làm.","rawJp":"今日は一人だけ休みました。"},{"type":"sentence","context":"Gọi món trong quán ăn","jp":"みかんを<mark class=\"grammar-hl\"><ruby>一<rt>ひと</rt></ruby>つだけ</mark><ruby>下<rt>くだ</rt></ruby>さい。","vi":"Cho tôi chỉ 1 quả quýt thôi.","rawJp":"みかんを一つだけ下さい。"},{"type":"dialogue","context":"Hỏi về số lượng người nước ngoài trong phòng học","lines":[{"speaker":"A","jp":"ký túc xáに<ruby>外国<rt>がいこく</rt></ruby><ruby>人<rt>じん</rt></ruby>が<ruby>何<rt>なん</rt></ruby><ruby>人<rt>にん</rt></ruby>いますか。","vi":"Trong ký túc xá có bao nhiêu người nước ngoài?","rawJp":"ký túc xáに外国人が何人いますか。"},{"speaker":"B","jp":"<mark class=\"grammar-hl\"><ruby>二<rt>ふた</rt></ruby><ruby>人<rt>り</rt></ruby>だけ</mark>います。","vi":"Chỉ có 2 người thôi.","rawJp":"二人だけいます。"}]},{"type":"dialogue","context":"Hỏi về thời gian nghỉ ngơi trong ngày","lines":[{"speaker":"A","jp":"<ruby>昼<rt>ひる</rt></ruby><ruby>休み<rt>やすみ</rt></ruby>はどのくらいですか。","vi":"Giờ nghỉ trưa là bao lâu?","rawJp":"昼休みはどのくらいですか。"},{"speaker":"B","jp":"<mark class=\"grammar-hl\">15<ruby>分<rt>ふん</rt></ruby>だけ</mark>です。","vi":"Chỉ có 15 phút thôi.","rawJp":"15分だけです。"}]}]}
     ]
   },
   {
@@ -784,615 +100,65 @@ const lessons_11_15 = [
     "badge": "Căn bản N5",
     "description": "Nắm vững thì quá khứ của tính từ đuôi な, danh từ (でした / ではありませんでした), tính từ đuôi い (かったです / くなかったです), cấu trúc so sánh hơn và so sánh nhất.",
     "vocabulary": [
-      {
-        "kanji": "<span class=\"furigana\"><ruby>簡単<rt>かんたん</rt></ruby> [な]</span>",
-        "hiragana": "かんたん[な]",
-        "meaning": "Đơn giản, dễ dàng",
-        "type": "Tính từ な",
-        "example": "簡単な 料理 (Món ăn đơn giản)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>近<rt>ちか</rt></ruby>い</span>",
-        "hiragana": "ちかい",
-        "meaning": "Gần",
-        "type": "Tính từ い",
-        "example": "駅から 近いです。(Gần nhà ga.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>遠<rt>とお</rt></ruby>い</span>",
-        "hiragana": "とおい",
-        "meaning": "Xa",
-        "type": "Tính từ い",
-        "example": "駅から 近いです。(Gần nhà ga.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>速<rt>はや</rt></ruby>い</span>",
-        "hiragana": "はやい",
-        "meaning": "Nhanh",
-        "type": "Tính từ い",
-        "example": "新幹線は 速いです。(Tàu Shinkansen nhanh.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>遅<rt>おそ</rt></ruby>い</span>",
-        "hiragana": "おそい",
-        "meaning": "Chậm",
-        "type": "Tính từ い",
-        "example": "新幹線は 速いです。(Tàu Shinkansen nhanh.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>多<rt>おお</rt></ruby>い</span>",
-        "hiragana": "おおい",
-        "meaning": "Nhiều",
-        "type": "Tính từ い",
-        "example": "人が 多いです。(Đông người.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>少<rt>すく</rt></ruby>ない</span>",
-        "hiragana": "すくない",
-        "meaning": "Ít",
-        "type": "Tính từ い",
-        "example": "人が 多いです。(Đông người.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>暖<rt>あたた</rt></ruby>かい</span>",
-        "hiragana": "あたたかい",
-        "meaning": "Ấm áp (khí hậu)",
-        "type": "Tính từ い",
-        "example": "秋は 涼しいです。(Mùa thu mát mẻ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>涼<rt>すず</rt></ruby>しい</span>",
-        "hiragana": "すずしい",
-        "meaning": "Mát mẻ",
-        "type": "Tính từ い",
-        "example": "秋は 涼しいです。(Mùa thu mát mẻ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>甘<rt>あま</rt></ruby>い</span>",
-        "hiragana": "あまい",
-        "meaning": "Ngọt",
-        "type": "Tính từ い",
-        "example": "甘い お菓子 (Bánh kẹo ngọt)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>辛<rt>から</rt></ruby>い</span>",
-        "hiragana": "からい",
-        "meaning": "Cay",
-        "type": "Tính từ い",
-        "example": "甘い お菓子 (Bánh kẹo ngọt)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>重<rt>おも</rt></ruby>い</span>",
-        "hiragana": "おもい",
-        "meaning": "Nặng",
-        "type": "Tính từ い",
-        "example": "重い 荷物 (Hành lý nặng)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>軽<rt>かる</rt></ruby>い</span>",
-        "hiragana": "かるい",
-        "meaning": "Nhẹ",
-        "type": "Tính từ い",
-        "example": "重い 荷物 (Hành lý nặng)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>季節<rt>きせつ</rt></ruby></span>",
-        "hiragana": "きせつ",
-        "meaning": "Mùa trong năm",
-        "type": "Danh từ",
-        "example": "好きな 季節 (Mùa yêu thích)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>春<rt>はる</rt></ruby></span>",
-        "hiragana": "はる",
-        "meaning": "Xuân",
-        "type": "Danh từ",
-        "example": "春が いちばん 好きです。(Tôi thích mùa xuân nhất.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>夏<rt>なつ</rt></ruby></span>",
-        "hiragana": "なつ",
-        "meaning": "Hạ",
-        "type": "Danh từ",
-        "example": "春が いちばん 好きです。(Tôi thích mùa xuân nhất.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>秋<rt>あき</rt></ruby></span>",
-        "hiragana": "あき",
-        "meaning": "Thu",
-        "type": "Danh từ",
-        "example": "春が いちばん 好きです。(Tôi thích mùa xuân nhất.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>冬<rt>ふゆ</rt></ruby></span>",
-        "hiragana": "ふゆ",
-        "meaning": "Đông",
-        "type": "Danh từ",
-        "example": "春が いちばん 好きです。(Tôi thích mùa xuân nhất.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>天気<rt>てんき</rt></ruby></span>",
-        "hiragana": "てんき",
-        "meaning": "Thời tiết",
-        "type": "Danh từ",
-        "example": "きのうは 雨でした。(Hôm qua trời mưa.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>雨<rt>あめ</rt></ruby></span>",
-        "hiragana": "あめ",
-        "meaning": "Mưa",
-        "type": "Danh từ",
-        "example": "きのうは 雨でした。(Hôm qua trời mưa.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>雪<rt>ゆき</rt></ruby></span>",
-        "hiragana": "ゆき",
-        "meaning": "Tuyết",
-        "type": "Danh từ",
-        "example": "きのうは 雨でした。(Hôm qua trời mưa.)"
-      },
-      {
-        "kanji": "くもり",
-        "hiragana": "くもり",
-        "meaning": "Có mây",
-        "type": "Danh từ",
-        "example": "きのうは 雨でした。(Hôm qua trời mưa.)"
-      },
-      {
-        "kanji": "ホテル",
-        "hiragana": "ホテル",
-        "meaning": "Khách sạn",
-        "type": "Danh từ",
-        "example": "海で 泳ぎます。(Bơi ở biển.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>空港<rt>くうこう</rt></ruby></span>",
-        "hiragana": "くうこう",
-        "meaning": "Sân bay",
-        "type": "Danh từ",
-        "example": "海で 泳ぎます。(Bơi ở biển.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>海<rt>うみ</rt></ruby></span>",
-        "hiragana": "うみ",
-        "meaning": "Biển",
-        "type": "Danh từ",
-        "example": "海で 泳ぎます。(Bơi ở biển.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>世界<rt>せかい</rt></ruby></span>",
-        "hiragana": "せかい",
-        "meaning": "Thế giới",
-        "type": "Danh từ",
-        "example": "祇園祭 (Lễ hội Gion)"
-      },
-      {
-        "kanji": "パーティー",
-        "hiragana": "パーティー",
-        "meaning": "Bữa tiệc",
-        "type": "Danh từ",
-        "example": "祇園祭 (Lễ hội Gion)"
-      },
-      {
-        "kanji": "お<span class=\"furigana\"><ruby>祭<rt>まつ</rt></ruby>り</span>",
-        "hiragana": "おまつり",
-        "meaning": "Lễ hội",
-        "type": "Danh từ",
-        "example": "祇園祭 (Lễ hội Gion)"
-      },
-      {
-        "kanji": "<span class=\"furigana\">すき<ruby>焼<rt>や</rt></ruby>き</span>",
-        "hiragana": "すきやき",
-        "meaning": "Món Sukiyaki",
-        "type": "Danh từ",
-        "example": "刺身を 食べます。(Ăn món Sashimi.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>刺身<rt>さしみ</rt></ruby></span>",
-        "hiragana": "さしみ",
-        "meaning": "Sashimi",
-        "type": "Danh từ",
-        "example": "刺身を 食べます。(Ăn món Sashimi.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>寿司<rt>すし</rt></ruby></span>",
-        "hiragana": "すし",
-        "meaning": "Sushi",
-        "type": "Danh từ",
-        "example": "刺身を 食べます。(Ăn món Sashimi.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>天ぷら<rt>てんぷら</rt></ruby></span>",
-        "hiragana": "てんぷら",
-        "meaning": "Tempura",
-        "type": "Danh từ",
-        "example": "刺身を 食べます。(Ăn món Sashimi.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>豚肉<rt>ぶたにく</rt></ruby></span>",
-        "hiragana": "ぶたにく",
-        "meaning": "Thịt lợn",
-        "type": "Danh từ",
-        "example": "牛肉の 料理 (Món thịt bò)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>鶏肉<rt>とりにく</rt></ruby></span>",
-        "hiragana": "とりにく",
-        "meaning": "Thịt gà",
-        "type": "Danh từ",
-        "example": "牛肉の 料理 (Món thịt bò)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>牛肉<rt>ぎゅうにく</rt></ruby></span>",
-        "hiragana": "ぎゅうにく",
-        "meaning": "Thịt bò",
-        "type": "Danh từ",
-        "example": "牛肉の 料理 (Món thịt bò)"
-      },
-      {
-        "kanji": "どちら",
-        "hiragana": "どちら",
-        "meaning": "Bên nào",
-        "type": "Đại từ",
-        "example": "どちらも 好きです。(Bên nào tôi cũng thích.)"
-      },
-      {
-        "kanji": "どちらも",
-        "hiragana": "どちらも",
-        "meaning": "Cả hai bên đều...",
-        "type": "Đại từ",
-        "example": "どちらも 好きです。(Bên nào tôi cũng thích.)"
-      },
-      {
-        "kanji": "ずっと",
-        "hiragana": "ずっと",
-        "meaning": "Hơn hẳn",
-        "type": "Phó từ",
-        "example": "日本が いちばん 寒いです。(Nhật Bản lạnh nhất.)"
-      },
-      {
-        "kanji": "いちばん",
-        "hiragana": "いちばん",
-        "meaning": "Nhất",
-        "type": "Phó từ",
-        "example": "日本が いちばん 寒いです。(Nhật Bản lạnh nhất.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>温<rt>あたた</rt></ruby>かい</span>",
-        "hiragana": "あたたかい",
-        "meaning": "Ấm ( đồ ăn, đồ uống )",
-        "type": "Tính từ",
-        "example": "温かいを べんきょうします。(Học từ 温かい.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>曇り<rt>くもり</rt></ruby></span>",
-        "hiragana": "くもり",
-        "meaning": "Mây, có mây",
-        "type": "Danh từ",
-        "example": "曇りを べんきょうします。(Học từ 曇り.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>簡単（な）<rt>かんたん（な）</rt></ruby></span>",
-        "hiragana": "かんたん（な）",
-        "meaning": "Đơn giản",
-        "type": "Tính từ",
-        "example": "簡単（な）を べんきょうします。(Học từ 簡単（な）.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>人が多い<rt>ひとがおおい</rt></ruby></span>",
-        "hiragana": "ひとがおおい",
-        "meaning": "Nhiều người",
-        "type": "Tính từ",
-        "example": "人が多いを べんきょうします。(Học từ 人が多い.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>人が少ない<rt>ひとがすくない</rt></ruby></span>",
-        "hiragana": "ひとがすくない",
-        "meaning": "Ít người",
-        "type": "Tính từ",
-        "example": "人が少ないを べんきょうします。(Học từ 人が少ない.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>若<rt>わか</rt></ruby>い</span>",
-        "hiragana": "わかい",
-        "meaning": "Trẻ",
-        "type": "Tính từ",
-        "example": "若い 先生 (Thầy giáo trẻ)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>お帰りなさい<rt>おかえりなさい</rt></ruby></span>",
-        "hiragana": "おかえりなさい",
-        "meaning": "Anh đã về rồi đấy à",
-        "type": "Tính từ",
-        "example": "お帰りなさいを べんきょうします。(Học từ お帰りなさい.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>疲れました<rt>つかれました</rt></ruby></span>",
-        "hiragana": "つかれました",
-        "meaning": "Mệt rồi",
-        "type": "Danh từ",
-        "example": "疲れましたを べんきょうします。(Học từ 疲れました.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>祇園祭<rt>ぎおんまつり</rt></ruby></span>",
-        "hiragana": "ぎおんまつり",
-        "meaning": "Lễ hội cầu mùa",
-        "type": "Danh từ",
-        "example": "祇園祭を べんきょうします。(Học từ 祇園祭.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>生け花<rt>いけばな</rt></ruby></span>",
-        "hiragana": "いけばな",
-        "meaning": "Nghệ thuật cắm hoa",
-        "type": "Danh từ",
-        "example": "生け花を べんきょうします。(Học từ 生け花.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>初めて<rt>はじめて</rt></ruby></span>",
-        "hiragana": "はじめて",
-        "meaning": "Lần đầu tiên",
-        "type": "Danh từ",
-        "example": "初めてを べんきょうします。(Học từ 初めて.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>試験<rt>しけん</rt></ruby></span>",
-        "hiragana": "しけん",
-        "meaning": "Bài kiểm tra",
-        "type": "Danh từ",
-        "example": "試験を べんきょうします。(Học từ 試験.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>紅葉<rt>こうよう</rt></ruby></span>",
-        "hiragana": "もみじ",
-        "meaning": "Lá đỏ",
-        "type": "Danh từ",
-        "example": "紅葉を べんきょうします。(Học từ 紅葉.)"
-      }
+      {"kanji":"<span class=\"furigana\"><ruby>簡単<rt>かんたん</rt></ruby> [な]</span>","hiragana":"かんたん[な]","meaning":"Đơn giản, dễ dàng","type":"Tính từ な","example":"簡単な 料理 (Món ăn đơn giản)"},
+      {"kanji":"<span class=\"furigana\"><ruby>近<rt>ちか</rt></ruby>い</span>","hiragana":"ちかい","meaning":"Gần","type":"Tính từ い","example":"駅から 近いです。(Gần nhà ga.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>遠<rt>とお</rt></ruby>い</span>","hiragana":"とおい","meaning":"Xa","type":"Tính từ い","example":"駅から 近いです。(Gần nhà ga.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>速<rt>はや</rt></ruby>い</span>","hiragana":"はやい","meaning":"Nhanh","type":"Tính từ い","example":"新幹線は 速いです。(Tàu Shinkansen nhanh.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>遅<rt>おそ</rt></ruby>い</span>","hiragana":"おそい","meaning":"Chậm","type":"Tính từ い","example":"新幹線は 速いです。(Tàu Shinkansen nhanh.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>多<rt>おお</rt></ruby>い</span>","hiragana":"おおい","meaning":"Nhiều","type":"Tính từ い","example":"人が 多いです。(Đông người.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>少<rt>すく</rt></ruby>ない</span>","hiragana":"すくない","meaning":"Ít","type":"Tính từ い","example":"人が 多いです。(Đông người.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>暖<rt>あたた</rt></ruby>かい</span>","hiragana":"あたたかい","meaning":"Ấm áp (khí hậu)","type":"Tính từ い","example":"秋は 涼しいです。(Mùa thu mát mẻ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>涼<rt>すず</rt></ruby>しい</span>","hiragana":"すずしい","meaning":"Mát mẻ","type":"Tính từ い","example":"秋は 涼しいです。(Mùa thu mát mẻ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>甘<rt>あま</rt></ruby>い</span>","hiragana":"あまい","meaning":"Ngọt","type":"Tính từ い","example":"甘い お菓子 (Bánh kẹo ngọt)"},
+      {"kanji":"<span class=\"furigana\"><ruby>辛<rt>から</rt></ruby>い</span>","hiragana":"からい","meaning":"Cay","type":"Tính từ い","example":"甘い お菓子 (Bánh kẹo ngọt)"},
+      {"kanji":"<span class=\"furigana\"><ruby>重<rt>おも</rt></ruby>い</span>","hiragana":"おもい","meaning":"Nặng","type":"Tính từ い","example":"重い 荷物 (Hành lý nặng)"},
+      {"kanji":"<span class=\"furigana\"><ruby>軽<rt>かる</rt></ruby>い</span>","hiragana":"かるい","meaning":"Nhẹ","type":"Tính từ い","example":"重い 荷物 (Hành lý nặng)"},
+      {"kanji":"<span class=\"furigana\"><ruby>季節<rt>きせつ</rt></ruby></span>","hiragana":"きせつ","meaning":"Mùa trong năm","type":"Danh từ","example":"好きな 季節 (Mùa yêu thích)"},
+      {"kanji":"<span class=\"furigana\"><ruby>春<rt>はる</rt></ruby></span>","hiragana":"はる","meaning":"Xuân","type":"Danh từ","example":"春が いちばん 好きです。(Tôi thích mùa xuân nhất.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>夏<rt>なつ</rt></ruby></span>","hiragana":"なつ","meaning":"Hạ","type":"Danh từ","example":"春が いちばん 好きです。(Tôi thích mùa xuân nhất.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>秋<rt>あき</rt></ruby></span>","hiragana":"あき","meaning":"Thu","type":"Danh từ","example":"春が いちばん 好きです。(Tôi thích mùa xuân nhất.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>冬<rt>ふゆ</rt></ruby></span>","hiragana":"ふゆ","meaning":"Đông","type":"Danh từ","example":"春が いちばん 好きです。(Tôi thích mùa xuân nhất.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>天気<rt>てんき</rt></ruby></span>","hiragana":"てんき","meaning":"Thời tiết","type":"Danh từ","example":"きのうは 雨でした。(Hôm qua trời mưa.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>雨<rt>あめ</rt></ruby></span>","hiragana":"あめ","meaning":"Mưa","type":"Danh từ","example":"きのうは 雨でした。(Hôm qua trời mưa.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>雪<rt>ゆき</rt></ruby></span>","hiragana":"ゆき","meaning":"Tuyết","type":"Danh từ","example":"きのうは 雨でした。(Hôm qua trời mưa.)"},
+      {"kanji":"くもり","hiragana":"くもり","meaning":"Có mây","type":"Danh từ","example":"きのうは 雨でした。(Hôm qua trời mưa.)"},
+      {"kanji":"ホテル","hiragana":"ホテル","meaning":"Khách sạn","type":"Danh từ","example":"海で 泳ぎます。(Bơi ở biển.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>空港<rt>くうこう</rt></ruby></span>","hiragana":"くうこう","meaning":"Sân bay","type":"Danh từ","example":"海で 泳ぎます。(Bơi ở biển.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>海<rt>うみ</rt></ruby></span>","hiragana":"うみ","meaning":"Biển","type":"Danh từ","example":"海で 泳ぎます。(Bơi ở biển.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>世界<rt>せかい</rt></ruby></span>","hiragana":"せかい","meaning":"Thế giới","type":"Danh từ","example":"祇園祭 (Lễ hội Gion)"},
+      {"kanji":"パーティー","hiragana":"パーティー","meaning":"Bữa tiệc","type":"Danh từ","example":"祇園祭 (Lễ hội Gion)"},
+      {"kanji":"お<span class=\"furigana\"><ruby>祭<rt>まつ</rt></ruby>り</span>","hiragana":"おまつり","meaning":"Lễ hội","type":"Danh từ","example":"祇園祭 (Lễ hội Gion)"},
+      {"kanji":"<span class=\"furigana\">すき<ruby>焼<rt>や</rt></ruby>き</span>","hiragana":"すきやき","meaning":"Món Sukiyaki","type":"Danh từ","example":"刺身を 食べます。(Ăn món Sashimi.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>刺身<rt>さしみ</rt></ruby></span>","hiragana":"さしみ","meaning":"Sashimi","type":"Danh từ","example":"刺身を 食べます。(Ăn món Sashimi.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>寿司<rt>すし</rt></ruby></span>","hiragana":"すし","meaning":"Sushi","type":"Danh từ","example":"刺身を 食べます。(Ăn món Sashimi.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>天ぷら<rt>てんぷら</rt></ruby></span>","hiragana":"てんぷら","meaning":"Tempura","type":"Danh từ","example":"刺身を 食べます。(Ăn món Sashimi.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>豚肉<rt>ぶたにく</rt></ruby></span>","hiragana":"ぶたにく","meaning":"Thịt lợn","type":"Danh từ","example":"牛肉の 料理 (Món thịt bò)"},
+      {"kanji":"<span class=\"furigana\"><ruby>鶏肉<rt>とりにく</rt></ruby></span>","hiragana":"とりにく","meaning":"Thịt gà","type":"Danh từ","example":"牛肉の 料理 (Món thịt bò)"},
+      {"kanji":"<span class=\"furigana\"><ruby>牛肉<rt>ぎゅうにく</rt></ruby></span>","hiragana":"ぎゅうにく","meaning":"Thịt bò","type":"Danh từ","example":"牛肉の 料理 (Món thịt bò)"},
+      {"kanji":"どちら","hiragana":"どちら","meaning":"Bên nào","type":"Đại từ","example":"どちらも 好きです。(Bên nào tôi cũng thích.)"},
+      {"kanji":"どちらも","hiragana":"どちらも","meaning":"Cả hai bên đều...","type":"Đại từ","example":"どちらも 好きです。(Bên nào tôi cũng thích.)"},
+      {"kanji":"ずっと","hiragana":"ずっと","meaning":"Hơn hẳn","type":"Phó từ","example":"日本が いちばん 寒いです。(Nhật Bản lạnh nhất.)"},
+      {"kanji":"いちばん","hiragana":"いちばん","meaning":"Nhất","type":"Phó từ","example":"日本が いちばん 寒いです。(Nhật Bản lạnh nhất.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>温<rt>あたた</rt></ruby>かい</span>","hiragana":"あたたかい","meaning":"Ấm ( đồ ăn, đồ uống )","type":"Tính từ","example":"温かいを べんきょうします。(Học từ 温かい.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>曇り<rt>くもり</rt></ruby></span>","hiragana":"くもり","meaning":"Mây, có mây","type":"Danh từ","example":"曇りを べんきょうします。(Học từ 曇り.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>簡単（な）<rt>かんたん（な）</rt></ruby></span>","hiragana":"かんたん（な）","meaning":"Đơn giản","type":"Tính từ","example":"簡単（な）を べんきょうします。(Học từ 簡単（な）.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>人が多い<rt>ひとがおおい</rt></ruby></span>","hiragana":"ひとがおおい","meaning":"Nhiều người","type":"Tính từ","example":"人が多いを べんきょうします。(Học từ 人が多い.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>人が少ない<rt>ひとがすくない</rt></ruby></span>","hiragana":"ひとがすくない","meaning":"Ít người","type":"Tính từ","example":"人が少ないを べんきょうします。(Học từ 人が少ない.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>若<rt>わか</rt></ruby>い</span>","hiragana":"わかい","meaning":"Trẻ","type":"Tính từ","example":"若い 先生 (Thầy giáo trẻ)"},
+      {"kanji":"<span class=\"furigana\"><ruby>お帰りなさい<rt>おかえりなさい</rt></ruby></span>","hiragana":"おかえりなさい","meaning":"Anh đã về rồi đấy à","type":"Tính từ","example":"お帰りなさいを べんきょうします。(Học từ お帰りなさい.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>疲れました<rt>つかれました</rt></ruby></span>","hiragana":"つかれました","meaning":"Mệt rồi","type":"Danh từ","example":"疲れましたを べんきょうします。(Học từ 疲れました.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>祇園祭<rt>ぎおんまつり</rt></ruby></span>","hiragana":"ぎおんまつり","meaning":"Lễ hội cầu mùa","type":"Danh từ","example":"祇園祭を べんきょうします。(Học từ 祇園祭.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>生け花<rt>いけばな</rt></ruby></span>","hiragana":"いけばな","meaning":"Nghệ thuật cắm hoa","type":"Danh từ","example":"生け花を べんきょうします。(Học từ 生け花.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>初めて<rt>はじめて</rt></ruby></span>","hiragana":"はじめて","meaning":"Lần đầu tiên","type":"Danh từ","example":"初めてを べんきょうします。(Học từ 初めて.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>試験<rt>しけん</rt></ruby></span>","hiragana":"しけん","meaning":"Bài kiểm tra","type":"Danh từ","example":"試験を べんきょうします。(Học từ 試験.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>紅葉<rt>こうよう</rt></ruby></span>","hiragana":"もみじ","meaning":"Lá đỏ","type":"Danh từ","example":"紅葉を べんきょうします。(Học từ 紅葉.)"}
     ],
     "grammar": [
-      {
-        "structure": "1. Quá khứ danh từ & Tính từ đuôi な: でした / じゃありませんでした",
-        "explanation": "Thời quá khứ của Danh từ và Tính từ đuôi な: Khẳng định là でした, phủ định là じゃありませんでした (hoặc ではありませんでした).",
-        "caution": "BẪY THI: Tính từ đuôi な và Danh từ có quy tắc biến đổi thời quá khứ HOÀN TOÀN GIỐNG NHAU (bỏ な + でした / じゃありませんでした).",
-        "examples": [
-          {
-            "type": "sentence",
-            "context": "Thời tiết hôm qua",
-            "jp": "きのうは あめでした。",
-            "rawJp": "きのうは あめでした。",
-            "vi": "Hôm qua trời mưa."
-          },
-          {
-            "type": "sentence",
-            "context": "Thời tiết không lạnh",
-            "jp": "きのうは いい てんきでした。",
-            "rawJp": "きのうは いい てんきでした。",
-            "vi": "Hôm qua thời tiết đẹp."
-          },
-          {
-            "type": "sentence",
-            "context": "Phủ định quá khứ sự yên tĩnh",
-            "jp": "おとといは ひまじゃ ありませんでした。",
-            "rawJp": "おとといは ひまじゃ ありませんでした。",
-            "vi": "Hôm kia tôi không rảnh."
-          },
-          {
-            "type": "sentence",
-            "context": "Bữa tiệc náo nhiệt",
-            "jp": "パーティーは とても にぎやかでした。",
-            "rawJp": "パーティーは とても にぎやかでした。",
-            "vi": "Bữa tiệc đã rất náo nhiệt."
-          },
-          {
-            "type": "sentence",
-            "context": "Kỳ thi không đơn giản",
-            "jp": "テストは かんたんじゃ ありませんでした。",
-            "rawJp": "テストは かんたんじゃ ありませんでした。",
-            "vi": "Bài kiểm tra đã không dễ dàng."
-          }
-        ]
-      },
-      {
-        "structure": "2. Quá khứ tính từ đuôi い: かったです / くありませんでした",
-        "explanation": "Thời quá khứ của Tính từ đuôi い: Khẳng định đổi い thành かったです, phủ định đổi い thành くありませんでした (hoặc くなかったです). Ngoại lệ: いい -> よかったです.",
-        "caution": "NGOẠI LỆ ĐẶC BIỆT: Tính từ いい (tốt) thì quá khứ khẳng định là よかったです, quá khứ phủ định là よくありませんでした. Tuyệt đối không dùng いかったです.",
-        "examples": [
-          {
-            "type": "sentence",
-            "context": "Thời tiết hôm qua nóng",
-            "jp": "きのうは あつかったです。",
-            "rawJp": "きのうは あつかったです。",
-            "vi": "Hôm qua trời đã rất nóng."
-          },
-          {
-            "type": "sentence",
-            "context": "Thời tiết không lạnh",
-            "jp": "きのうは さむくありませんでした。",
-            "rawJp": "きのうは さむくありませんでした。",
-            "vi": "Hôm qua trời đã không lạnh."
-          },
-          {
-            "type": "sentence",
-            "context": "Chuyến du lịch rất vui",
-            "jp": "りょこうは とても たのしかったです。",
-            "rawJp": "りょこうは とても たのしかったです。",
-            "vi": "Chuyến du lịch đã rất vui."
-          },
-          {
-            "type": "sentence",
-            "context": "Thời tiết đã rất đẹp",
-            "jp": "きのうは てんきが よかったです。",
-            "rawJp": "きのうは てんきが よかったです。",
-            "vi": "Hôm qua thời tiết đã rất đẹp."
-          },
-          {
-            "type": "sentence",
-            "context": "Bộ phim không hay",
-            "jp": "えいがは あまり おもしろくありませんでした。",
-            "rawJp": "えいがは あまり おもしろくありませんでした。",
-            "vi": "Bộ phim đã không hay lắm."
-          }
-        ]
-      },
-      {
-        "structure": "3. N1 は N2 より A です",
-        "explanation": "N1 thì A hơn N2 (Cấu trúc câu so sánh hơn giữa 2 đối tượng; đối tượng làm mốc so sánh đi liền với より).",
-        "caution": "Trật tự câu so sánh: Danh từ đứng trước より là MỐC SO SÁNH (kém hơn). N1 mang tính chất hơn nên đi với trợ từ は.",
-        "examples": [
-          {
-            "type": "dialogue",
-            "context": "So sánh tốc độ tàu Shinkansen và máy bay",
-            "lines": [
-              {
-                "speaker": "A",
-                "jp": "しんかんせんは ひこうきより はやいですか。",
-                "rawJp": "しんかんせんは ひこうきより はやいですか。",
-                "vi": "Tàu Shinkansen nhanh hơn máy bay không?"
-              },
-              {
-                "speaker": "B",
-                "jp": "いいえ、ひこうきの ほうが はやいです。",
-                "rawJp": "いいえ、ひこうきの ほうが はやいです。",
-                "vi": "Không, máy bay nhanh hơn."
-              }
-            ]
-          },
-          {
-            "type": "sentence",
-            "context": "So sánh diện tích",
-            "jp": "この へやは あの へやより ひろいです。",
-            "rawJp": "この へやは あの へやより ひろいです。",
-            "vi": "Căn phòng này rộng hơn căn phòng kia."
-          },
-          {
-            "type": "sentence",
-            "context": "So sánh mức độ bận rộn",
-            "jp": "きょうは きのうより いそがしいです。",
-            "rawJp": "きょうは きのうより いそがしいです。",
-            "vi": "Hôm nay bận hơn hôm qua."
-          },
-          {
-            "type": "sentence",
-            "context": "So sánh khí hậu",
-            "jp": "とうきょうは ハノイより すずしいです。",
-            "rawJp": "とうきょうは ハノイより すずしいです。",
-            "vi": "Tokyo mát mẻ hơn Hà Nội."
-          },
-          {
-            "type": "sentence",
-            "context": "So sánh giá cả",
-            "jp": "くるまは じてんしゃより たかいです。",
-            "rawJp": "くるまは じてんしゃより たかいです。",
-            "vi": "Ô tô đắt hơn xe đạp."
-          }
-        ]
-      },
-      {
-        "structure": "4. N1 と N2 と どちらが A ですか -> N1/N2 の ほうが A です",
-        "explanation": "N1 và N2 thì cái nào A hơn? -> N1/N2 thì A hơn (Câu hỏi so sánh lựa chọn giữa 2 đối tượng; câu trả lời luôn dùng ～の ほうが A です).",
-        "caution": "Khi hỏi giữa 2 vật/người BẮT BUỘC dùng từ nghi vấn どちら (không dùng どれ/だれ). Câu trả lời BẮT BUỘC phải có 'の ほうが'.",
-        "examples": [
-          {
-            "type": "dialogue",
-            "context": "Lựa chọn món ăn ưa thích",
-            "lines": [
-              {
-                "speaker": "A",
-                "jp": "にくと さかなと どちらが すきですか。",
-                "rawJp": "にくと さかなと どちらが すきですか。",
-                "vi": "Thịt và cá bạn thích món nào hơn?"
-              },
-              {
-                "speaker": "B",
-                "jp": "さかなの ほうが すきです。",
-                "rawJp": "さかなの ほうが すきです。",
-                "vi": "Tôi thích cá hơn."
-              }
-            ]
-          },
-          {
-            "type": "sentence",
-            "context": "So sánh bóng đá và bóng chày",
-            "jp": "サッカーと やきゅうと どちらが おもしろいですか。… サッカーの ほうが おもしろいです。",
-            "rawJp": "サッカーと やきゅうと どちらが おもしろいですか。… サッカーの ほうが おもしろいです。",
-            "vi": "Bóng đá và bóng chày môn nào thú vị hơn? ...Bóng đá thú vị hơn."
-          },
-          {
-            "type": "sentence",
-            "context": "So sánh trà và cà phê",
-            "jp": "コーヒーと おちゃと どちらが いいですか。… コーヒーの ほうが いいです。",
-            "rawJp": "コーヒーと おちゃと どちらが いいですか。… コーヒーの ほうが いいです。",
-            "vi": "Cà phê và trà bạn dùng loại nào? ...Cho tôi cà phê."
-          },
-          {
-            "type": "sentence",
-            "context": "So sánh tiếng Anh và tiếng Nhật",
-            "jp": "にほんごの ほうが えいごより むずかしいです。",
-            "rawJp": "にほんごの ほうが えいごより むずかしいです。",
-            "vi": "Tiếng Nhật khó hơn tiếng Anh."
-          },
-          {
-            "type": "sentence",
-            "context": "Cả hai đều thích",
-            "jp": "どちらも すきです。",
-            "rawJp": "どちらも すきです。",
-            "vi": "Cả hai tôi đều thích."
-          }
-        ]
-      },
-      {
-        "structure": "5. N1 [の中] で {何/どこ/だれ/いつ} が いちばん A ですか -> N2 が いちばん A です",
-        "explanation": "Trong phạm vi N1 thì cái gì/ở đâu/ai/khi nào A nhất? -> N2 là A nhất (So sánh nhất trong một tập hợp từ 3 đối tượng trở lên; dùng phó từ いちばん).",
-        "caution": "Khi so sánh từ 3 đối tượng trở lên (trong một tập hợp) thì dùng trợ từ で và từ hỏi 何/どこ/だれ/いつ kết hợp が いちばん (KHÔNG dùng どちら).",
-        "examples": [
-          {
-            "type": "dialogue",
-            "context": "Hỏi thời điểm lạnh nhất trong năm",
-            "lines": [
-              {
-                "speaker": "A",
-                "jp": "１ねんで いつが いちばん さむいですか。",
-                "rawJp": "１ねんで いつが いちばん さむいですか。",
-                "vi": "Trong một năm khi nào lạnh nhất?"
-              },
-              {
-                "speaker": "B",
-                "jp": "２がつが いちばん さむいです。",
-                "rawJp": "２がつが いちばん さむいです。",
-                "vi": "Tháng 2 lạnh nhất."
-              }
-            ]
-          },
-          {
-            "type": "sentence",
-            "context": "Món ăn ngon nhất",
-            "jp": "にほんりょうりの なかで なにが いちばん おいしいですか。… すしが いちばん おいしいです。",
-            "rawJp": "にほんりょうりの なかで なにが いちばん おいしいですか。… すしが いちばん おいしいです。",
-            "vi": "Trong các món ăn Nhật món nào ngon nhất? ...Sushi ngon nhất."
-          },
-          {
-            "type": "sentence",
-            "context": "Người hát hay nhất trong lớp",
-            "jp": "クラスで だれが いちばん うたが じょうずですか。… マリアさんが いちばん じょうずです。",
-            "rawJp": "クラスで だれが いちばん うたが じょうずですか。… マリアさんが いちばん じょうずです。",
-            "vi": "Trong lớp ai hát hay nhất? ...Chị Maria hát hay nhất."
-          },
-          {
-            "type": "sentence",
-            "context": "Địa điểm nổi tiếng nhất nước",
-            "jp": "くにで どこが いちばん ゆうめいですか。… とうきょうが いちばん ゆうめいです。",
-            "rawJp": "くにで どこが いちばん ゆうめいですか。… とうきょうが いちばん ゆうめいです。",
-            "vi": "Ở nước bạn nơi nào nổi tiếng nhất? ...Tokyo nổi tiếng nhất."
-          },
-          {
-            "type": "sentence",
-            "context": "Môn thể thao thích nhất",
-            "jp": "スポーツの なかで サッカーが いちばん すきです。",
-            "rawJp": "スポーツの なかで サッカーが いちばん すきです。",
-            "vi": "Trong các môn thể thao tôi thích bóng đá nhất."
-          }
-        ]
-      }
+      {"structure":"1. Quá khứ danh từ & Tính từ đuôi な: でした / じゃありませんでした","register":"Lịch sự (Thể ます/です - Dùng trong giao tiếp hàng ngày và công sở)","formation":[{"label":"Danh từ (N) / Tính từ đuôi な","rule":"Khẳng định quá khứ: N / Adj-な (bỏ な) + でした\nPhủ định quá khứ: N / Adj-な (bỏ な) + じゃありませんでした (hoặc ではありませんでした)"}],"explanation":"Dùng để biểu thị trạng thái, đặc điểm của sự vật, sự việc hoặc tính chất của tính từ đuôi な và danh từ trong quá khứ.","usagePoints":["Ý 1: Diễn tả một trạng thái đã kết thúc trong quá khứ, đi kèm các từ chỉ thời gian quá khứ như きのう (hôm qua), きょねん (năm ngoái), 先週 (tuần trước).","Ý 2: Tính từ đuôi な khi chia về quá khứ phải bỏ đuôi な trước khi kết hợp với でした hoặc じゃありませんでした.","Ý 3: ではありませんでした là dạng lịch sự hơn, thường dùng trong văn viết hoặc phát biểu trang trọng, còn じゃありませんでした dùng phổ biến trong giao tiếp hàng ngày."],"commonMistakes":[{"wrong":"きのうの<ruby>試<rt>し</rt></ruby><ruby>験<rt>けん</rt></ruby>は<ruby>簡<rt>かん</rt></ruby><ruby>単<rt>たん</rt></ruby>なでした。","right":"きのうの<ruby>試<rt>し</rt></ruby><ruby>験<rt>けん</rt></ruby>は<ruby>簡<rt>かん</rt></ruby><ruby>単<rt>たん</rt></ruby><mark class=\"grammar-hl\">でした</mark>。","reason":"Giữ nguyên đuôi な của tính từ đuôi な khi đi với でした là sai. Phải bỏ な."},{"wrong":"きのうは<ruby>雨<rt>あめ</rt></ruby>ではありませんです。","right":"きのうは<ruby>雨<rt>あめ</rt></ruby><mark class=\"grammar-hl\">ではありませんでした</mark>。","reason":"Phủ định quá khứ của danh từ phải là ではありませんでした, không kết hợp ではありません với です."}],"comparisons":[{"vs":"Tính từ đuôi い (Quá khứ)","diff":"Tính từ đuôi い chuyển quá khứ bằng cách đổi い thành かった (khẳng định) hoặc くなかったです (phủ định). Trong khi đó, Danh từ và Tính từ đuôi な dùng でした và じゃありませんでした."}],"caution":"Trong đề thi JLPT N5, thí sinh rất dễ nhầm lẫn giữa cách chia quá khứ của tính từ đuôi い và tính từ đuôi な (ví dụ nhầm 暇でした thành 暇かった). Hãy luôn xác định chính xác loại tính từ trước khi chia.","examples":[{"type":"sentence","context":"Nói về kỳ nghỉ đã qua","jp":"<ruby>去<rt>きょ</rt></ruby><ruby>年<rt>ねん</rt></ruby>の<ruby>夏<rt>なつ</rt></ruby><ruby>休<rt>やす</rt></ruby>みは<ruby>暇<rt>ひま</rt></ruby><mark class=\"grammar-hl\">でした</mark>。","vi":"Kỳ nghỉ hè năm ngoái tôi đã rảnh rỗi.","rawJp":"去年の夏休みは暇でした。"},{"type":"sentence","context":"Nói về bài kiểm tra ngày hôm qua","jp":"きのうの<ruby>試<rt>し</rt></ruby><ruby>験<rt>けん</rt></ruby>は<ruby>簡<rt>かん</rt></ruby><ruby>単<rt>たん</rt></ruby><mark class=\"grammar-hl\">じゃありませんでした</mark>。","vi":"Bài kiểm tra ngày hôm qua đã không đơn giản.","rawJp":"きのうの試験は簡単じゃありませんでした。"},{"type":"sentence","context":"Xác nhận thời tiết ngày chủ nhật","jp":"<ruby>日<rt>にち</rt></ruby><ruby>曜<rt>よう</rt></ruby><ruby>日<rt>び</rt></ruby>はいい<ruby>天<rt>てん</rt></ruby><ruby>気<rt>き</rt></ruby><mark class=\"grammar-hl\">でした</mark>。","vi":"Chủ nhật đã là một ngày thời tiết đẹp.","rawJp":"日曜日はいい天気でした。"},{"type":"sentence","context":"Nói về tình trạng sức khỏe tuần trước","jp":"<ruby>先<rt>せん</rt></ruby><ruby>週<rt>しゅう</rt></ruby>は<ruby>病<rt>びょう</rt></ruby><ruby>気<rt>き</rt></ruby><mark class=\"grammar-hl\">ではありませんでした</mark>。","vi":"Tuần trước tôi đã không bị bệnh.","rawJp":"先週は病気ではありませんでした。"},{"type":"dialogue","context":"Hỏi thăm về không khí lễ hội vừa qua","lines":[{"speaker":"A","jp":"お<ruby>祭<rt>まつ</rt></ruby>りは<ruby>賑<rt>にぎ</rt></ruby>やか<mark class=\"grammar-hl\">でした</mark>か。","vi":"Lễ hội đã náo nhiệt không?","rawJp":"お祭りは賑やかでしたか。"},{"speaker":"B","jp":"いいえ、あまり<ruby>賑<rt>にぎ</rt></ruby>やか<mark class=\"grammar-hl\">じゃありませんでした</mark>。","vi":"Không, đã không náo nhiệt lắm.","rawJp":"いいえ、あまり賑やかじゃありませんでした。"}]}]},
+      {"structure":"2. Quá khứ tính từ đuôi い: かったです / くありませんでした","register":"Lịch sự (Desu/Masu)","formation":[{"label":"Khẳng định quá khứ","rule":"Tính từ đuôi い (bỏ い) + かったです"},{"label":"Phủ định quá khứ","rule":"Tính từ đuôi い (bỏ い) + くありませんでした (hoặc くなかったです)"},{"label":"Ngoại lệ (いい - Tốt)","rule":"Khẳng định: よかったです / Phủ định: よくありませんでした"}],"explanation":"Dùng để diễn tả trạng thái hoặc cảm nhận về một sự việc đã xảy ra hoặc đã kết thúc trong quá khứ.","usagePoints":["Ý 1: Biến đổi đuôi tính từ để thể hiện thời quá khứ, thay vì biến đổi đuôi Desu như danh từ hay tính từ đuôi Na.","Ý 2: Cách chia phủ định quá khứ 'くありませんでした' mang sắc thái trang trọng hơn so với 'くなかったです'.","Ý 3: Luôn phải giữ 'Desu' ở cuối câu khẳng định để đảm bảo tính lịch sự."],"commonMistakes":[{"wrong":"きのうは <ruby>暑<rt>あつ</rt></ruby>いでした。","right":"きのうは <mark class=\"grammar-hl\"><ruby>暑<rt>あつ</rt></ruby>かったです</mark>。","reason":"Tính từ đuôi い không đi trực tiếp với Deshita để tạo quá khứ."},{"wrong":"<ruby>天気<rt>てんき</rt></ruby>は <ruby>良<rt>い</rt></ruby>かったです。","right":"<ruby>天気<rt>てんき</rt></ruby>は <mark class=\"grammar-hl\"><ruby>良<rt>よ</rt></ruby>かったです</mark>。","reason":"Tính từ 'ii' khi chia sang quá khứ phải đổi thành 'yokatta'."}],"comparisons":[{"vs":"Tính từ đuôi な / Danh từ","diff":"Tính từ đuôi Na và Danh từ dùng 'Deshita' (VD: Shizuka deshita), còn tính từ đuôi i phải biến đổi chính nó (VD: Samukatta desu)."}],"caution":"Cẩn thận không nhầm lẫn giữa phủ định hiện tại (kunai desu) và phủ định quá khứ (kuarimasen deshita). Đặc biệt, tính từ 'Ooi' (nhiều) hiếm khi dùng làm vị ngữ đứng một mình trong câu khẳng định hiện tại nhưng lại dùng bình thường ở thời quá khứ.","examples":[{"type":"sentence","context":"Nói về thời tiết ngày hôm qua","jp":"きのうは <ruby>風<rt>かぜ</rt></ruby>が <mark class=\"grammar-hl\"><ruby>強<rt>つよ</rt></ruby>かったです</mark>。","vi":"Hôm qua gió đã rất mạnh.","rawJp":"きのうは 風が 強かったです。"},{"type":"sentence","context":"Cảm nhận về một bữa ăn đã kết thúc","jp":"この <ruby>肉<rt>にく</rt></ruby>は あまり <mark class=\"grammar-hl\"><ruby>辛<rt>から</rt></ruby>くありませんでした</mark>。","vi":"Món thịt này đã không cay lắm.","rawJp":"この 肉は あまり 辛くありませんでした。"},{"type":"sentence","context":"Nói về hành lý trong chuyến đi vừa rồi","jp":"<ruby>荷物<rt>にもつ</rt></ruby>は とても <mark class=\"grammar-hl\"><ruby>重<rt>おも</rt></ruby>かったです</mark>。","vi":"Hành lý đã rất nặng.","rawJp":"荷物は とても 重かったです。"},{"type":"dialogue","context":"Hỏi thăm về kỳ nghỉ đã qua","lines":[{"speaker":"A","jp":"<ruby>旅行<rt>りょこう</rt></ruby>は どうでしたか。","vi":"Chuyến du lịch đã thế nào?","rawJp":"旅行は どうでしたか。"},{"speaker":"B","jp":"<ruby>天気<rt>てんき</rt></ruby>は <mark class=\"grammar-hl\">よくありませんでした</mark>が、とても <ruby>楽<rt>たの</rt></ruby>しかったです。","vi":"Thời tiết đã không tốt lắm nhưng đã rất vui.","rawJp":"天気は よくありませんでしたが、とても 楽しかったです。"}]},{"type":"dialogue","context":"Hỏi về bài kiểm tra vừa thực hiện","lines":[{"speaker":"A","jp":"テストは <ruby>難<rt>むずか</rt></ruby>しかったですか。","vi":"Bài kiểm tra đã khó phải không?","rawJp":"テストは 難しかったですか。"},{"speaker":"B","jp":"いいえ、あまり <mark class=\"grammar-hl\"><ruby>難<rt>むずか</rt></ruby>しくなかったです</mark>。","vi":"Không, đã không khó lắm.","rawJp":"いいえ、あまり 難しくなかったです。"}]}]},
+      {"structure":"3. N1 は N2 より A です","register":"Lịch sự (Thường dùng trong giao tiếp hàng ngày và đời sống công sở)","formation":[{"label":"Danh từ","rule":"N1 は N2 より + Tính từ い / Tính từ な (giữ nguyên な -> bỏ な) + です"}],"explanation":"Cấu trúc dùng để so sánh tính chất, trạng thái giữa hai đối tượng, trong đó N1 có mức độ tính từ A cao hơn N2.","usagePoints":["Ý 1: N1 là chủ thể được nêu lên để so sánh, còn N2 là đối tượng làm mốc/chuẩn so sánh.","Ý 2: Trợ từ 「より」 đi ngay sau mốc so sánh N2, có nghĩa là 'so với N2'.","Ý 3: Tính từ ở cuối câu biểu thị mức độ hơn của N1. Để nhấn mạnh sự chênh lệch nhiều, có thể thêm từ chỉ mức độ 「ずっと」 vào trước tính từ."],"commonMistakes":[{"wrong":"<ruby>私<rt>わたし</rt></ruby>は<ruby>弟<rt>おとうと</rt></ruby>の<mark class=\"grammar-hl\">より</mark><ruby>背<rt>せ</rt></ruby>が<ruby>高<rt>たか</rt></ruby>いです。","right":"<ruby>私<rt>わたし</rt></ruby>は<ruby>弟<rt>おとうと</rt></ruby><mark class=\"grammar-hl\">より</mark><ruby>背<rt>せ</rt></ruby>が<ruby>高<rt>たか</rt></ruby>いです。","reason":"Không thêm trợ từ 「の」 vào giữa N2 và 「より」."},{"wrong":"<ruby>新幹線<rt>しんかんせん</rt></ruby>は<ruby>電 車<rt>でんしゃ</rt></ruby><mark class=\"grammar-hl\">より</mark><ruby>速<rt>はや</rt></ruby>くないです。","right":"<ruby>電 車<rt>でんしゃ</rt></ruby>は<ruby>新幹線<rt>しんかんせん</rt></ruby><mark class=\"grammar-hl\">より</mark><ruby>遅<rt>おそ</rt></ruby>いです。","reason":"Mẫu câu 「N1 は N2 より A です」 không dùng ở dạng phủ định để so sánh kém. Muốn diễn đạt 'không bằng', cần dùng cấu trúc phủ định hoặc đảo vị trí chủ ngữ với tính từ trái nghĩa."}],"comparisons":[{"vs":"N1 と N2 と どちらが A ですか","diff":"「N1 は N2 より A です」 dùng để đưa ra nhận định so sánh trực tiếp 1 chiều giữa 2 đối tượng, còn 「N1 と N2 と どちらが A ですか」 là câu hỏi lựa chọn giữa 2 đối tượng."}],"caution":"Trong kỳ thi JLPT, chú ý vị trí của trợ từ 「より」. Trợ từ này phải đứng ngay sau đối tượng làm mốc so sánh (N2), không đứng sau đối tượng chính (N1).","examples":[{"type":"sentence","context":"So sánh phương tiện di chuyển","jp":"<ruby>新幹線<rt>しんかんせん</rt></ruby>は<ruby>電 車<rt>でんしゃ</rt></ruby><mark class=\"grammar-hl\">より<ruby>速<rt>はや</rt></ruby>いです</mark>。","vi":"Tàu Shinkansen thì nhanh hơn tàu điện.","rawJp":"新幹線は電 車より速いです。"},{"type":"sentence","context":"So sánh thời tiết giữa các mùa","jp":"<ruby>夏<rt>なつ</rt></ruby>は<ruby>春<rt>はる</rt></ruby><mark class=\"grammar-hl\">よりずっと<ruby>暑<rt>あつ</rt></ruby>いです</mark>。","vi":"Mùa hè thì nóng hơn mùa xuân nhiều.","rawJp":"夏は春よりずっと暑いです。"},{"type":"sentence","context":"So sánh vị cay của món ăn","jp":"この<ruby>料理<rt>りょうり</rt></ruby>はその<ruby>料理<rt>りょうり</rt></ruby><mark class=\"grammar-hl\">より<ruby>辛<rt>から</rt></ruby>いです</mark>。","vi":"Món ăn này thì cay hơn món ăn đó.","rawJp":"この料理はその料理より辛いです。"},{"type":"dialogue","context":"Hai người bạn thảo luận về độ khó của bài thi","lines":[{"speaker":"A","jp":"<ruby>昨日<rt>きのう</rt></ruby>の<ruby>試験<rt>しけん</rt></ruby>はどうでしたか。","vi":"Kỳ thi hôm qua thế nào?","rawJp":"昨日の試験はどうでしたか。"},{"speaker":"B","jp":"<ruby>今日<rt>きょう</rt></ruby>の<ruby>試験<rt>しけん</rt></ruby>は<ruby>昨日<rt>きのう</rt></ruby>の<ruby>試験<rt>しけん</rt></ruby><mark class=\"grammar-hl\">より<ruby>簡単<rt>かんたん</rt></ruby>でした</mark>。","vi":"Bài thi hôm nay thì dễ hơn bài thi hôm qua.","rawJp":"今日の試験は昨日の試験より簡単でした。"}]},{"type":"dialogue","context":"Hỏi đáp về khoảng cách vị trí","lines":[{"speaker":"A","jp":"<ruby>家<rt>うち</rt></ruby>から<ruby>学校<rt>がっこう</rt></ruby>まで<ruby>遠<rt>とお</rt></ruby>いですか。","vi":"Từ nhà đến trường có xa không?","rawJp":"家から学校まで遠いですか。"},{"speaker":"B","jp":"いいえ、<ruby>駅<rt>えき</rt></ruby><mark class=\"grammar-hl\">より<ruby>近<rt>ちか</rt></ruby>いです</mark>。","vi":"Không, gần hơn so với nhà ga.","rawJp":"いいえ、駅より近いです。"}]}]},
+      {"structure":"4. N1 と N2 と どちらが A ですか -> N1/N2 の ほうが A です","register":"Lịch sự (Thường dùng trong giao tiếp hàng ngày và công sở ở mức độ trang trọng vừa phải - Thể masu/desu)","formation":[{"label":"Danh từ (N)","rule":"N1 と N2 と どちらが A (Tính từ い/な) ですか。 -> N1 [hoặc N2] の ほうが A (Tính từ い/な) です。"}],"explanation":"Mẫu câu hỏi lựa chọn so sánh giữa 2 đối tượng N1 và N2 xem đối tượng nào có tính chất A hơn, và câu trả lời khẳng định đối tượng được chọn bằng cấu trúc の ほうが.","usagePoints":["Ý 1: Dùng どちら (từ hỏi nghĩa là 'cái nào / bên nào') để đưa ra sự lựa chọn giữa đúng 2 đối tượng.","Ý 2: Vế trả lời bắt buộc dùng trợ từ 'の ほうが' đứng sau danh từ được lựa chọn để nhấn mạnh sự vượt trội về tính chất.","Ý 3: Nếu cả 2 đối tượng đều như nhau, dùng 'どちらも A です' (Cả hai đều A)."],"commonMistakes":[{"wrong":"<ruby>夏<rt>なつ</rt></ruby>と<ruby>冬<rt>ふゆ</rt></ruby>と なにが <ruby>好<rt>す</rt></ruby>きですか。","right":"<ruby>夏<rt>なつ</rt></ruby>と<ruby>冬<rt>ふゆ</rt></ruby>と <mark class=\"grammar-hl\">どちらが</mark> <ruby>好<rt>す</rt></ruby>きですか。","reason":"Khi so sánh giữa 2 đối tượng, bắt buộc dùng どちら (dịch là 'cái nào/bên nào'), không được dùng なに hay だれ."},{"wrong":"<ruby>春<rt>はる</rt></ruby>の ほうが <ruby>秋<rt>あき</rt></ruby>より <ruby>好<rt>す</rt></ruby>きです。","right":"<ruby>春<rt>はる</rt></ruby>の <mark class=\"grammar-hl\">ほうが</mark> <ruby>好<rt>す</rt></ruby>きです。","reason":"Trong câu trả lời cho dạng câu hỏi 'どちらが', không cần nhắc lại vế 'より', chỉ cần đưa đối tượng chọn kèm 'の ほうが'."}],"comparisons":[{"vs":"N1 は N2 より A です","diff":"N1 は N2 より là câu trần thuật đưa ra nhận định cá nhân trực tiếp. Còn N1 と N2 と どちらが... là câu hỏi lựa chọn đối chiếu giữa 2 vật, đòi hỏi câu trả lời dùng câu trúc '～の ほうが'."}],"caution":"Trong kỳ thi JLPT N5, từ hỏi どちら rất hay bị thay bằng なに hoặc どれ để làm bẫy. Hãy nhớ: chỉ 2 đối tượng thì dùng どちら; 3 đối tượng trở lên dùng だれ/なに/どこ/いつ trong phạm vi で.","examples":[{"type":"sentence","context":"So sánh sở thích về hai mùa trong năm","jp":"<ruby>夏<rt>なつ</rt></ruby>と <ruby>冬<rt>ふゆ</rt></ruby>と <mark class=\"grammar-hl\">どちらが</mark> <ruby>好<rt>す</rt></ruby>きですか。<ruby>冬<rt>ふゆ</rt></ruby>の <mark class=\"grammar-hl\">ほうが</mark> <ruby>好<rt>す</rt></ruby>きです。","vi":"Mùa hè và mùa đông thì bạn thích mùa nào hơn? Tôi thích mùa đông hơn.","rawJp":"夏と 冬と どちらが 好きですか。冬の ほうが 好きです。"},{"type":"sentence","context":"So sánh độ khó giữa hai ngôn ngữ","jp":"<ruby>日本語<rt>にほんご</rt></ruby>と <ruby>英語<rt>えいご</rt></ruby>と <mark class=\"grammar-hl\">どちらが</mark> <ruby>難<rt>むずか</rt></ruby>しいですか。<ruby>日本語<rt>にほんご</rt></ruby>の <mark class=\"grammar-hl\">ほうが</mark> <ruby>難<rt>むずか</rt></ruby>しいです。","vi":"Tiếng Nhật và tiếng Anh thì tiếng nào khó hơn? Tiếng Nhật khó hơn.","rawJp":"日本語と 英語と どちらが 難しいですか。日本語の ほうが 難しいです。"},{"type":"dialogue","context":"Hỏi đáp về hương vị món ăn giữa cay và ngọt","lines":[{"speaker":"A","jp":"<ruby>甘<rt>あま</rt></ruby>い <ruby>料理<rt>りょうり</rt></ruby>と <ruby>辛<rt>から</rt></ruby>い <ruby>料理<rt>りょうり</rt></ruby>と <mark class=\"grammar-hl\">どちらが</mark> いいですか。","vi":"Món ăn ngọt và món ăn cay thì bạn thích món nào hơn?","rawJp":"甘い 料理と 辛い 料理と どちらが いいですか。"},{"speaker":"B","jp":"<ruby>辛<rt>から</rt></ruby>い <ruby>料理<rt>りょうり</rt></ruby>の <mark class=\"grammar-hl\">ほうが</mark> いいです。","vi":"Tôi thích món ăn cay hơn.","rawJp":"辛い 料理の ほうが いいです。"}]},{"type":"dialogue","context":"So sánh tốc độ di chuyển giữa hai phương tiện","lines":[{"speaker":"A","jp":"<ruby>電車<rt>でんしゃ</rt></ruby>と バスと <mark class=\"grammar-hl\">どちらが</mark> <ruby>速<rt>はや</rt></ruby>いですか。","vi":"Tàu điện và xe buýt thì xe nào nhanh hơn?","rawJp":"電車と バスと どちらが 速いですか。"},{"speaker":"B","jp":"<ruby>電車<rt>でんしゃ</rt></ruby>の <mark class=\"grammar-hl\">ほうが</mark> <ruby>速<rt>はや</rt></ruby>いです。","vi":"Tàu điện thì nhanh hơn.","rawJp":"電車の ほうが 速いです。"}]}]},
+      {"structure":"5. N1 [の中] で {何/どこ/だれ/いつ} が いちばん A ですか -> N2 が いちばん A です","register":"Lịch sự (Sử dụng với です/ます)","formation":[{"label":"N1 (Phạm vi/Tập hợp)","rule":"Danh từ chỉ một nhóm, một địa điểm hoặc một khoảng thời gian (có thể đi kèm [の中] để nhấn mạnh phạm vi)."},{"label":"Từ để hỏi","rule":"Dùng 何 (cái gì), どこ (đâu), だれ (ai), いつ (khi nào) tùy thuộc vào bản chất của N1."},{"label":"A (Tính từ)","rule":"Tính từ đuôi い hoặc tính từ đuôi な (giữ nguyên な trước です)."}],"explanation":"Dùng để hỏi và trả lời về đối tượng vượt trội nhất (so sánh nhất) trong một phạm vi hoặc một tập hợp từ 3 đối tượng trở lên.","usagePoints":["Ý 1: N1 là phạm vi giới hạn (địa điểm, thời gian, nhóm đồ vật), trợ từ で xác định phạm vi đó.","Ý 2: いちばん (số 1/nhất) là phó từ luôn đứng trước tính từ để bổ nghĩa.","Ý 3: Trợ từ が được dùng sau từ để hỏi và sau chủ thể được chọn (N2) vì đây là đối tượng mang thông tin quan trọng nhất trong câu.","Ý 4: Khi phạm vi N1 đã rõ ràng, có thể lược bỏ [の中] で để câu tự nhiên hơn."],"commonMistakes":[{"wrong":"<ruby>一<rt>いち</rt></ruby><ruby>年<rt>ねん</rt></ruby> <mark class=\"grammar-hl\">に</mark> いつが <ruby>い<rt>い</rt></ruby>ちばん <ruby>寒<rt>さむ</rt></ruby>いですか。","right":"<ruby>一<rt>いち</rt></ruby><ruby>年<rt>ねん</rt></ruby> <mark class=\"grammar-hl\">で</mark> いつが <ruby>い<rt>い</rt></ruby>ちばん <ruby>寒<rt>さむ</rt></ruby>いですか。","reason":"Trong câu so sánh nhất, trợ từ chỉ phạm vi phải là で, không dùng に."}],"comparisons":[{"vs":"N1 は N2 より A です","diff":"Đây là so sánh hơn giữa 2 đối tượng, trong khi mẫu bài 12 này dùng cho tập hợp từ 3 đối tượng trở lên (so sánh nhất)."}],"caution":"Trong câu trả lời, không dùng trợ từ は sau N2 mà phải dùng trợ từ が để nhấn mạnh đối tượng được chọn trong phạm vi đó.","examples":[{"type":"sentence","context":"Hỏi về sở thích cá nhân trong các loại hoa quả","jp":"<ruby>果<rt>くだ</rt></ruby><ruby>物<rt>もの</rt></ruby> <mark class=\"grammar-hl\">の <ruby>中<rt>なか</rt></ruby> で <ruby>何<rt>なに</rt></ruby> が いちばん</mark> <ruby>好<rt>す</rt></ruby>きですか。","vi":"Trong các loại trái cây, bạn thích cái nào nhất?","rawJp":"果物 の 中 で 何 が いちばん 好きですか。"},{"type":"sentence","context":"Hỏi về địa lý thế giới","jp":"<ruby>世<rt>せ</rt></ruby><ruby>界<rt>かい</rt></ruby> <mark class=\"grammar-hl\">で どこ が いちばん</mark> <ruby>暑<rt>あつ</rt></ruby>いですか。","vi":"Trên thế giới, nơi nào nóng nhất?","rawJp":"世界 で どこ が いちばん 暑いですか。"},{"type":"sentence","context":"Hỏi về độ khó của các món ăn","jp":"この <ruby>料<rt>りょう</rt></ruby><ruby>理<rt>り</rt></ruby> <mark class=\"grammar-hl\">の <ruby>中<rt>なか</rt></ruby> で <ruby>何<rt>なに</rt></ruby> が いちばん</mark> <ruby>辛<rt>から</rt></ruby>いですか。","vi":"Trong các món ăn này, món nào cay nhất?","rawJp":"この 料理 の 中 で 何 が いちばん 辛いですか。"},{"type":"dialogue","context":"Hai người bạn nói về các mùa trong năm","lines":[{"speaker":"A","jp":"<ruby>一<rt>いち</rt></ruby><ruby>年<rt>ねん</rt></ruby> <mark class=\"grammar-hl\">で いつ が いちばん</mark> <ruby>好<rt>す</rt></ruby>きですか。","vi":"Trong một năm, bạn thích lúc nào nhất?","rawJp":"一年 で いつ が いちばん 好きですか。"},{"speaker":"B","jp":"<ruby>秋<rt>あき</rt></ruby> <mark class=\"grammar-hl\">が いちばん</mark> <ruby>好<rt>す</rt></ruby>きです。<ruby>涼<rt>すず</rt></ruby>しいですから。","vi":"Tôi thích mùa thu nhất. Vì nó mát mẻ.","rawJp":"秋 が いちばん 好きです。涼しいですから。"}]},{"type":"dialogue","context":"Hỏi về thành viên trong gia đình","lines":[{"speaker":"A","jp":"<ruby>家<rt>か</rt></ruby><ruby>族<rt>ぞく</rt></ruby> <mark class=\"grammar-hl\">で だれ が いちばん</mark> <ruby>背<rt>せ</rt></ruby>が <ruby>高<rt>たか</rt></ruby>いですか。","vi":"Trong gia đình bạn, ai là người cao nhất?","rawJp":"家族 で だれ が いちばん 背が 高いですか。"},{"speaker":"B","jp":"<ruby>弟<rt>おとうと</rt></ruby> <mark class=\"grammar-hl\">が いちばん</mark> <ruby>高<rt>たか</rt></ruby>いです。","vi":"Em trai tôi là người cao nhất.","rawJp":"弟 が いちばん 高いです。"}]},{"type":"dialogue","context":"Nói về việc học tập","lines":[{"speaker":"A","jp":"<ruby>勉<rt>べん</rt></ruby><ruby>強<rt>きょう</rt></ruby> <mark class=\"grammar-hl\">の <ruby>中<rt>なか</rt></ruby> で <ruby>何<rt>なに</rt></ruby> が いちばん</mark> <ruby>簡<rt>かん</rt></ruby><ruby>単<rt>たん</rt></ruby>ですか。","vi":"Trong các môn học, môn nào là dễ nhất?","rawJp":"勉強 の 中 で 何 が いちばん 簡単ですか。"},{"speaker":"B","jp":"<ruby>英<rt>えい</rt></ruby><ruby>語<rt>ご</rt></ruby> <mark class=\"grammar-hl\">が いちばん</mark> <ruby>簡<rt>かん</rt></ruby><ruby>単<rt>たん</rt></ruby>です。","vi":"Tiếng Anh là dễ nhất.","rawJp":"英語 が いちばん 簡単です。"}]}]}
     ]
   },
   {
@@ -1402,596 +168,72 @@ const lessons_11_15 = [
     "badge": "Căn bản N5",
     "description": "Cách nói mong muốn sở hữu đồ vật (欲しい), mong muốn làm việc gì (V-たい), mục đích di chuyển đến địa điểm (N へ Vに 行く), và đại từ bất định (どこか, 何か).",
     "vocabulary": [
-      {
-        "kanji": "<span class=\"furigana\"><ruby>遊<rt>あそ</rt></ruby>びます</span>",
-        "hiragana": "あそびます",
-        "meaning": "Chơi, vui chơi",
-        "type": "ĐT (I)",
-        "example": "友達と 遊びます。(Đi chơi cùng bạn.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>泳<rt>およ</rt></ruby>ぎます</span>",
-        "hiragana": "およぎます",
-        "meaning": "Bơi lội",
-        "type": "ĐT (I)",
-        "example": "プールで 泳ぎます。(Bơi ở hồ bơi.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>迎<rt>むか</rt></ruby>えます</span>",
-        "hiragana": "むかえます",
-        "meaning": "Đón (người: 空港へ友達を迎えます)",
-        "type": "ĐT (II)",
-        "example": "空港へ 迎えに 行きます。(Ra sân bay đón người.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>疲<rt>つか</rt></ruby>れます</span>",
-        "hiragana": "つかれます",
-        "meaning": "Mệt mỏi (cơ thể: 疲れました)",
-        "type": "ĐT (II)",
-        "example": "仕事で 疲れました。(Mệt vì công việc.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>出<rt>だ</rt></ruby>します</span>",
-        "hiragana": "だします",
-        "meaning": "Gửi (thư), rút (tiền: お金を出します)",
-        "type": "ĐT (I)",
-        "example": "手紙を 出します。(Gửi thư.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>入<rt>はい</rt></ruby>ります</span>",
-        "hiragana": "はいります",
-        "meaning": "Vào (喫茶店に入ります)",
-        "type": "ĐT (I) / ĐT (II)",
-        "example": "お風呂に 入ります。(Tắm bồn.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>出<rt>で</rt></ruby>ます</span>",
-        "hiragana": "でます",
-        "meaning": "Ra khỏi",
-        "type": "ĐT (I) / ĐT (II)",
-        "example": "お風呂に 入ります。(Tắm bồn.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>結婚<rt>けっこん</rt></ruby>します</span>",
-        "hiragana": "けっこんします",
-        "meaning": "Kết hôn",
-        "type": "ĐT (III)",
-        "example": "来年 結婚します。(Năm sau kết hôn.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>します</span>",
-        "hiragana": "かいものします",
-        "meaning": "Mua sắm",
-        "type": "ĐT (III)",
-        "example": "デパートで 買い物します。(Mua sắm ở TTTM.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>食事<rt>しょくじ</rt></ruby>します</span>",
-        "hiragana": "しょくじします",
-        "meaning": "Dùng bữa, ăn uống",
-        "type": "ĐT (III)",
-        "example": "レストランで 食事します。(Dùng bữa ở nhà hàng.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>散歩<rt>さんぽ</rt></ruby>します</span>",
-        "hiragana": "さんぽします",
-        "meaning": "Đi dạo (公園を散歩します)",
-        "type": "ĐT (III)",
-        "example": "公園を 散歩します。(Đi dạo công viên.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>大変<rt>たいへん</rt></ruby> [な]</span>",
-        "hiragana": "たいへん[な]",
-        "meaning": "Vất vả, khó khăn",
-        "type": "Tính từ な",
-        "example": "大変な 仕事 (Công việc vất vả)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>欲<rt>ほ</rt></ruby>しい</span>",
-        "hiragana": "ほしい",
-        "meaning": "Muốn có (vật gì đó)",
-        "type": "Tính từ い",
-        "example": "車が 欲しいです。(Tôi muốn có một chiếc ô tô.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>寂<rt>さび</rt></ruby>しい</span>",
-        "hiragana": "さびしい",
-        "meaning": "Cô đơn, buồn bã",
-        "type": "Tính từ い",
-        "example": "一人で 寂しいです。(Ở một mình cô đơn.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>広<rt>ひろ</rt></ruby>い</span>",
-        "hiragana": "ひろい",
-        "meaning": "Rộng rãi",
-        "type": "Tính từ い",
-        "example": "広い 部屋 (Căn phòng rộng)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>狭<rt>せま</rt></ruby>い</span>",
-        "hiragana": "せまい",
-        "meaning": "Chật hẹp",
-        "type": "Tính từ い",
-        "example": "広い 部屋 (Căn phòng rộng)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>市役所<rt>しやくしょ</rt></ruby></span>",
-        "hiragana": "しやくしょ",
-        "meaning": "Tòa thị chính",
-        "type": "Danh từ",
-        "example": "川で 泳ぎます。(Bơi ở sông.)"
-      },
-      {
-        "kanji": "プール",
-        "hiragana": "プール",
-        "meaning": "Hồ bơi",
-        "type": "Danh từ",
-        "example": "川で 泳ぎます。(Bơi ở sông.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>川<rt>かわ</rt></ruby></span>",
-        "hiragana": "かわ",
-        "meaning": "Dòng sông",
-        "type": "Danh từ",
-        "example": "川で 泳ぎます。(Bơi ở sông.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>釣<rt>つ</rt></ruby>り</span>",
-        "hiragana": "つり",
-        "meaning": "Câu cá",
-        "type": "Danh từ",
-        "example": "釣りへ 行きます。(Đi câu cá.)"
-      },
-      {
-        "kanji": "スキー",
-        "hiragana": "スキー",
-        "meaning": "Trượt tuyết",
-        "type": "Danh từ",
-        "example": "釣りへ 行きます。(Đi câu cá.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>週末<rt>しゅうまつ</rt></ruby></span>",
-        "hiragana": "しゅうまつ",
-        "meaning": "Cuối tuần",
-        "type": "Danh từ / Hậu tố",
-        "example": "3時ごろ (Khoảng 3 giờ)"
-      },
-      {
-        "kanji": "〜ごろ",
-        "hiragana": "〜ごろ",
-        "meaning": "Khoảng chừng (thời gian)",
-        "type": "Danh từ / Hậu tố",
-        "example": "3時ごろ (Khoảng 3 giờ)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>何か<rt>なにか</rt></ruby></span>",
-        "hiragana": "なにか",
-        "meaning": "Cái gì đó",
-        "type": "Đại từ bất định",
-        "example": "どこかへ 行きたいです。(Muốn đi đâu đó.)"
-      },
-      {
-        "kanji": "どこか",
-        "hiragana": "どこか",
-        "meaning": "Một nơi nào đó",
-        "type": "Đại từ bất định",
-        "example": "どこかへ 行きたいです。(Muốn đi đâu đó.)"
-      },
-      {
-        "kanji": "おなかが すきました",
-        "hiragana": "おなかが すきました",
-        "meaning": "Đói bụng rồi",
-        "type": "Cụm từ",
-        "example": "おなかが すきましたね。(Đói bụng rồi nhỉ.)"
-      },
-      {
-        "kanji": "いっぱいです",
-        "hiragana": "いっぱいです",
-        "meaning": "No bụng rồi",
-        "type": "Cụm từ",
-        "example": "おなかが すきましたね。(Đói bụng rồi nhỉ.)"
-      },
-      {
-        "kanji": "のどが かわきました",
-        "hiragana": "のどが かわきました",
-        "meaning": "Khát nước rồi",
-        "type": "Cụm từ",
-        "example": "のどが かわきましたから、水を 飲みます。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>遊ぶ<rt>あそぶ</rt></ruby></span>",
-        "hiragana": "あそぶ",
-        "meaning": "Chơi, Vui chơi",
-        "type": "Động từ",
-        "example": "遊ぶを べんきょうします。(Học từ 遊ぶ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>泳<rt>およ</rt></ruby>ぐ</span>",
-        "hiragana": "およぐ",
-        "meaning": "Bơi, bơi lội",
-        "type": "Động từ",
-        "example": "泳ぐを べんきょうします。(Học từ 泳ぐ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>迎える<rt>むかえる</rt></ruby></span>",
-        "hiragana": "むかえる",
-        "meaning": "Đón, tiếp đón",
-        "type": "Động từ",
-        "example": "迎えるを べんきょうします。(Học từ 迎える.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>換<rt>か</rt></ruby>える</span>",
-        "hiragana": "かえる",
-        "meaning": "Đổi, đổi lại, thay thế cái khác",
-        "type": "Động từ",
-        "example": "換えるを べんきょうします。(Học từ 換える.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>疲れる<rt>つかれる</rt></ruby></span>",
-        "hiragana": "つかれる",
-        "meaning": "Mệt, mệt mỏi",
-        "type": "Động từ",
-        "example": "疲れるを べんきょうします。(Học từ 疲れる.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>出<rt>だ</rt></ruby>す</span>",
-        "hiragana": "だす",
-        "meaning": "Gửi, nộp",
-        "type": "Danh từ",
-        "example": "出すを べんきょうします。(Học từ 出す.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>出<rt>で</rt></ruby>る</span>",
-        "hiragana": "でる",
-        "meaning": "Ra, đi ra, rời khỏi",
-        "type": "Động từ",
-        "example": "出るを べんきょうします。(Học từ 出る.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>お腹が空きました<rt>おなかがすきました</rt></ruby></span>",
-        "hiragana": "おなかがすきました",
-        "meaning": "Đói bụng",
-        "type": "Danh từ",
-        "example": "お腹が空きましたを べんきょうします。(Học từ お腹が空きました.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>喉が渇きました<rt>のどがかわきました</rt></ruby></span>",
-        "hiragana": "のどがかわきました",
-        "meaning": "Khát nước",
-        "type": "Danh từ",
-        "example": "喉が渇きましたを べんきょうします。(Học từ 喉が渇きました.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>手紙を出す<rt>てがみをだす</rt></ruby></span>",
-        "hiragana": "てがみをだす",
-        "meaning": "Gửi thư",
-        "type": "Danh từ",
-        "example": "手紙を出すを べんきょうします。(Học từ 手紙を出す.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>入<rt>はい</rt></ruby>る</span>",
-        "hiragana": "はいる",
-        "meaning": "Vào, Đi vào",
-        "type": "Động từ",
-        "example": "入るを べんきょうします。(Học từ 入る.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>喫茶店に入る<rt>きっさてんにはいる</rt></ruby></span>",
-        "hiragana": "きっさてんにはいる",
-        "meaning": "Vào quán nước",
-        "type": "Động từ",
-        "example": "喫茶店に入るを べんきょうします。(Học từ 喫茶店に入る.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>喫茶店を出る<rt>きっさてんをでる</rt></ruby></span>",
-        "hiragana": "きっさてんをでる",
-        "meaning": "Rời khỏi quán nước",
-        "type": "Động từ",
-        "example": "喫茶店を出るを べんきょうします。(Học từ 喫茶店を出る.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>結婚する<rt>けっこんする</rt></ruby></span>",
-        "hiragana": "けっこんする",
-        "meaning": "Kết hôn",
-        "type": "Động từ",
-        "example": "結婚するを べんきょうします。(Học từ 結婚する.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>買い物する<rt>かいものする</rt></ruby></span>",
-        "hiragana": "かいものする",
-        "meaning": "Mua sắm",
-        "type": "Động từ",
-        "example": "買い物するを べんきょうします。(Học từ 買い物する.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>食事する<rt>しょくじする</rt></ruby></span>",
-        "hiragana": "しょくじする",
-        "meaning": "Việc ăn uống, Dùng bữa",
-        "type": "Động từ",
-        "example": "食事するを べんきょうします。(Học từ 食事する.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>散歩する<rt>さんぽする</rt></ruby></span>",
-        "hiragana": "さんぽする",
-        "meaning": "Đi dạo, tản bộ",
-        "type": "Động từ",
-        "example": "散歩するを べんきょうします。(Học từ 散歩する.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>公園を散歩する<rt>こうえんをさんぽする</rt></ruby></span>",
-        "hiragana": "こうえんをさんぽする",
-        "meaning": "Đi dạo trong công viên",
-        "type": "Động từ",
-        "example": "公園を散歩するを べんきょうします。(Học từ 公園を散歩する.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>大変<rt>たいへん</rt></ruby></span>",
-        "hiragana": "たいへん",
-        "meaning": "Rất, quá, lắm, vất vả",
-        "type": "Danh từ",
-        "example": "大変を べんきょうします。(Học từ 大変.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>悲しい<rt>かなしい</rt></ruby></span>",
-        "hiragana": "かなしい",
-        "meaning": "Đau buồn",
-        "type": "Tính từ",
-        "example": "別れは 悲しいです。(Chia ly thật buồn.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>経済<rt>けいざい</rt></ruby></span>",
-        "hiragana": "けいざい",
-        "meaning": "Kinh tế",
-        "type": "Danh từ",
-        "example": "経済を べんきょうします。(Học từ 経済.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>美術<rt>びじゅつ</rt></ruby></span>",
-        "hiragana": "びじゅつ",
-        "meaning": "Mỹ thuật, Hội họa",
-        "type": "Danh từ",
-        "example": "美術を べんきょうします。(Học từ 美術.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>会議<rt>かいぎ</rt></ruby></span>",
-        "hiragana": "かいぎ",
-        "meaning": "Cuộc họp",
-        "type": "Danh từ",
-        "example": "会議を べんきょうします。(Học từ 会議.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>登録<rt>とうろく</rt></ruby></span>",
-        "hiragana": "とうろく",
-        "meaning": "Đăng ký",
-        "type": "Danh từ",
-        "example": "登録を べんきょうします。(Học từ 登録.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>～頃<rt>~ごろ</rt></ruby></span>",
-        "hiragana": "~ごろ",
-        "meaning": "Khoảng~",
-        "type": "Danh từ",
-        "example": "～頃を べんきょうします。(Học từ ～頃.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>見物する<rt>けんぶつする</rt></ruby></span>",
-        "hiragana": "けんぶつする",
-        "meaning": "Tham quan",
-        "type": "Động từ",
-        "example": "見物するを べんきょうします。(Học từ 見物する.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>お腹がいっぱいです<rt>おなかがいっぱいです</rt></ruby></span>",
-        "hiragana": "おなかがいっぱいです",
-        "meaning": "No bụng",
-        "type": "Danh từ",
-        "example": "お腹がいっぱいですを べんきょうします。(Học từ お腹がいっぱいです.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>ご注文は？<rt>ごちゅうもんは？</rt></ruby></span>",
-        "hiragana": "ごちゅうもんは？",
-        "meaning": "Gọi món ăn, Đặt hàng",
-        "type": "Danh từ",
-        "example": "ご注文は？を べんきょうします。(Học từ ご注文は？.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>定食<rt>ていしょく</rt></ruby></span>",
-        "hiragana": "ていしょく",
-        "meaning": "Cơm phần",
-        "type": "Danh từ",
-        "example": "定食を べんきょうします。(Học từ 定食.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>牛丼<rt>ぎゅうどん</rt></ruby></span>",
-        "hiragana": "ぎゅうどん",
-        "meaning": "Tên món ăn",
-        "type": "Danh từ",
-        "example": "牛丼を べんきょうします。(Học từ 牛丼.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>少々お待ちください<rt>しょうしょうおまちください</rt></ruby></span>",
-        "hiragana": "しょうしょうおまちください",
-        "meaning": "Xin hãy đợi một chút ạ",
-        "type": "Tính từ",
-        "example": "少々お待ちくださいを べんきょうします。(Học từ 少々お待ちください.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>別々に<rt>べつべつに</rt></ruby></span>",
-        "hiragana": "べつべつに",
-        "meaning": "Riêng biệt",
-        "type": "Danh từ",
-        "example": "別々にを べんきょうします。(Học từ 別々に.)"
-      }
+      {"kanji":"<span class=\"furigana\"><ruby>遊<rt>あそ</rt></ruby>びます</span>","hiragana":"あそびます","meaning":"Chơi, vui chơi","type":"ĐT (I)","example":"友達と 遊びます。(Đi chơi cùng bạn.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>泳<rt>およ</rt></ruby>ぎます</span>","hiragana":"およぎます","meaning":"Bơi lội","type":"ĐT (I)","example":"プールで 泳ぎます。(Bơi ở hồ bơi.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>迎<rt>むか</rt></ruby>えます</span>","hiragana":"むかえます","meaning":"Đón (người: 空港へ友達を迎えます)","type":"ĐT (II)","example":"空港へ 迎えに 行きます。(Ra sân bay đón người.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>疲<rt>つか</rt></ruby>れます</span>","hiragana":"つかれます","meaning":"Mệt mỏi (cơ thể: 疲れました)","type":"ĐT (II)","example":"仕事で 疲れました。(Mệt vì công việc.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>出<rt>だ</rt></ruby>します</span>","hiragana":"だします","meaning":"Gửi (thư), rút (tiền: お金を出します)","type":"ĐT (I)","example":"手紙を 出します。(Gửi thư.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>入<rt>はい</rt></ruby>ります</span>","hiragana":"はいります","meaning":"Vào (喫茶店に入ります)","type":"ĐT (I) / ĐT (II)","example":"お風呂に 入ります。(Tắm bồn.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>出<rt>で</rt></ruby>ます</span>","hiragana":"でます","meaning":"Ra khỏi","type":"ĐT (I) / ĐT (II)","example":"お風呂に 入ります。(Tắm bồn.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>結婚<rt>けっこん</rt></ruby>します</span>","hiragana":"けっこんします","meaning":"Kết hôn","type":"ĐT (III)","example":"来年 結婚します。(Năm sau kết hôn.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>します</span>","hiragana":"かいものします","meaning":"Mua sắm","type":"ĐT (III)","example":"デパートで 買い物します。(Mua sắm ở TTTM.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>食事<rt>しょくじ</rt></ruby>します</span>","hiragana":"しょくじします","meaning":"Dùng bữa, ăn uống","type":"ĐT (III)","example":"レストランで 食事します。(Dùng bữa ở nhà hàng.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>散歩<rt>さんぽ</rt></ruby>します</span>","hiragana":"さんぽします","meaning":"Đi dạo (公園を散歩します)","type":"ĐT (III)","example":"公園を 散歩します。(Đi dạo công viên.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>大変<rt>たいへん</rt></ruby> [な]</span>","hiragana":"たいへん[な]","meaning":"Vất vả, khó khăn","type":"Tính từ な","example":"大変な 仕事 (Công việc vất vả)"},
+      {"kanji":"<span class=\"furigana\"><ruby>欲<rt>ほ</rt></ruby>しい</span>","hiragana":"ほしい","meaning":"Muốn có (vật gì đó)","type":"Tính từ い","example":"車が 欲しいです。(Tôi muốn có một chiếc ô tô.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>寂<rt>さび</rt></ruby>しい</span>","hiragana":"さびしい","meaning":"Cô đơn, buồn bã","type":"Tính từ い","example":"一人で 寂しいです。(Ở một mình cô đơn.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>広<rt>ひろ</rt></ruby>い</span>","hiragana":"ひろい","meaning":"Rộng rãi","type":"Tính từ い","example":"広い 部屋 (Căn phòng rộng)"},
+      {"kanji":"<span class=\"furigana\"><ruby>狭<rt>せま</rt></ruby>い</span>","hiragana":"せまい","meaning":"Chật hẹp","type":"Tính từ い","example":"広い 部屋 (Căn phòng rộng)"},
+      {"kanji":"<span class=\"furigana\"><ruby>市役所<rt>しやくしょ</rt></ruby></span>","hiragana":"しやくしょ","meaning":"Tòa thị chính","type":"Danh từ","example":"川で 泳ぎます。(Bơi ở sông.)"},
+      {"kanji":"プール","hiragana":"プール","meaning":"Hồ bơi","type":"Danh từ","example":"川で 泳ぎます。(Bơi ở sông.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>川<rt>かわ</rt></ruby></span>","hiragana":"かわ","meaning":"Dòng sông","type":"Danh từ","example":"川で 泳ぎます。(Bơi ở sông.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>釣<rt>つ</rt></ruby>り</span>","hiragana":"つり","meaning":"Câu cá","type":"Danh từ","example":"釣りへ 行きます。(Đi câu cá.)"},
+      {"kanji":"スキー","hiragana":"スキー","meaning":"Trượt tuyết","type":"Danh từ","example":"釣りへ 行きます。(Đi câu cá.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>週末<rt>しゅうまつ</rt></ruby></span>","hiragana":"しゅうまつ","meaning":"Cuối tuần","type":"Danh từ / Hậu tố","example":"3時ごろ (Khoảng 3 giờ)"},
+      {"kanji":"〜ごろ","hiragana":"〜ごろ","meaning":"Khoảng chừng (thời gian)","type":"Danh từ / Hậu tố","example":"3時ごろ (Khoảng 3 giờ)"},
+      {"kanji":"<span class=\"furigana\"><ruby>何か<rt>なにか</rt></ruby></span>","hiragana":"なにか","meaning":"Cái gì đó","type":"Đại từ bất định","example":"どこかへ 行きたいです。(Muốn đi đâu đó.)"},
+      {"kanji":"どこか","hiragana":"どこか","meaning":"Một nơi nào đó","type":"Đại từ bất định","example":"どこかへ 行きたいです。(Muốn đi đâu đó.)"},
+      {"kanji":"おなかが すきました","hiragana":"おなかが すきました","meaning":"Đói bụng rồi","type":"Cụm từ","example":"おなかが すきましたね。(Đói bụng rồi nhỉ.)"},
+      {"kanji":"いっぱいです","hiragana":"いっぱいです","meaning":"No bụng rồi","type":"Cụm từ","example":"おなかが すきましたね。(Đói bụng rồi nhỉ.)"},
+      {"kanji":"のどが かわきました","hiragana":"のどが かわきました","meaning":"Khát nước rồi","type":"Cụm từ","example":"のどが かわきましたから、水を 飲みます。"},
+      {"kanji":"<span class=\"furigana\"><ruby>遊ぶ<rt>あそぶ</rt></ruby></span>","hiragana":"あそぶ","meaning":"Chơi, Vui chơi","type":"Động từ","example":"遊ぶを べんきょうします。(Học từ 遊ぶ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>泳<rt>およ</rt></ruby>ぐ</span>","hiragana":"およぐ","meaning":"Bơi, bơi lội","type":"Động từ","example":"泳ぐを べんきょうします。(Học từ 泳ぐ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>迎える<rt>むかえる</rt></ruby></span>","hiragana":"むかえる","meaning":"Đón, tiếp đón","type":"Động từ","example":"迎えるを べんきょうします。(Học từ 迎える.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>換<rt>か</rt></ruby>える</span>","hiragana":"かえる","meaning":"Đổi, đổi lại, thay thế cái khác","type":"Động từ","example":"換えるを べんきょうします。(Học từ 換える.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>疲れる<rt>つかれる</rt></ruby></span>","hiragana":"つかれる","meaning":"Mệt, mệt mỏi","type":"Động từ","example":"疲れるを べんきょうします。(Học từ 疲れる.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>出<rt>だ</rt></ruby>す</span>","hiragana":"だす","meaning":"Gửi, nộp","type":"Danh từ","example":"出すを べんきょうします。(Học từ 出す.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>出<rt>で</rt></ruby>る</span>","hiragana":"でる","meaning":"Ra, đi ra, rời khỏi","type":"Động từ","example":"出るを べんきょうします。(Học từ 出る.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>お腹が空きました<rt>おなかがすきました</rt></ruby></span>","hiragana":"おなかがすきました","meaning":"Đói bụng","type":"Danh từ","example":"お腹が空きましたを べんきょうします。(Học từ お腹が空きました.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>喉が渇きました<rt>のどがかわきました</rt></ruby></span>","hiragana":"のどがかわきました","meaning":"Khát nước","type":"Danh từ","example":"喉が渇きましたを べんきょうします。(Học từ 喉が渇きました.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>手紙を出す<rt>てがみをだす</rt></ruby></span>","hiragana":"てがみをだす","meaning":"Gửi thư","type":"Danh từ","example":"手紙を出すを べんきょうします。(Học từ 手紙を出す.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>入<rt>はい</rt></ruby>る</span>","hiragana":"はいる","meaning":"Vào, Đi vào","type":"Động từ","example":"入るを べんきょうします。(Học từ 入る.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>喫茶店に入る<rt>きっさてんにはいる</rt></ruby></span>","hiragana":"きっさてんにはいる","meaning":"Vào quán nước","type":"Động từ","example":"喫茶店に入るを べんきょうします。(Học từ 喫茶店に入る.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>喫茶店を出る<rt>きっさてんをでる</rt></ruby></span>","hiragana":"きっさてんをでる","meaning":"Rời khỏi quán nước","type":"Động từ","example":"喫茶店を出るを べんきょうします。(Học từ 喫茶店を出る.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>結婚する<rt>けっこんする</rt></ruby></span>","hiragana":"けっこんする","meaning":"Kết hôn","type":"Động từ","example":"結婚するを べんきょうします。(Học từ 結婚する.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>買い物する<rt>かいものする</rt></ruby></span>","hiragana":"かいものする","meaning":"Mua sắm","type":"Động từ","example":"買い物するを べんきょうします。(Học từ 買い物する.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>食事する<rt>しょくじする</rt></ruby></span>","hiragana":"しょくじする","meaning":"Việc ăn uống, Dùng bữa","type":"Động từ","example":"食事するを べんきょうします。(Học từ 食事する.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>散歩する<rt>さんぽする</rt></ruby></span>","hiragana":"さんぽする","meaning":"Đi dạo, tản bộ","type":"Động từ","example":"散歩するを べんきょうします。(Học từ 散歩する.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>公園を散歩する<rt>こうえんをさんぽする</rt></ruby></span>","hiragana":"こうえんをさんぽする","meaning":"Đi dạo trong công viên","type":"Động từ","example":"公園を散歩するを べんきょうします。(Học từ 公園を散歩する.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>大変<rt>たいへん</rt></ruby></span>","hiragana":"たいへん","meaning":"Rất, quá, lắm, vất vả","type":"Danh từ","example":"大変を べんきょうします。(Học từ 大変.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>悲しい<rt>かなしい</rt></ruby></span>","hiragana":"かなしい","meaning":"Đau buồn","type":"Tính từ","example":"別れは 悲しいです。(Chia ly thật buồn.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>経済<rt>けいざい</rt></ruby></span>","hiragana":"けいざい","meaning":"Kinh tế","type":"Danh từ","example":"経済を べんきょうします。(Học từ 経済.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>美術<rt>びじゅつ</rt></ruby></span>","hiragana":"びじゅつ","meaning":"Mỹ thuật, Hội họa","type":"Danh từ","example":"美術を べんきょうします。(Học từ 美術.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>会議<rt>かいぎ</rt></ruby></span>","hiragana":"かいぎ","meaning":"Cuộc họp","type":"Danh từ","example":"会議を べんきょうします。(Học từ 会議.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>登録<rt>とうろく</rt></ruby></span>","hiragana":"とうろく","meaning":"Đăng ký","type":"Danh từ","example":"登録を べんきょうします。(Học từ 登録.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>～頃<rt>~ごろ</rt></ruby></span>","hiragana":"~ごろ","meaning":"Khoảng~","type":"Danh từ","example":"～頃を べんきょうします。(Học từ ～頃.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>見物する<rt>けんぶつする</rt></ruby></span>","hiragana":"けんぶつする","meaning":"Tham quan","type":"Động từ","example":"見物するを べんきょうします。(Học từ 見物する.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>お腹がいっぱいです<rt>おなかがいっぱいです</rt></ruby></span>","hiragana":"おなかがいっぱいです","meaning":"No bụng","type":"Danh từ","example":"お腹がいっぱいですを べんきょうします。(Học từ お腹がいっぱいです.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>ご注文は？<rt>ごちゅうもんは？</rt></ruby></span>","hiragana":"ごちゅうもんは？","meaning":"Gọi món ăn, Đặt hàng","type":"Danh từ","example":"ご注文は？を べんきょうします。(Học từ ご注文は？.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>定食<rt>ていしょく</rt></ruby></span>","hiragana":"ていしょく","meaning":"Cơm phần","type":"Danh từ","example":"定食を べんきょうします。(Học từ 定食.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>牛丼<rt>ぎゅうどん</rt></ruby></span>","hiragana":"ぎゅうどん","meaning":"Tên món ăn","type":"Danh từ","example":"牛丼を べんきょうします。(Học từ 牛丼.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>少々お待ちください<rt>しょうしょうおまちください</rt></ruby></span>","hiragana":"しょうしょうおまちください","meaning":"Xin hãy đợi một chút ạ","type":"Tính từ","example":"少々お待ちくださいを べんきょうします。(Học từ 少々お待ちください.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>別々に<rt>べつべつに</rt></ruby></span>","hiragana":"べつべつに","meaning":"Riêng biệt","type":"Danh từ","example":"別々にを べんきょうします。(Học từ 別々に.)"}
     ],
     "grammar": [
-      {
-        "structure": "1. N が ほしいです / ほしくないです",
-        "explanation": "Muốn có cái N / Không muốn có N (Bày tỏ ước muốn sở hữu đồ vật của người nói; đối tượng mong muốn đi với trợ từ が).",
-        "caution": "ほしいです CHỈ DÙNG cho đồ vật, tiền bạc, người yêu (ước muốn sở hữu danh từ), KHÔNG dùng cho động từ (muốn LÀM việc gì dùng V-たい). Không dùng hỏi trực tiếp cấp trên.",
-        "examples": [
-          {
-            "type": "sentence",
-            "context": "Muốn có ô tô",
-            "jp": "わたしは あたらしい くるまが ほしいです。",
-            "rawJp": "わたしは あたらしい くるまが ほしいです。",
-            "vi": "Tôi muốn có một chiếc ô tô mới."
-          },
-          {
-            "type": "sentence",
-            "context": "Muốn có bạn bè",
-            "jp": "ともだちが ほしいです。",
-            "rawJp": "ともだちが ほしいです。",
-            "vi": "Tôi muốn có bạn bè."
-          },
-          {
-            "type": "sentence",
-            "context": "Muốn có thời gian",
-            "jp": "じかんが ほしいです。",
-            "rawJp": "じかんが ほしいです。",
-            "vi": "Tôi muốn có thời gian."
-          },
-          {
-            "type": "sentence",
-            "context": "Phủ định không muốn có máy tính",
-            "jp": "パソコンは あまり ほしくないです。",
-            "rawJp": "パソコンは あまり ほしくないです。",
-            "vi": "Tôi không muốn có máy tính lắm."
-          },
-          {
-            "type": "sentence",
-            "context": "Hỏi mong muốn hiện tại",
-            "jp": "いま なにが いちばん ほしいですか。… おかねが ほしいです。",
-            "rawJp": "いま なにが いちばん ほしいですか。… おかねが ほしいです。",
-            "vi": "Bây giờ bạn muốn có cái gì nhất? ...Tôi muốn có tiền."
-          }
-        ]
-      },
-      {
-        "structure": "2. V-たいです / たくないです",
-        "explanation": "Muốn làm V / Không muốn làm V (Bày tỏ mong muốn thực hiện hành động của bản thân người nói; động từ bỏ ます + たいです).",
-        "caution": "Trợ từ đi với tân ngữ của V-たい có thể dùng が hoặc を (Ví dụ: 水を飲みたい / 水が飲みたい). Tuyệt đối không dùng để hỏi trực tiếp cấp trên hoặc người bề trên.",
-        "examples": [
-          {
-            "type": "sentence",
-            "context": "Muốn đi Nhật Bản",
-            "jp": "にほんへ いきたいです。",
-            "rawJp": "にほんへ いきたいです。",
-            "vi": "Tôi muốn đi Nhật Bản."
-          },
-          {
-            "type": "sentence",
-            "context": "Muốn uống bia lạnh",
-            "jp": "つめたい ビールを のみたいです。",
-            "rawJp": "つめたい ビールを のみたいです。",
-            "vi": "Tôi muốn uống bia lạnh."
-          },
-          {
-            "type": "sentence",
-            "context": "Phủ định không muốn ăn gì cả",
-            "jp": "なにも たべたくないです。",
-            "rawJp": "なにも たべたくないです。",
-            "vi": "Tôi không muốn ăn gì cả."
-          },
-          {
-            "type": "sentence",
-            "context": "Muốn nghỉ ngơi một lát",
-            "jp": "すこし やすみたいです。",
-            "rawJp": "すこし やすみたいです。",
-            "vi": "Tôi muốn nghỉ ngơi một lát."
-          },
-          {
-            "type": "sentence",
-            "context": "Hỏi mong muốn làm gì cuối tuần",
-            "jp": "しゅうまつ なにを したいですか。… えいがを みたいです。",
-            "rawJp": "しゅうまつ なにを したいですか。… えいがを みたいです。",
-            "vi": "Cuối tuần bạn muốn làm gì? ...Tôi muốn xem phim."
-          }
-        ]
-      },
-      {
-        "structure": "3. N (địa điểm) へ {V-bỏ ます / N} に 行きます / 来ます / 帰ります",
-        "explanation": "Đi / Đến / Về đâu để thực hiện mục đích gì (Vị ngữ chỉ mục đích: Động từ thể ます bỏ ます + に, hoặc Danh từ hành động + に).",
-        "caution": "BẪY THI: Động từ chỉ mục đích BẮT BUỘC phải BỎ ます rồi thêm に (Ví dụ: 買いに行きます, KHÔNG nói: 買いますに行きます).",
-        "examples": [
-          {
-            "type": "sentence",
-            "context": "Đi bưu điện để gửi thư",
-            "jp": "ゆうびんきょくへ てがみを だしに いきます。",
-            "rawJp": "ゆうびんきょくへ てがみを だしに いきます。",
-            "vi": "Tôi đi bưu điện để gửi thư."
-          },
-          {
-            "type": "sentence",
-            "context": "Đến Nhật để học tiếng Nhật",
-            "jp": "にほんへ にほんごの べんきょうに きました。",
-            "rawJp": "にほんへ にほんごの べんきょうに きました。",
-            "vi": "Tôi đã đến Nhật để học tiếng Nhật."
-          },
-          {
-            "type": "sentence",
-            "context": "Đi siêu thị mua sắm",
-            "jp": "スーパーへ かいものに いきます。",
-            "rawJp": "スーパーへ かいものに いきます。",
-            "vi": "Tôi đi siêu thị để mua sắm."
-          },
-          {
-            "type": "sentence",
-            "context": "Đến thư viện đọc sách",
-            "jp": "としょかんへ ほんを よみに いきます。",
-            "rawJp": "としょかんへ ほんを よみに いきます。",
-            "vi": "Tôi đến thư viện để đọc sách."
-          },
-          {
-            "type": "sentence",
-            "context": "Về nhà ăn cơm trưa",
-            "jp": "うちへ ひるごはんを たべに かえります。",
-            "rawJp": "うちへ ひるごはんを たべに かえります。",
-            "vi": "Tôi về nhà để ăn cơm trưa."
-          }
-        ]
-      },
-      {
-        "structure": "4. N に V / N を V",
-        "explanation": "Phân biệt trợ từ に (chỉ điểm đến/tiếp xúc như bước lên xe, vào quán) và を (chỉ điểm rời khỏi như bước xuống xe, rời nhà).",
-        "caution": "Ghi nhớ cặp trợ từ: Bước LÊN xe/vào đâu dùng に (電車に乗る / 喫茶店に入る), bước XUỐNG xe/rời khỏi đâu dùng を (電車を降りる / 部屋を出る).",
-        "examples": [
-          {
-            "type": "sentence",
-            "context": "Bước lên xe buýt",
-            "jp": "バスに のります。",
-            "rawJp": "バスに のります。",
-            "vi": "Tôi lên xe buýt."
-          },
-          {
-            "type": "sentence",
-            "context": "Bước xuống xe buýt",
-            "jp": "バスを おります。",
-            "rawJp": "バスを おります。",
-            "vi": "Tôi xuống xe buýt."
-          },
-          {
-            "type": "sentence",
-            "context": "Vào quán giải khát",
-            "jp": "きっさてんに はいります。",
-            "rawJp": "きっさてんに はいります。",
-            "vi": "Tôi bước vào quán cà phê."
-          },
-          {
-            "type": "sentence",
-            "context": "Rời khỏi phòng",
-            "jp": "へやを でます。",
-            "rawJp": "へやを でます。",
-            "vi": "Tôi rời khỏi phòng."
-          },
-          {
-            "type": "sentence",
-            "context": "Rời khỏi nhà lúc 7 giờ",
-            "jp": "まいあさ ７じに うちを でます。",
-            "rawJp": "まいあさ ７じに うちを でます。",
-            "vi": "Mỗi sáng tôi ra khỏi nhà lúc 7 giờ."
-          }
-        ]
-      }
+      {"structure":"1. N が ほしいです / ほしくないです","register":"Lịch sự (Desu/Masu)","formation":[{"label":"Danh từ (N)","rule":"N + が + ほしいです (Khẳng định) / ほしくないです (Phủ định)"},{"label":"Tính từ","rule":"ほしい biến đổi như một tính từ đuôi い (ほしい -> ほしくない / ほしかったです / ほしくなかったです)"}],"explanation":"Dùng để bày tỏ nguyện vọng muốn sở hữu một đồ vật hoặc một thứ gì đó của người nói.","usagePoints":["Ý 1: Đối tượng mong muốn được biểu thị bằng trợ từ が thay vì を.","Ý 2: Chỉ dùng cho ngôi thứ nhất (tôi) trong câu khẳng định và ngôi thứ hai (bạn) trong câu nghi vấn.","Ý 3: Không dùng để nói về mong muốn của người thứ ba (anh ấy/cô ấy) trong phạm vi bài 13.","Ý 4: Không dùng mẫu này để mời mọc hoặc đề nghị ai đó dùng thứ gì (ví dụ: mời uống cà phê)."],"commonMistakes":[{"wrong":"わたしは <ruby>車<rt>くるま</rt></ruby><mark class=\"grammar-hl\">を ほしいです</mark>。","right":"わたしは <ruby>車<rt>くるま</rt></ruby><mark class=\"grammar-hl\">が ほしいです</mark>。","reason":"Đối tượng của ほしい phải đi với trợ từ が, không dùng を."},{"wrong":"<ruby>佐藤<rt>さとう</rt></ruby>さんは <ruby>新<rt>あたら</rt></ruby>しい <ruby>時計<rt>とけい</rt></ruby><mark class=\"grammar-hl\">が ほしいです</mark>。","right":"<ruby>佐藤<rt>さとう</rt></ruby>さんは <ruby>新<rt>あたら</rt></ruby>しい <ruby>時計<rt>とけい</rt></ruby>を <ruby>欲<rt>ほ</rt></ruby>しがっています。","reason":"Mẫu ほしいです không dùng trực tiếp cho ngôi thứ ba. (Kiến thức này sẽ học ở trình độ cao hơn, N5 chỉ cần nhớ không dùng cho người khác)."}],"comparisons":[{"vs":"V-たいです","diff":"N が ほしい dùng cho mong muốn sở hữu đồ vật (danh từ), trong khi V-たい dùng cho mong muốn thực hiện hành động (động từ)."}],"caution":"Trong kỳ thi JLPT, hãy cẩn thận với trợ từ. Nếu sau danh từ là ほしい, hãy chọn trợ từ が. Ngoài ra, không dùng mẫu này để mời khách uống trà/cà phê vì nó thiếu lịch sự.","examples":[{"type":"sentence","context":"Bày tỏ mong muốn cá nhân về không gian sống","jp":"わたし là <ruby>広<rt>ひろ</rt></ruby>い <ruby>家<rt>いえ</rt></ruby><mark class=\"grammar-hl\">が ほしいです</mark>。","vi":"Tôi muốn có một ngôi nhà rộng.","rawJp":"わたし là 広い 家が ほしいです。"},{"type":"sentence","context":"Nói về việc không muốn có một thứ gì đó hiện tại","jp":"いま <ruby>何<rt>なに</rt></ruby>も <mark class=\"grammar-hl\">ほしくないです</mark>。","vi":"Bây giờ tôi không muốn thứ gì cả.","rawJp":"いま 何も ほしくないです。"},{"type":"sentence","context":"Mong muốn có thời gian vì quá bận rộn","jp":"<ruby>仕事<rt>しごと</rt></ruby>が <ruby>大変<rt>たいへん</rt></ruby>ですから、<ruby>時間<rt>じかん</rt></ruby><mark class=\"grammar-hl\">が ほしいです</mark>。","vi":"Vì công việc vất vả nên tôi muốn có thời gian.","rawJp":"仕事が 大変ですから、時間が ほしいです。"},{"type":"dialogue","context":"Hỏi về quà tặng sinh nhật","lines":[{"speaker":"A","jp":"<ruby>誕生日<rt>たんじょうび</rt></ruby>に <ruby>何<rt>なに</rt></ruby><mark class=\"grammar-hl\">が ほしいですか</mark>。","vi":"Vào ngày sinh nhật bạn muốn cái gì?","rawJp":"誕生日に 何が ほしいですか。"},{"speaker":"B","jp":"<ruby>新<rt>あたら</rt></ruby>しい <ruby>靴<rt>くつ</rt></ruby><mark class=\"grammar-hl\">が ほしいです</mark>。","vi":"Tôi muốn một đôi giày mới.","rawJp":"新しい 靴が ほしいです。"}]},{"type":"dialogue","context":"Hỏi về mong muốn hiện tại của bạn bè","lines":[{"speaker":"A","jp":"いま <ruby>車<rt>くるま</rt></ruby><mark class=\"grammar-hl\">が ほしいですか</mark>。","vi":"Bây giờ bạn có muốn một chiếc ô tô không?","rawJp":"いま 車が ほしいですか。"},{"speaker":"B","jp":"いいえ、<mark class=\"grammar-hl\">ほしくないです</mark>。","vi":"Không, tôi không muốn.","rawJp":"いいえ、ほしくないです。"}]}]},
+      {"structure":"2. V-たいです / たくないです","register":"Lịch sự (Thường dùng trong giao tiếp hàng ngày, giao tiếp công sở thân mật)","formation":[{"label":"Động từ (Bỏ ます)","rule":"V-ます (bỏ ます) + たいです (Muốn làm V) / たくないです (Không muốn làm V). Chú ý: Trợ từ を có thể giữ nguyên hoặc chuyển thành が khi đi với V-たいです."}],"explanation":"Bày tỏ nguyện vọng, mong muốn thực hiện một hành động nào đó của bản thân người nói (hoặc người hỏi ở dạng câu hỏi).","usagePoints":["Dùng để diễn tả mong muốn làm gì đó của chính bản thân người nói (ngôi thứ nhất) hoặc hỏi mong muốn của người đối thoại (ngôi thứ hai). KHÔNG dùng cho người thứ ba.","Hình thức phủ định của たいです là たくないです (hoặc たくありません).","Không dùng ngữ pháp này để mời mọc hay rủ rê người khác một cách trực tiếp (thay vào đó dùng V-ませんか).","Trợ từ Tân ngữ を trong [N を V-ます] có thể đổi thành が khi đi với V-たいです (ví dụ: 水を飲みたいです / 水が飲みたいです). Các trợ từ khác như に, へ, で giữ nguyên."],"commonMistakes":[{"wrong":"<ruby>先生<rt>せんせい</rt></ruby>、お<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みたいですか。","right":"<ruby>先生<rt>せんせい</rt></ruby>、お<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みませんか。","reason":"Không dùng ~たいです để hỏi mong muốn của cấp trên/người lớn tuổi vì thất lễ. Muốn mời mọc nên dùng ~ませんか."},{"wrong":"<ruby>山田<rt>やまだ</rt></ruby>さんは<ruby>日本<rt>にほん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きたいです。","right":"<ruby>山田<rt>やまだ</rt></ruby>さんは<ruby>日本<rt>にほん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。","reason":"V-たいです không dùng biểu thị mong muốn của người thứ ba (ngôi thứ ba)."}],"comparisons":[{"vs":"N が ほしいです","diff":"N が ほしいです bày tỏ mong muốn có một BẢO VẬT/SỞ HỮU (danh từ), trong khi V-たいです bày tỏ mong muốn thực hiện một HÀNH ĐỘNG (động từ)."},{"vs":"V-ましょう / V-ませんか","diff":"V-たいです chỉ hỏi/nói về nguyện vọng cá nhân. Muốn rủ rê, mời người khác cùng làm thì phải dùng V-ましょう hoặc V-ませんか."}],"caution":"Trong đề thi JLPT N5, bẫy thường gặp là hỏi trực tiếp người lớn tuổi bằng câu ~たいですか (sai lịch sự) hoặc dùng ~たいです cho ngôi thứ 3 (sai chủ ngữ). Hãy chọn V-ませんか khi rủ rê/mời mọc.","examples":[{"type":"sentence","context":"Diễn tả mong muốn cá nhân trong giờ nghỉ","jp":"<ruby>喉<rt>のど</rt></ruby>が<ruby>乾<rt>かわ</rt></ruby>きましたから、ジュースを<mark class=\"grammar-hl\"><ruby>飲<rt>の</rt></ruby>みたいです</mark>。","vi":"Vì khát nước nên tôi muốn uống nước trái cây.","rawJp":"喉が乾きましたから、ジュースを飲みたいです。"},{"type":"sentence","context":"Nói về sự mệt mỏi và mong muốn nghỉ ngơi","jp":"<ruby> kĩ <rt>きょう</rt></ruby><ruby>今 日<rt>きょう</rt></ruby>は<ruby>疲<rt>つか</rt></ruby>れましたから、<ruby>何<rt>なに</rt></ruby>も<mark class=\"grammar-hl\"><ruby>使<rt>つか</rt></ruby>いたくないです</mark>。","vi":"Hôm nay tôi mệt rồi nên không muốn làm gì cả.","rawJp":"kĩ 今 日は疲れましたから、何も使いたくないです。"},{"type":"sentence","context":"Bày tỏ mong muốn học tập","jp":"<ruby>私<rt>わたし</rt></ruby>はプールで<ruby>泳<rt>およ</rt></ruby>ぎを<mark class=\"grammar-hl\"><ruby>習<rt>なら</rt></ruby>いたいです</mark>。","vi":"Tôi muốn học bơi ở bể bơi.","rawJp":"私はプールで泳ぎを習いたいです。"},{"type":"sentence","context":"Mong muốn không thực hiện hành động do điều kiện thời tiết","jp":"<ruby>雨<rt>あめ</rt></ruby> diễn ra nên <ruby>私<rt>わたし</rt></ruby>は<ruby>外<rt>そと</rt></ruby>へ<mark class=\"grammar-hl\"><ruby>出<rt>で</rt></ruby>たくないです</mark>。","vi":"Vì trời mưa nên tôi không muốn ra ngoài.","rawJp":"雨 diễn ra nên 私は外へ出たくないです。"},{"type":"dialogue","context":"Hai bạn bè thảo luận về dự định ngày nghỉ","lines":[{"speaker":"A","jp":"<ruby>週末<rt>しゅうまつ</rt></ruby>は<ruby>市役所<rt>しやくしょ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きたいですか。","vi":"Cuối tuần bạn có muốn đến ủy ban thành phố không?","rawJp":"週末は市役所へ行きたいですか。"},{"speaker":"B","jp":"いいえ、<ruby>行<rt>い</rt></ruby>きたくないです。<ruby>家<rt>うち</rt></ruby>で<mark class=\"grammar-hl\"><ruby>休<rt>やす</rt></ruby>みたいです</mark>。","vi":"Không, tôi không muốn đi. Tôi muốn nghỉ ngơi ở nhà.","rawJp":"いいえ、行きたくないです。家で休みたいです。"}]},{"type":"dialogue","context":"Hỏi về nguyện vọng mua sắm","lines":[{"speaker":"A","jp":"<ruby>沖縄<rt>おきなわ</rt></ruby>で<ruby>何<rt>なに</rt></ruby>を<mark class=\"grammar-hl\"><ruby>買<rt>か</rt></ruby>いたいですか</mark>。","vi":"Bạn muốn mua gì ở Okinawa?","rawJp":"沖縄で何を買いたいですか。"},{"speaker":"B","jp":"<ruby>広<rt>ひろ</rt></ruby>い<ruby>海<rt>うみ</rt></ruby>の<ruby>絵<rt>え</rt></ruby>を<mark class=\"grammar-hl\"><ruby>買<rt>か</rt></ruby>いたいです</mark>。","vi":"Tôi muốn mua bức tranh biển rộng.","rawJp":"広い海の絵を買いたいです。"}]}]},
+      {"structure":"3. N (địa điểm) へ {V-bỏ ます / N} に 行きます / 来ます / 帰ります","register":"Lịch sự (Desu/Masu), chuẩn giáo khoa Minna no Nihongo","formation":[{"label":"Động từ","rule":"Động từ nhóm 1, 2, 3 bỏ ます + に (Ví dụ: 読みます -> 読み, 食べます -> 食べに)"},{"label":"Danh từ hành động","rule":"Danh từ chỉ hành động + に (Ví dụ: 買いもの -> 買いものに, 食事 -> 食事に)"}],"explanation":"Diễn tả mục đích di chuyển đến một địa điểm để làm gì đó hoặc thực hiện một hành động.","usagePoints":["Trợ từ へ (đọc là e) chỉ hướng di chuyển đến địa điểm.","Trợ từ に đứng sau động từ bỏ ます hoặc danh từ hành động để biểu thị mục đích của việc di chuyển.","Các động từ di chuyển đi kèm luôn là 行きます (đi), 来ます (đến), 帰ります (về)."],"commonMistakes":[{"wrong":"<ruby>図書館<rt>としょかん</rt></ruby>へ<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みに<mark class=\"grammar-hl\"><ruby>行<rt>い</rt></ruby>きます</mark>。","right":"<ruby>図書館<rt>としょかん</rt></ruby>へ<ruby>本<rt>ほん</rt></ruby>を<mark class=\"grammar-hl\"><ruby>読<rt>よ</rt></ruby>みに</mark><ruby>行<rt>い</rt></ruby>きます。","reason":"Thẻ highlight ngữ pháp cần ôm trọn cấu trúc mục đích 'V-bỏ ますに' chứ không chỉ riêng động từ di chuyển."},{"wrong":"<ruby>日本<rt>にほん</rt></ruby>へ<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>しますに<ruby>来<rt>き</rt></ruby>ました。","right":"<ruby>日本<rt>にほんご</rt></ruby>へ<ruby>日本語<rt>にほんご</rt></ruby>を<mark class=\"grammar-hl\"><ruby>勉強<rt>べんきょう</rt></ruby>しに</mark><ruby>来<rt>き</rt></ruby>ました。","reason":"Động từ trước に bắt buộc phải bỏ ます (hoặc dạng danh từ hóa), không được để nguyên thể ます."}],"comparisons":[{"vs":"N に V (Bài 10 - Tồn tại / Địa điểm)","diff":"Bài 10 chỉ vị trí tồn tại (N に V-imasu), còn Bài 13 dùng に để chỉ mục đích đi đến địa điểm."}],"caution":"Chỉ dùng các động từ di chuyển (行きます、来ます、帰ります) ở cuối câu. Không dùng cấu trúc này với các động từ thường khác.","examples":[{"type":"sentence","context":"Đi đến siêu thị để mua sắm","jp":"<ruby>私<rt>わたし</rt></ruby>はスーパーへ<mark class=\"grammar-hl\"><ruby>買<rt>か</rt></ruby>いものに</mark><ruby>行<rt>い</rt></ruby>きます。","vi":"Tôi đi siêu thị để mua sắm.","rawJp":"私はスーパーへ買いものに行きます。"},{"type":"sentence","context":"Đi đến bể bơi để bơi","jp":"<ruby>今日<rt>きょう</rt></ruby>、プールへ<mark class=\"grammar-hl\"><ruby>泳<rt>およ</rt></ruby>ぎに</mark><ruby>行<rt>い</rt></ruby>きます。","vi":"Hôm nay tôi đi đến bể bơi để bơi.","rawJp":"今日、プールへ泳ぎに行きます。"},{"type":"sentence","context":"Đi đến ủy ban thành phố để làm thủ tục","jp":"<ruby>明日<rt>あした</rt></ruby>、<ruby>市役所<rt>しやくしょ</rt></ruby>へ<mark class=\"grammar-hl\"><ruby>行<rt>い</rt></ruby>きます</mark>。","vi":"Ngày mai tôi đi đến ủy ban thành phố.","rawJp":"明日、市役所へ行きます。"},{"type":"dialogue","context":"Mời bạn đi chơi","lines":[{"speaker":"A","jp":"<ruby>日曜日<rt>にちようび</rt></ruby>、どこへ<mark class=\"grammar-hl\"><ruby>行<rt>い</rt></ruby>きますか</mark>。","vi":"Chủ nhật bạn đi đâu thế?","rawJp":"日曜日、どこへ行きますか。"},{"speaker":"B","jp":"<ruby>公園<rt>こうえん</rt></ruby>へ<mark class=\"grammar-hl\"><ruby>散歩<rt>さんぽ</rt></ruby>しに</mark><ruby>行<rt>い</rt></ruby>きます。","vi":"Tôi đi đến công viên để tản bộ.","rawJp":"公園へ散歩しに行きます。"}]}]},
+      {"structure":"4. N に V / N を V","register":"Lịch sự (Thường dùng với thể ~ます trong Minna no Nihongo Bài 13)","formation":[{"label":"Trợ từ に (Điểm đến / Tiếp xúc / Đi vào)","rule":"N (địa điểm / vật chứa) + に + Động từ chuyển động/hướng vào (VD: <ruby>入<rt>はい</rt></ruby>ります, <ruby>乗<rt>の</rt></ruby>ります)"},{"label":"Trợ từ を (Điểm xuất phát / Rời khỏi)","rule":"N (địa điểm / vật chứa) + を + Động từ rời khỏi/bước ra (VD: <ruby>出<rt>で</rt></ruby>ます, <ruby>降<rt>お</rt></ruby>ります)"}],"explanation":"Trợ từ に chỉ điểm tiếp xúc hoặc hướng đi vào một không gian, trong khi trợ từ を chỉ điểm xuất phát hoặc hành động rời khỏi một không gian.","usagePoints":["Ý 1: Với các động từ như 入ります (vào), 乗ります (lên xe), dùng trợ từ に để chỉ không gian/phương tiện mà chủ thể tiến vào hoặc tiếp xúc.","Ý 2: Với các động từ như 出ます (rời khỏi/ra khỏi), 降ります (xuống xe), dùng trợ từ を để đánh dấu vị trí/không gian mà chủ thể tách rời ra.","Ý 3: Phân biệt rõ với trợ từ で (chỉ nơi chốn diễn ra hành động) và trợ từ へ (chỉ phương hướng di chuyển chung chung)."],"commonMistakes":[{"wrong":"<ruby>喫茶店<rt>きっさてん</rt></ruby><mark class=\"grammar-hl\">を</mark><ruby>入<rt>はい</rt></ruby>ります。","right":"<ruby>喫茶店<rt>きっさてん</rt></ruby><mark class=\"grammar-hl\">に</mark><ruby>入<rt>はい</rt></ruby>ります。","reason":"Động từ 入ります (đi vào) hướng chủ thể vào bên trong không gian, nên phải dùng trợ từ に, không dùng を."},{"wrong":"<ruby>家<rt>うち</rt></ruby><mark class=\"grammar-hl\">に</mark><ruby>出<rt>で</rt></ruby>ます。","right":"<ruby>家<rt>うち</rt></ruby><mark class=\"grammar-hl\">を</mark><ruby>出<rt>で</rt></ruby>ます。","reason":"Động từ 出ます (rời khỏi) chỉ hành động đi ra khỏi một không gian, nên điểm xuất phát phải đi với trợ từ を."}],"comparisons":[{"vs":"N に 入ります vs N を 出ます","diff":"N に 入ります mang ý nghĩa đi vào bên trong điểm N; N を 出ます mang ý nghĩa rời khỏi không gian N."},{"vs":"N を 出ます vs N で V","diff":"N を 出ます dùng を để chỉ khoảng không gian bị rời bỏ; N で V dùng で để chỉ nơi chốn mà hành động diễn ra bên trong đó."}],"caution":"Trong các đề thi JLPT N5, bài thi thường kiểm tra việc chọn giữa に và を đi kèm các cặp động từ đối lập như 入ります/出ます hoặc 乗ります/降ります. Hãy nhớ quy tắc: 'Vào に - Ra を'.","examples":[{"type":"sentence","context":"Nói về việc đi vào một quán cà phê để giải khát.","jp":"<ruby>暑<rt>あつ</rt></ruby>いです từ <ruby>喫茶店<rt>きっさてん</rt></ruby><mark class=\"grammar-hl\">に <ruby>入<rt>はい</rt></ruby>りましょう</mark>。","vi":"Trời nóng quá, chúng ta hãy vào quán giải khát nhé.","rawJp":"暑いです từ 喫茶店に 入りましょう。"},{"type":"sentence","context":"Diễn tả thời gian rời khỏi nhà vào buổi sáng.","jp":"<ruby>毎朝<rt>まいあさ</rt></ruby> <ruby>７時<rt>しちじ</rt></ruby>に <ruby>家<rt>うち</rt></ruby><mark class=\"grammar-hl\">を <ruby>出<rt>で</rt></ruby>ます</mark>。","vi":"Mỗi sáng tôi rời khỏi nhà lúc 7 giờ.","rawJp":"毎朝 ７時に 家を 出ます。"},{"type":"sentence","context":"Nói về việc nhảy xuống hồ bơi.","jp":"<ruby>冷<rt>つめ</rt></ruby>たい プール<mark class=\"grammar-hl\">に <ruby>入<rt>はい</rt></ruby>りました</mark>。","vi":"Tôi đã đi vào (nhảy vào) hồ bơi mát lạnh.","rawJp":"冷たい プールに 入りました。"},{"type":"dialogue","context":"Hai người bạn hẹn nhau đi ra ngoài từ trung tâm thương mại.","lines":[{"speaker":"A","jp":"<ruby>今<rt>いま</rt></ruby> デパート<mark class=\"grammar-hl\">を <ruby>出<rt>で</rt></ruby>ます</mark>か。","vi":"Bây giờ bạn rời khỏi bách hóa à?","rawJp":"今 デパートを 出ますか。"},{"speaker":"B","jp":"はい、<ruby>買い物<rt>かいもの</rt></ruby>を <ruby>出<rt>お</rt></ruby>わりましたから、デパート<mark class=\"grammar-hl\">を <ruby>出<rt>で</rt></ruby>ます</mark>。","vi":"Vâng, vì đã mua sắm xong nên tôi sẽ đi ra khỏi bách hóa.","rawJp":"はい、買い物を 出わりましたから、デパートを 出ます。"}]},{"type":"dialogue","context":"Hỏi về thủ tục tại cơ quan hành chính.","lines":[{"speaker":"A","jp":"<ruby>市役所<rt>しやくしょ</rt></ruby><mark class=\"grammar-hl\">に <ruby>入<rt>はい</rt></ruby>りました</mark>か。","vi":"Bạn đã vào trong UBND thành phố chưa?","rawJp":"市役所に 入りましたか。"},{"speaker":"B","jp":"いいえ、 mada <ruby>外<rt>そと</rt></ruby>に います。","vi":"Chưa, tôi vẫn đang ở bên ngoài.","rawJp":"いいえ、 mada 外に います。"}]}]}
     ]
   },
   {
@@ -2001,670 +243,81 @@ const lessons_11_15 = [
     "badge": "Căn bản N5",
     "description": "Quy tắc chia thể て của 3 nhóm động từ, cách nhờ vả lịch sự (〜てください), hành động đang tiếp diễn (〜ています), đề nghị giúp đỡ (〜ましょうか) và trợ từ が nối câu.",
     "vocabulary": [
-      {
-        "kanji": "<span class=\"furigana\"><ruby>点<rt>つ</rt></ruby>けます</span>",
-        "hiragana": "つけます",
-        "meaning": "Bật (điện, máy điều hòa...)",
-        "type": "ĐT (II)",
-        "example": "エアコンを 点けます。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>消<rt>け</rt></ruby>します</span>",
-        "hiragana": "けします",
-        "meaning": "Tắt (điện, máy điều hòa...)",
-        "type": "ĐT (I)",
-        "example": "電気を 消してください。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>開<rt>あ</rt></ruby>けます</span>",
-        "hiragana": "あけます",
-        "meaning": "Mở (cửa sổ, cửa chính...)",
-        "type": "ĐT (II)",
-        "example": "窓を 開けましょうか。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>閉<rt>し</rt></ruby>めます</span>",
-        "hiragana": "しめます",
-        "meaning": "Đóng (cửa sổ, cửa chính...)",
-        "type": "ĐT (II)",
-        "example": "ドアを 閉めてください。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>急<rt>いそ</rt></ruby>ぎます</span>",
-        "hiragana": "いそぎます",
-        "meaning": "Vội, gấp rút",
-        "type": "ĐT (I)",
-        "example": "時間がないので、急ぎます。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>待<rt>ま</rt></ruby>ちます</span>",
-        "hiragana": "まちます",
-        "meaning": "Đợi, chờ",
-        "type": "ĐT (I)",
-        "example": "ロビーで 待っています。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>止<rt>と</rt></ruby>めます</span>",
-        "hiragana": "とめます",
-        "meaning": "Dừng, đỗ (xe)",
-        "type": "ĐT (II)",
-        "example": "ここに 車を 止めてください。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>曲<rt>ま</rt></ruby>がります</span>",
-        "hiragana": "まがります",
-        "meaning": "Rẽ, quẹo (右へ曲がります: rẽ phải)",
-        "type": "ĐT (I)",
-        "example": "交差点を 右へ 曲がります。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>持<rt>も</rt></ruby>ちます</span>",
-        "hiragana": "もちます",
-        "meaning": "Mang, xách, cầm",
-        "type": "ĐT (I)",
-        "example": "重い 荷物を 持ちます。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>取<rt>と</rt></ruby>ります</span>",
-        "hiragana": "とります",
-        "meaning": "Lấy (muối, tài liệu...)",
-        "type": "ĐT (I)",
-        "example": "塩を 取ってください。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>手伝<rt>てつだ</rt></ruby>います</span>",
-        "hiragana": "てつだいます",
-        "meaning": "Giúp đỡ (công việc...)",
-        "type": "ĐT (I)",
-        "example": "仕事を 手伝いましょうか。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>呼<rt>よ</rt></ruby>びます</span>",
-        "hiragana": "よびます",
-        "meaning": "Gọi (taxi, tên...)",
-        "type": "ĐT (I)",
-        "example": "タクシーを 呼びます。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>話<rt>はな</rt></ruby>します</span>",
-        "hiragana": "はなします",
-        "meaning": "Nói chuyện",
-        "type": "ĐT (I)",
-        "example": "日本語で 話してください。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>見<rt>み</rt></ruby>せます</span>",
-        "hiragana": "みせます",
-        "meaning": "Cho xem",
-        "type": "ĐT (II)",
-        "example": "パスポートを 見せてください。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>教<rt>おし</rt></ruby>えます</span>",
-        "hiragana": "おしえます",
-        "meaning": "Nói, chỉ bảo, dạy (địa chỉ, số điện thoại...)",
-        "type": "ĐT (II)",
-        "example": "住所を 教えてください。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>始<rt>はじ</rt></ruby>めます</span>",
-        "hiragana": "はじめます",
-        "meaning": "Bắt đầu",
-        "type": "ĐT (II)",
-        "example": "会議を 始めます。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>降<rt>ふ</rt></ruby>ります</span>",
-        "hiragana": "ふります",
-        "meaning": "Rơi (mưa, tuyết: 雨が降ります)",
-        "type": "ĐT (I)",
-        "example": "外で 雨が 降っています。"
-      },
-      {
-        "kanji": "コピーします",
-        "hiragana": "コピーします",
-        "meaning": "Photo, sao chép tài liệu",
-        "type": "ĐT (III)",
-        "example": "資料を コピーします。"
-      },
-      {
-        "kanji": "エアコン",
-        "hiragana": "エアコン",
-        "meaning": "Máy điều hòa nhiệt độ",
-        "type": "Danh từ",
-        "example": "エアコンを つけます。"
-      },
-      {
-        "kanji": "パスポート",
-        "hiragana": "パスポート",
-        "meaning": "Hộ chiếu",
-        "type": "Danh từ",
-        "example": "パスポートを 見せてください。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>名前<rt>なまえ</rt></ruby></span>",
-        "hiragana": "なまえ",
-        "meaning": "Tên",
-        "type": "Danh từ",
-        "example": "ここに 名前を 書いてください。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>住所<rt>じゅうしょ</rt></ruby></span>",
-        "hiragana": "じゅうしょ",
-        "meaning": "Địa chỉ",
-        "type": "Danh từ",
-        "example": "住所を 教えてください。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>地図<rt>ちず</rt></ruby></span>",
-        "hiragana": "ちず",
-        "meaning": "Bản đồ",
-        "type": "Danh từ",
-        "example": "駅の 地図を 見ます。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>塩<rt>しお</rt></ruby></span>",
-        "hiragana": "しお",
-        "meaning": "Muối",
-        "type": "Danh từ",
-        "example": "塩を 取ってください。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>砂糖<rt>さとう</rt></ruby></span>",
-        "hiragana": "さとう",
-        "meaning": "Đường ăn",
-        "type": "Danh từ",
-        "example": "コーヒーに 砂糖を 入れます。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby></span>",
-        "hiragana": "よみかた",
-        "meaning": "Cách đọc",
-        "type": "Danh từ",
-        "example": "漢字の 読み方を 教えてください。"
-      },
-      {
-        "kanji": "ゆっくり",
-        "hiragana": "ゆっくり",
-        "meaning": "Thong thả, chậm rãi",
-        "type": "Phó từ",
-        "example": "ゆっくり 話してください。"
-      },
-      {
-        "kanji": "すぐ",
-        "hiragana": "すぐ",
-        "meaning": "Ngay, lập tức",
-        "type": "Phó từ",
-        "example": "すぐ 行きます。"
-      },
-      {
-        "kanji": "また",
-        "hiragana": "また",
-        "meaning": "Lại (đến, nữa)",
-        "type": "Phó từ",
-        "example": "また 明日 来ます。"
-      },
-      {
-        "kanji": "あとで",
-        "hiragana": "あとで",
-        "meaning": "Sau đó, để sau",
-        "type": "Phó từ",
-        "example": "あとで 電話を かけます。"
-      },
-      {
-        "kanji": "もう <span class=\"furigana\"><ruby>少<rt>すこ</rt></ruby>し</span>",
-        "hiragana": "もう すこし",
-        "meaning": "Thêm một chút nữa",
-        "type": "Cụm từ",
-        "example": "もう少し ゆっくり 話してください。"
-      },
-      {
-        "kanji": "もう 〜",
-        "hiragana": "もう 〜",
-        "meaning": "Thêm ~ nữa (ví dụ: もう一度: một lần nữa)",
-        "type": "Cụm từ",
-        "example": "もう 一度 言ってください。"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>点ける<rt>つける</rt></ruby></span>",
-        "hiragana": "つける",
-        "meaning": "Bật ( đèn.. )",
-        "type": "Động từ",
-        "example": "点けるを べんきょうします。(Học từ 点ける.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>消す<rt>けす</rt></ruby></span>",
-        "hiragana": "けす",
-        "meaning": "Tắt",
-        "type": "Danh từ",
-        "example": "消すを べんきょうします。(Học từ 消す.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>開<rt>あ</rt></ruby>ける</span>",
-        "hiragana": "あける",
-        "meaning": "Mở ( cửa.. )",
-        "type": "Động từ",
-        "example": "開けるを べんきょうします。(Học từ 開ける.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>閉<rt>し</rt></ruby>める</span>",
-        "hiragana": "しめる",
-        "meaning": "Đóng ( cửa )",
-        "type": "Động từ",
-        "example": "閉めるを べんきょうします。(Học từ 閉める.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>急<rt>いそ</rt></ruby>ぐ</span>",
-        "hiragana": "いそぐ",
-        "meaning": "Vội vã, khẩn trương",
-        "type": "Động từ",
-        "example": "急ぐを べんきょうします。(Học từ 急ぐ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>待<rt>ま</rt></ruby>つ</span>",
-        "hiragana": "まつ",
-        "meaning": "Chờ, đợi",
-        "type": "Động từ",
-        "example": "待つを べんきょうします。(Học từ 待つ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>止<rt>と</rt></ruby>める</span>",
-        "hiragana": "とめる",
-        "meaning": "Dừng ( xe )",
-        "type": "Động từ",
-        "example": "止めるを べんきょうします。(Học từ 止める.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>持<rt>も</rt></ruby>つ</span>",
-        "hiragana": "もつ",
-        "meaning": "Cầm, nắm, mang",
-        "type": "Động từ",
-        "example": "持つを べんきょうします。(Học từ 持つ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>手伝<rt>てつだ</rt></ruby>う</span>",
-        "hiragana": "てつだう",
-        "meaning": "Giúp đỡ",
-        "type": "Động từ",
-        "example": "手伝うを べんきょうします。(Học từ 手伝う.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>呼<rt>よ</rt></ruby>ぶ</span>",
-        "hiragana": "よぶ",
-        "meaning": "Gọi",
-        "type": "Động từ",
-        "example": "呼ぶを べんきょうします。(Học từ 呼ぶ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>話<rt>はな</rt></ruby>す</span>",
-        "hiragana": "はなす",
-        "meaning": "Nói chuyện",
-        "type": "Danh từ",
-        "example": "話すを べんきょうします。(Học từ 話す.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>見せる<rt>みせる</rt></ruby></span>",
-        "hiragana": "みせる",
-        "meaning": "Cho xem, trình ra",
-        "type": "Động từ",
-        "example": "見せるを べんきょうします。(Học từ 見せる.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>教<rt>おし</rt></ruby>える</span>",
-        "hiragana": "おしえる",
-        "meaning": "Chỉ, cho biết, chỉ bảo",
-        "type": "Động từ",
-        "example": "教えるを べんきょうします。(Học từ 教える.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>始<rt>はじ</rt></ruby>める</span>",
-        "hiragana": "はじめる",
-        "meaning": "Bắt đầu",
-        "type": "Động từ",
-        "example": "始めるを べんきょうします。(Học từ 始める.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>安いのはありませんか<rt>やすいのはありませんか</rt></ruby></span>",
-        "hiragana": "やすいのはありませんか",
-        "meaning": "Có cái nào rẻ hơn không?",
-        "type": "Danh từ",
-        "example": "安いのはありませんかを べんきょうします。(Học từ 安いのはありませんか.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>信号を右へ曲がって<rt>しんごうをみぎへまがって</rt></ruby></span>",
-        "hiragana": "しんごうをみぎへまがって",
-        "meaning": "Rẽ phải ở chỗ cột đèn giao thông",
-        "type": "Danh từ",
-        "example": "信号を右へ曲がってを べんきょうします。(Học từ 信号を右へ曲がって.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>これでお願いします<rt>これでおねがいします</rt></ruby></span>",
-        "hiragana": "これでおねがいします",
-        "meaning": "Gửi anh tiền này / Nhờ anh tính tiền giúp",
-        "type": "Động từ",
-        "example": "これでお願いしますを べんきょうします。(Học từ これでお願いします.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>お釣り<rt>おつり</rt></ruby></span>",
-        "hiragana": "おつり",
-        "meaning": "Tiền thối, tiền thừa",
-        "type": "Danh từ",
-        "example": "お釣りを べんきょうします。(Học từ お釣り.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>ドアを閉める<rt>ドアをしめる</rt></ruby></span>",
-        "hiragana": "ドアをしめる",
-        "meaning": "Đóng cửa",
-        "type": "Động từ",
-        "example": "ドアを閉めるを べんきょうします。(Học từ ドアを閉める.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>電気を点ける<rt>でんきをつける</rt></ruby></span>",
-        "hiragana": "でんきをつける",
-        "meaning": "Bật điền",
-        "type": "Động từ",
-        "example": "電気を点けるを べんきょうします。(Học từ 電気を点ける.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>電気を消す<rt>でんきをけす</rt></ruby></span>",
-        "hiragana": "でんきをけす",
-        "meaning": "Tắt điền",
-        "type": "Danh từ",
-        "example": "電気を消すを べんきょうします。(Học từ 電気を消す.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>友達を待つ<rt>ともだちをまつ</rt></ruby></span>",
-        "hiragana": "ともだちをまつ",
-        "meaning": "Chờ bạn",
-        "type": "Động từ",
-        "example": "友達を待つを べんきょうします。(Học từ 友達を待つ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>ドアを開ける<rt>ドアをあける</rt></ruby></span>",
-        "hiragana": "ドアをあける",
-        "meaning": "Mở cửa",
-        "type": "Động từ",
-        "example": "ドアを開けるを べんきょうします。(Học từ ドアを開ける.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>曲<rt>ま</rt></ruby>がる</span>",
-        "hiragana": "まがる",
-        "meaning": "Quẹo, rẽ",
-        "type": "Động từ",
-        "example": "曲がるを べんきょうします。(Học từ 曲がる.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>右へ曲がる<rt>みぎへまがる</rt></ruby></span>",
-        "hiragana": "みぎへまがる",
-        "meaning": "Quẹo phải",
-        "type": "Động từ",
-        "example": "右へ曲がるを べんきょうします。(Học từ 右へ曲がる.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>取<rt>と</rt></ruby>る</span>",
-        "hiragana": "とる",
-        "meaning": "Lấy",
-        "type": "Động từ",
-        "example": "取るを べんきょうします。(Học từ 取る.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>住所を教える<rt>じゅうしょをおしえる</rt></ruby></span>",
-        "hiragana": "じゅうしょをおしえる",
-        "meaning": "Cho biết địa chỉ",
-        "type": "Động từ",
-        "example": "住所を教えるを べんきょうします。(Học từ 住所を教える.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>授業を始める<rt>じゅぎょうをはじめる</rt></ruby></span>",
-        "hiragana": "じゅぎょうをはじめる",
-        "meaning": "Bắt đầu giờ học",
-        "type": "Động từ",
-        "example": "授業を始めるを べんきょうします。(Học từ 授業を始める.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>タクシーを呼ぶ<rt>タクシーをよぶ</rt></ruby></span>",
-        "hiragana": "タクシーをよぶ",
-        "meaning": "Gọi Taxi",
-        "type": "Động từ",
-        "example": "タクシーを呼ぶを べんきょうします。(Học từ タクシーを呼ぶ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>降<rt>ふ</rt></ruby>る</span>",
-        "hiragana": "ふる",
-        "meaning": "Rơi ( mưa, tuyết )",
-        "type": "Động từ",
-        "example": "降るを べんきょうします。(Học từ 降る.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>雨が降る<rt>あめがふる</rt></ruby></span>",
-        "hiragana": "あめがふる",
-        "meaning": "Mưa rơi",
-        "type": "Động từ",
-        "example": "雨が降るを べんきょうします。(Học từ 雨が降る.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>覚<rt>おぼ</rt></ruby>える</span>",
-        "hiragana": "おぼえる",
-        "meaning": "Nhớ, thuộc, không quên",
-        "type": "Động từ",
-        "example": "覚えるを べんきょうします。(Học từ 覚える.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>また来ます<rt>またきます</rt></ruby></span>",
-        "hiragana": "またきます",
-        "meaning": "Lát nữa sẽ đến",
-        "type": "Động từ",
-        "example": "また来ますを べんきょうします。(Học từ また来ます.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>～方<rt>～かた</rt></ruby></span>",
-        "hiragana": "～かた",
-        "meaning": "Cách thức làm ~",
-        "type": "Danh từ",
-        "example": "～方を べんきょうします。(Học từ ～方.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>まっすぐ行きます<rt>まっすぐいきます</rt></ruby></span>",
-        "hiragana": "まっすぐいきます",
-        "meaning": "Đi thẳng",
-        "type": "Động từ",
-        "example": "まっすぐ行きますを べんきょうします。(Học từ まっすぐ行きます.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>後で<rt>あとで</rt></ruby></span>",
-        "hiragana": "あとで",
-        "meaning": "Lát nữa, chốc nữa",
-        "type": "Danh từ",
-        "example": "後でを べんきょうします。(Học từ 後で.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>もう少し<rt>もうすこし</rt></ruby></span>",
-        "hiragana": "もうすこし",
-        "meaning": "Thêm một chút nữa",
-        "type": "Phó từ",
-        "example": "もう少し ゆっくり 話して ください。(Xin hãy nói chậm lại thêm một chút.)"
-      }
+      {"kanji":"<span class=\"furigana\"><ruby>点<rt>つ</rt></ruby>けます</span>","hiragana":"つけます","meaning":"Bật (điện, máy điều hòa...)","type":"ĐT (II)","example":"エアコンを 点けます。"},
+      {"kanji":"<span class=\"furigana\"><ruby>消<rt>け</rt></ruby>します</span>","hiragana":"けします","meaning":"Tắt (điện, máy điều hòa...)","type":"ĐT (I)","example":"電気を 消してください。"},
+      {"kanji":"<span class=\"furigana\"><ruby>開<rt>あ</rt></ruby>けます</span>","hiragana":"あけます","meaning":"Mở (cửa sổ, cửa chính...)","type":"ĐT (II)","example":"窓を 開けましょうか。"},
+      {"kanji":"<span class=\"furigana\"><ruby>閉<rt>し</rt></ruby>めます</span>","hiragana":"しめます","meaning":"Đóng (cửa sổ, cửa chính...)","type":"ĐT (II)","example":"ドアを 閉めてください。"},
+      {"kanji":"<span class=\"furigana\"><ruby>急<rt>いそ</rt></ruby>ぎます</span>","hiragana":"いそぎます","meaning":"Vội, gấp rút","type":"ĐT (I)","example":"時間がないので、急ぎます。"},
+      {"kanji":"<span class=\"furigana\"><ruby>待<rt>ま</rt></ruby>ちます</span>","hiragana":"まちます","meaning":"Đợi, chờ","type":"ĐT (I)","example":"ロビーで 待っています。"},
+      {"kanji":"<span class=\"furigana\"><ruby>止<rt>と</rt></ruby>めます</span>","hiragana":"とめます","meaning":"Dừng, đỗ (xe)","type":"ĐT (II)","example":"ここに 車を 止めてください。"},
+      {"kanji":"<span class=\"furigana\"><ruby>曲<rt>ま</rt></ruby>がります</span>","hiragana":"まがります","meaning":"Rẽ, quẹo (右へ曲がります: rẽ phải)","type":"ĐT (I)","example":"交差点を 右へ 曲がります。"},
+      {"kanji":"<span class=\"furigana\"><ruby>持<rt>も</rt></ruby>ちます</span>","hiragana":"もちます","meaning":"Mang, xách, cầm","type":"ĐT (I)","example":"重い 荷物を 持ちます。"},
+      {"kanji":"<span class=\"furigana\"><ruby>取<rt>と</rt></ruby>ります</span>","hiragana":"とります","meaning":"Lấy (muối, tài liệu...)","type":"ĐT (I)","example":"塩を 取ってください。"},
+      {"kanji":"<span class=\"furigana\"><ruby>手伝<rt>てつだ</rt></ruby>います</span>","hiragana":"てつだいます","meaning":"Giúp đỡ (công việc...)","type":"ĐT (I)","example":"仕事を 手伝いましょうか。"},
+      {"kanji":"<span class=\"furigana\"><ruby>呼<rt>よ</rt></ruby>びます</span>","hiragana":"よびます","meaning":"Gọi (taxi, tên...)","type":"ĐT (I)","example":"タクシーを 呼びます。"},
+      {"kanji":"<span class=\"furigana\"><ruby>話<rt>はな</rt></ruby>します</span>","hiragana":"はなします","meaning":"Nói chuyện","type":"ĐT (I)","example":"日本語で 話してください。"},
+      {"kanji":"<span class=\"furigana\"><ruby>見<rt>み</rt></ruby>せます</span>","hiragana":"みせます","meaning":"Cho xem","type":"ĐT (II)","example":"パスポートを 見せてください。"},
+      {"kanji":"<span class=\"furigana\"><ruby>教<rt>おし</rt></ruby>えます</span>","hiragana":"おしえます","meaning":"Nói, chỉ bảo, dạy (địa chỉ, số điện thoại...)","type":"ĐT (II)","example":"住所を 教えてください。"},
+      {"kanji":"<span class=\"furigana\"><ruby>始<rt>はじ</rt></ruby>めます</span>","hiragana":"はじめます","meaning":"Bắt đầu","type":"ĐT (II)","example":"会議を 始めます。"},
+      {"kanji":"<span class=\"furigana\"><ruby>降<rt>ふ</rt></ruby>ります</span>","hiragana":"ふります","meaning":"Rơi (mưa, tuyết: 雨が降ります)","type":"ĐT (I)","example":"外で 雨が 降っています。"},
+      {"kanji":"コピーします","hiragana":"コピーします","meaning":"Photo, sao chép tài liệu","type":"ĐT (III)","example":"資料を コピーします。"},
+      {"kanji":"エアコン","hiragana":"エアコン","meaning":"Máy điều hòa nhiệt độ","type":"Danh từ","example":"エアコンを つけます。"},
+      {"kanji":"パスポート","hiragana":"パスポート","meaning":"Hộ chiếu","type":"Danh từ","example":"パスポートを 見せてください。"},
+      {"kanji":"<span class=\"furigana\"><ruby>名前<rt>なまえ</rt></ruby></span>","hiragana":"なまえ","meaning":"Tên","type":"Danh từ","example":"ここに 名前を 書いてください。"},
+      {"kanji":"<span class=\"furigana\"><ruby>住所<rt>じゅうしょ</rt></ruby></span>","hiragana":"じゅうしょ","meaning":"Địa chỉ","type":"Danh từ","example":"住所を 教えてください。"},
+      {"kanji":"<span class=\"furigana\"><ruby>地図<rt>ちず</rt></ruby></span>","hiragana":"ちず","meaning":"Bản đồ","type":"Danh từ","example":"駅の 地図を 見ます。"},
+      {"kanji":"<span class=\"furigana\"><ruby>塩<rt>しお</rt></ruby></span>","hiragana":"しお","meaning":"Muối","type":"Danh từ","example":"塩を 取ってください。"},
+      {"kanji":"<span class=\"furigana\"><ruby>砂糖<rt>さとう</rt></ruby></span>","hiragana":"さとう","meaning":"Đường ăn","type":"Danh từ","example":"コーヒーに 砂糖を 入れます。"},
+      {"kanji":"<span class=\"furigana\"><ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby></span>","hiragana":"よみかた","meaning":"Cách đọc","type":"Danh từ","example":"漢字の 読み方を 教えてください。"},
+      {"kanji":"ゆっくり","hiragana":"ゆっくり","meaning":"Thong thả, chậm rãi","type":"Phó từ","example":"ゆっくり 話してください。"},
+      {"kanji":"すぐ","hiragana":"すぐ","meaning":"Ngay, lập tức","type":"Phó từ","example":"すぐ 行きます。"},
+      {"kanji":"また","hiragana":"また","meaning":"Lại (đến, nữa)","type":"Phó từ","example":"また 明日 来ます。"},
+      {"kanji":"あとで","hiragana":"あとで","meaning":"Sau đó, để sau","type":"Phó từ","example":"あとで 電話を かけます。"},
+      {"kanji":"もう <span class=\"furigana\"><ruby>少<rt>すこ</rt></ruby>し</span>","hiragana":"もう すこし","meaning":"Thêm một chút nữa","type":"Cụm từ","example":"もう少し ゆっくり 話してください。"},
+      {"kanji":"もう 〜","hiragana":"もう 〜","meaning":"Thêm ~ nữa (ví dụ: もう一度: một lần nữa)","type":"Cụm từ","example":"もう 一度 言ってください。"},
+      {"kanji":"<span class=\"furigana\"><ruby>点ける<rt>つける</rt></ruby></span>","hiragana":"つける","meaning":"Bật ( đèn.. )","type":"Động từ","example":"点けるを べんきょうします。(Học từ 点ける.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>消す<rt>けす</rt></ruby></span>","hiragana":"けす","meaning":"Tắt","type":"Danh từ","example":"消すを べんきょうします。(Học từ 消す.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>開<rt>あ</rt></ruby>ける</span>","hiragana":"あける","meaning":"Mở ( cửa.. )","type":"Động từ","example":"開けるを べんきょうします。(Học từ 開ける.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>閉<rt>し</rt></ruby>める</span>","hiragana":"しめる","meaning":"Đóng ( cửa )","type":"Động từ","example":"閉めるを べんきょうします。(Học từ 閉める.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>急<rt>いそ</rt></ruby>ぐ</span>","hiragana":"いそぐ","meaning":"Vội vã, khẩn trương","type":"Động từ","example":"急ぐを べんきょうします。(Học từ 急ぐ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>待<rt>ま</rt></ruby>つ</span>","hiragana":"まつ","meaning":"Chờ, đợi","type":"Động từ","example":"待つを べんきょうします。(Học từ 待つ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>止<rt>と</rt></ruby>める</span>","hiragana":"とめる","meaning":"Dừng ( xe )","type":"Động từ","example":"止めるを べんきょうします。(Học từ 止める.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>持<rt>も</rt></ruby>つ</span>","hiragana":"もつ","meaning":"Cầm, nắm, mang","type":"Động từ","example":"持つを べんきょうします。(Học từ 持つ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>手伝<rt>てつだ</rt></ruby>う</span>","hiragana":"てつだう","meaning":"Giúp đỡ","type":"Động từ","example":"手伝うを べんきょうします。(Học từ 手伝う.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>呼<rt>よ</rt></ruby>ぶ</span>","hiragana":"よぶ","meaning":"Gọi","type":"Động từ","example":"呼ぶを べんきょうします。(Học từ 呼ぶ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>話<rt>はな</rt></ruby>す</span>","hiragana":"はなす","meaning":"Nói chuyện","type":"Danh từ","example":"話すを べんきょうします。(Học từ 話す.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>見せる<rt>みせる</rt></ruby></span>","hiragana":"みせる","meaning":"Cho xem, trình ra","type":"Động từ","example":"見せるを べんきょうします。(Học từ 見せる.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>教<rt>おし</rt></ruby>える</span>","hiragana":"おしえる","meaning":"Chỉ, cho biết, chỉ bảo","type":"Động từ","example":"教えるを べんきょうします。(Học từ 教える.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>始<rt>はじ</rt></ruby>める</span>","hiragana":"はじめる","meaning":"Bắt đầu","type":"Động từ","example":"始めるを べんきょうします。(Học từ 始める.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>安いのはありませんか<rt>やすいのはありませんか</rt></ruby></span>","hiragana":"やすいのはありませんか","meaning":"Có cái nào rẻ hơn không?","type":"Danh từ","example":"安いのはありませんかを べんきょうします。(Học từ 安いのはありませんか.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>信号を右へ曲がって<rt>しんごうをみぎへまがって</rt></ruby></span>","hiragana":"しんごうをみぎへまがって","meaning":"Rẽ phải ở chỗ cột đèn giao thông","type":"Danh từ","example":"信号を右へ曲がってを べんきょうします。(Học từ 信号を右へ曲がって.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>これでお願いします<rt>これでおねがいします</rt></ruby></span>","hiragana":"これでおねがいします","meaning":"Gửi anh tiền này / Nhờ anh tính tiền giúp","type":"Động từ","example":"これでお願いしますを べんきょうします。(Học từ これでお願いします.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>お釣り<rt>おつり</rt></ruby></span>","hiragana":"おつり","meaning":"Tiền thối, tiền thừa","type":"Danh từ","example":"お釣りを べんきょうします。(Học từ お釣り.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>ドアを閉める<rt>ドアをしめる</rt></ruby></span>","hiragana":"ドアをしめる","meaning":"Đóng cửa","type":"Động từ","example":"ドアを閉めるを べんきょうします。(Học từ ドアを閉める.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>電気を点ける<rt>でんきをつける</rt></ruby></span>","hiragana":"でんきをつける","meaning":"Bật điền","type":"Động từ","example":"電気を点けるを べんきょうします。(Học từ 電気を点ける.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>電気を消す<rt>でんきをけす</rt></ruby></span>","hiragana":"でんきをけす","meaning":"Tắt điền","type":"Danh từ","example":"電気を消すを べんきょうします。(Học từ 電気を消す.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>友達を待つ<rt>ともだちをまつ</rt></ruby></span>","hiragana":"ともだちをまつ","meaning":"Chờ bạn","type":"Động từ","example":"友達を待つを べんきょうします。(Học từ 友達を待つ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>ドアを開ける<rt>ドアをあける</rt></ruby></span>","hiragana":"ドアをあける","meaning":"Mở cửa","type":"Động từ","example":"ドアを開けるを べんきょうします。(Học từ ドアを開ける.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>曲<rt>ま</rt></ruby>がる</span>","hiragana":"まがる","meaning":"Quẹo, rẽ","type":"Động từ","example":"曲がるを べんきょうします。(Học từ 曲がる.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>右へ曲がる<rt>みぎへまがる</rt></ruby></span>","hiragana":"みぎへまがる","meaning":"Quẹo phải","type":"Động từ","example":"右へ曲がるを べんきょうします。(Học từ 右へ曲がる.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>取<rt>と</rt></ruby>る</span>","hiragana":"とる","meaning":"Lấy","type":"Động từ","example":"取るを べんきょうします。(Học từ 取る.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>住所を教える<rt>じゅうしょをおしえる</rt></ruby></span>","hiragana":"じゅうしょをおしえる","meaning":"Cho biết địa chỉ","type":"Động từ","example":"住所を教えるを べんきょうします。(Học từ 住所を教える.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>授業を始める<rt>じゅぎょうをはじめる</rt></ruby></span>","hiragana":"じゅぎょうをはじめる","meaning":"Bắt đầu giờ học","type":"Động từ","example":"授業を始めるを べんきょうします。(Học từ 授業を始める.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>タクシーを呼ぶ<rt>タクシーをよぶ</rt></ruby></span>","hiragana":"タクシーをよぶ","meaning":"Gọi Taxi","type":"Động từ","example":"タクシーを呼ぶを べんきょうします。(Học từ タクシーを呼ぶ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>降<rt>ふ</rt></ruby>る</span>","hiragana":"ふる","meaning":"Rơi ( mưa, tuyết )","type":"Động từ","example":"降るを べんきょうします。(Học từ 降る.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>雨が降る<rt>あめがふる</rt></ruby></span>","hiragana":"あめがふる","meaning":"Mưa rơi","type":"Động từ","example":"雨が降るを べんきょうします。(Học từ 雨が降る.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>覚<rt>おぼ</rt></ruby>える</span>","hiragana":"おぼえる","meaning":"Nhớ, thuộc, không quên","type":"Động từ","example":"覚えるを べんきょうします。(Học từ 覚える.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>また来ます<rt>またきます</rt></ruby></span>","hiragana":"またきます","meaning":"Lát nữa sẽ đến","type":"Động từ","example":"また来ますを べんきょうします。(Học từ また来ます.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>～方<rt>～かた</rt></ruby></span>","hiragana":"～かた","meaning":"Cách thức làm ~","type":"Danh từ","example":"～方を べんきょうします。(Học từ ～方.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>まっすぐ行きます<rt>まっすぐいきます</rt></ruby></span>","hiragana":"まっすぐいきます","meaning":"Đi thẳng","type":"Động từ","example":"まっすぐ行きますを べんきょうします。(Học từ まっすぐ行きます.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>後で<rt>あとで</rt></ruby></span>","hiragana":"あとで","meaning":"Lát nữa, chốc nữa","type":"Danh từ","example":"後でを べんきょうします。(Học từ 後で.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>もう少し<rt>もうすこし</rt></ruby></span>","hiragana":"もうすこし","meaning":"Thêm một chút nữa","type":"Phó từ","example":"もう少し ゆっくり 話して ください。(Xin hãy nói chậm lại thêm một chút.)"}
     ],
     "grammar": [
-      {
-        "structure": "1. Phân loại 3 nhóm động từ & Quy tắc chia thể て (Te-form)",
-        "explanation": "Quy tắc chia thể て: Nhóm 1 (i/chi/ri -> tte; mi/bi/ni -> nde; ki -> ite [ngoại lệ ikite -> itte]; gi -> ide; shi -> shite); Nhóm 2 (bỏ ます + て); Nhóm 3 (kimasu -> kite; shimasu -> shite).",
-        "caution": "BẪY THI KINH ĐIỂN: Ngoại lệ duy nhất nhóm 1 là いきます (đi) chia thành いって (KHÔNG chia thành いいて).",
-        "examples": [
-          {
-            "type": "sentence",
-            "context": "Chia nhóm 1 ngoại lệ",
-            "jp": "とうきょうへ いって、ともだちに あいます。",
-            "rawJp": "とうきょうへ いって、ともだちに あいます。",
-            "vi": "Tôi đi Tokyo rồi gặp bạn."
-          },
-          {
-            "type": "sentence",
-            "context": "Chia nhóm 1 âm ngắt",
-            "jp": "ほんを かって、うちへ かえります。",
-            "rawJp": "ほんを かって、うちへ かえります。",
-            "vi": "Tôi mua sách rồi về nhà."
-          },
-          {
-            "type": "sentence",
-            "context": "Chia nhóm 1 âm mũi",
-            "jp": "ジュースを のんで、やすみます。",
-            "rawJp": "ジュースを のんで、やすみます。",
-            "vi": "Tôi uống nước trái cây rồi nghỉ ngơi."
-          },
-          {
-            "type": "sentence",
-            "context": "Chia nhóm 2 bỏ masu thêm te",
-            "jp": "あさごはんを たべて、かいしゃへ いきます。",
-            "rawJp": "あさごはんを たべて、かいしゃへ いきます。",
-            "vi": "Tôi ăn sáng rồi đến công ty."
-          },
-          {
-            "type": "sentence",
-            "context": "Chia nhóm 3 bất quy tắc",
-            "jp": "にほんへ きて、にほんごを べんきょうします。",
-            "rawJp": "にほんへ きて、にほんごを べんきょうします。",
-            "vi": "Tôi đến Nhật rồi học tiếng Nhật."
-          }
-        ]
-      },
-      {
-        "structure": "2. V-て ください",
-        "explanation": "Xin hãy làm V / Vui lòng làm V (Lời yêu cầu, sai khiến hoặc nhờ vả lịch sự; động từ chia thể て + ください).",
-        "caution": "Không dùng mẫu câu này để yêu cầu cấp trên hoặc người bề trên làm gì cho mình. Chỉ dùng cho người ngang hàng, cấp dưới hoặc khi chỉ dẫn công việc.",
-        "examples": [
-          {
-            "type": "sentence",
-            "context": "Yêu cầu đọc to",
-            "jp": "この ほんを よんで ください。",
-            "rawJp": "この ほんを よんで ください。",
-            "vi": "Xin vui lòng đọc quyển sách này."
-          },
-          {
-            "type": "sentence",
-            "context": "Yêu cầu viết tên vào đây",
-            "jp": "ここに なまえを かいて ください。",
-            "rawJp": "ここに なまえを かいて ください。",
-            "vi": "Vui lòng viết tên vào đây."
-          },
-          {
-            "type": "sentence",
-            "context": "Yêu cầu mở cửa sổ",
-            "jp": "まどを あけて ください。",
-            "rawJp": "まどを あけて ください。",
-            "vi": "Làm ơn hãy mở cửa sổ ra."
-          },
-          {
-            "type": "sentence",
-            "context": "Nhờ vả đợi một lát",
-            "jp": "ちょっと まって ください。",
-            "rawJp": "ちょっと まって ください。",
-            "vi": "Xin vui lòng đợi một chút."
-          },
-          {
-            "type": "sentence",
-            "context": "Yêu cầu nhìn bảng",
-            "jp": "黒板（こくばん）を 見て ください。",
-            "rawJp": "こくばんを みて ください。",
-            "vi": "Xin hãy nhìn lên bảng."
-          }
-        ]
-      },
-      {
-        "structure": "3. V-て います (Hành động đang diễn ra)",
-        "explanation": "Đang làm V (Diễn tả một hành động đang trong quá trình tiến triển ngay tại thời điểm nói).",
-        "caution": "Dùng để diễn tả hành động đang tiếp diễn tại thời điểm nói (Ví dụ: Bây giờ trời đang mưa: 今 雨が 降っています).",
-        "examples": [
-          {
-            "type": "sentence",
-            "context": "Trời đang mưa",
-            "jp": "いま あめが ふって います。",
-            "rawJp": "いま あめが ふって います。",
-            "vi": "Bây giờ trời đang mưa."
-          },
-          {
-            "type": "sentence",
-            "context": "Đang học bài trong phòng",
-            "jp": "へやで にほんごを べんきょうして います。",
-            "rawJp": "へやで にほんごを べんきょうして います。",
-            "vi": "Tôi đang học tiếng Nhật trong phòng."
-          },
-          {
-            "type": "sentence",
-            "context": "Anh Miller đang đọc báo",
-            "jp": "ミラーさんは しんぶんを よんで います。",
-            "rawJp": "ミラーさんは しんぶんを よんで います。",
-            "vi": "Anh Miller đang đọc báo."
-          },
-          {
-            "type": "sentence",
-            "context": "Đang xem phim truyền hình",
-            "jp": "テレビを みて います。",
-            "rawJp": "テレビを みて います。",
-            "vi": "Tôi đang xem tivi."
-          },
-          {
-            "type": "sentence",
-            "context": "Đang nói chuyện với bạn bè",
-            "jp": "ともだちと でんわで はなして います。",
-            "rawJp": "ともだちと でんわで はなして います。",
-            "vi": "Tôi đang nói chuyện điện thoại với bạn."
-          }
-        ]
-      },
-      {
-        "structure": "4. V-ましょうか",
-        "explanation": "Tôi làm V giúp bạn nhé? (Lời ngỏ ý, đề nghị chủ động giúp đỡ đối phương một việc gì đó).",
-        "caution": "Người nói chủ động đề xuất giúp đỡ. Đối phương đồng ý thì đáp: 'すみません、お願いします' (Cảm ơn bạn, nhờ bạn nhé).",
-        "examples": [
-          {
-            "type": "dialogue",
-            "context": "Đề nghị mang vác hành lý giúp",
-            "lines": [
-              {
-                "speaker": "A",
-                "jp": "にもつを もちましょうか。",
-                "rawJp": "にもつを もちましょうか。",
-                "vi": "Để tôi xách hành lý giúp bạn nhé?"
-              },
-              {
-                "speaker": "B",
-                "jp": "すみません、おねがいします。",
-                "rawJp": "すみません、おねがいします。",
-                "vi": "Cảm ơn bạn, nhờ bạn nhé."
-              }
-            ]
-          },
-          {
-            "type": "sentence",
-            "context": "Đề nghị bật điều hòa",
-            "jp": "エアコンを つけましょうか。",
-            "rawJp": "エアコンを つけましょうか。",
-            "vi": "Để tôi bật điều hòa lên nhé?"
-          },
-          {
-            "type": "sentence",
-            "context": "Đề nghị mở cửa phòng",
-            "jp": "ドアを あけましょうか。",
-            "rawJp": "ドアを あけましょうか。",
-            "vi": "Tôi mở cửa giúp bạn nhé?"
-          },
-          {
-            "type": "sentence",
-            "context": "Đề nghị chụp ảnh giúp",
-            "jp": "しゃしんを とりましょうか。",
-            "rawJp": "しゃしんを とりましょうか。",
-            "vi": "Để tôi chụp ảnh giúp bạn nhé?"
-          },
-          {
-            "type": "sentence",
-            "context": "Đề nghị che ô cùng",
-            "jp": "かさを かしましょうか。",
-            "rawJp": "かさを かしましょうか。",
-            "vi": "Tôi cho bạn mượn ô nhé?"
-          }
-        ]
-      }
+      {"structure":"1. Phân loại 3 nhóm động từ & Quy tắc chia thể て (Te-form)","register":"Thể て là một dạng chia trung gian của động từ, bản thân nó mang sắc thái trung tính (thường dùng trong văn nói thân mật hoặc kết hợp với các đuôi câu khác để tạo mức độ lịch sự tương ứng).","formation":[{"label":"Động từ Nhóm 1 (Group 1 Verb)","rule":"Căn cứ vào âm đứng ngay trước ます (hàng い):\n- い, ち, り → chuyển thành って (VD: <ruby>手伝<rt>てつだ</rt></ruby>います → <ruby>手伝<rt>てつだ</rt></ruby>って, <ruby>待<rt>ま</rt></ruby>ちます → <ruby>待<rt>ま</rt></ruby>って, <ruby>取<rt>と</rt></ruby>ります → <ruby>取<rt>と</rt></ruby>って)\n- み, び, に → chuyển thành んで (VD: <ruby>呼<rt>よ</rt></ruby>びます → <ruby>呼<rt>よ</rt></ruby>んで)\n- き → chuyển thành いて (VD: <ruby>書<rt>か</rt></ruby>きます → <ruby>書<rt>か</rt></ruby>いて). Ngoại lệ duy nhất: <ruby>行<rt>い</rt></ruby>きます → <ruby>行<rt>い</rt></ruby>って\n- ぎ → chuyển thành いで (VD: <ruby>急<rt>いそ</rt></ruby>ぎます → <ruby>急<rt>いそ</rt></ruby>いで)\n- し → chuyển thành して (VD: <ruby>話<rt>はな</rt></ruby>します → <ruby>話<rt>はな</rt></ruby>して)"},{"label":"Động từ Nhóm 2 (Group 2 Verb)","rule":"Bỏ ます thêm て (VD: <ruby>点<rt>つ</rt></ruby>けます → <ruby>点<rt>つ</rt></ruby>けて, <ruby>消<rt>け</rt></ruby>します → <ruby>消<rt>け</rt></ruby>して, <ruby>開<rt>あ</rt></ruby>けます → <ruby>開<rt>あ</rt></ruby>けて, <ruby>閉<rt>し</rt></ruby>めます → <ruby>閉<rt>し</rt></ruby>めて, <ruby>止<rt>と</rt></ruby>めます → <ruby>止<rt>と</rt></ruby>めて, <ruby>見<rt>み</rt></ruby>せます → <ruby>見<rt>み</rt></ruby>せて, <ruby>教<rt>おし</rt></ruby>えます → <ruby>教<rt>おし</rt></ruby>えて, <ruby>始<rt>はじ</rt></ruby>めます → <ruby>始<rt>はじ</rt></ruby>めて)"},{"label":"Động từ Nhóm 3 (Group 3 Verb)","rule":"Biến đổi đặc biệt:\n- きます → きて\n- します → して (VD: コピーします → コピーして)"}],"explanation":"Thể て là dạng chia cơ bản của động từ dùng để nối câu, thực hiện các mẫu câu yêu cầu, xin phép, cấm đoán hoặc diễn tả trạng thái đang diễn ra.","usagePoints":["Ý 1: Nhận diện nhóm động từ dựa vào hình thức trước ます (hàng い cho Nhóm 1, hàng え cho Nhóm 2 cùng một số ngoại lệ hàng い, và きます/します cho Nhóm 3).","Ý 2: Quy tắc chia thể て của Nhóm 1 căn cứ chính xác vào vần âm đuôi trước ます (い/ち/り, み/び/に, き, ぎ, し).","Ý 3: Cần ghi nhớ trường hợp ngoại lệ đặc biệt duy nhất của Nhóm 1 ở Bài 14 là Động từ 行きます (chuyển thành 行って, không chia thành いいて)."],"commonMistakes":[{"wrong":"<ruby>私<rt>わたし</rt></ruby>は<ruby>学校<rt>がっこう</rt></ruby>へ<mark class=\"grammar-hl\">いいて</mark>、<ruby>勉強<rt>べんきょう</rt></ruby>します。","right":"<ruby>私<rt>わたし</rt></ruby>は<ruby>学校<rt>がっこう</rt></ruby>へ<mark class=\"grammar-hl\"><ruby>行<rt>い</rt></ruby>って</mark>、<ruby>勉強<rt>べんきょう</rt></ruby>します。","reason":"Động từ 行きます thuộc Nhóm 1 kết thúc bằng き nhưng là trường hợp ngoại lệ duy nhất, phải chuyển thành 行って chứ không chia thành いいて."},{"wrong":"<ruby>荷物<rt>にもつ</rt></ruby>を<mark class=\"grammar-hl\"><ruby>持<rt>も</rt></ruby>ちて</mark>ください。","right":"<ruby>荷物<rt>にもつ</rt></ruby>を<mark class=\"grammar-hl\"><ruby>持<rt>も</rt></ruby>ち</mark>ましょうか。","reason":"Động từ 持ちます (loại đuôi ち) khi chia sang thể て phải chuyển thành âm ngắt って (持って), không giữ nguyên ちて."}],"comparisons":[{"vs":"Thể ます (Masu-form)","diff":"Thể ます dùng để kết thúc câu lịch sự ở thì hiện tại/tương lai; Thể て là dạng liên tiếp dùng để nối tiếp với các thành tố ngữ pháp khác hoặc tạo câu lệnh/yêu cầu."}],"caution":"Trong đề thi JLPT N5, các bẫy phổ biến nhất bao gồm: nhầm lẫn giữa âm ngắt (っ) và âm mũi (ん) ở Nhóm 1, quên trường hợp ngoại lệ của 行きます thành 行いて, và nhầm biến âm ぎ thành いて thay vì いで.","examples":[{"type":"sentence","context":"Chuyển động từ 急ぎます sang thể て để nối câu","jp":"<ruby>時間<rt>じかん</rt></ruby>がありませんから、<mark class=\"grammar-hl\"><ruby>急<rt>いそ</rt></ruby>いで</mark><ruby>行<rt>い</rt></ruby>きます。","vi":"Vì không có thời gian nên tôi sẽ khẩn trương đi.","rawJp":"時間がありませんから、急いで行きます。"},{"type":"sentence","context":"Chuyển động từ 待ちます sang thể て","jp":"ちょっと<mark class=\"grammar-hl\"><ruby>待<rt>ま</rt></ruby>って</mark>ください。","vi":"Xin vui lòng chờ một chút.","rawJp":"ちょっと待ってください。"},{"type":"sentence","context":"Chuyển động từ 点けます (Nhóm 2) sang thể て","jp":"<ruby>電気<rt>でんき</rt></ruby>を<mark class=\"grammar-hl\"><ruby>点<rt>つ</rt></ruby>けて</mark>、<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>みます。","vi":"Tôi bật đèn lên rồi đọc sách.","rawJp":"電気を点けて、本を読みます。"},{"type":"sentence","context":"Chuyển động từ 教えます (Nhóm 2) sang thể て","jp":"<ruby>日本語<rt>にほんご</rt></ruby>を<mark class=\"grammar-hl\"><ruby>教<rt>おし</rt></ruby>えて</mark>ください。","vi":"Xin hãy dạy tiếng Nhật cho tôi.","rawJp":"日本語を教えてください。"},{"type":"dialogue","context":"Hỏi đáp hướng đi trên đường","lines":[{"speaker":"A","jp":"すみません、<ruby>信号<rt>しんごう</rt></ruby>を<ruby>右<rt>みぎ</rt></ruby>へ<mark class=\"grammar-hl\"><ruby>曲<rt>ま</rt></ruby>がって</mark>ください。","vi":"Xin lỗi, hãy rẽ右 ở đèn giao thông.","rawJp":"すみません、信号を右へ曲がってください。"},{"speaker":"B","jp":"はい、わかりました。そこに<ruby>車<rt>くるま</rt></ruby>を<mark class=\"grammar-hl\"><ruby>止<rt>と</rt></ruby>めます</mark>か。","vi":"Vâng, tôi hiểu rồi. Đỗ xe ở đó phải không?","rawJp":"はい、わかりました。そこに車を止めますか。"}]}]},
+      {"structure":"2. V-て ください","register":"Lịch sự vừa phải (Thường dùng trong đời sống hàng ngày, giao tiếp công sở, nhờ vả bạn bè hoặc hướng dẫn người khác)","formation":[{"label":"Động từ","rule":"Động từ thể て + ください"}],"explanation":"Dùng để đưa ra lời yêu cầu, hướng dẫn hoặc nhờ vả người nghe thực hiện một hành động nào đó một cách lịch sự.","usagePoints":["Ý 1: Dùng khi nhờ người nghe giúp đỡ hoặc làm giúp việc gì đó (VD: Lấy đồ, bật đèn, dạy học...).","Ý 2: Dùng khi chỉ dẫn, hướng dẫn ai đó làm theo (VD: Bật máy tính, rẽ ở góc đường, điền vào mẫu...).","Ý 3: Không dùng mẫu này đối với cấp trên hoặc người có vị trí cao hơn hẳn nếu nhờ vả việc cá nhân, vì bản chất vẫn mang tính mệnh lệnh/yêu cầu."],"commonMistakes":[{"wrong":"<ruby>過<rt>す</rt></ruby>ごし<mark class=\"grammar-hl\">ください</mark>","right":"<ruby>待<rt>ま</rt></ruby>っ<mark class=\"grammar-hl\">てください</mark>","reason":"Không dùng dạng thể ます + ください. Phải chia động từ sang thể て trước khi kết hợp với ください."}],"comparisons":[{"vs":"V-てください (bài 14) vs V-ましょう (bài 14)","diff":"V-てください là yêu cầu người nghe làm hành động; còn V-ましょう là người nói đề nghị tự mình làm việc gì đó để giúp người nghe (hoặc rủ rê cùng làm)."}],"caution":"Trong đề thi JLPT N5, hãy chú ý việc chia đúng thể て của động từ (Nhóm 1, 2, 3) trước khi đi kèm với ください. Tránh nhầm lẫn giữa động từ thể ます kết hợp trực tiếp với ください.","examples":[{"type":"sentence","context":"Nhờ người khác bật đèn trong phòng tối","jp":"すみませんが、<ruby>電気<rt>でんき</rt></ruby>を<ruby>点<rt>つ</rt></ruby>け<mark class=\"grammar-hl\">てください</mark>。","vi":"Xin lỗi, vui lòng bật đèn giúp tôi.","rawJp":"すみませんが、電気を点けてください。"},{"type":"sentence","context":"Nhờ người khác lấy hộ quyển sách","jp":"その<ruby>本<rt>ほん</rt></ruby>を<ruby>取<rt>と</rt></ruby>っ<mark class=\"grammar-hl\">てください</mark>。","vi":"Hãy lấy giúp tôi quyển sách đó.","rawJp":"その本を取ってください。"},{"type":"sentence","context":"Hướng dẫn người khác viết số điện thoại","jp":"ここに<ruby>電話<rt>でんわ</rt></ruby><ruby>番号<rt>ばんごう</rt></ruby>を<ruby>書<rt>か</rt></ruby>い<mark class=\"grammar-hl\">てください</mark>。","vi":"Vui lòng viết số điện thoại vào đây.","rawJp":"ここに電話番号を書いてください。"},{"type":"sentence","context":"Bảo người khác đợi một chút","jp":"ちょっと<ruby>待<rt>ま</rt></ruby>っ<mark class=\"grammar-hl\">てください</mark>。","vi":"Xin vui lòng đợi một chút.","rawJp":"ちょっと待ってください。"},{"type":"dialogue","context":"Hành lý nặng và nhờ giúp đỡ","lines":[{"speaker":"A","jp":"<ruby>荷物<rt>にもつ</rt></ruby>が<ruby>重<rt>おも</rt></ruby>いですね。ちょっと<ruby>手伝<rt>てつだ</rt></ruby>っ<mark class=\"grammar-hl\">てください</mark>。","vi":"Hành lý nặng quá nhỉ. Vui lòng giúp tôi một chút.","rawJp":"荷物が重いですね。ちょっと手伝ってください。"},{"speaker":"B","jp":"はい、いいですよ。","vi":"Vâng, được chứ.","rawJp":"はい、いいですよ。"}]},{"type":"dialogue","context":"Nhờ chỉ đường ở ngã tư","lines":[{"speaker":"A","jp":"あの<ruby>信号<rt>しんごう</rt></ruby>を<ruby>右<rt>みぎ</rt></ruby>へ<ruby>曲<rt>ま</rt></ruby>がっ<mark class=\"grammar-hl\">てください</mark>。","vi":"Xin hãy rẽ bên phải ở đèn giao thông đằng kia.","rawJp":"あの信号を右へ曲がってください。"},{"speaker":"B","jp":"わかりました。","vi":"Tôi hiểu rồi.","rawJp":"わかりました。"}]}]},
+      {"structure":"3. V-て います (Hành động đang diễn ra)","register":"Lịch sự (Dạng Masu)","formation":[{"label":"Động từ","rule":"Động từ chia sang thể て + います"}],"explanation":"Diễn tả một hành động đang thực sự diễn ra ngay tại thời điểm nói.","usagePoints":["Dùng để trả lời cho câu hỏi 'Bạn đang làm gì thế?' (いま なにを して いますか).","Nhấn mạnh vào quá trình tiến triển của hành động tại hiện tại.","Trong phạm vi Bài 14, mẫu này chỉ tập trung vào hành động đang tiếp diễn (Progressive), chưa học về trạng thái kết quả (State)."],"commonMistakes":[{"wrong":"いま <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>みます。","right":"いま <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んで <mark class=\"grammar-hl\">います</mark>。","reason":"Dùng V-masu chỉ thói quen hoặc hành động sẽ làm, không dùng cho hành động đang xảy ra ngay lúc nói."}],"comparisons":[{"vs":"V-ます","diff":"V-ます diễn tả thói quen hoặc sự thật hiển nhiên, trong khi V-て います diễn tả hành động đang xảy ra tại thời điểm nói."}],"caution":"Trong JLPT N5, cần phân biệt rõ giữa hành động đang làm (Bài 14) và trạng thái kết quả như kết hôn, sống ở đâu (Bài 15). Bài 14 chỉ tập trung vào các động từ hành động như ăn, đọc, viết.","examples":[{"type":"sentence","context":"Đang thực hiện hành động đọc sách","jp":"ミラーさんは いま <ruby>図<rt>ず</rt></ruby><ruby>書<rt>しょ</rt></ruby><ruby>館<rt>かん</rt></ruby>で <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んで <mark class=\"grammar-hl\">います</mark>。","vi":"Anh Miller bây giờ đang đọc sách ở thư viện.","rawJp":"ミラーさんは いま 図書館で 本を 読んで います。"},{"type":"sentence","context":"Đang thực hiện hành động viết báo cáo","jp":"サントスさんは <ruby>会<rt>かい</rt></ruby><ruby>議<rt>ぎ</rt></ruby><ruby>室<rt>しつ</rt></ruby>で レポートを <ruby>書<rt>か</rt></ruby>いて <mark class=\"grammar-hl\">います</mark>。","vi":"Anh Santos đang viết báo cáo ở phòng họp.","rawJp":"サントスさんは 会議室で レポートを 書いて います。"},{"type":"sentence","context":"Trời đang mưa","jp":"いま <ruby>雨<rt>あめ</rt></ruby>が <ruby>降<rt>ふ</rt></ruby>って <mark class=\"grammar-hl\">います</mark>。","vi":"Bây giờ trời đang mưa.","rawJp":"いま 雨が 降って います。"},{"type":"dialogue","context":"Hỏi về hành động của người khác","lines":[{"speaker":"A","jp":"カリナさんは いま <ruby>何<rt>なに</rt></ruby>を <mark class=\"grammar-hl\">して いますか</mark>。","vi":"Chị Karina bây giờ đang làm gì thế?","rawJp":"カリナさんは いま 何を して いますか。"},{"speaker":"B","jp":"ロビーで <ruby>友<rt>とも</rt></ruby><ruby>だち<rt>だち</rt></ruby>を <ruby>待<rt>ま</rt></ruby>って <mark class=\"grammar-hl\">います</mark>。","vi":"Chị ấy đang đợi bạn ở hành lang.","rawJp":"ロビーで 友だちを 待って います。"}]},{"type":"dialogue","context":"Hỏi về hành động của một nhóm người","lines":[{"speaker":"A","jp":"シュミットさんは どこですか。","vi":"Anh Schmidt ở đâu rồi?","rawJp":"シュミットさんは どこですか。"},{"speaker":"B","jp":"あそこで <ruby>資料<rt>しりょう</rt></ruby>を コピーして <mark class=\"grammar-hl\">います</mark>。","vi":"Anh ấy đang photo tài liệu ở đằng kia.","rawJp":"あそこで 資料を コピーして います。"}]},{"type":"sentence","context":"Đang giúp đỡ ai đó","jp":"わたしは いま <ruby>母<rt>はは</rt></ruby>を <ruby>手<rt>て</rt></ruby><ruby>伝<rt>つだ</rt></ruby>って <mark class=\"grammar-hl\">います</mark>。","vi":"Tôi hiện đang giúp đỡ mẹ tôi.","rawJp":"わたしは いま 母を 手伝って います。"}]},
+      {"structure":"4. V-ましょうか","register":"Lịch sự (Polite / Formal)","formation":[{"label":"Động từ (Verb)","rule":"Bỏ [ます] của động từ, thêm [ましょうか]. Ví dụ: 持ちます -> 持ちましょうか."}],"explanation":"Dùng để đề nghị, ngỏ ý chủ động làm một việc gì đó giúp đối phương.","usagePoints":["Thể hiện sự ga-lăng, chu đáo khi thấy người nghe đang gặp khó khăn hoặc cần sự trợ giúp.","Nếu người nghe đồng ý nhận sự giúp đỡ, họ sẽ trả lời bằng [すみません。 chỉ định V-てください] hoặc [はい、おねがいします].","Nếu người nghe từ chối khéo, họ sẽ dùng [いいえ、けっこうです] (Cảm ơn, tôi tự làm được)."],"commonMistakes":[{"wrong":"<ruby>私<rt>わたし</rt></ruby>が<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ちましょうか。<ruby>受手<rt>うけて</rt></ruby>: はい、<ruby>持<rt>も</rt></ruby>ちましょう。","right":"<ruby>私<rt>わたし</rt></ruby>が<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ちましょうか。<ruby>受手<rt>うけて</rt></ruby>: はい、おねがいします。","reason":"Không dùng [〜ましょう] để trả lời cho lời ngỏ ý giúp đỡ của người khác. [〜ましょう] mang nghĩa rủ rê cả hai cùng làm, không đúng ngữ cảnh tiếp nhận trợ giúp."}],"comparisons":[{"vs":"V-ましょう (Bài 13/Bài 6)","diff":"V-ましょう là lời rủ rê cả hai người cùng làm (Hãy cùng làm V đi). Còn V-ましょうか là ngỏ ý hành động 1 chiều: người nói tự làm V để giúp người nghe."}],"caution":"Trong bài thi JLPT N5, cần chú ý phân biệt câu trả lời của người nghe. Không chọn các phương án dùng [〜ましょう] hoặc [〜てください] sai hướng khi phản hồi lại lời đề nghị [〜ましょうか].","examples":[{"type":"sentence","context":"Thấy đồng nghiệp đang cầm quá nhiều đồ đạc heavy.","jp":"<ruby>荷物<rt>にもつ</rt></ruby>を<mark class=\"grammar-hl\"><ruby>持<rt>も</rt></ruby>ちましょうか</mark>。","vi":"Tôi mang hành lý giúp bạn nhé?","rawJp":"荷物を持ちましょうか。"},{"type":"sentence","context":"Trong phòng học trời tối và có vẻ khó nhìn.","jp":"<ruby>電気<rt>でんき</rt></ruby>を<mark class=\"grammar-hl\">つけましょうか</mark>。","vi":"Tôi bật điện giúp bạn nhé?","rawJp":"電気をつけましょうか。"},{"type":"sentence","context":"Trời đổ mưa và người nghe không mang ô.","jp":"<ruby>傘<rt>かさ</rt></ruby>を<mark class=\"grammar-hl\"><ruby>貸<rt>か</rt></ruby>しましょうか</mark>。","vi":"Tôi cho bạn mượn ô nhé?","rawJp":"傘を貸しましょうか。"},{"type":"dialogue","context":"Tại văn phòng làm việc, người A thấy người B đang chuẩn bị tài liệu họp.","lines":[{"speaker":"A","jp":"<ruby>資料<rt>しりょう</rt></ruby>を<mark class=\"grammar-hl\">コピーしましょうか</mark>。","vi":"Tôi photo tài liệu giúp bạn nhé?","rawJp":"資料をコピーしましょうか。"},{"speaker":"B","jp":"ええ、おねがいします。","vi":"Vâng, nhờ anh/chị giúp ạ.","rawJp":"ええ、おねがいします。"}]},{"type":"dialogue","context":"Tại nhà riêng, phòng học quá nóng.","lines":[{"speaker":"A","jp":"<ruby>窓<rt>まど</rt></ruby>を<mark class=\"grammar-hl\"><ruby>开<rt>あ</rt></ruby>けましょうか</mark>。","vi":"Tôi mở cửa sổ giúp bạn nhé?","rawJp":"窓を开けましょうか。"},{"speaker":"B","jp":"いいえ、けっこうです。","vi":"Không cần đâu, tôi ổn mà.","rawJp":"いいえ、けっこうです。"}]}]}
     ]
   },
   {
@@ -2674,513 +327,57 @@ const lessons_11_15 = [
     "badge": "Bài học hiện tại",
     "description": "Học cách xin phép (〜てもいいですか), quy tắc cấm đoán (〜てはいけません), và cấu trúc V-ています biểu thị trạng thái kết quả duy trì (nơi ở, nghề nghiệp, hôn nhân, tri thức).",
     "vocabulary": [
-      {
-        "kanji": "<span class=\"furigana\"><ruby>立<rt>た</rt></ruby>ちます</span>",
-        "hiragana": "たちます",
-        "meaning": "Đứng, đứng lên",
-        "type": "ĐT (I)",
-        "example": "どうぞ 席を 立ってください。(Xin hãy đứng dậy khỏi chỗ ngồi.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>座<rt>すわ</rt></ruby>ります</span>",
-        "hiragana": "すわります",
-        "meaning": "Ngồi, ngồi xuống",
-        "type": "ĐT (I)",
-        "example": "そこの 椅子に 座ってください。(Xin hãy ngồi xuống chiếc ghế đằng kia.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>使<rt>つか</rt></ruby>います</span>",
-        "hiragana": "つかいます",
-        "meaning": "Dùng, sử dụng",
-        "type": "ĐT (I)",
-        "example": "この ペンを 使ってもいいですか。(Tôi dùng chiếc bút này có được không?)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>置<rt>お</rt></ruby>きます</span>",
-        "hiragana": "おきます",
-        "meaning": "Đặt, để",
-        "type": "ĐT (I)",
-        "example": "荷物を つくえの 上に 置いてください。(Xin hãy đặt hành lý lên trên bàn.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>作<rt>つく</rt></ruby>ります</span>",
-        "hiragana": "つくります",
-        "meaning": "Làm, chế tạo, sản xuất, nấu",
-        "type": "ĐT (I)",
-        "example": "母は 毎日 料理を 作ります。(Mẹ tôi mỗi ngày đều nấu ăn.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>造<rt>つく</rt></ruby>ります</span>",
-        "hiragana": "つくります",
-        "meaning": "Làm, chế tạo, sản xuất, nấu",
-        "type": "ĐT (I)",
-        "example": "母は 毎日 料理を 作ります。(Mẹ tôi mỗi ngày đều nấu ăn.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>売<rt>う</rt></ruby>ります</span>",
-        "hiragana": "うります",
-        "meaning": "Bán",
-        "type": "ĐT (I)",
-        "example": "あの 店で 古い 本を 売っています。(Cửa hàng đằng kia có bán sách cũ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>知<rt>し</rt></ruby>ります</span>",
-        "hiragana": "しります",
-        "meaning": "Biết, nhận biết",
-        "type": "ĐT (I)",
-        "example": "田中さんの 住所を 知っています。(Tôi biết địa chỉ của anh Tanaka.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>住<rt>す</rt></ruby>みます</span>",
-        "hiragana": "すみます",
-        "meaning": "Sống, cư trú (ở đâu đi với に)",
-        "type": "ĐT (I)",
-        "example": "わたしは ハノイに 住んでいます。(Tôi đang sống tại Hà Nội.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>研究<rt>けんきゅう</rt></ruby>します</span>",
-        "hiragana": "けんきゅうします",
-        "meaning": "Nghiên cứu",
-        "type": "ĐT (III)",
-        "example": "日本の 経済を 研究しています。(Tôi đang nghiên cứu kinh tế Nhật Bản.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>知<rt>し</rt></ruby>って います</span>",
-        "hiragana": "しっています",
-        "meaning": "Biết (Dạng V-ています, phủ định là 知りません)",
-        "type": "ĐT (I)",
-        "example": "佐藤さんの 電話番号を 知っていますか。(Bạn có biết số điện thoại của chị Sato không?)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>住<rt>す</rt></ruby>んで います</span>",
-        "hiragana": "すんでいます",
-        "meaning": "Đang sống, đang cư trú",
-        "type": "ĐT (I)",
-        "example": "東京の アパートに 住んでいます。(Tôi đang sống tại một căn hộ ở Tokyo.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>資料<rt>しりょう</rt></ruby></span>",
-        "hiragana": "しりょう",
-        "meaning": "Tài liệu, tư liệu",
-        "type": "Danh từ",
-        "example": "会議の 資料を コピーしました。(Tôi đã photo tài liệu cuộc họp.)"
-      },
-      {
-        "kanji": "カタログ",
-        "hiragana": "カタログ",
-        "meaning": "Cuốn ca-ta-lô",
-        "type": "Danh từ",
-        "example": "新しい カタログを もらいました。(Tôi đã nhận được cuốn catalogue mới.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>時刻表<rt>じこくひょう</rt></ruby></span>",
-        "hiragana": "じこくひょう",
-        "meaning": "Bảng giờ tàu xe chạy",
-        "type": "Danh từ",
-        "example": "駅で 電車の 時刻表を 見ます。(Tôi xem bảng giờ tàu chạy tại ga.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>服<rt>ふく</rt></ruby></span>",
-        "hiragana": "ふく",
-        "meaning": "Quần áo",
-        "type": "Danh từ",
-        "example": "デパートで 冬の 服を 買いました。(Tôi đã mua quần áo mùa đông ở trung tâm thương mại.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>製品<rt>せいひん</rt></ruby></span>",
-        "hiragana": "せいひん",
-        "meaning": "Sản phẩm, chế phẩm",
-        "type": "Danh từ",
-        "example": "これらは 日本の 製品です。(Đây là những sản phẩm của Nhật Bản.)"
-      },
-      {
-        "kanji": "ソフト",
-        "hiragana": "ソフト",
-        "meaning": "Phần mềm máy tính",
-        "type": "Danh từ",
-        "example": "コンピューターの ソフトを 作っています。(Chúng tôi sản xuất phần mềm máy tính.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>専門<rt>せんもん</rt></ruby></span>",
-        "hiragana": "せんもん",
-        "meaning": "Chuyên môn, chuyên ngành",
-        "type": "Danh từ",
-        "example": "わたしの 専門は 経済です。(Chuyên ngành của tôi là kinh tế.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>歯医者<rt>はいしゃ</rt></ruby></span>",
-        "hiragana": "はいしゃ",
-        "meaning": "Nha sĩ, phòng khám nha khoa",
-        "type": "Danh từ",
-        "example": "歯が 痛いので、歯医者へ 行きます。(Vì đau răng nên tôi đi khám nha sĩ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>床屋<rt>とこや</rt></ruby></span>",
-        "hiragana": "とこや",
-        "meaning": "Hiệu cắt tóc (nam)",
-        "type": "Danh từ",
-        "example": "日曜日に 床屋へ 行きました。(Tôi đã đi cắt tóc vào Chủ Nhật.)"
-      },
-      {
-        "kanji": "プレイガイド",
-        "hiragana": "プレイガイド",
-        "meaning": "Quầy bán vé kịch, hòa nhạc, vé xem phim",
-        "type": "Danh từ",
-        "example": "プレイガイドで チケットを 買いました。(Tôi đã mua vé ở quầy bán vé.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>独身<rt>どくしん</rt></ruby></span>",
-        "hiragana": "どくしん",
-        "meaning": "Độc thân, chưa kết hôn",
-        "type": "Danh từ",
-        "example": "サントスさんは まだ 独身です。(Anh Santos vẫn còn độc thân.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>特<rt>とく</rt></ruby>に</span>",
-        "hiragana": "とくに",
-        "meaning": "Đặc biệt là...",
-        "type": "Phó từ",
-        "example": "果物が 好きです。特に りんごが 好きです。(Tôi thích hoa quả. Đặc biệt là thích táo.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>します</span>",
-        "hiragana": "おもいだします",
-        "meaning": "Nhớ lại, hồi tưởng",
-        "type": "ĐT (I)",
-        "example": "子どもの ころを 思い出します。(Tôi nhớ lại thời thơ ấu.)"
-      },
-      {
-        "kanji": "ご<span class=\"furigana\"><ruby>家族<rt>かぞく</rt></ruby></span>",
-        "hiragana": "ごかぞく",
-        "meaning": "Gia đình (của người khác - cách nói tôn kính)",
-        "type": "Danh từ",
-        "example": "ご家族は お元気ですか。(Gia đình của bạn có khỏe không?)"
-      },
-      {
-        "kanji": "いらっしゃいます",
-        "hiragana": "いらっしゃいます",
-        "meaning": "Ở, có, đi, đến (Kính ngữ của います, いきます, きます)",
-        "type": "ĐT (I)",
-        "example": "先生は 研究室に いらっしゃいます。(Thầy giáo đang ở trong phòng nghiên cứu.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>高校<rt>こうこう</rt></ruby></span>",
-        "hiragana": "こうこう",
-        "meaning": "Trường cấp 3, trường trung học phổ thông",
-        "type": "Danh từ",
-        "example": "兄は 高校の 先生です。(Anh trai tôi là giáo viên trường cấp 3.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>立<rt>た</rt></ruby>つ</span>",
-        "hiragana": "たつ",
-        "meaning": "Đứng",
-        "type": "Động từ",
-        "example": "立つを べんきょうします。(Học từ 立つ.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>使<rt>つか</rt></ruby>う</span>",
-        "hiragana": "つかう",
-        "meaning": "Sử dụng, dùng",
-        "type": "Động từ",
-        "example": "使うを べんきょうします。(Học từ 使う.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>置<rt>お</rt></ruby>く</span>",
-        "hiragana": "おく",
-        "meaning": "Đặt, để",
-        "type": "Động từ",
-        "example": "置くを べんきょうします。(Học từ 置く.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>住<rt>す</rt></ruby>む</span>",
-        "hiragana": "すむ",
-        "meaning": "Sống, cư trú",
-        "type": "Động từ",
-        "example": "住むを べんきょうします。(Học từ 住む.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>知<rt>し</rt></ruby>る</span>",
-        "hiragana": "しる",
-        "meaning": "Biết",
-        "type": "Động từ",
-        "example": "知るを べんきょうします。(Học từ 知る.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>知っている<rt>しっている</rt></ruby></span>",
-        "hiragana": "しっている",
-        "meaning": "Biết",
-        "type": "Động từ",
-        "example": "知っているを べんきょうします。(Học từ 知っている.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>住んでいる<rt>すんでいる</rt></ruby></span>",
-        "hiragana": "すんでいる",
-        "meaning": "Sống, cư trú",
-        "type": "Động từ",
-        "example": "住んでいるを べんきょうします。(Học từ 住んでいる.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>す</span>",
-        "hiragana": "おもいだす",
-        "meaning": "Nhớ, nghĩ về…",
-        "type": "Danh từ",
-        "example": "思い出すを べんきょうします。(Học từ 思い出す.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>座<rt>すわ</rt></ruby>る</span>",
-        "hiragana": "すわる",
-        "meaning": "Ngồi",
-        "type": "Động từ",
-        "example": "座るを べんきょうします。(Học từ 座る.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>作<rt>つく</rt></ruby>る</span>",
-        "hiragana": "つくる",
-        "meaning": "Chế biến",
-        "type": "Động từ",
-        "example": "作るを べんきょうします。(Học từ 作る.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>造る<rt>つくる</rt></ruby></span>",
-        "hiragana": "つくる",
-        "meaning": "Sản xuất, chế tạo, xây dựng",
-        "type": "Động từ",
-        "example": "造るを べんきょうします。(Học từ 造る.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>電話番号を知っている<rt>でんわばんごうをしっている</rt></ruby></span>",
-        "hiragana": "でんわばんごうをしっている",
-        "meaning": "Biết số điện thoại",
-        "type": "Động từ",
-        "example": "電話番号を知っているを べんきょうします。(Học từ 電話番号を知っている.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>大阪に住んでいる<rt>おおさかにすんでいる</rt></ruby></span>",
-        "hiragana": "おおさかにすんでいる",
-        "meaning": "Sống ở OSAKA",
-        "type": "Động từ",
-        "example": "大阪に住んでいるを べんきょうします。(Học từ 大阪に住んでいる.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>研究する<rt>けんきゅうする</rt></ruby></span>",
-        "hiragana": "けんきゅうする",
-        "meaning": "Nghiên cứu",
-        "type": "Động từ",
-        "example": "研究するを べんきょうします。(Học từ 研究する.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>禁煙<rt>きんえん</rt></ruby></span>",
-        "hiragana": "きんえん",
-        "meaning": "Cấm hút thuốc",
-        "type": "Danh từ",
-        "example": "ここは 禁煙です。(Ở đây cấm hút thuốc.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>上の妹<rt>うえのいもうと</rt></ruby></span>",
-        "hiragana": "うえのいもうと",
-        "meaning": "Chị gái kế",
-        "type": "Danh từ",
-        "example": "上の妹を べんきょうします。(Học từ 上の妹.)"
-      },
-      {
-        "kanji": "<span class=\"furigana\"><ruby>下の妹<rt>したのいもうと</rt></ruby></span>",
-        "hiragana": "したのいもうと",
-        "meaning": "Em gái kế",
-        "type": "Danh từ",
-        "example": "下の妹を べんきょうします。(Học từ 下の妹.)"
-      }
+      {"kanji":"<span class=\"furigana\"><ruby>立<rt>た</rt></ruby>ちます</span>","hiragana":"たちます","meaning":"Đứng, đứng lên","type":"ĐT (I)","example":"どうぞ 席を 立ってください。(Xin hãy đứng dậy khỏi chỗ ngồi.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>座<rt>すわ</rt></ruby>ります</span>","hiragana":"すわります","meaning":"Ngồi, ngồi xuống","type":"ĐT (I)","example":"そこの 椅子に 座ってください。(Xin hãy ngồi xuống chiếc ghế đằng kia.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>使<rt>つか</rt></ruby>います</span>","hiragana":"つかいます","meaning":"Dùng, sử dụng","type":"ĐT (I)","example":"この ペンを 使ってもいいですか。(Tôi dùng chiếc bút này có được không?)"},
+      {"kanji":"<span class=\"furigana\"><ruby>置<rt>お</rt></ruby>きます</span>","hiragana":"おきます","meaning":"Đặt, để","type":"ĐT (I)","example":"荷物を つくえの 上に 置いてください。(Xin hãy đặt hành lý lên trên bàn.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>作<rt>つく</rt></ruby>ります</span>","hiragana":"つくります","meaning":"Làm, chế tạo, sản xuất, nấu","type":"ĐT (I)","example":"母は 毎日 料理を 作ります。(Mẹ tôi mỗi ngày đều nấu ăn.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>造<rt>つく</rt></ruby>ります</span>","hiragana":"つくります","meaning":"Làm, chế tạo, sản xuất, nấu","type":"ĐT (I)","example":"母は 毎日 料理を 作ります。(Mẹ tôi mỗi ngày đều nấu ăn.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>売<rt>う</rt></ruby>ります</span>","hiragana":"うります","meaning":"Bán","type":"ĐT (I)","example":"あの 店で 古い 本を 売っています。(Cửa hàng đằng kia có bán sách cũ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>知<rt>し</rt></ruby>ります</span>","hiragana":"しります","meaning":"Biết, nhận biết","type":"ĐT (I)","example":"田中さんの 住所を 知っています。(Tôi biết địa chỉ của anh Tanaka.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>住<rt>す</rt></ruby>みます</span>","hiragana":"すみます","meaning":"Sống, cư trú (ở đâu đi với に)","type":"ĐT (I)","example":"わたしは ハノイに 住んでいます。(Tôi đang sống tại Hà Nội.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>研究<rt>けんきゅう</rt></ruby>します</span>","hiragana":"けんきゅうします","meaning":"Nghiên cứu","type":"ĐT (III)","example":"日本の 経済を 研究しています。(Tôi đang nghiên cứu kinh tế Nhật Bản.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>知<rt>し</rt></ruby>って います</span>","hiragana":"しっています","meaning":"Biết (Dạng V-ています, phủ định là 知りません)","type":"ĐT (I)","example":"佐藤さんの 電話番号を 知っていますか。(Bạn có biết số điện thoại của chị Sato không?)"},
+      {"kanji":"<span class=\"furigana\"><ruby>住<rt>す</rt></ruby>んで います</span>","hiragana":"すんでいます","meaning":"Đang sống, đang cư trú","type":"ĐT (I)","example":"東京の アパートに 住んでいます。(Tôi đang sống tại một căn hộ ở Tokyo.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>資料<rt>しりょう</rt></ruby></span>","hiragana":"しりょう","meaning":"Tài liệu, tư liệu","type":"Danh từ","example":"会議の 資料を コピーしました。(Tôi đã photo tài liệu cuộc họp.)"},
+      {"kanji":"カタログ","hiragana":"カタログ","meaning":"Cuốn ca-ta-lô","type":"Danh từ","example":"新しい カタログを もらいました。(Tôi đã nhận được cuốn catalogue mới.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>時刻表<rt>じこくひょう</rt></ruby></span>","hiragana":"じこくひょう","meaning":"Bảng giờ tàu xe chạy","type":"Danh từ","example":"駅で 電車の 時刻表を 見ます。(Tôi xem bảng giờ tàu chạy tại ga.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>服<rt>ふく</rt></ruby></span>","hiragana":"ふく","meaning":"Quần áo","type":"Danh từ","example":"デパートで 冬の 服を 買いました。(Tôi đã mua quần áo mùa đông ở trung tâm thương mại.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>製品<rt>せいひん</rt></ruby></span>","hiragana":"せいひん","meaning":"Sản phẩm, chế phẩm","type":"Danh từ","example":"これらは 日本の 製品です。(Đây là những sản phẩm của Nhật Bản.)"},
+      {"kanji":"ソフト","hiragana":"ソフト","meaning":"Phần mềm máy tính","type":"Danh từ","example":"コンピューターの ソフトを 作っています。(Chúng tôi sản xuất phần mềm máy tính.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>専門<rt>せんもん</rt></ruby></span>","hiragana":"せんもん","meaning":"Chuyên môn, chuyên ngành","type":"Danh từ","example":"わたしの 専門は 経済です。(Chuyên ngành của tôi là kinh tế.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>歯医者<rt>はいしゃ</rt></ruby></span>","hiragana":"はいしゃ","meaning":"Nha sĩ, phòng khám nha khoa","type":"Danh từ","example":"歯が 痛いので、歯医者へ 行きます。(Vì đau răng nên tôi đi khám nha sĩ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>床屋<rt>とこや</rt></ruby></span>","hiragana":"とこや","meaning":"Hiệu cắt tóc (nam)","type":"Danh từ","example":"日曜日に 床屋へ 行きました。(Tôi đã đi cắt tóc vào Chủ Nhật.)"},
+      {"kanji":"プレイガイド","hiragana":"プレイガイド","meaning":"Quầy bán vé kịch, hòa nhạc, vé xem phim","type":"Danh từ","example":"プレイガイドで チケットを 買いました。(Tôi đã mua vé ở quầy bán vé.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>独身<rt>どくしん</rt></ruby></span>","hiragana":"どくしん","meaning":"Độc thân, chưa kết hôn","type":"Danh từ","example":"サントスさんは まだ 独身です。(Anh Santos vẫn còn độc thân.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>特<rt>とく</rt></ruby>に</span>","hiragana":"とくに","meaning":"Đặc biệt là...","type":"Phó từ","example":"果物が 好きです。特に りんごが 好きです。(Tôi thích hoa quả. Đặc biệt là thích táo.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>します</span>","hiragana":"おもいだします","meaning":"Nhớ lại, hồi tưởng","type":"ĐT (I)","example":"子どもの ころを 思い出します。(Tôi nhớ lại thời thơ ấu.)"},
+      {"kanji":"ご<span class=\"furigana\"><ruby>家族<rt>かぞく</rt></ruby></span>","hiragana":"ごかぞく","meaning":"Gia đình (của người khác - cách nói tôn kính)","type":"Danh từ","example":"ご家族は お元気ですか。(Gia đình của bạn có khỏe không?)"},
+      {"kanji":"いらっしゃいます","hiragana":"いらっしゃいます","meaning":"Ở, có, đi, đến (Kính ngữ của います, いきます, きます)","type":"ĐT (I)","example":"先生は 研究室に いらっしゃいます。(Thầy giáo đang ở trong phòng nghiên cứu.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>高校<rt>こうこう</rt></ruby></span>","hiragana":"こうこう","meaning":"Trường cấp 3, trường trung học phổ thông","type":"Danh từ","example":"兄は 高校の 先生です。(Anh trai tôi là giáo viên trường cấp 3.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>立<rt>た</rt></ruby>つ</span>","hiragana":"たつ","meaning":"Đứng","type":"Động từ","example":"立つを べんきょうします。(Học từ 立つ.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>使<rt>つか</rt></ruby>う</span>","hiragana":"つかう","meaning":"Sử dụng, dùng","type":"Động từ","example":"使うを べんきょうします。(Học từ 使う.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>置<rt>お</rt></ruby>く</span>","hiragana":"おく","meaning":"Đặt, để","type":"Động từ","example":"置くを べんきょうします。(Học từ 置く.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>住<rt>す</rt></ruby>む</span>","hiragana":"すむ","meaning":"Sống, cư trú","type":"Động từ","example":"住むを べんきょうします。(Học từ 住む.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>知<rt>し</rt></ruby>る</span>","hiragana":"しる","meaning":"Biết","type":"Động từ","example":"知るを べんきょうします。(Học từ 知る.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>知っている<rt>しっている</rt></ruby></span>","hiragana":"しっている","meaning":"Biết","type":"Động từ","example":"知っているを べんきょうします。(Học từ 知っている.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>住んでいる<rt>すんでいる</rt></ruby></span>","hiragana":"すんでいる","meaning":"Sống, cư trú","type":"Động từ","example":"住んでいるを べんきょうします。(Học từ 住んでいる.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>す</span>","hiragana":"おもいだす","meaning":"Nhớ, nghĩ về…","type":"Danh từ","example":"思い出すを べんきょうします。(Học từ 思い出す.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>座<rt>すわ</rt></ruby>る</span>","hiragana":"すわる","meaning":"Ngồi","type":"Động từ","example":"座るを べんきょうします。(Học từ 座る.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>作<rt>つく</rt></ruby>る</span>","hiragana":"つくる","meaning":"Chế biến","type":"Động từ","example":"作るを べんきょうします。(Học từ 作る.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>造る<rt>つくる</rt></ruby></span>","hiragana":"つくる","meaning":"Sản xuất, chế tạo, xây dựng","type":"Động từ","example":"造るを べんきょうします。(Học từ 造る.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>電話番号を知っている<rt>でんわばんごうをしっている</rt></ruby></span>","hiragana":"でんわばんごうをしっている","meaning":"Biết số điện thoại","type":"Động từ","example":"電話番号を知っているを べんきょうします。(Học từ 電話番号を知っている.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>大阪に住んでいる<rt>おおさかにすんでいる</rt></ruby></span>","hiragana":"おおさかにすんでいる","meaning":"Sống ở OSAKA","type":"Động từ","example":"大阪に住んでいるを べんきょうします。(Học từ 大阪に住んでいる.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>研究する<rt>けんきゅうする</rt></ruby></span>","hiragana":"けんきゅうする","meaning":"Nghiên cứu","type":"Động từ","example":"研究するを べんきょうします。(Học từ 研究する.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>禁煙<rt>きんえん</rt></ruby></span>","hiragana":"きんえん","meaning":"Cấm hút thuốc","type":"Danh từ","example":"ここは 禁煙です。(Ở đây cấm hút thuốc.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>上の妹<rt>うえのいもうと</rt></ruby></span>","hiragana":"うえのいもうと","meaning":"Chị gái kế","type":"Danh từ","example":"上の妹を べんきょうします。(Học từ 上の妹.)"},
+      {"kanji":"<span class=\"furigana\"><ruby>下の妹<rt>したのいもうと</rt></ruby></span>","hiragana":"したのいもうと","meaning":"Em gái kế","type":"Danh từ","example":"下の妹を べんきょうします。(Học từ 下の妹.)"}
     ],
     "grammar": [
-      {
-        "structure": "1. V-ても いいですか",
-        "explanation": "Tôi làm V có được không? (Xin phép sự cho phép từ người nghe; động từ chia thể て + も いいですか).",
-        "caution": "Câu trả lời đồng ý: 'ええ、いいですよ' hoặc 'どうぞ'. Câu trả lời từ chối lịch sự: 'いいえ、いけません' (Không được) hoặc 'すみません、ちょっと...'.",
-        "examples": [
-          {
-            "type": "dialogue",
-            "context": "Xin phép chụp ảnh kỷ niệm",
-            "lines": [
-              {
-                "speaker": "A",
-                "jp": "しゃしんを とっても いいですか。",
-                "rawJp": "しゃしんを とっても いいですか。",
-                "vi": "Tôi chụp ảnh có được không?"
-              },
-              {
-                "speaker": "B",
-                "jp": "ええ、いいですよ。",
-                "rawJp": "ええ、いいですよ。",
-                "vi": "Vâng, được chứ."
-              }
-            ]
-          },
-          {
-            "type": "sentence",
-            "context": "Xin phép ngồi vào ghế này",
-            "jp": "ここに すわっても いいですか。",
-            "rawJp": "ここに すわっても いいですか。",
-            "vi": "Tôi ngồi ở đây có được không?"
-          },
-          {
-            "type": "sentence",
-            "context": "Xin phép hút thuốc",
-            "jp": "たばこを すっても いいですか。",
-            "rawJp": "たばこを すっても いいですか。",
-            "vi": "Tôi hút thuốc ở đây có được không?"
-          },
-          {
-            "type": "sentence",
-            "context": "Xin phép mượn bút",
-            "jp": "ボールペンを かりても いいですか。",
-            "rawJp": "ボールペンを かりても いいですか。",
-            "vi": "Tôi mượn cây bút bi có được không?"
-          },
-          {
-            "type": "sentence",
-            "context": "Xin phép về sớm",
-            "jp": "きょう はやく かえっても いいですか。",
-            "rawJp": "きょう はやく かえっても いいですか。",
-            "vi": "Hôm nay tôi về sớm có được không ạ?"
-          }
-        ]
-      },
-      {
-        "structure": "2. V-ては いけません",
-        "explanation": "Không được làm V (Mẫu câu cấm đoán tuyệt đối, biểu thị quy định, luật lệ hoặc lời nhắc nhở nghiêm khắc).",
-        "caution": "Cấm đoán nghiêm khắc theo luật lệ, nội quy (Ví dụ: Không được đỗ xe ở đây). Tuyệt đối không dùng nói với cấp trên.",
-        "examples": [
-          {
-            "type": "sentence",
-            "context": "Cấm chụp ảnh trong bảo tàng",
-            "jp": "びじゅつかんの なかで しゃしんを とっては いけません。",
-            "rawJp": "びじゅつかんの なかで しゃしんを とっては いけません。",
-            "vi": "Không được chụp ảnh trong bảo tàng mỹ thuật."
-          },
-          {
-            "type": "sentence",
-            "context": "Cấm đỗ xe ở đây",
-            "jp": "ここに くるまを とめては いけません。",
-            "rawJp": "ここに くるまを とめては いけません。",
-            "vi": "Không được đỗ xe ở đây."
-          },
-          {
-            "type": "sentence",
-            "context": "Cấm hút thuốc trong phòng",
-            "jp": "へやで たばこを すっては いけません。",
-            "rawJp": "へやで たばこを すっては いけません。",
-            "vi": "Không được hút thuốc trong phòng."
-          },
-          {
-            "type": "sentence",
-            "context": "Cấm vào khu vực nguy hiểm",
-            "jp": "ここに はいっては いけません。",
-            "rawJp": "ここに はいっては いけません。",
-            "vi": "Không được đi vào đây."
-          },
-          {
-            "type": "sentence",
-            "context": "Cấm vứt rác bừa bãi",
-            "jp": "ごみを すてては いけません。",
-            "rawJp": "ごみを すてては いけません。",
-            "vi": "Không được vứt rác ở đây."
-          }
-        ]
-      },
-      {
-        "structure": "3. V-て います (Trạng thái kết quả kéo dài)",
-        "explanation": "Đang trong trạng thái V (Diễn tả kết quả của một hành vi đã xảy ra và trạng thái đó vẫn đang tiếp diễn: sống, kết hôn, sở hữu, biết).",
-        "caution": "BẪY THI KINH ĐIỂN: Phủ định của 知っています BẮT BUỘC luôn luôn là 知りません. Tuyệt đối không dùng 知っていません.",
-        "examples": [
-          {
-            "type": "dialogue",
-            "context": "Hỏi thăm người quen",
-            "lines": [
-              {
-                "speaker": "A",
-                "jp": "たなかさんを しって いますか。",
-                "rawJp": "たなかさんを しって いますか。",
-                "vi": "Bạn có biết anh Tanaka không?"
-              },
-              {
-                "speaker": "B",
-                "jp": "いいえ、しりません。",
-                "rawJp": "いいえ、しりません。",
-                "vi": "Không, tôi không biết."
-              }
-            ]
-          },
-          {
-            "type": "sentence",
-            "context": "Đang sống tại Tokyo",
-            "jp": "わたしは とうきょうに すんで います。",
-            "rawJp": "わたしは とうきょうに すんで います。",
-            "vi": "Tôi đang sống ở Tokyo."
-          },
-          {
-            "type": "sentence",
-            "context": "Đã kết hôn",
-            "jp": "ミラーさんは けっこんして います。",
-            "rawJp": "ミラーさんは けっこんして います。",
-            "vi": "Anh Miller đã kết hôn."
-          },
-          {
-            "type": "sentence",
-            "context": "Có sở hữu máy ảnh",
-            "jp": "わたしは いい カメラを もって います。",
-            "rawJp": "わたしは いい カメラを もって います。",
-            "vi": "Tôi có một chiếc máy ảnh tốt."
-          },
-          {
-            "type": "sentence",
-            "context": "Trạng thái nhớ thông tin",
-            "jp": "はい、よく しって います。",
-            "rawJp": "はい、よく しって います。",
-            "vi": "Vâng, tôi biết rất rõ."
-          }
-        ]
-      },
-      {
-        "structure": "4. V-て います (Tập quán, thói quen nghề nghiệp)",
-        "explanation": "Làm nghề V / Bán cái V (Diễn tả hành động buôn bán, kinh doanh hoặc thói quen lặp đi lặp lại trong thời gian dài).",
-        "caution": "LƯU Ý TRỢ TỪ: 会社【で】働いています (làm việc tại công ty) nhưng 会社【に】勤めています (trở thành nhân viên công ty).",
-        "examples": [
-          {
-            "type": "sentence",
-            "context": "Cửa hàng bán đồ",
-            "jp": "あの みせで ふるい ほんを うって います。",
-            "rawJp": "あの みせで ふるい ほんを うって います。",
-            "vi": "Cửa hàng kia có bán sách cũ."
-          },
-          {
-            "type": "sentence",
-            "context": "Làm việc tại công ty IMC",
-            "jp": "ミラーさんは IMCで はたらいて います。",
-            "rawJp": "ミラーさんは IMCで はたらいて います。",
-            "vi": "Anh Miller làm việc ở công ty IMC."
-          },
-          {
-            "type": "sentence",
-            "context": "Làm việc ở ngân hàng",
-            "jp": "あねは ぎんこうに つとめて います。",
-            "rawJp": "あねは ぎんこうに つとめて います。",
-            "vi": "Chị gái tôi làm việc ở ngân hàng."
-          },
-          {
-            "type": "sentence",
-            "context": "Nghiên cứu sinh tại đại học",
-            "jp": "だいがくで けんきゅうして います。",
-            "rawJp": "だいがくで けんきゅうして います。",
-            "vi": "Tôi đang nghiên cứu tại trường đại học."
-          },
-          {
-            "type": "sentence",
-            "context": "Bán đồ điện tử",
-            "jp": "あの デパートで パソコンを うって います。",
-            "rawJp": "あの デパートで パソコンを うって います。",
-            "vi": "Trung tâm thương mại đó có bán máy vi tính."
-          }
-        ]
-      }
+      {"structure":"1. V-ても いいですか","register":"Lịch sự (Thường dùng trong giao tiếp hàng ngày, công sở, lớp học khi xin phép ai đó cho phép mình làm một hành động).","formation":[{"label":"Động từ (Nhóm I, II, III)","rule":"Động từ chia về thể て + も いいですか (Ngoại lệ Nhóm I: 行きます -> 行って. Các động từ đuôi ぎ/じ/び/み/に thì đổi thành いで/で rồi cộng も いいですか)."}],"explanation":"Dùng để xin phép người nghe cho phép mình thực hiện một hành động nào đó (\"Tôi làm V có được không?\").","usagePoints":["Ý 1: Dùng khi người nói muốn xin phép đối phương để thực hiện một hành động tại thời điểm nói hoặc trong một ngữ cảnh cụ thể.","Ý 2: Khi đồng ý, trả lời bằng 「ええ、いいですよ」 hoặc 「どうぞ」. Khi từ chối, không nên dùng trực tiếp 「いけません」 mà nên từ chối khéo léo bằng 「ちょっと…」 để thể hiện sự lịch sự."],"commonMistakes":[{"wrong":"ここで <ruby>写真<rt>しゃしん</rt></ruby>を <ruby>撮<rt>と</rt></ruby>りますても いいですか。","right":"ここで <ruby>写真<rt>しゃしん</rt></ruby>を <ruby>撮<rt>と</rt></ruby>っても いいですか。","reason":"Không dùng thể ます trực tiếp trước も いいですか. Phải chuyển động từ về thể て (撮ります -> 撮って)."}],"comparisons":[{"vs":"V-てください (Bài 14)","diff":"V-てください là lời yêu cầu/nhờ cả đối phương làm gì đó cho mình, trong khi V-ても いいですか là người nói xin phép tự mình làm hành động đó."}],"caution":"Trong kỳ thi JLPT N5, chia thể て sai (đặc biệt là các động từ Nhóm I kết thúc bằng つ, す, ぐ) là bẫy phổ biến nhất làm mất điểm ở cấu trúc này.","examples":[{"type":"sentence","context":"Xin phép ngồi xuống ghế trống","jp":"ここに <ruby>座<rt>すわ</rt></ruby>っても <mark class=\"grammar-hl\">いいですか</mark>。","vi":"Tôi ngồi ở đây có được không?","rawJp":"ここに 座っても いいですか。"},{"type":"sentence","context":"Xin phép sử dụng catalogue trong phòng họp","jp":"この カタログを <ruby>使<rt>つか</rt></ruby>っても <mark class=\"grammar-hl\">いいですか</mark>。","vi":"Tôi dùng cuốn catalogue này có được không?","rawJp":"この カタログを 使っても いいですか。"},{"type":"sentence","context":"Xin phép xem tài liệu","jp":"その <ruby>資料<rt>しりょう</rt></ruby>を <ruby>見<rt>み</rt></ruby>ても <mark class=\"grammar-hl\">いいですか</mark>。","vi":"Tôi xem tài liệu đó có được không?","rawJp":"その 資料を 見ても いいですか。"},{"type":"dialogue","context":"Xin phép đặt hành lý ở quầy tiếp tân","lines":[{"speaker":"A","jp":"ここに <ruby>荷物<rt>にもつ</rt></ruby>を <ruby>置<rt>お</rt></ruby>いても <mark class=\"grammar-hl\">いいですか</mark>。","vi":"Tôi đặt hành lý ở đây có được không?","rawJp":"ここに 荷物を 置いても いいですか。"},{"speaker":"B","jp":"ええ、いいですよ。<ruby> may<rt></rt></ruby>どうぞ。","vi":"Vâng, được chứ. Xin mời.","rawJp":"ええ、いいですよ。 mayどうぞ。"}]},{"type":"dialogue","context":"Hỏi xin lịch trình tàu","lines":[{"speaker":"A","jp":"この <ruby>時刻表<rt>じこくひょう</rt></ruby>を もらっても <mark class=\"grammar-hl\">いいですか</mark>。","vi":"Tôi lấy bảng giờ tàu này có được không?","rawJp":"この 時刻表を もらっても いいですか。"},{"speaker":"B","jp":"はい、どうぞ。","vi":"Vâng, xin mời.","rawJp":"はい、どうぞ。"}]}]},
+      {"structure":"2. V-ては いけません","register":"Thường nhật đến lịch sự (Trọng tâm: Quy định, cảnh báo, nhắc nhở nghiêm khắc)","formation":[{"label":"Động từ thể て (V-て)","rule":"Động từ dạng V-て + は いけません (Lưu ý: は phát âm là 'wa')"}],"explanation":"Diễn tả sự cấm đoán, không được phép thực hiện một hành động nào đó dựa trên quy định, luật lệ hoặc cảnh báo nghiêm khắc.","usagePoints":["Ý 1: Được sử dụng để đưa ra mệnh lệnh cấm đoán hoặc nhắc nhở ai đó không được làm gì theo quy định chung (quy định lớp học, nội quy bảo tàng, luật giao thông).","Ý 2: Thường do người có thẩm quyền, người lớn tuổi, giáo viên, cảnh sát hoặc biển báo sử dụng; không dùng để cấm đoán người trên hoặc cấp trên một cách tùy tiện.","Ý 3: Trả lời cho câu hỏi xin phép 「V-ても いいですか」 khi muốn từ chối hoặc cấm đoán một cách rõ ràng (thường đi kèm lời giải thích)."],"commonMistakes":[{"wrong":"ここで <ruby>写真<rt>しゃしん</rt></ruby>を <ruby>撮<rt>と</rt></ruby>って<mark class=\"grammar-hl\">はいけません</mark>か。","right":"ここで <ruby>写真<rt>しゃしん</rt></ruby>を <ruby>撮<rt>と</rt></ruby>っても <mark class=\"grammar-hl\">いいですか</mark>。","reason":"Mẫu 「〜てはいけません」 không dùng dưới dạng câu hỏi xin phép. Khi hỏi xin phép phải dùng 「〜てもいいですか」."},{"wrong":"ここで <ruby>車<rt>くるま</rt></ruby>を <ruby>止<rt>と</rt></ruby>めて<mark class=\"grammar-hl\">は いけません</mark>です。","right":"ここで <ruby>車<rt>くるま</rt></ruby>を <ruby>止<rt>と</rt></ruby>めて<mark class=\"grammar-hl\">は いけません</mark>。","reason":"Sau 「いけません」 không thêm 「です」 vì 「いけません」 đã là dạng phủ định lịch sự của động từ/tính từ."}],"comparisons":[{"vs":"V-ないで ください (Bài 17)","diff":"「V-てはいけません」 mang tính cấm đoán tuyệt đối theo quy tắc/luật lệ. 「V-ないでください」 mang tính yêu cầu/đề nghị lịch sự ai đó đừng làm gì."}],"caution":"Trong bài thi JLPT N5, chữ trợ từ は trong 「ては」 phát âm là 'wa'. Khi ghép nối dạng V-て thúc kết bằng ぢ/び/み/ぎ (thành ~で), cấu trúc sẽ biến đổi thành 「〜では いけません」.","examples":[{"type":"sentence","context":"Nhắc nhở nội quy trong thư viện hoặc phòng thi","jp":"ここで <ruby>大<rt>おお</rt></ruby>きい <ruby>声<rt>こえ</rt></ruby>で <ruby>話<rt>はな</rt></ruby>して<mark class=\"grammar-hl\">は いけません</mark>。","vi":"Không được nói chuyện bằng giọng lớn ở đây.","rawJp":"ここで 大きい 声で 話しては いけません。"},{"type":"sentence","context":"Thông báo quy định cấm chụp ảnh tại triển lãm","jp":"この <ruby>美術館<rt>びじゅつかん</rt></ruby>で <ruby>写真<rt>しゃしん</rt></ruby>を <ruby>撮<rt>と</rt></ruby>って<mark class=\"grammar-hl\">は いけません</mark>。","vi":"Không được chụp ảnh ở bảo tàng mỹ thuật này.","rawJp":"この 美術館で 写真を 撮っては いけません。"},{"type":"sentence","context":"Nhắc nhở học sinh không được dùng tài liệu trong giờ kiểm tra","jp":"テストの とき、この <ruby>資料<rt>しりょう</rt></ruby>を <ruby>使<rt>つか</rt></ruby>って<mark class=\"grammar-hl\">は いけません</mark>。","vi":"Khi làm bài kiểm tra, không được sử dụng tài liệu này.","rawJp":"テストの とき、この 資料を 使っては いけません。"},{"type":"sentence","context":"Nói về quy định không được dừng/đỗ xe trước cổng","jp":"ここに <ruby>車<rt>くるま</rt></ruby>を <ruby>置<rt>お</rt></ruby>いて<mark class=\"grammar-hl\">は いけません</mark>。","vi":"Không được đỗ/đặt xe ở đây.","rawJp":"ここに 車を 置いては いけません。"},{"type":"dialogue","context":"Hỏi xin phép sử dụng máy tính công ty nhưng bị từ chối do quy định","lines":[{"speaker":"A","jp":"すみません、この パソコンを <ruby>使<rt>つか</rt></ruby>っても いいですか。","vi":"Xin lỗi, tôi dùng chiếc máy tính này có được không?","rawJp":"すみません、この パソコンを 使っても いいですか。"},{"speaker":"B","jp":"いいえ、それは <ruby>会社<rt>かいしゃ</rt></ruby>の <ruby>製品<rt>せいひん</rt></ruby>ですから、<ruby>使<rt>つか</rt></ruby>って<mark class=\"grammar-hl\">は いけません</mark>。","vi":"Không, vì đó là sản phẩm của công ty nên không được sử dụng.","rawJp":"いいえ、それは 会社の 製品ですから、使っては いけません。"}]},{"type":"dialogue","context":"Hỏi xem Catalog trong phòng họp","lines":[{"speaker":"A","jp":"この カタログを <ruby>持<rt>も</rt></ruby>って <ruby>帰<rt>かえ</rt></ruby>っても いいですか。","vi":"Tôi mang cuốn catalogue này về có được không?","rawJp":"この カタログを 持って 帰っても いいですか。"},{"speaker":"B","jp":"いいえ、<ruby>持<rt>も</rt></ruby>って <ruby>帰<rt>かえ</rt></ruby>って<mark class=\"grammar-hl\">は いけません</mark>。<ruby>部屋<rt>へや</rt></ruby>で <ruby>見<rt>み</rt></ruby>てください。","vi":"Không, không được mang về. Hãy xem ở trong phòng.","rawJp":"いいえ、持って 帰っては いけません。部屋で 見てください。"}]}]},
+      {"structure":"3. V-て います (Trạng thái kết quả kéo dài)","register":"Lịch sự (Thường dùng trong giao tiếp hàng ngày, công sở và đời sống)","formation":[{"label":"Động từ","rule":"Động từ thể て + います (Ví dụ: 住みます -> 住んでいます, 知ります -> 知 me っています)"}],"explanation":"Diễn tả một hành động đã xảy ra trong quá khứ nhưng kết quả của hành động đó vẫn còn lưu lại và kéo dài đến hiện tại.","usagePoints":["Ý 1: Dùng cho các động từ chỉ sự thay đổi trạng thái như 住みます (sống), 知ります (biết), 結婚します (kết hôn), 持ちます (sở hữu/mang theo).","Ý 2: Trạng thái này diễn tả kết quả còn duy trì ở hiện tại, không phải là hành động đang diễn ra tại thời điểm nói (khác với V-ています của Bài 14).","Ý 3: Phủ định của 知っています (biết) đặc biệt là 知りません (không biết), không dùng 知っていません."],"commonMistakes":[{"wrong":"わたしは<ruby>大<rt>おお</rt></ruby><ruby>阪<rt>さか</rt></ruby>に<ruby>住<rt>す</rt></ruby>みます。","right":"わたしは<ruby>大<rt>おお</rt></ruby><ruby>阪<rt>さか</rt></ruby>に<mark class=\"grammar-hl\"><ruby>住<rt>す</rt></ruby>んでいます</mark>。","reason":"Nơi cư trú là một trạng thái kéo dài sau khi chuyển đến, bắt buộc phải dùng thể V-ています."},{"wrong":"いいえ、<ruby>知<rt>し</rt></ruby>っていません。","right":"いいえ、<mark class=\"grammar-hl\"><ruby>知<rt>し</rt></ruby>りません</mark>。","reason":"Phủ định của 'biết' là 'không biết' (chưa từng nhận thông tin) nên phải dùng 知りません."}],"comparisons":[{"vs":"V-ています (Bài 14: Đang thực hiện hành động)","diff":"Bài 14 diễn tả hành động đang diễn ra tại thời điểm nói (VD: Ăn cơm, đọc sách). Bài 15 diễn tả kết quả của hành động đã xong và trạng thái đó vẫn tiếp diễn (VD: Sống, biết, sở hữu)."}],"caution":"Trong thi JLPT, chú ý trợ từ に đi với 住んでいます (住んでいます đi với に, không đi với で). Ngoài ra, câu hỏi '知っていますか' khi trả lời 'Không' bắt buộc chọn 'いいえ、知りません'.","examples":[{"type":"sentence","context":"Giới thiệu về nơi cư trú hiện tại","jp":"わたしは<ruby>東<rt>とう</rt></ruby><ruby>京<rt>きょう</rt></ruby>に<mark class=\"grammar-hl\"><ruby>住<rt>す</rt></ruby>んでいます</mark>。","vi":"Tôi đang sống ở Tokyo.","rawJp":"わたしは東京に住んでいます。"},{"type":"sentence","context":"Nói về thông tin sở hữu sản phẩm/tài liệu","jp":"<ruby>市<rt>し</rt></ruby><ruby>役<rt>やく</rt></ruby><ruby>所<rt>しょ</rt></ruby>の<ruby>時<rt>じ</rt></ruby><ruby>刻<rt>こく</rt></ruby><ruby>表<rt>ひょう</rt></ruby>を<mark class=\"grammar-hl\"><ruby>持<rt>も</rt></ruby>っています</mark>。","vi":"Tôi có giữ bảng giờ tàu của văn phòng hành chính thành phố.","rawJp":"市役所の時刻表を持っています。"},{"type":"sentence","context":"Nói về tình trạng hôn nhân","jp":"ミラーさんは<mark class=\"grammar-hl\"><ruby>結<rt>けっ</rt></ruby><ruby>婚<rt>こん</rt></ruby>しています</mark>。","vi":"Anh Miller đã kết hôn.","rawJp":"ミラーさんは結婚しています。"},{"type":"sentence","context":"Nói về kiến thức/thông tin mình biết","jp":"わたしはこの<ruby>製<rt>せい</rt></ruby><ruby>品<rt>ひん</rt></ruby>の<ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>を<mark class=\"grammar-hl\"><ruby>知<rt>し</rt></ruby>っています</mark>。","vi":"Tôi biết cách sử dụng sản phẩm này.","rawJp":"わたしはこの製品の使い方を知っています。"},{"type":"dialogue","context":"Hỏi đáp về thông tin tài liệu catalô","lines":[{"speaker":"A","jp":"このカタログを<mark class=\"grammar-hl\"><ruby>知<rt>し</rt></ruby>っていますか</mark>。","vi":"Bạn có biết cuốn catalô này không?","rawJp":"このカタログを知っていますか。"},{"speaker":"B","jp":"いいえ、<mark class=\"grammar-hl\"><ruby>知<rt>し</rt></ruby>りません</mark>。","vi":"Không, tôi không biết.","rawJp":"いいえ、知りません。"}]},{"type":"dialogue","context":"Hỏi về công việc/ngành nghề nghiên cứu hiện tại","lines":[{"speaker":"A","jp":"カリナさんはどこで<ruby>研<rt>けん</rt></ruby><ruby>究<rt>きゅう</rt></ruby>して<ruby>い<rt>い</rt></ruby>ますか。","vi":"Cô Karina đang nghiên cứu ở đâu?","rawJp":"カリナさんはどこで研究していますか。"},{"speaker":"B","jp":"<ruby>富<rt>ふ</rt></ruby><ruby>士<rt>じ</rt></ruby><ruby>大<rt>だい</rt></ruby><ruby>学<rt>がく</rt></ruby>で<ruby>新<rt>あたら</rt></ruby>しいソフトを<mark class=\"grammar-hl\"><ruby>研<rt>けん</rt></ruby><ruby>究<rt>きゅう</rt></ruby>しています</mark>。","vi":"Cô ấy đang nghiên cứu phần mềm mới ở Đại học Fuji.","rawJp":"富士大学で新しいソフトを研究しています。"}]}]},
+      {"structure":"4. V-て います (Tập quán, thói quen nghề nghiệp)","register":"Lịch sự (Thường dùng trong giao tiếp đời sống và công việc hàng ngày)","formation":[{"label":"Động từ thể て","rule":"V-て + います"}],"explanation":"Diễn tả hành động được lặp đi lặp lại như một thói quen, công việc hàng ngày hoặc nghề nghiệp (ví dụ: sản xuất, kinh doanh, buôn bán một mặt hàng nào đó).","usagePoints":["Ý 1: Biểu thị công việc, nghề nghiệp hiện tại đang làm (ví dụ: đang chế tạo, kinh doanh mặt hàng nào đó).","Ý 2: Biểu thị hành động có tính chất thói quen, lặp đi lặp lại nhiều lần trong một thời gian dài.","Ý 3: Khác với V-て います chỉ tiếp diễn hành động ngay tại thời điểm nói, ý nghĩa này nhấn mạnh vào tính thói quen hoặc công việc ổn định."],"commonMistakes":[{"wrong":"IMCは <ruby>作<rt>つく</rt></ruby>ります。","right":"IMCは <ruby> may<rt> may</rt></ruby> <ruby>計算機<rt>けいさんき</rt></ruby>の <ruby>ソフト<rt>そふと</rt></ruby>を <mark class=\"grammar-hl\"><ruby>作<rt>つく</rt></ruby>って います</mark>。","reason":"Khi nói về công việc, nghề nghiệp sản xuất hay kinh doanh của một công ty/cá nhân, phải dùng V-て います chứ không dùng V-ます đơn thuần."}],"comparisons":[{"vs":"V-ます","diff":"V-ます chỉ hành động tương lai hoặc sự thật chung chung, còn V-て います trong bài này thể hiện thói quen hoặc nghề nghiệp đang được duy trì liên tục."}],"caution":"Trong đề thi JLPT N5, khi gặp câu hỏi về nghề nghiệp hoặc hoạt động kinh doanh sản phẩm của công ty, đáp án đúng thường là dạng thể V-て います thay vì thể V-ます.","examples":[{"type":"sentence","context":"Nói về công việc sản xuất của công ty IMC","jp":"IMCは <ruby>コンピューター<rt>こんぴゅーたー</rt></ruby>の <ruby>ソフト<rt>そふと</rt></ruby>を <mark class=\"grammar-hl\"><ruby>作<rt>つく</rt></ruby>って います</mark>。","vi":"Công ty IMC đang sản xuất phần mềm máy tính.","rawJp":"IMCは コンピューターの ソフトを 作って います。"},{"type":"sentence","context":"Nói về hoạt động kinh doanh của siêu thị","jp":"あのかいしゃは <ruby>服<rt>ふく</rt></ruby>を <mark class=\"grammar-hl\"><ruby>売<rt>う</rt></ruby>って います</mark>。","vi":"Công ty đó bán quần áo.","rawJp":"あのかいしゃは 服を 売って います。"},{"type":"sentence","context":"Nói về thói quen học tập hàng ngày","jp":"<ruby>私<rt>わたし</rt></ruby>は <ruby>毎晩<rt>まいばん</rt></ruby> <ruby>日本語<rt>にほんご</rt></ruby>を <mark class=\"grammar-hl\"><ruby>勉強<rt>べんきょう</rt></ruby>して います</mark>。","vi":"Hằng đêm tôi đều học tiếng Nhật.","rawJp":"私は 毎晩 日本語を 勉強して います。"},{"type":"sentence","context":"Nói về công việc nghiên cứu tại đại học","jp":"<ruby>ミラー<rt>みらー</rt></ruby>さんは <ruby>大学<rt>だいがく</rt></ruby>で <ruby>研究<rt>けんきゅう</rt></ruby>を <mark class=\"grammar-hl\"><ruby>して<rt>して</rt></ruby> います</mark>。","vi":"Anh Miller đang làm nghiên cứu ở trường đại học.","rawJp":"ミラーさんは 大学で 研究を して います。"},{"type":"dialogue","context":"Hỏi thăm về công việc của đối phương","lines":[{"speaker":"A","jp":"<ruby>仕事<rt>しごと</rt></ruby>は <ruby>何<rt>なに</rt></ruby>を <mark class=\"grammar-hl\"><ruby>して<rt>して</rt></ruby> いますか</mark>。","vi":"Bạn đang làm nghề gì vậy?","rawJp":"仕事は 何を して いますか。"},{"speaker":"B","jp":"<ruby>銀行<rt>ぎんこう</rt></ruby>で <mark class=\"grammar-hl\"><ruby>働<rt>はたら</rt></ruby>いて います</mark>。","vi":"Tôi đang làm việc ở ngân hàng.","rawJp":"銀行で 働いて います。"}]}]}
     ]
   }
 ];
