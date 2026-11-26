@@ -13,7 +13,7 @@
 
   const STORAGE_KEY = 'minna_kaiwa_progress_v1';
   const MOBILE_MIC_MODE_KEY = 'minna_kaiwa_mobile_mic_mode_v1';
-  const ASSET_VERSION = '20261126_29';
+  const ASSET_VERSION = '20261126_30';
 
   function loadMobileMicMode() {
     try {
