@@ -131,7 +131,7 @@ async function fetchAndCache(request, cacheName) {
       !isInvalidHtmlFallbackForAsset(request.url, networkResponse)
     ) {
       const cache = await caches.open(cacheName);
-      cache.put(request, networkResponse.clone());
+      cache.put(request, networkResponse.clone()).catch(() => {});
     }
     return networkResponse;
   } catch (_err) {

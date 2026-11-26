@@ -4448,6 +4448,9 @@ function initQuickSearch() {
   }
 
   const triggerSearchAutoTranslate = (queryText, reqId) => {
+    if (typeof window !== 'undefined' && typeof document !== 'undefined' && !window.MINNA_TRANSLATE_PROXY_ENABLED) {
+      return;
+    }
     if (typeof DictionaryEngine === 'undefined' || typeof DictionaryEngine.translateText !== 'function') {
       return;
     }
@@ -7461,6 +7464,7 @@ let accountOpener = null;
 function openUserAccountModal() {
   const modal = document.getElementById('user-account-modal');
   if (!modal) return;
+  if (typeof closeMobileSidebar === 'function') closeMobileSidebar();
   accountOpener = document.activeElement;
   modal.classList.add('show-modal');
   modal.setAttribute('aria-hidden', 'false');
@@ -7499,7 +7503,7 @@ function initUserAccountUI() {
   };
 
   modal.addEventListener('click', event => { if (event.target === modal) closeUserAccountModal(); });
-  modal.addEventListener('keydown', event => { if (event.key === 'Escape') closeUserAccountModal(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('show-modal')) closeUserAccountModal(); });
   byId('google-sign-in').addEventListener('click', () => { location.assign('/api/account/google/start'); });
   const input = byId('google-avatar-input');
   byId('google-avatar-picker').addEventListener('click', () => input.click());

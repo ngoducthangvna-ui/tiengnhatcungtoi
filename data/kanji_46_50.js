@@ -4701,7 +4701,7 @@ const kanji_46_50 = [
         "reading": "もうす",
         "hanViet": "THÂN",
         "meaning": "Nói ( khiêm nhường ngữ của 言う )",
-        "type": "Danh từ",
+        "type": "Động từ",
         "kanjiCount": 1,
         "kanjis": [
           "申"
@@ -4731,7 +4731,7 @@ const kanji_46_50 = [
         "reading": "いたす",
         "hanViet": "TRÍ",
         "meaning": "Làm (khiêm nhường ngữ của する )",
-        "type": "Danh từ",
+        "type": "Động từ",
         "kanjiCount": 1,
         "kanjis": [
           "致"
@@ -5121,7 +5121,7 @@ const kanji_46_50 = [
         "reading": "しょうきん",
         "hanViet": "THƯỞNG KIM",
         "meaning": "Tiền thưởng",
-        "type": "Động từ",
+        "type": "Danh từ",
         "kanjiCount": 2,
         "kanjis": [
           "賞",

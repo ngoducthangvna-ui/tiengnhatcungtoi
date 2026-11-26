@@ -2415,6 +2415,13 @@ details.ms-reference-example {
   touch-action: pan-x pan-y;
 }
 
+@media (min-width: 769px) {
+  .ms-subtab-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
 .ms-subtab-bar::-webkit-scrollbar {
   display: none;
 }

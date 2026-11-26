@@ -261,7 +261,7 @@ const kanji_1_5 = [
         "reading": "がくせい",
         "hanViet": "HỌC - SINH",
         "meaning": "Học sinh",
-        "type": "Động từ",
+        "type": "Danh từ",
         "kanjiCount": 2,
         "kanjis": [
           "学",
@@ -721,7 +721,7 @@ const kanji_1_5 = [
         "reading": "はじめまして",
         "hanViet": "SƠ",
         "meaning": "Xin chào ( Chào khi lần đầu tiên gặp mặt nhau )",
-        "type": "Danh từ",
+        "type": "Cụm từ",
         "kanjiCount": 1,
         "kanjis": [
           "初"
@@ -1161,7 +1161,7 @@ const kanji_1_5 = [
         "reading": "～からきました",
         "hanViet": "LAI",
         "meaning": "Đến từ~",
-        "type": "Động từ",
+        "type": "Cụm từ",
         "kanjiCount": 1,
         "kanjis": [
           "来"
@@ -1191,7 +1191,7 @@ const kanji_1_5 = [
         "reading": "しつれいですが、おなまえは？",
         "hanViet": "THẤT LỄ DANH TIỀN",
         "meaning": "Xin lỗi, tên của bạn là gì ?",
-        "type": "Danh từ",
+        "type": "Cụm từ",
         "kanjiCount": 4,
         "kanjis": [
           "失",
@@ -1331,7 +1331,7 @@ const kanji_1_5 = [
         "reading": "どうぞ、よろしくおねがいします",
         "hanViet": "NGUYỆN",
         "meaning": "Rất hân hạnh được làm quen",
-        "type": "Động từ",
+        "type": "Cụm từ",
         "kanjiCount": 1,
         "kanjis": [
           "願"

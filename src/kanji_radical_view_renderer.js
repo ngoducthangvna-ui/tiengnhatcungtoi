@@ -199,7 +199,7 @@
             <input type="text"
                    id="kanji-inline-search"
                    class="vocab-search-input"
-                   placeholder="Tìm nhanh từ vựng, âm Hán Việt, cách đọc, mẹo nhớ trong bài này..."
+                   placeholder="Tìm chữ Hán, Hán Việt, cách đọc, mẹo nhớ..."
                    oninput="filterLessonKanji(this.value)">
           </div>
           <div class="kanji-view-stats" style="display:flex;align-items:center;gap:8px;">

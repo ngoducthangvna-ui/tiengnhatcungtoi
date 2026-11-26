@@ -70,18 +70,18 @@
     let fullTitle = raw;
     let colorClass = 'type-default';
 
-    if (/nhóm\s*1|nhóm\s*i\b|đt\s*\(?1\)?|đt\s*\(?i\)?/i.test(raw)) {
-      shortText = 'ĐT (I)';
-      fullTitle = 'Động từ nhóm 1';
-      colorClass = 'type-verb1';
-    } else if (/nhóm\s*2|nhóm\s*ii\b|đt\s*\(?2\)?|đt\s*\(?ii\)?/i.test(raw)) {
-      shortText = 'ĐT (II)';
-      fullTitle = 'Động từ nhóm 2';
-      colorClass = 'type-verb2';
-    } else if (/nhóm\s*3|nhóm\s*iii\b|đt\s*\(?3\)?|đt\s*\(?iii\)?/i.test(raw)) {
+    if (/nhóm\s*3|nhóm\s*iii\b|đt\s*\(\s*(?:3|iii)\s*\)|đt\s*(?:3|iii)\b/i.test(raw)) {
       shortText = 'ĐT (III)';
       fullTitle = 'Động từ nhóm 3';
       colorClass = 'type-verb3';
+    } else if (/nhóm\s*2|nhóm\s*ii\b|đt\s*\(\s*(?:2|ii)\s*\)|đt\s*(?:2|ii)\b/i.test(raw)) {
+      shortText = 'ĐT (II)';
+      fullTitle = 'Động từ nhóm 2';
+      colorClass = 'type-verb2';
+    } else if (/nhóm\s*1|nhóm\s*i\b|đt\s*\(\s*(?:1|i)\s*\)|đt\s*(?:1|i)\b/i.test(raw)) {
+      shortText = 'ĐT (I)';
+      fullTitle = 'Động từ nhóm 1';
+      colorClass = 'type-verb1';
     } else if (/danh\s*từ|\bdt\b/i.test(raw)) {
       shortText = 'Danh từ';
       fullTitle = 'Danh từ';

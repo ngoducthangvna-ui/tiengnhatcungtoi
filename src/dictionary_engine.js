@@ -605,7 +605,7 @@
       for (const ns of naiSuffixes) {
         if (query.endsWith(ns.s) && query.length > ns.s.length) {
           const stem = query.slice(0, -ns.s.length);
-          if (ns.s.includes('نا') || ns.s.startsWith('な')) {
+          if (ns.s.startsWith('な')) {
             addCandidate(stem + 'る', `${ns.label} (Nhóm II)`, 'verb', 'II');
           }
           const last = stem.slice(-1);
@@ -615,8 +615,21 @@
         }
       }
 
-      // Thể khả năng & ý chí Nhóm I
-      if (query.endsWith('루') || (query.endsWith('る') && query.length >= 3)) {
+      // Thể khả năng & ý chí Nhóm I (loại trừ các động từ Nhóm II nguyên mẫu tận cùng -える)
+      const COMMON_ICHIDAN_VERBS = new Set([
+        '食べる', 'たべる', '見せる', 'みせる', '教える', 'おしえる', '開ける', 'あける', '閉める', 'しめる',
+        '始める', 'はじめる', '止める', 'とめる', '覚える', 'おぼえる', '寝る', 'ねる', '出る', 'でる',
+        '入れる', 'いれる', '忘れる', 'わすれる', '調べる', 'しらべる', '答える', 'こたえる', '考える', 'かんがえる',
+        '続ける', 'つづける', '集める', 'あつめる', '決める', 'きめる', '慣れる', 'なれる', '疲れる', 'つかれる',
+        '生まれる', 'うまれる', '晴れる', 'はれる', '見える', 'みえる', '聞こえる', 'きこえる', '出来る', 'できる',
+        '点ける', 'つける', '付ける', '掛ける', 'かける', '上げる', 'あげる', 'くれる', '変える', 'かえる',
+        '換える', '替える', '迎える', 'むかえる', '植える', 'うえる', '捨てる', 'すてる', '建てる', 'たてる',
+        '育てる', 'そだてる', '並べる', 'ならべる', '比べる', 'くらべる', '遅れる', 'おくれる', '流れる', 'ながれる',
+        '割れる', 'われる', '折れる', 'おれる', '切れる', 'きれる', '取れる', 'とれる', '売れる', 'うれる',
+        '抜ける', 'ぬける', '助ける', 'たすける', '届ける', 'とどける', '片付ける', 'かたづける',
+        '見つける', 'みつける', '出かける', 'でかける', '数える', 'かぞえる', '負ける', 'まける', '伝える', 'つたえる'
+      ]);
+      if (query.endsWith('る') && query.length >= 3 && !COMMON_ICHIDAN_VERBS.has(query)) {
         const prev = query.slice(-2, -1);
         if (eRowToU[prev]) {
           addCandidate(query.slice(0, -2) + eRowToU[prev], 'Thể Khả năng Nhóm I (〜える)', 'verb', 'I');

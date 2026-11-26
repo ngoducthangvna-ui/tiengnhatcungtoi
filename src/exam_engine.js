@@ -324,6 +324,16 @@
     return Math.max(1, (state.block1ElapsedSeconds || 0) + b2Elapsed);
   }
 
+  function formatExamShortTitle(rawTitle) {
+    const base = String(rawTitle || '')
+      .replace(/^Đề\s+[Nn][45]-\d+:\s*/, '')
+      .replace(/\s*—\s*Nguồn:.*$/i, '')
+      .trim();
+    const opens = (base.match(/\(/g) || []).length;
+    const closes = (base.match(/\)/g) || []).length;
+    return opens > closes ? `${base}${')'.repeat(opens - closes)}` : base;
+  }
+
   function renderJapaneseText(text, options) {
     if (!text || typeof text !== 'string') return '';
     const opts = options || {};
@@ -926,7 +936,7 @@
             ${currentList.map(ex => {
               const best = bests[ex.code];
               const isDone = best !== undefined;
-              const cleanTitle = ex.title.replace(/^Đề\s+[Nn][45]-\d+:\s*/, '').split('—')[0].trim();
+              const cleanTitle = formatExamShortTitle(ex.title);
               const qCount = ex.questionCount || (ex.level === 'N5' ? 67 : 70);
               const tMin = ex.timeLimitMinutes || (ex.level === 'N5' ? 60 : 80);
               const b1Min = ex.block1Minutes || (ex.level === 'N5' ? 20 : 25);
@@ -2204,7 +2214,7 @@
       grid.innerHTML = currentList.map(ex => {
         const best = bests[ex.code];
         const isDone = best !== undefined;
-        const cleanTitle = ex.title.replace(/^Đề\s+[Nn][45]-\d+:\s*/, '').split('—')[0].trim();
+        const cleanTitle = formatExamShortTitle(ex.title);
         const qCount = ex.questionCount || (ex.level === 'N5' ? 67 : 70);
         const tMin = ex.timeLimitMinutes || (ex.level === 'N5' ? 60 : 80);
         const b1Min = ex.block1Minutes || (ex.level === 'N5' ? 20 : 25);
