@@ -2,7 +2,7 @@
   'use strict';
 
   const ASSET_VERSION = '20261126_30';
-  const STUDY_AUDIO_VERSION = '20261126_33';
+  const STUDY_AUDIO_VERSION = '20261128_01';
   const currentScriptSrc = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src)
     ? document.currentScript.src
     : (typeof location !== 'undefined' ? location.href : '');
