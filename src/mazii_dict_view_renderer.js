@@ -661,7 +661,8 @@
       }
 
       candidates.sort((a, b) => b.score - a.score);
-      return { status: 200, data: candidates.slice(0, 20).map(c => c.item), deinflected, isInternal: true };
+      const topScore = candidates.length > 0 ? candidates[0].score : 0;
+      return { status: 200, data: candidates.slice(0, 20).map(c => c.item), topScore, deinflected, isInternal: true };
     }
 
     if (type === 'kanji') {
@@ -872,20 +873,26 @@
     const icons = getIcons(d);
     const speakerIcon = getSpeakerHtml(d);
     const isJapaneseTarget = trans.targetLang === 'ja';
-    const speakText = isJapaneseTarget ? trans.translated : (trans.original || trans.translated);
+    const isCurated = trans.source === 'phrasebook';
+    const speakText = isJapaneseTarget ? trans.translated : (trans.ja || trans.kana || trans.original || trans.translated);
     const langLabel = isJapaneseTarget ? 'Việt ➔ Nhật' : 'Nhật ➔ Việt';
+    const sectionLabel = isCurated ? `Dịch chuẩn ngữ cảnh (${langLabel})` : `Dịch tự động (${langLabel})`;
+    const subReading = [
+      trans.kana && trans.kana !== trans.original && trans.kana !== trans.translated ? trans.kana : '',
+      trans.transliteration
+    ].filter(Boolean).join(' • ');
 
     return `
       <div class="dict-results-section">
         <div class="dict-section-header">
-          <span class="dict-section-pill pill-word">${icons.book || ''} <span>Dịch tự động (${escapeStr(langLabel)})</span></span>
+          <span class="dict-section-pill ${isCurated ? 'pill-kanji' : 'pill-word'}">${icons.book || ''} <span>${escapeStr(sectionLabel)}</span></span>
         </div>
         <div class="dict-section-cards">
           <div class="dict-compact-card">
             <div class="dict-card-header">
               <div class="dict-card-main-info">
                 <span class="dict-word">${escapeStr(trans.original)}</span>
-                ${trans.transliteration ? `<span class="dict-phonetic">${escapeStr(trans.transliteration)}</span>` : ''}
+                ${subReading ? `<span class="dict-phonetic">${escapeStr(subReading)}</span>` : ''}
               </div>
               <button type="button" class="dict-audio-btn" data-speak="${escapeStr(speakText)}" onclick="speakMaziiAudio(this.getAttribute('data-speak'), this, event)" title="Nghe phát âm tiếng Nhật">
                 ${speakerIcon}
@@ -893,8 +900,9 @@
             </div>
             <div class="dict-means-container">
               <div class="dict-meaning-block">
-                <div class="dict-pos">${escapeStr(langLabel.toUpperCase())}</div>
+                <div class="dict-pos">${escapeStr((isCurated ? 'CHUẨN NGỮ CẢNH • ' : '') + langLabel.toUpperCase())}</div>
                 <div class="dict-mean-text">${escapeStr(trans.translated)}</div>
+                ${trans.nuance ? `<div class="search-dict-trans-note">${escapeStr(trans.nuance)}</div>` : ''}
               </div>
             </div>
           </div>
@@ -1065,18 +1073,33 @@
     let translationData = null;
     let onlineFailedCount = 0;
 
-    const isPhraseOrSentence = /\s+/.test(query) || query.length >= 6;
-    const canTranslate = Boolean(root.DictionaryEngine && typeof root.DictionaryEngine.translateText === 'function');
+    const de = root.DictionaryEngine || null;
+    const curatedPhrase = (de && typeof de.lookupContextualPhrase === 'function')
+      ? de.lookupContextualPhrase(query)
+      : null;
+    const hasJpChars = /[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf]/.test(query);
+    const isRomajiInput = !hasJpChars && Boolean(de && typeof de.isLikelyRomaji === 'function' && de.isLikelyRomaji(query));
+    const qTokens = query.trim().split(/\s+/).filter(Boolean);
+    const isPhraseOrSentence = !curatedPhrase && (
+      (hasJpChars && (query.length >= 7 || /[。、？！?!]/.test(query)))
+      || (!hasJpChars && !isRomajiInput && qTokens.length >= 3)
+      || (isRomajiInput && qTokens.length >= 2)
+    );
+    const canTranslate = Boolean(de && typeof de.translateText === 'function');
     const isMeaningfulTrans = (val) => Boolean(
       val && val.translated && val.translated.trim().toLowerCase() !== query.trim().toLowerCase()
     );
+
+    if (curatedPhrase && isMeaningfulTrans(curatedPhrase)) {
+      translationData = curatedPhrase;
+    }
 
     const tasks = [
       fetchMaziiSearch(query, 'word'),
       fetchMaziiSearch(query, 'kanji')
     ];
     if (isPhraseOrSentence && canTranslate) {
-      tasks.push(root.DictionaryEngine.translateText(query));
+      tasks.push(de.translateText(query));
     }
 
     const settled = await Promise.allSettled(tasks);

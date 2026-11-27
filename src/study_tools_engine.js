@@ -352,10 +352,10 @@
   }
 
   function initHubState(initialTab) {
-    const validSubs = ['kana', 'counters', 'particles', 'time', 'keigo', 'n4grammar'];
+    const validSubs = ['kana', 'counters', 'particles', 'time', 'keigo', 'conjugation', 'n4grammar'];
     let safeSub = 'kana';
     if (typeof initialTab === 'string') {
-      const clean = initialTab.replace(/^ref-/, '');
+      const clean = initialTab === 'conjugation-lab' ? 'conjugation' : initialTab.replace(/^ref-/, '');
       if (validSubs.includes(clean)) safeSub = clean;
     }
     return {
@@ -394,7 +394,7 @@
   function renderConjModeBar(activeMode) {
     const modes = [
       { id: 'all', label: 'Tổng Hợp', icon: 'target' },
-      { id: 'verb', label: '10 Thể Động Từ', icon: 'bolt' },
+      { id: 'verb', label: '12 Thể Động Từ', icon: 'bolt' },
       { id: 'adj', label: 'Tính Từ (い/な)', icon: 'star' },
       { id: 'counter', label: 'Đếm Lượng Từ', icon: 'reference' }
     ];
@@ -500,6 +500,34 @@
     return found || segments[0] || formula;
   }
 
+  function formatConjugatedResultHtml(baseReading, conjugated) {
+    if (!conjugated) return '';
+    const base = String(baseReading || '');
+    const val = String(conjugated || '');
+    let stem = '';
+    let ending = '';
+
+    if (base && val.startsWith(base) && val.length > base.length) {
+      stem = base;
+      ending = val.slice(base.length);
+    } else if (base.length >= 2) {
+      const stemProbe = base.slice(0, -1);
+      let i = 0;
+      while (i < stemProbe.length && i < val.length && stemProbe[i] === val[i]) {
+        i++;
+      }
+      if (i > 0 && i < val.length) {
+        stem = val.slice(0, i);
+        ending = val.slice(i);
+      }
+    }
+
+    if (stem && ending) {
+      return `${escapeHtml(stem)}<span class="ms-conj-ending">${escapeHtml(ending)}</span>`;
+    }
+    return escapeHtml(val);
+  }
+
   function renderConjMatrixCard(state) {
     const ce = conjEngine || root.ConjugationEngine;
     const ref = refData || root.REFERENCE_HUB_DATA;
@@ -521,6 +549,14 @@
     if (currentWord && currentWord.id && state.matrixWordId !== currentWord.id) {
       state.matrixWordId = currentWord.id;
     }
+
+    const wordMeaning = currentWord.meaning ? String(currentWord.meaning).trim() : '';
+    const wordJlpt = currentWord.jlpt ? String(currentWord.jlpt).trim() : '';
+    const adjType = String(currentWord.type || currentWord.adjType || 'i').toLowerCase();
+    const groupLabel = isVerb
+      ? (currentWord.group === 1 ? 'Nhóm I · Godan' : currentWord.group === 2 ? 'Nhóm II · Ichidan' : 'Nhóm III · Bất quy tắc')
+      : (adjType === 'na' ? 'Tính từ な' : 'Tính từ い');
+    const n5VerbKeys = new Set(['masu', 'te', 'nai', 'ta']);
 
     const verbPills = [
       { type: 'verb', id: 'v01', label: '書く (Nhóm 1)' },
@@ -555,86 +591,118 @@
     let tableRows = '';
     if (isVerb && ce) {
       const forms = ce.conjugateVerb(currentWord.reading, currentWord.group) || {};
-      tableRows = (ce.VERB_FORMS || []).map((f) => {
+      tableRows = (ce.VERB_FORMS || []).map((f, idx) => {
         const val = forms[f.key] || '';
         const labelParts = splitFormLabel(f.label);
         const contextFormula = extractContextualFormula(currentWord, f, true, ce);
+        const rowNum = String(idx + 1).padStart(2, '0');
+        const levelTag = n5VerbKeys.has(f.key) ? 'N5' : 'N4';
+        const shortUsage = f.desc || f.usageTip || '';
+        const highlightedVal = formatConjugatedResultHtml(currentWord.reading, val);
         return `<tr role="row">
           <td class="ms-col-form" role="cell">
-            <span class="ms-form-label-main">${escapeHtml(labelParts.main)}</span>
-            ${labelParts.sub ? `<span class="ms-form-label-sub">(${escapeHtml(labelParts.sub)})</span>` : ''}
+            <div class="ms-form-head">
+              <span class="ms-form-index">${rowNum}</span>
+              <div class="ms-form-titles">
+                <span class="ms-form-label-main">${escapeHtml(labelParts.main)}</span>
+                ${labelParts.sub ? `<span class="ms-form-label-sub">(${escapeHtml(labelParts.sub)})</span>` : ''}
+              </div>
+              <span class="ms-level-chip is-${levelTag.toLowerCase()}">${levelTag}</span>
+            </div>
           </td>
           <td class="ms-col-result" role="cell">
             <div class="ms-result-cell">
-              <strong class="ms-jp-text">${escapeHtml(val)}</strong>
-              <button type="button" class="ms-audio-mini-btn" data-ms-action="speak-jp" data-jp="${escapeHtml(val)}" title="Nghe phát âm">${getMsIcon('speaker')}</button>
+              <strong class="ms-jp-text" lang="ja">${highlightedVal}</strong>
+              <button type="button" class="ms-audio-mini-btn" data-ms-action="speak-jp" data-jp="${escapeHtml(val)}" aria-label="Nghe phát âm ${escapeHtml(val)}" title="Nghe phát âm">${getMsIcon('speaker')}</button>
             </div>
           </td>
           <td class="ms-col-formula" role="cell">
-            <span class="ms-formula-tag">${escapeHtml(contextFormula)}</span>
-            <details class="ms-details-drawer" ${state.expandAllFormulas ? 'open' : ''}>
-              <summary class="ms-details-summary">▸ Cách dùng &amp; Quy tắc 3 nhóm</summary>
-              <div class="ms-details-body">
-                <p class="ms-subtext" style="margin-bottom:0.25rem;"><strong>Ý nghĩa:</strong> ${escapeHtml(f.usageTip || f.desc || '')}</p>
-                ${f.formula ? `<div class="ms-subtext" style="font-size:0.75rem;color:var(--ms-muted);"><strong>Công thức tổng quát:</strong> ${escapeHtml(f.formula)}</div>` : ''}
-              </div>
-            </details>
+            <div class="ms-formula-stack">
+              <span class="ms-formula-tag">${escapeHtml(contextFormula)}</span>
+              ${shortUsage ? `<p class="ms-matrix-usage-note">${escapeHtml(shortUsage)}</p>` : ''}
+              <details class="ms-details-drawer"${state.expandAllFormulas ? ' open' : ''}>
+                <summary class="ms-details-summary">Xem chi tiết &amp; công thức 3 nhóm</summary>
+                <div class="ms-details-body">
+                  ${f.usageTip ? `<p class="ms-subtext" style="margin:0 0 0.3rem 0;"><strong>Cách dùng:</strong> ${escapeHtml(f.usageTip)}</p>` : ''}
+                  ${f.formula ? `<div class="ms-subtext ms-formula-general"><strong>Công thức tổng quát:</strong> ${escapeHtml(f.formula)}</div>` : ''}
+                </div>
+              </details>
+            </div>
           </td>
         </tr>`;
       }).join('');
     } else if (ce) {
       const forms = ce.conjugateAdjective(currentWord.reading, currentWord.type || currentWord.adjType || 'i') || {};
-      tableRows = (ce.ADJ_FORMS || []).map((f) => {
+      tableRows = (ce.ADJ_FORMS || []).map((f, idx) => {
         const val = forms[f.key] || '';
         const labelParts = splitFormLabel(f.label);
         const contextFormula = extractContextualFormula(currentWord, f, false, ce);
+        const rowNum = String(idx + 1).padStart(2, '0');
+        const levelTag = f.key === 'conditional' ? 'N4' : 'N5';
+        const shortUsage = f.desc || f.usageTip || '';
+        const highlightedVal = formatConjugatedResultHtml(currentWord.reading, val);
         return `<tr role="row">
           <td class="ms-col-form" role="cell">
-            <span class="ms-form-label-main">${escapeHtml(labelParts.main)}</span>
-            ${labelParts.sub ? `<span class="ms-form-label-sub">(${escapeHtml(labelParts.sub)})</span>` : ''}
+            <div class="ms-form-head">
+              <span class="ms-form-index">${rowNum}</span>
+              <div class="ms-form-titles">
+                <span class="ms-form-label-main">${escapeHtml(labelParts.main)}</span>
+                ${labelParts.sub ? `<span class="ms-form-label-sub">(${escapeHtml(labelParts.sub)})</span>` : ''}
+              </div>
+              <span class="ms-level-chip is-${levelTag.toLowerCase()}">${levelTag}</span>
+            </div>
           </td>
           <td class="ms-col-result" role="cell">
             <div class="ms-result-cell">
-              <strong class="ms-jp-text">${escapeHtml(val)}</strong>
-              <button type="button" class="ms-audio-mini-btn" data-ms-action="speak-jp" data-jp="${escapeHtml(val)}" title="Nghe phát âm">${getMsIcon('speaker')}</button>
+              <strong class="ms-jp-text" lang="ja">${highlightedVal}</strong>
+              <button type="button" class="ms-audio-mini-btn" data-ms-action="speak-jp" data-jp="${escapeHtml(val)}" aria-label="Nghe phát âm ${escapeHtml(val)}" title="Nghe phát âm">${getMsIcon('speaker')}</button>
             </div>
           </td>
           <td class="ms-col-formula" role="cell">
-            <span class="ms-formula-tag">${escapeHtml(contextFormula)}</span>
-            <details class="ms-details-drawer" ${state.expandAllFormulas ? 'open' : ''}>
-              <summary class="ms-details-summary">▸ Cách dùng &amp; Quy tắc</summary>
-              <div class="ms-details-body">
-                <p class="ms-subtext" style="margin-bottom:0.25rem;"><strong>Ý nghĩa:</strong> ${escapeHtml(f.usageTip || '')}</p>
-                ${f.formula ? `<div class="ms-subtext" style="font-size:0.75rem;color:var(--ms-muted);"><strong>Công thức tổng quát:</strong> ${escapeHtml(f.formula)}</div>` : ''}
-              </div>
-            </details>
+            <div class="ms-formula-stack">
+              <span class="ms-formula-tag">${escapeHtml(contextFormula)}</span>
+              ${shortUsage ? `<p class="ms-matrix-usage-note">${escapeHtml(shortUsage)}</p>` : ''}
+              <details class="ms-details-drawer"${state.expandAllFormulas ? ' open' : ''}>
+                <summary class="ms-details-summary">Xem chi tiết &amp; công thức chung</summary>
+                <div class="ms-details-body">
+                  ${f.usageTip ? `<p class="ms-subtext" style="margin:0 0 0.3rem 0;"><strong>Cách dùng:</strong> ${escapeHtml(f.usageTip)}</p>` : ''}
+                  ${f.formula ? `<div class="ms-subtext ms-formula-general"><strong>Công thức tổng quát:</strong> ${escapeHtml(f.formula)}</div>` : ''}
+                </div>
+              </details>
+            </div>
           </td>
         </tr>`;
       }).join('');
     }
 
-    const wordTitleJp = `${currentWord.kanji} (${currentWord.reading})`;
-    const wordTitleSuffix = isVerb
-      ? ` - Nhóm ${currentWord.group}`
-      : ` - Đuôi ${String(currentWord.type || currentWord.adjType || 'i').toUpperCase()}`;
-
     return `
-      <div class="ms-card">
-        <div class="ms-card-header">
-          <span class="ms-badge-indigo">${getMsIcon('notebook')} Bảng Quy Tắc: <span class="ms-jp-text">${escapeHtml(wordTitleJp)}</span>${escapeHtml(wordTitleSuffix)}</span>
+      <div class="ms-card ms-matrix-card">
+        <div class="ms-matrix-header">
+          <div class="ms-matrix-word-hero">
+            <div class="ms-matrix-word-line">
+              <span class="ms-matrix-kanji ms-jp-text" lang="ja">${escapeHtml(currentWord.kanji)}</span>
+              <span class="ms-matrix-reading ms-jp-text" lang="ja">${escapeHtml(currentWord.reading)}</span>
+              <button type="button" class="ms-audio-mini-btn" data-ms-action="speak-jp" data-jp="${escapeHtml(currentWord.reading || currentWord.kanji)}" aria-label="Nghe từ gốc" title="Nghe từ gốc">${getMsIcon('speaker')}</button>
+            </div>
+            <div class="ms-matrix-word-meta">
+              <span class="ms-matrix-group-chip">${escapeHtml(groupLabel)}</span>
+              ${wordJlpt ? `<span class="ms-level-chip is-${wordJlpt.toLowerCase()}">${escapeHtml(wordJlpt)}</span>` : ''}
+              ${wordMeaning ? `<span class="ms-matrix-meaning">${escapeHtml(wordMeaning)}</span>` : ''}
+            </div>
+          </div>
           <div class="ms-mode-bar" style="margin:0;">
-            <button type="button" class="ms-mode-chip ${isVerb ? 'is-active' : ''}" data-ms-action="set-matrix-type" data-type="verb">${getMsIcon('bolt')} Động từ (10 thể)</button>
-            <button type="button" class="ms-mode-chip ${!isVerb ? 'is-active' : ''}" data-ms-action="set-matrix-type" data-type="adj">${getMsIcon('star')} Tính từ (6 thể)</button>
+            <button type="button" class="ms-mode-chip ${isVerb ? 'is-active' : ''}" data-ms-action="set-matrix-type" data-type="verb">${getMsIcon('bolt')} Động từ (12 thể)</button>
+            <button type="button" class="ms-mode-chip ${!isVerb ? 'is-active' : ''}" data-ms-action="set-matrix-type" data-type="adj">${getMsIcon('star')} Tính từ (7 thể)</button>
           </div>
         </div>
         <div class="ms-matrix-toolbar">
           <div class="ms-verb-quick-pills">${quickPills}</div>
-          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+          <div class="ms-matrix-controls">
             <select id="ms-matrix-word-select" class="ms-select-input" data-ms-action="select-matrix-word" aria-label="Chọn từ tra cứu">
               <optgroup label="Động từ N5-N4 (${(ref && ref.verbBank) ? ref.verbBank.length : 0} từ)">${verbOptions}</optgroup>
               <optgroup label="Tính từ N5-N4 (${(ref && ref.adjectiveBank) ? ref.adjectiveBank.length : 0} từ)">${adjOptions}</optgroup>
             </select>
-            <button type="button" class="ms-action-btn-sm" data-ms-action="toggle-matrix-details">${state.expandAllFormulas ? '▾ Thu gọn giải thích' : '▸ Mở rộng tất cả công thức'}</button>
+            <button type="button" class="ms-action-btn-sm" data-ms-action="toggle-matrix-details">${state.expandAllFormulas ? 'Thu gọn giải thích' : 'Mở rộng tất cả công thức'}</button>
           </div>
         </div>
         <div class="ms-table-wrap ms-matrix-wrap">
@@ -643,7 +711,7 @@
               <tr role="row">
                 <th class="ms-col-form" scope="col" role="columnheader">Thể chia</th>
                 <th class="ms-col-result" scope="col" role="columnheader">Kết quả &amp; Nghe</th>
-                <th class="ms-col-formula" scope="col" role="columnheader">Công thức áp dụng &amp; Chi tiết</th>
+                <th class="ms-col-formula" scope="col" role="columnheader">Công thức áp dụng &amp; Cách dùng</th>
               </tr>
             </thead>
             <tbody role="rowgroup">${tableRows}</tbody>
@@ -777,7 +845,7 @@
       const isMastered = streak >= 2;
       const ruleBox = m.explanation ? `
         <details class="ms-details-drawer" style="margin:0.25rem 0;">
-          <summary class="ms-details-summary" style="font-size:0.8rem;">▸ Xem giải thích quy tắc</summary>
+          <summary class="ms-details-summary" style="font-size:0.8rem;">Xem giải thích quy tắc</summary>
           <div class="ms-details-body">
             <div class="ms-rule-box" style="margin:0.25rem 0;font-size:0.8rem;">${getMsIcon('lightbulb')} ${escapeHtml(m.explanation)}</div>
           </div>
@@ -883,6 +951,13 @@
       heroTitle: 'Cặp Tự – Tha Động Từ &amp; Bảng Kính Ngữ N4 Trọng Tâm',
       heroBadge: '12 Cặp & Kính Ngữ'
     },
+    conjugation: {
+      id: 'conjugation',
+      icon: 'notebook',
+      label: 'Chia Thể (12/7)',
+      heroTitle: 'Sổ Tay Quy Tắc &amp; Bảng Tra Cứu Chia Thể N5 – N4',
+      heroBadge: '12 ĐT • 7 TT'
+    },
     n4grammar: {
       id: 'n4grammar',
       icon: 'sparkles',
@@ -899,6 +974,7 @@
       referenceTopicsMeta.particles,
       referenceTopicsMeta.time,
       referenceTopicsMeta.keigo,
+      referenceTopicsMeta.conjugation,
       referenceTopicsMeta.n4grammar
     ];
     const buttons = subs.map((s) => (
@@ -1317,6 +1393,132 @@
     return `<div class="ms-panel-stack">${cards}</div>`;
   }
 
+  function renderConjugationHandbookTopic(state) {
+    const groupRows = [
+      {
+        grp: 'Nhóm I (Godan / 5 đoạn)',
+        rule: 'Kết thúc bằng bất kỳ âm nào thuộc cột う (う, く, ぐ, す, つ, ぬ, ぶ, む, る) — trừ động từ Nhóm II.',
+        ex: '書く (かく), 飲む (のむ), 話す (はなす), 待つ (まつ)'
+      },
+      {
+        grp: 'Nhóm II (Ichidan / 1 đoạn)',
+        rule: 'Kết thúc bằng 〜いる hoặc 〜える (chữ ngay trước る thuộc cột い hoặc cột え).',
+        ex: '食べる (たべる), 見る (みる), 寝る (ねる), 教える (おしえる)'
+      },
+      {
+        grp: 'Nhóm III (Bất quy tắc)',
+        rule: 'Chỉ có 2 động từ gốc là 来る (くる) và する (cùng các danh động từ ghép với する).',
+        ex: '来る (くる), する, 勉強する (べんきょうする)'
+      }
+    ].map((r) => `
+      <tr>
+        <td data-label="Nhóm động từ"><strong>${escapeHtml(r.grp)}</strong></td>
+        <td data-label="Dấu hiệu nhận biết">${escapeHtml(r.rule)}</td>
+        <td data-label="Ví dụ tiêu biểu" class="ms-jp-text" lang="ja">${escapeHtml(r.ex)}</td>
+      </tr>
+    `).join('');
+
+    const verbGuideRows = [
+      ['1. Thể ます (Lịch sự)', 'Cột う → い + ます', 'Bỏ る + ます', 'きます / します', 'Giao tiếp lịch sự hiện tại & tương lai'],
+      ['2. Thể て (Nối câu)', 'Biến âm 4 nhóm (って/んで/いて/いで/して)', 'Bỏ る + て', 'きて / して', 'Nối hành động, 〜てください, 〜ている'],
+      ['3. Thể ない (Phủ định)', 'Cột う → あ + ない (う→わ)', 'Bỏ る + ない', 'こない / しない', 'Phủ định ngắn, 〜ないで, 〜なければ'],
+      ['4. Thể た (Quá khứ)', 'Giống quy tắc thể て (て→た, で→だ)', 'Bỏ る + た', 'きた / した', 'Quá khứ ngắn, 〜たことがある, 〜たり'],
+      ['5. Khả năng (Có thể)', 'Cột う → え + る', 'Bỏ る + られる', 'こられる / できる', 'Năng lực hoặc điều kiện làm được gì'],
+      ['6. Ý chí (Rủ rê/Dự định)', 'Cột う → お + う', 'Bỏ る + よう', 'こよう / しよう', 'Thân mật của 〜ましょう, đi với 〜と思う'],
+      ['7. Mệnh lệnh (Ra lệnh)', 'Cột う → え', 'Bỏ る + ろ', 'こい / しろ', 'Mệnh lệnh dứt khoát, biển báo, cổ vũ'],
+      ['8. Cấm chỉ (Cấm đoán)', 'Thể từ điển + な', 'Thể từ điển + な', 'くるな / するな', 'Cấm trực tiếp không được làm gì'],
+      ['9. Bị động (〜られる)', 'Cột う → あ + れる (う→われる)', 'Bỏ る + られる', 'こられる / される', 'Bị/được tác động bởi chủ thể khác'],
+      ['10. Sai khiến (〜させる)', 'Cột う → あ + せる (う→わせる)', 'Bỏ る + させる', 'こさせる / させる', 'Bắt buộc hoặc cho phép ai làm gì'],
+      ['11. Điều kiện (〜ば)', 'Cột う → え + ば', 'Bỏ る + れば', 'くれば / すれば', 'Giả định "Nếu ~ thì..." (Minna Bài 35)'],
+      ['12. Sai khiến–Bị động', 'Cột う → あ + せられる (rút gọn: あ + される)', 'Bỏ る + させられる', 'こさせられる / させられる', 'Bị bắt ép phải làm việc mình không muốn']
+    ].map((row) => `
+      <tr>
+        <td data-label="Thể chia"><strong>${escapeHtml(row[0])}</strong></td>
+        <td data-label="Nhóm I (Godan)" class="ms-jp-text" lang="ja">${escapeHtml(row[1])}</td>
+        <td data-label="Nhóm II (Ichidan)" class="ms-jp-text" lang="ja">${escapeHtml(row[2])}</td>
+        <td data-label="Nhóm III (くる / する)" class="ms-jp-text" lang="ja">${escapeHtml(row[3])}</td>
+        <td data-label="Ngữ cảnh sử dụng">${escapeHtml(row[4])}</td>
+      </tr>
+    `).join('');
+
+    const adjGuideRows = [
+      ['Hiện tại khẳng định', 'Giữ nguyên 〜い (高い)', 'Thêm 〜だ (静かだ)', 'Bổ nghĩa danh từ hoặc kết câu'],
+      ['Hiện tại phủ định', 'Bỏ い + くない (いい → よくない)', 'Thêm ではない / じゃない', 'Phủ định tính chất hiện tại'],
+      ['Quá khứ khẳng định', 'Bỏ い + かった (いい → よかった)', 'Thêm だった', 'Cảm nhận/trạng thái đã qua'],
+      ['Quá khứ phủ định', 'Bỏ い + くなかった (いい → よくなかった)', 'Thêm ではなかった / じゃなかった', 'Phủ định trạng thái quá khứ'],
+      ['Nối câu (て / で)', 'Bỏ い + くて (いい → よくて)', 'Thêm で (静かで)', 'Nối nhiều tính từ hoặc nêu lý do nhẹ'],
+      ['Phó từ hóa (く / に)', 'Bỏ い + く (高く / よく)', 'Thêm に (静かに)', 'Bổ nghĩa cho động từ phía sau'],
+      ['Điều kiện (ければ / なら)', 'Bỏ い + ければ (高ければ / よければ)', 'Thêm なら (静かなら)', 'Câu điều kiện "Nếu ~ thì..."']
+    ].map((row) => `
+      <tr>
+        <td data-label="Thể chia"><strong>${escapeHtml(row[0])}</strong></td>
+        <td data-label="Tính từ い" class="ms-jp-text" lang="ja">${escapeHtml(row[1])}</td>
+        <td data-label="Tính từ な" class="ms-jp-text" lang="ja">${escapeHtml(row[2])}</td>
+        <td data-label="Cách dùng chính">${escapeHtml(row[3])}</td>
+      </tr>
+    `).join('');
+
+    return `
+      <div class="ms-panel-stack">
+        <details class="ms-details-drawer ms-topic-card ms-card" open>
+          <summary class="ms-details-summary ms-topic-summary">
+            <span class="ms-topic-title">${getMsIcon('bolt')} 1. Cách Nhận Biết 3 Nhóm Động Từ (Bước Đầu Tiên)</span>
+            <span class="ms-badge-indigo">3 Nhóm</span>
+          </summary>
+          <div class="ms-details-body">
+            <div class="ms-table-wrap ms-conj-guide-wrap">
+              <table class="ms-table ms-conj-guide-table">
+                <thead><tr><th>Nhóm động từ</th><th>Dấu hiệu nhận biết đuôi</th><th>Ví dụ tiêu biểu</th></tr></thead>
+                <tbody>${groupRows}</tbody>
+              </table>
+            </div>
+            <div class="ms-rule-box" style="margin:0.65rem 0 0 0;">
+              ${getMsIcon('lightbulb')} <strong>Ngoại lệ Nhóm I cần nhớ kỹ:</strong> Một số động từ có đuôi <code>〜いる / 〜える</code> nhưng vẫn chia theo <strong>Nhóm I</strong>: <span class="ms-jp-text" lang="ja">帰る (かえる - về), 走る (はしる - chạy), 切る (きる - cắt), 知る (しる - biết), 入る (はいる - vào), 要る (いる - cần), しゃべる (nói chuyện)</span>.
+            </div>
+          </div>
+        </details>
+
+        <details class="ms-details-drawer ms-topic-card ms-card">
+          <summary class="ms-details-summary ms-topic-summary">
+            <span class="ms-topic-title">${getMsIcon('notebook')} 2. Sơ Đồ Quy Tắc Chia 12 Thể Động Từ N5 – N4</span>
+            <span class="ms-badge-crimson">12 Thể ĐT</span>
+          </summary>
+          <div class="ms-details-body">
+            <div class="ms-table-wrap ms-conj-guide-wrap">
+              <table class="ms-table ms-conj-guide-table ms-conj-guide-table--5col">
+                <thead><tr><th>Thể chia</th><th>Nhóm I (Godan)</th><th>Nhóm II (Ichidan)</th><th>Nhóm III (くる / する)</th><th>Ngữ cảnh sử dụng</th></tr></thead>
+                <tbody>${verbGuideRows}</tbody>
+              </table>
+            </div>
+            <div class="ms-rule-box" style="margin:0.65rem 0 0 0;">
+              ${getMsIcon('lightbulb')} <strong>Mẹo biến âm thể て / た (Nhóm I):</strong> <code>う・つ・る → って</code> • <code>む・ぶ・ぬ → んで</code> • <code>く → いて</code> <em>(ngoại lệ: 行く → 行って)</em> • <code>ぐ → いで</code> • <code>す → して</code>. Dạng rút gọn Sai khiến–Bị động Nhóm I đổi <code>あせられる → あされる</code> (trừ động từ đuôi す).
+            </div>
+          </div>
+        </details>
+
+        <details class="ms-details-drawer ms-topic-card ms-card">
+          <summary class="ms-details-summary ms-topic-summary">
+            <span class="ms-topic-title">${getMsIcon('star')} 3. Cách Phân Biệt &amp; Chia 7 Thể Tính Từ (い vs な)</span>
+            <span class="ms-badge-emerald">7 Thể TT</span>
+          </summary>
+          <div class="ms-details-body">
+            <div class="ms-table-wrap ms-conj-guide-wrap">
+              <table class="ms-table ms-conj-guide-table">
+                <thead><tr><th>Thể chia</th><th>Tính từ đuôi い (高い / いい)</th><th>Tính từ đuôi な (静か / きれい)</th><th>Cách dùng chính</th></tr></thead>
+                <tbody>${adjGuideRows}</tbody>
+              </table>
+            </div>
+            <div class="ms-rule-box" style="margin:0.65rem 0 0 0;">
+              ${getMsIcon('alert')} <strong>Lưu ý ngoại lệ:</strong> <code>いい</code> luôn đổi sang gốc <code>よい</code> khi chia (<span class="ms-jp-text" lang="ja">よくない・よかった・よくて・よければ</span>). Các từ kết thúc bằng <code>い</code> nhưng là <strong>Tính từ な</strong>: <span class="ms-jp-text" lang="ja">きれい (đẹp/sạch), 有名 (ゆうめい), 嫌い (きらい)</span>.
+            </div>
+          </div>
+        </details>
+
+        ${renderConjMatrixCard(state)}
+      </div>
+    `;
+  }
+
   function buildReferenceStageHtml(state) {
     const ref = refData || root.REFERENCE_HUB_DATA || { hiragana: [], katakana: [], counters: [], particles: [] };
     const sub = state.refSubTab || 'kana';
@@ -1326,6 +1528,7 @@
     else if (sub === 'counters') bodyHtml = renderCountersTopic(ref);
     else if (sub === 'particles') bodyHtml = renderParticlesTopic(ref);
     else if (sub === 'time') bodyHtml = renderTimeTopic(ref, state.timeSection);
+    else if (sub === 'conjugation') bodyHtml = renderConjugationHandbookTopic(state);
     else if (sub === 'n4grammar') bodyHtml = renderN4ExtendedGrammarTopic(ref);
     else bodyHtml = renderKeigoTopic(ref);
 
@@ -1854,7 +2057,7 @@
 
   function activateRefSubtab(actionBtn, state, updateView) {
     const sub = actionBtn.getAttribute('data-sub') || 'kana';
-    const validSubs = ['kana', 'counters', 'particles', 'time', 'keigo', 'n4grammar'];
+    const validSubs = ['kana', 'counters', 'particles', 'time', 'keigo', 'conjugation', 'n4grammar'];
     const safeSub = validSubs.includes(sub) ? sub : 'kana';
     if (state.refSubTab === safeSub) return true;
     const prevSubIdx = validSubs.indexOf(state.refSubTab || 'kana');

@@ -4,8 +4,8 @@
  */
 'use strict';
 
-const ASSET_VERSION = '20261126_30';
-const CACHE_VERSION = 'minna-pwa-v20261126_30';
+const ASSET_VERSION = '20261128_02';
+const CACHE_VERSION = 'minna-pwa-v20261128_02';
 
 const CORE_ASSETS = [
   './',
@@ -33,6 +33,7 @@ const CORE_ASSETS = [
   `./data/data_normalizer.js?v=${ASSET_VERSION}`,
   `./data/audio_prosody_rules.js?v=${ASSET_VERSION}`,
   `./data/romaji_kana_map.js?v=${ASSET_VERSION}`,
+  `./data/phrasebook_data.js?v=${ASSET_VERSION}`,
   `./data/kanji_lookalikes.js?v=${ASSET_VERSION}`,
   `./data/reference_hub_data.js?v=${ASSET_VERSION}`,
   `./data/lessons_1_5.js?v=${ASSET_VERSION}`,

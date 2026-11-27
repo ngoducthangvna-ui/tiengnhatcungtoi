@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const ASSET_VERSION = '20261126_30';
+  const ASSET_VERSION = '20261128_02';
   const STUDY_AUDIO_VERSION = '20261128_02';
   const currentScriptSrc = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src)
     ? document.currentScript.src

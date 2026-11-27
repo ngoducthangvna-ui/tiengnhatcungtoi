@@ -1992,6 +1992,13 @@ function renderSidebar(options = {}) {
           sub: 'N4 Trọng tâm',
           icon: (window.MASTER_SUITE_ICONS && window.MASTER_SUITE_ICONS.star) || '',
           isCurrent: currentActiveId === 'ref-keigo'
+        },
+        {
+          id: 'ref-conjugation',
+          label: 'Sổ Tay Chia Thể',
+          sub: '12 ĐT • 7 TT',
+          icon: (window.MASTER_SUITE_ICONS && window.MASTER_SUITE_ICONS.notebook) || APP_ICONS.book || '',
+          isCurrent: currentActiveId === 'ref-conjugation' || currentActiveId === 'conjugation-lab'
         }
       ]
     },
@@ -2342,7 +2349,7 @@ function resolveNavigationDirection(prevId, nextId) {
     }
     const tabWeights = {
       'conjugation-lab': 10, 'master-hub': 10, 'mistake-notebook': 11,
-      'reference-hub': 12, 'ref-kana': 12, 'ref-counters': 12.1, 'ref-particles': 12.2, 'ref-time': 12.3, 'ref-keigo': 12.4, 'ref-n4grammar': 12.5,
+      'reference-hub': 12, 'ref-kana': 12, 'ref-counters': 12.1, 'ref-particles': 12.2, 'ref-time': 12.3, 'ref-keigo': 12.4, 'ref-conjugation': 12.45, 'ref-n4grammar': 12.5,
       'analytics-hub': 13, 'streak-zen': 13,
       'mazii-dict': 14, 'exam': 6
     };
@@ -2556,7 +2563,9 @@ function renderContent(id, options = {}) {
 
   if (id === 'master-hub' || id === 'conjugation-lab' || id === 'mistake-notebook' || id === 'reference-hub' || id === 'analytics-hub' || id === 'streak-zen' || String(id).startsWith('master-hub-') || String(id).startsWith('ref-')) {
     let initialSub = 'kana';
-    if (String(id).startsWith('ref-')) {
+    if (id === 'conjugation-lab') {
+      initialSub = 'conjugation';
+    } else if (String(id).startsWith('ref-')) {
       initialSub = String(id).slice(4);
     }
     if (typeof StudyToolsEngine !== 'undefined' && typeof StudyToolsEngine.renderMasterHub === 'function') {
@@ -3709,7 +3718,8 @@ function searchEverything(keyword, scopeOverride = null) {
     { kw: ['luong tu', 'dem', 'counter', 'rendaku', 'josuushi', 'tsu', 'nin', 'hon', 'mai', 'hiki', 'dai'], title: 'Bảng Đếm Lượng Từ & Biến Âm Rendaku (10 nhóm)', sub: 'Tra Cứu Nhanh • Đồ vật, người, vật thon dài, máy móc, tầng lầu', targetId: 'ref-counters' },
     { kw: ['tro tu', 'particle', 'wa ga', 'ni de', 'ni e', 'dake shika', 'kara node', 'tara nara'], title: 'Bảng Đối Chiếu 16 Cặp Trợ Từ Trọng Tâm N5 – N4', sub: 'Tra Cứu Nhanh • Phân biệt は/が, に/で, に/へ, から/ので, だけ/しか...', targetId: 'ref-particles' },
     { kw: ['thoi gian', '5w1h', 'pho tu', 'hom nay', 'ngay mai', 'hom qua', 'tuan', 'thang', 'nam', 'itsu', 'doko', 'dare', 'nani', 'dou'], title: 'Hệ Thống Mốc Thời Gian, Phó Từ & Từ Hỏi 5W1H', sub: 'Tra Cứu Nhanh • Quá khứ - Hiện tại - Tương lai & Phó từ tần suất', targetId: 'ref-time' },
-    { kw: ['kinh ngu', 'keigo', 'sonkeigo', 'kenjougo', 'teineigo', 'tu dong tu', 'tha dong tu', 'jidoushi', 'tadoushi', 'ton trong', 'khiem nhuong'], title: 'Cặp Tự – Tha Động Từ & Bảng Kính Ngữ N4 Trọng Tâm', sub: 'Tra Cứu Nhanh • 12 cặp Tự-Tha động từ & Tôn kính ngữ / Khiêm nhường ngữ', targetId: 'ref-keigo' }
+    { kw: ['kinh ngu', 'keigo', 'sonkeigo', 'kenjougo', 'teineigo', 'tu dong tu', 'tha dong tu', 'jidoushi', 'tadoushi', 'ton trong', 'khiem nhuong'], title: 'Cặp Tự – Tha Động Từ & Bảng Kính Ngữ N4 Trọng Tâm', sub: 'Tra Cứu Nhanh • 12 cặp Tự-Tha động từ & Tôn kính ngữ / Khiêm nhường ngữ', targetId: 'ref-keigo' },
+    { kw: ['chia the', 'bang chia the', 'so tay chia the', 'cach chia', 'godan', 'ichidan', 'the te', 'the ta', 'the nai', 'the ba', 'sai khien', 'bi dong', 'menh lenh', 'cam chi'], title: 'Sổ Tay Quy Tắc & Bảng Tra Cứu Chia Thể (12 ĐT • 7 TT)', sub: 'Hướng dẫn nhận biết 3 nhóm, cách chia chi tiết & tra cứu 58 từ mẫu', targetId: 'ref-conjugation' }
   ];
   for (const rs of refShortcuts) {
     if (rs.kw.some(k => k.includes(query) || query.includes(k))) {
@@ -4379,6 +4389,7 @@ function initQuickSearch() {
       { label: '16 Cặp Trợ Từ N5–N4', target: 'ref-particles', badge: 'Tra cứu' },
       { label: 'Lượng Từ & Biến Âm', target: 'ref-counters', badge: 'Tra cứu' },
       { label: 'Tự–Tha Động Từ & Kính Ngữ', target: 'ref-keigo', badge: 'Tra cứu' },
+      { label: 'Sổ Tay Chia Thể (12 ĐT • 7 TT)', target: 'ref-conjugation', badge: 'Tra cứu' },
       { label: 'Hội Thoại Kaiwa Bài 1', target: 'kaiwa-1', badge: 'Kaiwa' },
       { label: 'Phòng Thi Thử JLPT N5–N4', target: 'exam', badge: 'Thi thử' }
     ];
@@ -4447,6 +4458,81 @@ function initQuickSearch() {
     });
   }
 
+  const renderAutoTranslationContent = (card, meanEl, trans) => {
+    const isJapaneseTarget = trans.targetLang === 'ja';
+    const pillEl = card ? card.querySelector('.search-hero-pill') : null;
+    if (pillEl) {
+      if (trans.source === 'phrasebook') {
+        pillEl.textContent = 'Chuẩn ngữ cảnh';
+        pillEl.classList.add('search-hero-pill--curated');
+      } else {
+        pillEl.textContent = 'Dịch tự động';
+        pillEl.classList.remove('search-hero-pill--curated');
+      }
+    }
+
+    if (isJapaneseTarget) {
+      const termEl = card ? card.querySelector('.search-dict-term--hero') : null;
+      if (termEl) {
+        termEl.textContent = trans.translated;
+        termEl.setAttribute('lang', 'ja');
+      }
+      const subReading = [trans.kana, trans.transliteration].filter(Boolean).join(' • ');
+      let meanHtml = subReading ? `<div class="search-dict-trans-romaji">${escapeHtml(subReading)}</div>` : '';
+      if (trans.nuance) {
+        meanHtml += `<div class="search-dict-trans-note">${escapeHtml(trans.nuance)}</div>`;
+      }
+      meanEl.innerHTML = meanHtml;
+    } else {
+      let meanHtml = `<div class="search-dict-trans-result">${escapeHtml(trans.translated)}</div>`;
+      const subReading = [trans.kana && trans.kana !== trans.original ? trans.kana : '', trans.transliteration].filter(Boolean).join(' • ');
+      if (subReading) {
+        meanHtml += `<div class="search-dict-trans-romaji">${escapeHtml(subReading)}</div>`;
+      }
+      if (trans.nuance) {
+        meanHtml += `<div class="search-dict-trans-note">${escapeHtml(trans.nuance)}</div>`;
+      }
+      meanEl.innerHTML = meanHtml;
+    }
+
+    if (card) {
+      const audioBtn = card.querySelector('.search-dict-audio-btn');
+      if (audioBtn) {
+        const speakWord = isJapaneseTarget ? trans.translated : (trans.ja || trans.kana || trans.original);
+        audioBtn.setAttribute('data-speak-word', speakWord);
+        audioBtn.setAttribute('data-speak-lang', 'ja');
+        audioBtn.setAttribute('title', `Phát âm tiếng Nhật: ${speakWord}`);
+        audioBtn.style.display = 'inline-flex';
+      }
+    }
+  };
+
+  const classifyQuickSearchHero = (effectiveQuery, dictWords, dictKanjis, topDictScore) => {
+    const de = typeof DictionaryEngine !== 'undefined' ? DictionaryEngine : null;
+    const phraseHit = (de && typeof de.lookupContextualPhrase === 'function')
+      ? de.lookupContextualPhrase(effectiveQuery)
+      : null;
+    if (phraseHit) {
+      return { mode: 'phrasebook', phraseHit };
+    }
+
+    const hasJp = /[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf]/.test(effectiveQuery);
+    const isRomaji = !hasJp && Boolean(de && typeof de.isLikelyRomaji === 'function' && de.isLikelyRomaji(effectiveQuery));
+    const wordTokens = effectiveQuery.trim().split(/\s+/).filter(Boolean);
+    const hasDictHits = dictWords.length > 0 || dictKanjis.length > 0;
+    const hasStrongDictHit = hasDictHits && topDictScore >= 140;
+
+    const isGenuineSentence =
+      (hasJp && (effectiveQuery.length >= 7 || /[。、？！?!]/.test(effectiveQuery)) && topDictScore < 200)
+      || (!hasJp && !isRomaji && wordTokens.length >= 3)
+      || (isRomaji && wordTokens.length >= 2);
+
+    if (isGenuineSentence) return { mode: 'auto-translate', phraseHit: null };
+    if (hasStrongDictHit) return { mode: 'dict-first', phraseHit: null };
+    if (!hasDictHits) return { mode: 'auto-translate', phraseHit: null };
+    return { mode: 'dict-first', phraseHit: null };
+  };
+
   const triggerSearchAutoTranslate = (queryText, reqId) => {
     if (typeof DictionaryEngine === 'undefined' || typeof DictionaryEngine.translateText !== 'function') {
       return;
@@ -4463,36 +4549,7 @@ function initQuickSearch() {
       }
 
       const card = meanEl.closest('.search-dict-card');
-      const isJapaneseTarget = trans.targetLang === 'ja';
-
-      if (isJapaneseTarget) {
-        const termEl = card ? card.querySelector('.search-dict-term--hero') : null;
-        if (termEl) {
-          termEl.textContent = trans.translated;
-          termEl.setAttribute('lang', 'ja');
-        }
-        meanEl.innerHTML = trans.transliteration
-          ? `<div class="search-dict-trans-romaji">${escapeHtml(trans.transliteration)}</div>`
-          : '';
-      } else {
-        let meanHtml = `<div class="search-dict-trans-result">${escapeHtml(trans.translated)}</div>`;
-        if (trans.transliteration) {
-          meanHtml += `<div class="search-dict-trans-romaji">${escapeHtml(trans.transliteration)}</div>`;
-        }
-        meanEl.innerHTML = meanHtml;
-      }
-
-      if (card) {
-        const audioBtn = card.querySelector('.search-dict-audio-btn');
-        if (audioBtn) {
-          // Luôn ưu tiên phát âm tiếng Nhật chuẩn (nếu dịch sang Nhật thì phát câu dịch, nếu dịch sang Việt thì phát câu gốc)
-          const speakWord = isJapaneseTarget ? trans.translated : trans.original;
-          audioBtn.setAttribute('data-speak-word', speakWord);
-          audioBtn.setAttribute('data-speak-lang', 'ja');
-          audioBtn.setAttribute('title', `Phát âm tiếng Nhật: ${speakWord}`);
-          audioBtn.style.display = 'inline-flex';
-        }
-      }
+      renderAutoTranslationContent(card, meanEl, trans);
     }).catch(() => {
       if (reqId !== searchRequestId) return;
       const meanEl = list.querySelector(`.search-dict-auto-mean[data-query="${safeQuery}"]`);
@@ -4651,18 +4708,25 @@ function initQuickSearch() {
 
         let dictWords = [];
         let dictKanjis = [];
+        let topDictScore = 0;
         let deinflectedHints = ctx.deinflected || [];
         if (typeof searchInternalDictionary === 'function') {
           if (effectiveScope === 'all' || effectiveScope === 'vocab') {
             const dictRes = searchInternalDictionary(effectiveQuery, 'word');
             if (dictRes && Array.isArray(dictRes.data)) {
               dictWords = dictRes.data.slice(0, 3);
+              if (typeof dictRes.topScore === 'number') {
+                topDictScore = Math.max(topDictScore, dictRes.topScore);
+              }
             }
           }
           if (effectiveScope === 'all' || effectiveScope === 'kanji') {
             const kanjiRes = searchInternalDictionary(effectiveQuery, 'kanji');
             if (kanjiRes && Array.isArray(kanjiRes.data)) {
               dictKanjis = kanjiRes.data.slice(0, 2);
+              if (dictKanjis.length > 0 && topDictScore < 140) {
+                topDictScore = Math.max(topDictScore, 140);
+              }
             }
           }
         }
@@ -4671,10 +4735,12 @@ function initQuickSearch() {
 
         dropdown.classList.add('active');
 
-        const isPhraseOrSentence = /\s+/.test(effectiveQuery) || effectiveQuery.length >= 8;
-        let needAutoTranslate = false;
+        const heroDecision = classifyQuickSearchHero(effectiveQuery, dictWords, dictKanjis, topDictScore);
+        const showHeroCard = (effectiveScope === 'all' || effectiveScope === 'vocab' || effectiveScope === 'kanji')
+          && (heroDecision.mode === 'phrasebook' || heroDecision.mode === 'auto-translate');
+        const needAutoTranslate = heroDecision.mode === 'auto-translate' && showHeroCard;
 
-        const totalMatches = dictWords.length + dictKanjis.length + lessonResults.length + (isPhraseOrSentence ? 1 : 0);
+        const totalMatches = dictWords.length + dictKanjis.length + lessonResults.length + (showHeroCard ? 1 : 0);
         if (label) {
           label.textContent = totalMatches > 0
             ? `Tìm thấy ${totalMatches} kết quả cho "${val}":`
@@ -4683,8 +4749,10 @@ function initQuickSearch() {
 
         let html = renderScopeChipsBar(effectiveScope);
 
-        if (!isPhraseOrSentence && deinflectedHints.length > 0 && (effectiveScope === 'all' || effectiveScope === 'vocab' || effectiveScope === 'grammar')) {
-          const topD = deinflectedHints[0];
+        const topD = deinflectedHints.find(d => d && d.verified)
+          || deinflectedHints.find(d => d && (d.confidence || 0) >= 0.85);
+        const isSingleWordDeinflect = !/\s/.test(effectiveQuery) && !/[。、？！?!]/.test(effectiveQuery);
+        if (isSingleWordDeinflect && heroDecision.mode !== 'phrasebook' && topD && (effectiveScope === 'all' || effectiveScope === 'vocab' || effectiveScope === 'grammar')) {
           html += `
             <div class="search-deinflect-banner" data-mazii-query="${escapeHtml(topD.root)}">
               <span class="search-deinflect-badge">Khử chia thể AI</span>
@@ -4697,13 +4765,16 @@ function initQuickSearch() {
         }
 
         if (effectiveScope === 'all' || effectiveScope === 'vocab' || effectiveScope === 'kanji') {
-          if (isPhraseOrSentence) {
-            needAutoTranslate = true;
+          if (showHeroCard) {
+            const initialHeroTerm = (heroDecision.mode === 'phrasebook' && heroDecision.phraseHit && heroDecision.phraseHit.targetLang === 'ja')
+              ? heroDecision.phraseHit.translated
+              : effectiveQuery;
             html += `
               <div class="search-dict-card search-dict-card--hero" data-dict-word="${escapeHtml(effectiveQuery)}">
                 <div class="search-hero-layout">
                   <div class="search-hero-left">
-                    <div class="search-dict-term search-dict-term--hero">${escapeHtml(effectiveQuery)}</div>
+                    <span class="search-hero-pill">${heroDecision.mode === 'phrasebook' ? 'Chuẩn ngữ cảnh' : 'Dịch tự động'}</span>
+                    <div class="search-dict-term search-dict-term--hero">${escapeHtml(initialHeroTerm)}</div>
                     <div class="search-dict-mean-row search-dict-auto-mean" data-query="${escapeHtml(effectiveQuery)}">
                       <span style="color:var(--text-muted);font-style:italic;">Đang dịch...</span>
                     </div>
@@ -4785,32 +4856,6 @@ function initQuickSearch() {
                 </div>
               `;
             });
-          } else if (!isPhraseOrSentence) {
-            needAutoTranslate = true;
-            html += `
-              <div class="search-dict-card search-dict-card--hero" data-dict-word="${escapeHtml(effectiveQuery)}">
-                <div class="search-hero-layout">
-                  <div class="search-hero-left">
-                    <div class="search-dict-term search-dict-term--hero">${escapeHtml(effectiveQuery)}</div>
-                    <div class="search-dict-mean-row search-dict-auto-mean" data-query="${escapeHtml(effectiveQuery)}">
-                      <span style="color:var(--text-muted);font-style:italic;">Đang dịch...</span>
-                    </div>
-                    <div class="search-hero-footer">
-                      <button type="button" class="search-dict-open-btn search-dict-open-btn--hero" data-mazii-query="${escapeHtml(effectiveQuery)}" title="Xem chi tiết &amp; nét viết trong Từ điển">Mở từ điển đầy đủ →</button>
-                    </div>
-                  </div>
-                  <div class="search-hero-right">
-                    <button type="button" class="search-dict-audio-btn search-dict-audio-btn--hero" data-speak-word="" title="Phát âm" aria-label="Phát âm" style="display:none;">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            `;
           }
         }
 
@@ -4842,7 +4887,13 @@ function initQuickSearch() {
 
         list.innerHTML = html;
 
-        if (needAutoTranslate) {
+        if (showHeroCard && heroDecision.mode === 'phrasebook' && heroDecision.phraseHit) {
+          const heroCard = list.querySelector('.search-dict-card--hero');
+          const meanEl = heroCard ? heroCard.querySelector('.search-dict-auto-mean') : null;
+          if (heroCard && meanEl) {
+            renderAutoTranslationContent(heroCard, meanEl, heroDecision.phraseHit);
+          }
+        } else if (needAutoTranslate) {
           triggerSearchAutoTranslate(effectiveQuery, currentReqId);
         }
       }, 100);
@@ -6620,6 +6671,20 @@ function scoreDictMatch(text, query, textNoTone, queryNoTone, hasTone) {
   if (t.includes(query)) return 50;
   if (!hasTone && queryNoTone && textNoTone.includes(queryNoTone)) return 30;
 
+  // Multi-token AND-matching cho truy vấn nhiều từ (hỗ trợ đảo thứ tự từ)
+  const multiSource = hasTone ? query : queryNoTone;
+  if (multiSource && multiSource.includes(' ')) {
+    const tokens = multiSource.split(/\s+/).filter(tok => tok.length >= 2);
+    const haystack = hasTone ? t : textNoTone;
+    if (tokens.length >= 2 && haystack && tokens.every(tok => haystack.includes(tok))) {
+      const boundaryHits = tokens.filter(tok => {
+        const escTok = tok.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+        return new RegExp('(?:^|[^a-zà-ỹ0-9])' + escTok + '(?:$|[^a-zà-ỹ0-9])', 'i').test(haystack);
+      }).length;
+      return boundaryHits === tokens.length ? 85 : 68;
+    }
+  }
+
   // Fuzzy Edit Distance Tolerance cho từ khóa >= 4 ký tự (sai số 1 ký tự gõ phím)
   if (queryNoTone && queryNoTone.length >= 4 && textNoTone && Math.abs(textNoTone.length - queryNoTone.length) <= 1) {
     const de = (typeof DictionaryEngine !== 'undefined' && typeof DictionaryEngine.computeEditDistance === 'function')
@@ -6628,6 +6693,64 @@ function scoreDictMatch(text, query, textNoTone, queryNoTone, hasTone) {
     if (de === 1) return 35;
   }
   return 0;
+}
+
+let _internalDictWordCache = { lessonsLen: -1, searchIdxLen: -1, wordSet: null };
+
+function getInternalDictionaryWordSet() {
+  const lArr = Array.isArray(lessonsData) ? lessonsData : [];
+  const sArr = (typeof SEARCH_INDEX !== 'undefined' && Array.isArray(SEARCH_INDEX)) ? SEARCH_INDEX : [];
+  if (_internalDictWordCache.wordSet
+    && _internalDictWordCache.lessonsLen === lArr.length
+    && _internalDictWordCache.searchIdxLen === sArr.length) {
+    return _internalDictWordCache.wordSet;
+  }
+
+  const wordSet = new Set();
+  const addTerm = (raw) => {
+    if (!raw || typeof raw !== 'string') return;
+    const cleaned = stripRubyText(raw)
+      .replace(/\[[^\]]*\]/g, '')
+      .replace(/[〜～・()（）]/g, '')
+      .trim()
+      .toLowerCase();
+    if (cleaned.length >= 2) wordSet.add(cleaned);
+  };
+
+  for (const l of lArr) {
+    for (const v of (l.vocabulary || [])) {
+      addTerm(v.kanji);
+      addTerm(v.hiragana);
+    }
+  }
+  for (const entry of sArr) {
+    if (Array.isArray(entry) && entry[0] === 'v') {
+      addTerm(entry[2]);
+      addTerm(entry[3]);
+    }
+  }
+  const refHub = typeof REFERENCE_HUB_DATA !== 'undefined' ? REFERENCE_HUB_DATA : null;
+  if (refHub) {
+    for (const vb of (refHub.verbBank || [])) {
+      addTerm(vb.kanji);
+      addTerm(vb.reading);
+    }
+    for (const ab of (refHub.adjectiveBank || [])) {
+      addTerm(ab.kanji);
+      addTerm(ab.reading);
+    }
+  }
+  if (typeof kanjiLessonsData !== 'undefined' && Array.isArray(kanjiLessonsData)) {
+    for (const kl of kanjiLessonsData) {
+      for (const it of (kl.items || [])) {
+        addTerm(it.word || it.kanji);
+        addTerm(it.reading);
+      }
+    }
+  }
+
+  _internalDictWordCache = { lessonsLen: lArr.length, searchIdxLen: sArr.length, wordSet };
+  return wordSet;
 }
 
 function getMasterSearchContext(rawKeyword) {
@@ -6660,11 +6783,12 @@ function getMasterSearchContext(rawKeyword) {
         kata: '',
         kataLong: ''
       };
+  const knownWords = getInternalDictionaryWordSet();
   const deinflected = (de && typeof de.deinflectJapanese === 'function')
-    ? de.deinflectJapanese(effectiveRaw)
+    ? de.deinflectJapanese(effectiveRaw, { knownWords })
     : [];
   if (phonetics.hira && phonetics.hira !== effectiveRaw && de && typeof de.deinflectJapanese === 'function') {
-    const extraDeinflect = de.deinflectJapanese(phonetics.hira);
+    const extraDeinflect = de.deinflectJapanese(phonetics.hira, { knownWords });
     const seenRoots = new Set(deinflected.map(d => d.root));
     for (const ed of extraDeinflect) {
       if (!seenRoots.has(ed.root)) {

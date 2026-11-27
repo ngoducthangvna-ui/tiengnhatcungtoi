@@ -87,6 +87,20 @@
       desc: 'Bắt buộc hoặc cho phép ai làm gì',
       formula: 'Nhóm 1: Cột う → あ + せる (う→わせる) | Nhóm 2: Bỏ る + させる | Nhóm 3: こさせる / させる',
       usageTip: 'Bắt buộc hoặc cho phép người khác làm việc gì, đi cùng 〜てください để xin phép.'
+    },
+    {
+      key: 'conditional',
+      label: 'Thể Điều kiện (〜ば)',
+      desc: 'Diễn tả điều kiện giả định (Nếu ~ thì...)',
+      formula: 'Nhóm 1: Cột う → え + ば | Nhóm 2: Bỏ る + れば | Nhóm 3: くれば / すれば',
+      usageTip: 'Dùng nêu điều kiện tổng quát, kết quả tất nhiên hoặc lời khuyên (Minna Bài 35).'
+    },
+    {
+      key: 'causativePassive',
+      label: 'Thể Sai khiến–Bị động (〜させられる)',
+      desc: 'Bị bắt buộc hoặc bị ép phải làm gì',
+      formula: 'Nhóm 1: Cột う → あ + せられる (rút gọn: あ + される) | Nhóm 2: Bỏ る + させられる | Nhóm 3: こさせられる / させられる',
+      usageTip: 'Diễn tả hành động bản thân không muốn nhưng bị bắt phải làm (Minna Bài 48).'
     }
   ];
   VERB_FORMS.forEach((f) => {
@@ -95,12 +109,13 @@
   });
 
   const ADJ_FORMS = [
-    { key: 'present', label: 'Hiện tại khẳng định', formula: 'Tính từ い: Giữ nguyên [〜い] | Tính từ な: Thêm [〜だ]' },
-    { key: 'negative', label: 'Hiện tại phủ định', formula: 'Tính từ い: Bỏ い + [〜くない] (いい→よくない) | Tính từ な: Thêm [〜ではない]' },
-    { key: 'past', label: 'Quá khứ khẳng định', formula: 'Tính từ い: Bỏ い + [〜かった] (いい→よかった) | Tính từ な: Thêm [〜だった]' },
-    { key: 'pastNegative', label: 'Quá khứ phủ định', formula: 'Tính từ い: Bỏ い + [〜くなかった] | Tính từ な: Thêm [〜ではなかった]' },
-    { key: 'te', label: 'Thể nối câu (て/で)', formula: 'Tính từ い: Bỏ い + [〜くて] | Tính từ な: Thêm [〜で]' },
-    { key: 'adverb', label: 'Phó từ hóa (く/に)', formula: 'Tính từ い: Bỏ い + [〜く] (như 早く) | Tính từ な: Thêm [〜に] (như 静かに)' }
+    { key: 'present', label: 'Hiện tại khẳng định', formula: 'Tính từ い: Giữ nguyên [〜い] | Tính từ な: Thêm [〜だ]', usageTip: 'Khẳng định tính chất ở hiện tại hoặc dùng bổ nghĩa trực tiếp cho danh từ.' },
+    { key: 'negative', label: 'Hiện tại phủ định', formula: 'Tính từ い: Bỏ い + [〜くない] (いい→よくない) | Tính từ な: Thêm [〜ではない]', usageTip: 'Phủ định tính chất ở hiện tại (dạng lịch sự thêm です: 〜くないです / 〜ではありません).' },
+    { key: 'past', label: 'Quá khứ khẳng định', formula: 'Tính từ い: Bỏ い + [〜かった] (いい→よかった) | Tính từ な: Thêm [〜だった]', usageTip: 'Miêu tả trạng thái, cảm nhận đã xảy ra trong quá khứ.' },
+    { key: 'pastNegative', label: 'Quá khứ phủ định', formula: 'Tính từ い: Bỏ い + [〜くなかった] | Tính từ な: Thêm [〜ではなかった]', usageTip: 'Phủ định trạng thái, cảm nhận trong quá khứ.' },
+    { key: 'te', label: 'Thể nối câu (て/で)', formula: 'Tính từ い: Bỏ い + [〜くて] | Tính từ な: Thêm [〜で]', usageTip: 'Nối liên tiếp hai tính từ hoặc diễn đạt nguyên nhân nhẹ trong câu.' },
+    { key: 'adverb', label: 'Phó từ hóa (く/に)', formula: 'Tính từ い: Bỏ い + [〜く] (như 早く) | Tính từ な: Thêm [〜に] (như 静かに)', usageTip: 'Biến tính từ thành phó từ để bổ nghĩa cho động từ phía sau (VD: 早く起きる, 静かに話す).' },
+    { key: 'conditional', label: 'Thể Điều kiện (〜ければ / 〜なら)', formula: 'Tính từ い: Bỏ い + [〜ければ] (いい→よければ) | Tính từ な: Thêm [〜なら]', usageTip: 'Nêu điều kiện giả định "Nếu [tính chất] thì..." (Minna Bài 35).' }
   ];
 
   const GODAN_TABLE = {
@@ -145,7 +160,9 @@
       imperative: { stem, suffix: map.e, result: stem + map.e },
       prohibitive: { stem: reading, suffix: 'な', result: reading + 'な' },
       passive: { stem: stem + map.a, suffix: 'れる', result: stem + map.a + 'れる' },
-      causative: { stem: stem + map.a, suffix: 'せる', result: stem + map.a + 'せる' }
+      causative: { stem: stem + map.a, suffix: 'せる', result: stem + map.a + 'せる' },
+      conditional: { stem: stem + map.e, suffix: 'ば', result: stem + map.e + 'ば' },
+      causativePassive: { stem: stem + map.a, suffix: 'せられる', result: stem + map.a + 'せられる' }
     };
   }
 
@@ -161,7 +178,9 @@
       imperative: { stem, suffix: 'ろ', result: stem + 'ろ' },
       prohibitive: { stem: reading, suffix: 'な', result: reading + 'な' },
       passive: { stem, suffix: 'られる', result: stem + 'られる' },
-      causative: { stem, suffix: 'させる', result: stem + 'させる' }
+      causative: { stem, suffix: 'させる', result: stem + 'させる' },
+      conditional: { stem, suffix: 'れば', result: stem + 'れば' },
+      causativePassive: { stem, suffix: 'させられる', result: stem + 'させられる' }
     };
   }
 
@@ -178,7 +197,9 @@
         imperative: { stem: prefix + 'こ', suffix: 'い', result: prefix + 'こい' },
         prohibitive: { stem: reading, suffix: 'な', result: reading + 'な' },
         passive: { stem: prefix + 'こ', suffix: 'られる', result: prefix + 'こられる' },
-        causative: { stem: prefix + 'こ', suffix: 'させる', result: prefix + 'こさせる' }
+        causative: { stem: prefix + 'こ', suffix: 'させる', result: prefix + 'こさせる' },
+        conditional: { stem: prefix + 'く', suffix: 'れば', result: prefix + 'くれば' },
+        causativePassive: { stem: prefix + 'こ', suffix: 'させられる', result: prefix + 'こさせられる' }
       };
     }
     const prefix = reading.endsWith('する') ? reading.slice(0, -2) : '';
@@ -192,7 +213,9 @@
       imperative: { stem: prefix + 'し', suffix: 'ろ', result: prefix + 'しろ' },
       prohibitive: { stem: reading, suffix: 'な', result: reading + 'な' },
       passive: { stem: prefix + 'さ', suffix: 'れる', result: prefix + 'される' },
-      causative: { stem: prefix + 'さ', suffix: 'せる', result: prefix + 'させる' }
+      causative: { stem: prefix + 'さ', suffix: 'せる', result: prefix + 'させる' },
+      conditional: { stem: prefix + 'す', suffix: 'れば', result: prefix + 'すれば' },
+      causativePassive: { stem: prefix + 'さ', suffix: 'せられる', result: prefix + 'させられる' }
     };
   }
 
@@ -240,7 +263,8 @@
         past: stem + 'かった',
         pastNegative: stem + 'くなかった',
         te: stem + 'くて',
-        adverb: stem + 'く'
+        adverb: stem + 'く',
+        conditional: stem + 'ければ'
       };
     } else {
       const stem = clean.endsWith('な') ? clean.slice(0, -1) : clean;
@@ -250,7 +274,8 @@
         past: stem + 'だった',
         pastNegative: stem + 'ではなかった',
         te: stem + 'で',
-        adverb: stem + 'に'
+        adverb: stem + 'に',
+        conditional: stem + 'なら'
       };
     }
 
@@ -271,6 +296,8 @@
     if (target === 'prohibitive') return `${clean} (Nhóm 1) → Giữ nguyên thể từ điển + な = ${res}`;
     if (target === 'passive') return `${clean} (Nhóm 1) → Đổi đuôi [${lastChar}] sang cột あ [${map.a}] + れる = ${res}`;
     if (target === 'causative') return `${clean} (Nhóm 1) → Đổi đuôi [${lastChar}] sang cột あ [${map.a}] + せる = ${res}`;
+    if (target === 'conditional') return `${clean} (Nhóm 1) → Đổi đuôi [${lastChar}] sang cột え [${map.e}] + ば = ${res}`;
+    if (target === 'causativePassive') return `${clean} (Nhóm 1) → Đổi đuôi [${lastChar}] sang cột あ [${map.a}] + せられる = ${res}`;
     return `${clean} (Nhóm 1) → Chia sang ${target} = ${res}`;
   }
 
@@ -285,6 +312,8 @@
     if (target === 'prohibitive') return `${clean} (Nhóm 2) → Giữ nguyên thể từ điển + な = ${res}`;
     if (target === 'passive') return `${clean} (Nhóm 2) → Bỏ đuôi る + られる = ${res}`;
     if (target === 'causative') return `${clean} (Nhóm 2) → Bỏ đuôi る + させる = ${res}`;
+    if (target === 'conditional') return `${clean} (Nhóm 2) → Bỏ đuôi る + れば = ${res}`;
+    if (target === 'causativePassive') return `${clean} (Nhóm 2) → Bỏ đuôi る + させられる = ${res}`;
     return `${clean} (Nhóm 2) → Chia sang ${target} = ${res}`;
   }
 
@@ -348,6 +377,8 @@
     if (formKey === 'prohibitive') return `Nhóm 1: Thể từ điển (${reading}) + な`;
     if (formKey === 'passive') return `Nhóm 1 (đuôi ${lastChar}): Cột う [${lastChar}] → Cột あ [${map.a}] + れる`;
     if (formKey === 'causative') return `Nhóm 1 (đuôi ${lastChar}): Cột う [${lastChar}] → Cột あ [${map.a}] + せる`;
+    if (formKey === 'conditional') return `Nhóm 1 (đuôi ${lastChar}): Cột う [${lastChar}] → Cột え [${map.e}] + ば`;
+    if (formKey === 'causativePassive') return `Nhóm 1 (đuôi ${lastChar}): Cột う [${lastChar}] → Cột あ [${map.a}] + せられる (rút gọn: される)`;
     return `Nhóm 1: Chia theo quy tắc ${formKey}`;
   }
 
@@ -362,6 +393,8 @@
     if (formKey === 'prohibitive') return `Nhóm 2: Thể từ điển (${reading}) + な`;
     if (formKey === 'passive') return 'Nhóm 2: Bỏ る + られる';
     if (formKey === 'causative') return 'Nhóm 2: Bỏ る + させる';
+    if (formKey === 'conditional') return 'Nhóm 2: Bỏ る + れば';
+    if (formKey === 'causativePassive') return 'Nhóm 2: Bỏ る + させられる';
     return 'Nhóm 2: Bỏ る + đuôi thể';
   }
 
@@ -386,6 +419,8 @@
       if (formKey === 'prohibitive') return 'Nhóm 3: くる + な';
       if (formKey === 'passive') return 'Nhóm 3 (くる): くる → こられる';
       if (formKey === 'causative') return 'Nhóm 3 (くる): くる → こさせる';
+      if (formKey === 'conditional') return 'Nhóm 3 (くる): くる → くれば';
+      if (formKey === 'causativePassive') return 'Nhóm 3 (くる): くる → こさせられる';
     }
     if (formKey === 'masu') return 'Nhóm 3 (する): する → します';
     if (formKey === 'te') return 'Nhóm 3: くる → きて | する → して';
@@ -397,6 +432,8 @@
     if (formKey === 'prohibitive') return 'Nhóm 3: する + な';
     if (formKey === 'passive') return 'Nhóm 3 (する): する → される';
     if (formKey === 'causative') return 'Nhóm 3 (する): する → させる';
+    if (formKey === 'conditional') return 'Nhóm 3 (する): する → すれば';
+    if (formKey === 'causativePassive') return 'Nhóm 3 (する): する → させられる';
     return 'Nhóm 3: Bất quy tắc (くる / する)';
   }
 
@@ -411,6 +448,7 @@
       if (formKey === 'pastNegative') return isIi ? 'Đuôi い: Bỏ い + くなかった (Riêng いい → よくなかった)' : 'Đuôi い: Bỏ い + くなかった';
       if (formKey === 'te') return isIi ? 'Đuôi い: Bỏ い + くて (Riêng いい → よくて)' : 'Đuôi い: Bỏ い + くて';
       if (formKey === 'adverb') return isIi ? 'Đuôi い: Bỏ い + く (Riêng いい → よく)' : 'Đuôi い: Bỏ い + く';
+      if (formKey === 'conditional') return isIi ? 'Đuôi い: Bỏ い + ければ (Riêng いい → よければ)' : 'Đuôi い: Bỏ い + ければ';
       return 'Đuôi い: Biến đổi theo quy tắc tính từ đuôi -i';
     }
 
@@ -420,6 +458,7 @@
     if (formKey === 'pastNegative') return 'Đuôi な: Thêm ではなかった / じゃなかった';
     if (formKey === 'te') return 'Đuôi な: Thêm で';
     if (formKey === 'adverb') return 'Đuôi な: Thêm に';
+    if (formKey === 'conditional') return 'Đuôi な: Thêm なら';
     return 'Đuôi な: Biến đổi theo quy tắc tính từ đuôi -na';
   }
 

@@ -695,14 +695,84 @@ body.dark-mode,
   border: 1px solid rgba(239, 68, 68, 0.28);
 }
 
-/* Interactive Conjugation Matrix Toolbar */
+/* Interactive Conjugation Matrix Header & Toolbar */
+.ms-matrix-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-subtle, var(--ms-border));
+}
+
+.ms-matrix-word-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.ms-matrix-word-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.ms-matrix-kanji {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ms-text);
+}
+
+.ms-matrix-reading {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--ms-muted);
+}
+
+.ms-matrix-word-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ms-matrix-group-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--ms-crimson-soft);
+  color: var(--ms-crimson);
+  border: 1px solid rgba(255, 90, 54, 0.25);
+}
+
+.ms-matrix-meaning {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ms-text);
+}
+
 .ms-matrix-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem;
-  margin-bottom: 0.75rem;
+  gap: 0.7rem;
+  margin-bottom: 0.25rem;
+}
+
+.ms-matrix-controls {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 .ms-verb-quick-pills,
@@ -719,47 +789,69 @@ body.dark-mode,
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.45rem 0.85rem;
-  border-radius: var(--ms-radius-md);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
   border: 1px solid var(--ms-border);
   background: var(--ms-surface);
   color: var(--ms-text);
   cursor: pointer;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-family: var(--ms-font-mincho), var(--font-main), serif;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.02em;
   transition: var(--ms-transition);
 }
 
 .ms-verb-pill:hover {
-  border-color: var(--ms-indigo);
-  color: var(--ms-indigo);
+  border-color: var(--ms-crimson);
+  color: var(--ms-crimson);
   transform: translateY(-1px);
 }
 
 .ms-verb-pill.is-active {
-  background: var(--ms-indigo-soft);
-  border-color: var(--ms-indigo);
-  color: var(--ms-indigo);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+  background: var(--ms-crimson-soft);
+  border-color: var(--ms-crimson);
+  color: var(--ms-crimson);
+  box-shadow: 0 4px 12px rgba(255, 90, 54, 0.18);
+}
+
+.ms-formula-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  min-width: 0;
 }
 
 .ms-formula-tag {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.28rem 0.65rem;
-  border-radius: var(--ms-radius-sm);
-  font-family: var(--ms-font-mincho), var(--font-mono, monospace);
-  font-size: 0.82rem;
-  font-weight: 700;
-  line-height: 1.4;
-  word-break: keep-all;
+  padding: 0.32rem 0.7rem;
+  border-radius: 8px;
+  font-family: var(--ms-font-mincho), var(--font-vietnamese), sans-serif;
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: normal;
+  word-break: normal;
   max-width: 100%;
-  background: var(--ms-indigo-soft);
-  color: var(--ms-indigo);
-  border: 1px dashed rgba(79, 70, 229, 0.35);
+  background: rgba(15, 23, 42, 0.035);
+  color: var(--ms-text);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.ms-matrix-usage-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ms-muted);
+}
+
+.ms-formula-general {
+  font-size: 0.77rem;
+  color: var(--ms-muted);
+  line-height: 1.5;
 }
 
 /* Editorial Bento Conjugation Matrix & Matrix Table */
@@ -769,41 +861,113 @@ body.dark-mode,
   gap: 0.75rem;
 }
 
+.ms-table-wrap.ms-matrix-wrap {
+  border-radius: 14px;
+  border: 1px solid var(--border-color, var(--ms-border));
+  overflow-x: auto;
+}
+
 .ms-table.ms-matrix-table {
   width: 100%;
   min-width: 600px !important;
   border-collapse: collapse;
+  table-layout: fixed;
 }
 
 .ms-table.ms-matrix-table th {
   font-weight: 800;
-  font-size: 0.85rem;
-  padding: 0.65rem 0.75rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.78rem 1rem;
   background: var(--ms-surface-subtle);
-  color: var(--ms-text);
-  border-bottom: 2px solid var(--ms-border);
+  color: var(--ms-muted);
+  border-bottom: 1px solid var(--border-color, var(--ms-border));
 }
 
 .ms-table.ms-matrix-table td {
-  padding: 0.65rem 0.75rem;
-  border-bottom: 1px solid var(--ms-border);
+  padding: 0.95rem 1rem;
+  border-bottom: 1px solid var(--border-subtle, var(--ms-border));
   vertical-align: middle;
+}
+
+.ms-table.ms-matrix-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ms-table.ms-matrix-table tbody tr:nth-child(even) {
+  background: rgba(15, 23, 42, 0.018);
+}
+
+.ms-table.ms-matrix-table tbody tr:hover {
+  background: rgba(255, 90, 54, 0.055);
+  box-shadow: inset 3px 0 0 var(--ms-crimson);
 }
 
 /* Column width distribution for Conjugation Matrix */
 .ms-col-form {
-  width: 22%;
-  min-width: 130px;
+  width: 26%;
+  min-width: 170px;
 }
 
 .ms-col-result {
-  width: 35%;
-  min-width: 210px;
+  width: 24%;
+  min-width: 165px;
 }
 
 .ms-col-formula {
-  width: 43%;
+  width: 50%;
   min-width: 260px;
+}
+
+.ms-form-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.ms-form-index {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.72rem;
+  font-weight: 800;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  background: var(--ms-crimson-soft);
+  color: var(--ms-crimson);
+}
+
+.ms-form-titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.ms-level-chip {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.12rem 0.44rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  letter-spacing: 0.03em;
+}
+
+.ms-level-chip.is-n5 {
+  background: var(--ms-emerald-soft);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+.ms-level-chip.is-n4 {
+  background: var(--ms-gold-soft);
+  color: #b45309;
+  border: 1px solid rgba(217, 119, 6, 0.28);
 }
 
 .ms-result-cell,
@@ -815,14 +979,28 @@ body.dark-mode,
   flex-wrap: nowrap;
 }
 
+.ms-matrix-table .ms-result-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  width: 100%;
+}
+
 .ms-result-cell .ms-jp-text,
 .ms-result-pill .ms-jp-text,
 .ms-result-text {
   word-break: keep-all;
   white-space: nowrap;
-  font-size: 1.12rem;
-  font-weight: 800;
+  font-size: 1.24rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   color: var(--ms-text);
+}
+
+.ms-conj-ending {
+  color: var(--ms-crimson);
+  font-weight: 800;
 }
 
 .ms-form-label-main {
@@ -956,6 +1134,51 @@ details.ms-details-drawer[open] > summary.ms-details-summary::before {
 
 .ms-table tbody tr:hover {
   background: rgba(255, 90, 54, 0.05);
+}
+
+.ms-table-wrap .ms-conj-guide-table {
+  width: 100%;
+  min-width: 0 !important;
+  table-layout: auto;
+}
+
+.ms-conj-guide-table th,
+.ms-conj-guide-table td {
+  vertical-align: top;
+  padding: 0.65rem 0.75rem;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.ms-conj-guide-table th:first-child,
+.ms-conj-guide-table td:first-child {
+  min-width: 145px;
+  white-space: normal;
+}
+
+.ms-conj-guide-table--5col th:first-child,
+.ms-conj-guide-table--5col td:first-child {
+  width: 18%;
+}
+
+.ms-conj-guide-table--5col th:nth-child(2),
+.ms-conj-guide-table--5col td:nth-child(2) {
+  width: 22%;
+}
+
+.ms-conj-guide-table--5col th:nth-child(3),
+.ms-conj-guide-table--5col td:nth-child(3) {
+  width: 17%;
+}
+
+.ms-conj-guide-table--5col th:nth-child(4),
+.ms-conj-guide-table--5col td:nth-child(4) {
+  width: 18%;
+}
+
+.ms-conj-guide-table--5col th:nth-child(5),
+.ms-conj-guide-table--5col td:nth-child(5) {
+  width: 25%;
 }
 
 /* --------------------------------------------------------------------------
@@ -1732,9 +1955,10 @@ body.dark-mode .ms-verb-pill,
 [data-theme="dark"] .ms-verb-pill.is-active,
 body.dark-mode .ms-verb-pill.is-active,
 .dark .ms-verb-pill.is-active {
-  background: rgba(56, 189, 248, 0.18);
-  border-color: #38bdf8;
-  color: #38bdf8;
+  background: rgba(255, 107, 74, 0.16);
+  border-color: var(--ms-crimson);
+  color: #ff8a6b;
+  box-shadow: 0 4px 12px rgba(255, 107, 74, 0.18);
 }
 
 [data-theme="dark"] .ms-quest-row,
@@ -2039,15 +2263,17 @@ details.ms-reference-example {
    12. MOBILE VIEWPORT BREAKPOINTS & ACCESSIBILITY GUARDRAILS
    -------------------------------------------------------------------------- */
 @media (max-width: 980px) {
-  .ms-matrix-wrap {
+  .ms-table-wrap.ms-matrix-wrap {
     overflow: visible;
     border: 0;
+    border-radius: 0;
   }
 
   .ms-matrix-wrap .ms-matrix-table {
     position: relative;
     display: block;
     min-width: 0 !important;
+    table-layout: auto;
     background: transparent;
   }
 
@@ -2062,33 +2288,124 @@ details.ms-reference-example {
 
   .ms-matrix-table tbody {
     display: grid;
-    gap: 0.55rem;
+    gap: 0.65rem;
   }
 
   .ms-matrix-table tbody tr {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    border: 1px solid var(--ms-border);
-    border-radius: var(--ms-radius-md);
+    border: 1px solid var(--border-color, var(--ms-border));
+    border-radius: 14px;
+    background: var(--ms-surface);
+    overflow: hidden;
+    box-shadow: none;
+  }
+
+  .ms-matrix-table tbody tr:nth-child(even) {
     background: var(--ms-surface);
   }
 
   .ms-table.ms-matrix-table td {
     width: auto;
     min-width: 0;
-    padding: 0.5rem 0.65rem;
+    padding: 0.65rem 0.8rem;
     border-bottom: 0;
+  }
+
+  .ms-table.ms-matrix-table .ms-col-form,
+  .ms-table.ms-matrix-table .ms-col-result {
+    background: var(--ms-surface-subtle);
+    border-bottom: 1px solid var(--border-subtle, var(--ms-border));
+  }
+
+  .ms-matrix-table .ms-result-cell {
+    justify-content: flex-end;
+    gap: 0.5rem;
   }
 
   .ms-matrix-table .ms-col-formula {
     grid-column: 1 / -1;
+    padding: 0.75rem 0.8rem;
   }
 
   .ms-matrix-table :is(.ms-form-label-main, .ms-result-cell, .ms-result-cell .ms-jp-text, .ms-formula-tag) {
     white-space: normal;
     word-break: normal;
     overflow-wrap: anywhere;
+  }
+
+  .ms-conj-guide-wrap {
+    overflow: visible;
+    border: 0;
+  }
+
+  .ms-conj-guide-wrap .ms-conj-guide-table {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;
+    background: transparent;
+  }
+
+  .ms-conj-guide-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ms-conj-guide-table tbody {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .ms-conj-guide-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--ms-border);
+    border-radius: var(--ms-radius-md);
+    background: var(--ms-surface);
+    overflow: hidden;
+  }
+
+  .ms-conj-guide-table th,
+  .ms-conj-guide-table td,
+  .ms-conj-guide-table--5col th,
+  .ms-conj-guide-table--5col td {
+    width: auto !important;
+    min-width: 0 !important;
+  }
+
+  .ms-conj-guide-table td {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px dashed var(--ms-border);
+    text-align: left;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .ms-conj-guide-table td:last-child {
+    border-bottom: 0;
+  }
+
+  .ms-conj-guide-table td:first-child {
+    background: var(--ms-surface-subtle);
+    padding: 0.55rem 0.75rem;
+    font-size: 0.92rem;
+  }
+
+  .ms-conj-guide-table td[data-label]:not(:first-child)::before {
+    content: attr(data-label);
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ms-muted);
   }
 }
 
@@ -2757,10 +3074,126 @@ body.dark-mode .ms-subtab-btn.is-active,
   font-weight: 500;
 }
 
+/* Scoped Conjugation Matrix Editorial Overrides (Light + Dark Parity) */
+.ms-hub-wrapper .ms-matrix-table .ms-audio-mini-btn {
+  background: rgba(255, 90, 54, 0.08);
+  border: 1px solid rgba(255, 90, 54, 0.24);
+  color: #e04825;
+}
+
+.ms-hub-wrapper .ms-matrix-table .ms-audio-mini-btn:hover {
+  background: var(--ms-crimson);
+  border-color: var(--ms-crimson);
+  color: #ffffff;
+}
+
+.ms-hub-wrapper .ms-matrix-table details.ms-details-drawer,
+[data-theme="dark"] .ms-hub-wrapper .ms-matrix-table details.ms-details-drawer,
+body.dark-mode .ms-hub-wrapper .ms-matrix-table details.ms-details-drawer,
+.dark .ms-hub-wrapper .ms-matrix-table details.ms-details-drawer {
+  background: transparent;
+  border: none;
+  border-top: none;
+  padding: 0;
+  margin-top: 0.1rem;
+  width: 100%;
+  box-shadow: none;
+}
+
+.ms-hub-wrapper .ms-matrix-table details.ms-details-drawer > summary.ms-details-summary {
+  color: var(--ms-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  min-height: 30px;
+  padding: 2px 0;
+  gap: 0.3rem;
+}
+
+.ms-hub-wrapper .ms-matrix-table details.ms-details-drawer > summary.ms-details-summary:hover,
+.ms-hub-wrapper .ms-matrix-table details.ms-details-drawer[open] > summary.ms-details-summary {
+  color: var(--ms-crimson);
+}
+
+.ms-hub-wrapper .ms-matrix-table .ms-details-body {
+  margin-top: 0.35rem;
+  padding: 0.4rem 0 0.15rem 0.75rem;
+  border-top: none;
+  border-left: 2px solid var(--ms-crimson);
+  color: var(--ms-text);
+  font-size: 0.81rem;
+}
+
+.ms-hub-wrapper .ms-matrix-table .ms-form-label-main {
+  font-family: var(--font-vietnamese);
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+[data-theme="dark"] .ms-hub-wrapper .ms-matrix-table tbody tr:nth-child(even),
+body.dark-mode .ms-hub-wrapper .ms-matrix-table tbody tr:nth-child(even),
+.dark .ms-hub-wrapper .ms-matrix-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.016);
+}
+
+[data-theme="dark"] .ms-hub-wrapper .ms-matrix-table tbody tr:hover,
+body.dark-mode .ms-hub-wrapper .ms-matrix-table tbody tr:hover,
+.dark .ms-hub-wrapper .ms-matrix-table tbody tr:hover {
+  background: rgba(255, 107, 74, 0.075);
+}
+
+[data-theme="dark"] .ms-hub-wrapper .ms-conj-ending,
+body.dark-mode .ms-hub-wrapper .ms-conj-ending,
+.dark .ms-hub-wrapper .ms-conj-ending {
+  color: #ff8a6b;
+}
+
+[data-theme="dark"] .ms-hub-wrapper .ms-matrix-table .ms-formula-tag,
+body.dark-mode .ms-hub-wrapper .ms-matrix-table .ms-formula-tag,
+.dark .ms-hub-wrapper .ms-matrix-table .ms-formula-tag {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .ms-hub-wrapper .ms-matrix-table .ms-audio-mini-btn,
+body.dark-mode .ms-hub-wrapper .ms-matrix-table .ms-audio-mini-btn,
+.dark .ms-hub-wrapper .ms-matrix-table .ms-audio-mini-btn {
+  background: rgba(255, 107, 74, 0.11);
+  border: 1px solid rgba(255, 107, 74, 0.30);
+  color: #ff8a6b;
+}
+
+[data-theme="dark"] .ms-hub-wrapper .ms-matrix-table .ms-audio-mini-btn:hover,
+body.dark-mode .ms-hub-wrapper .ms-matrix-table .ms-audio-mini-btn:hover,
+.dark .ms-hub-wrapper .ms-matrix-table .ms-audio-mini-btn:hover {
+  background: var(--ms-crimson);
+  border-color: var(--ms-crimson);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .ms-hub-wrapper .ms-level-chip.is-n5,
+body.dark-mode .ms-hub-wrapper .ms-level-chip.is-n5,
+.dark .ms-hub-wrapper .ms-level-chip.is-n5 {
+  color: #34d399;
+}
+
+[data-theme="dark"] .ms-hub-wrapper .ms-level-chip.is-n4,
+body.dark-mode .ms-hub-wrapper .ms-level-chip.is-n4,
+.dark .ms-hub-wrapper .ms-level-chip.is-n4 {
+  color: #f3d397;
+}
+
 @media (max-width: 768px) {
   .ms-hub-wrapper .ms-card,
   [data-theme="dark"] .ms-hub-wrapper .ms-card {
     padding: 16px;
+  }
+
+  .ms-matrix-header .ms-mode-bar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
