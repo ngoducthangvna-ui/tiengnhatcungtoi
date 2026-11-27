@@ -243,16 +243,19 @@
 
       // Phase 3 & 4: Network Fetch with Timeout & Fallback (Imperative Shell)
       const timeoutMs = options.timeoutMs || 5000;
-      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-
-      const endpoints = [
-        `https://translate.google.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=${targetLang}&dt=t&dt=rm&q=${encodeURIComponent(normalizedQuery)}`,
-        `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=${targetLang}&dt=t&dt=rm&q=${encodeURIComponent(normalizedQuery)}`
-      ];
+      const isBrowserEnv = typeof window !== 'undefined' && typeof document !== 'undefined';
+      const encodedQuery = encodeURIComponent(normalizedQuery);
+      const endpoints = isBrowserEnv
+        ? [`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=${targetLang}&dt=t&dt=rm&q=${encodedQuery}`]
+        : [
+            `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=${targetLang}&dt=t&dt=rm&q=${encodedQuery}`,
+            `https://translate.google.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=${targetLang}&dt=t&dt=rm&q=${encodedQuery}`
+          ];
 
       let lastError = null;
       for (const url of endpoints) {
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
         try {
           const fetchOptions = {
             method: 'GET',
@@ -263,7 +266,6 @@
           }
 
           const res = await fetch(url, fetchOptions);
-          if (timer) clearTimeout(timer);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
           const rawData = await res.json();
@@ -275,10 +277,10 @@
           }
         } catch (err) {
           lastError = err;
+        } finally {
+          if (timer) clearTimeout(timer);
         }
       }
-
-      if (timer) clearTimeout(timer);
       console.warn('[DictionaryEngine] Lỗi dịch tự động:', lastError);
       return {
         original: normalizedQuery,
@@ -507,17 +509,20 @@
 
       // 1. Nhóm 3 bất quy tắc (する / くる) & Kính ngữ
       const irregMap = [
-        { suffixes: ['します', 'しました', 'しません', 'して', 'しています', 'した', 'しない', 'しなかった', 'しよう', 'しましょう', 'しろ', 'できる', 'できます', 'される', 'させる'], replace: 'する', label: 'Chia từ động từ Nhóm III (する)' },
-        { suffixes: ['きます', 'きました', 'きません', 'きて', 'しています', 'きた', 'こない', 'こなかった', 'こよう', 'こられる', 'こさせる', 'こい'], replace: 'くる', label: 'Chia từ động từ Nhóm III (くる)' },
-        { suffixes: ['来ます', '来ました', '来ません', '来て', '来た', '来ない', '来なかった', '来よう', '来られる'], replace: '来る', label: 'Chia từ động từ Nhóm III (来る)' },
-        { suffixes: ['いきます', 'いきました', 'いって', 'いった', 'いかない', 'いかなかった', 'いこう', 'いける'], replace: 'いく', label: 'Chia từ động từ đặc biệt (いく)' },
         { suffixes: ['行きます', '行きました', '行って', '行った', '行かない', '行かなかった', '行こう', '行ける'], replace: '行く', label: 'Chia từ động từ đặc biệt (行く)' },
+        { suffixes: ['いきます', 'いきました', 'いって', 'いった', 'いかない', 'いかなかった', 'いこう', 'いける'], replace: 'いく', label: 'Chia từ động từ đặc biệt (いく)' },
+        { suffixes: ['来ます', '来ました', '来ません', '来て', '来た', '来ない', '来なかった', '来よう', '来られる'], replace: '来る', label: 'Chia từ động từ Nhóm III (来る)' },
+        { suffixes: ['します', 'しました', 'しません', 'して', 'しています', 'した', 'しない', 'しなかった', 'しよう', 'しましょう', 'しろ', 'できる', 'できます', 'される', 'させる'], replace: 'する', label: 'Chia từ động từ Nhóm III (する)' },
+        { suffixes: ['きます', 'きました', 'きません', 'きて', 'きた', 'こない', 'こなかった', 'こよう', 'こられる', 'こさせる', 'こい'], replace: 'くる', label: 'Chia từ động từ Nhóm III (くる)', requirePrefix: true },
         { suffixes: ['よくない', 'よかった', 'よくなかった', 'よくて'], replace: 'いい', label: 'Chia từ tính từ đặc biệt (いい / よい)' }
       ];
       for (const ir of irregMap) {
         for (const sfx of ir.suffixes) {
           if (query === sfx || (query.endsWith(sfx) && sfx.length >= 2)) {
             const prefix = query.slice(0, query.length - sfx.length);
+            if (ir.requirePrefix && prefix !== '' && !prefix.endsWith('て') && !prefix.endsWith('で')) {
+              continue;
+            }
             addCandidate(prefix + ir.replace, `${ir.label} [${sfx}]`, 'verb', 'III');
           }
         }

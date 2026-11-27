@@ -866,7 +866,44 @@
     `;
   }
 
-  function renderCombinedMaziiResults(wordData, kanjiData, query, deps = null) {
+  function formatTranslationCard(trans, deps = null) {
+    if (!trans || !trans.translated) return '';
+    const d = getDeps(deps);
+    const icons = getIcons(d);
+    const speakerIcon = getSpeakerHtml(d);
+    const isJapaneseTarget = trans.targetLang === 'ja';
+    const speakText = isJapaneseTarget ? trans.translated : (trans.original || trans.translated);
+    const langLabel = isJapaneseTarget ? 'Việt ➔ Nhật' : 'Nhật ➔ Việt';
+
+    return `
+      <div class="dict-results-section">
+        <div class="dict-section-header">
+          <span class="dict-section-pill pill-word">${icons.book || ''} <span>Dịch tự động (${escapeStr(langLabel)})</span></span>
+        </div>
+        <div class="dict-section-cards">
+          <div class="dict-compact-card">
+            <div class="dict-card-header">
+              <div class="dict-card-main-info">
+                <span class="dict-word">${escapeStr(trans.original)}</span>
+                ${trans.transliteration ? `<span class="dict-phonetic">${escapeStr(trans.transliteration)}</span>` : ''}
+              </div>
+              <button type="button" class="dict-audio-btn" data-speak="${escapeStr(speakText)}" onclick="speakMaziiAudio(this.getAttribute('data-speak'), this, event)" title="Nghe phát âm tiếng Nhật">
+                ${speakerIcon}
+              </button>
+            </div>
+            <div class="dict-means-container">
+              <div class="dict-meaning-block">
+                <div class="dict-pos">${escapeStr(langLabel.toUpperCase())}</div>
+                <div class="dict-mean-text">${escapeStr(trans.translated)}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCombinedMaziiResults(wordData, kanjiData, query, deps = null, translationData = null) {
     if (typeof document === 'undefined') return;
     const d = getDeps(deps);
     const icons = getIcons(d);
@@ -882,7 +919,11 @@
       return Boolean(char && hasKanji(char));
     });
 
-    if (words.length === 0 && kanjis.length === 0) {
+    const translationHtml = (translationData && translationData.translated)
+      ? formatTranslationCard(translationData, d)
+      : '';
+
+    if (words.length === 0 && kanjis.length === 0 && !translationHtml) {
       resultsBox.innerHTML = `
         <div class="mazii-status-box">
           <div class="mazii-status-icon">${icons.search}</div>
@@ -923,7 +964,7 @@
     ` : '';
 
     const isSingleKanji = /^[\u4e00-\u9faf]$/.test(query);
-    resultsBox.innerHTML = isSingleKanji ? (kanjiHtml + wordHtml) : (wordHtml + kanjiHtml);
+    resultsBox.innerHTML = translationHtml + (isSingleKanji ? (kanjiHtml + wordHtml) : (wordHtml + kanjiHtml));
   }
 
   function renderGrammarResults(data, query, deps = null) {
@@ -1021,12 +1062,27 @@
 
     let wordData = null;
     let kanjiData = null;
+    let translationData = null;
     let onlineFailedCount = 0;
 
-    const [wordRes, kanjiRes] = await Promise.allSettled([
+    const isPhraseOrSentence = /\s+/.test(query) || query.length >= 6;
+    const canTranslate = Boolean(root.DictionaryEngine && typeof root.DictionaryEngine.translateText === 'function');
+    const isMeaningfulTrans = (val) => Boolean(
+      val && val.translated && val.translated.trim().toLowerCase() !== query.trim().toLowerCase()
+    );
+
+    const tasks = [
       fetchMaziiSearch(query, 'word'),
       fetchMaziiSearch(query, 'kanji')
-    ]);
+    ];
+    if (isPhraseOrSentence && canTranslate) {
+      tasks.push(root.DictionaryEngine.translateText(query));
+    }
+
+    const settled = await Promise.allSettled(tasks);
+    const wordRes = settled[0];
+    const kanjiRes = settled[1];
+    const transRes = settled[2];
     if (reqSeq !== activeSearchSeq) return;
     const liveResultsBox = document.getElementById('mazii-results-container');
     if (!liveResultsBox || liveResultsBox !== resultsBox) return;
@@ -1036,6 +1092,10 @@
 
     if (kanjiRes.status === 'fulfilled' && kanjiRes.value) kanjiData = kanjiRes.value;
     else onlineFailedCount++;
+
+    if (transRes && transRes.status === 'fulfilled' && isMeaningfulTrans(transRes.value)) {
+      translationData = transRes.value;
+    }
 
     let hasWordResults = wordData && Array.isArray(wordData.data) && wordData.data.length > 0;
     if (!hasWordResults) {
@@ -1107,7 +1167,20 @@
     if (reqSeq !== activeSearchSeq) return;
     if (document.getElementById('mazii-results-container') !== resultsBox) return;
 
-    if (!hasWordResults && !hasKanjiResults) {
+    if (!hasWordResults && !hasKanjiResults && !translationData && !isPhraseOrSentence && canTranslate) {
+      try {
+        const fallbackTrans = await root.DictionaryEngine.translateText(query);
+        if (reqSeq !== activeSearchSeq) return;
+        if (document.getElementById('mazii-results-container') !== resultsBox) return;
+        if (isMeaningfulTrans(fallbackTrans)) {
+          translationData = fallbackTrans;
+        }
+      } catch (_e) {}
+    }
+
+    const hasTranslation = Boolean(translationData && translationData.translated);
+
+    if (!hasWordResults && !hasKanjiResults && !hasTranslation) {
       if (onlineFailedCount === 2) {
         resultsBox.innerHTML = `
           <div class="mazii-status-box">
@@ -1142,7 +1215,7 @@
     }
 
     try {
-      renderCombinedMaziiResults(wordData, kanjiData, query, d);
+      renderCombinedMaziiResults(wordData, kanjiData, query, d, translationData);
     } catch (renderErr) {
       console.error('[Mazii] Lỗi render:', renderErr);
       resultsBox.innerHTML = `

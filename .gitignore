@@ -9,6 +9,8 @@ scratch/
 T*
 *.tmp
 *.temp
+*.bak
+tmp/
 *.log
 .DS_Store
 Thumbs.db
@@ -20,6 +22,8 @@ ehthumbs.db
 .env.*.local
 *.pem
 *.key
+*.keystore
+*.apk
 
 # 4. Node.js & Dependencies (Nếu có cài đặt sau này)
 node_modules/

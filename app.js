@@ -2342,7 +2342,7 @@ function resolveNavigationDirection(prevId, nextId) {
     }
     const tabWeights = {
       'conjugation-lab': 10, 'master-hub': 10, 'mistake-notebook': 11,
-      'reference-hub': 12, 'ref-kana': 12, 'ref-counters': 12.1, 'ref-particles': 12.2, 'ref-time': 12.3, 'ref-keigo': 12.4,
+      'reference-hub': 12, 'ref-kana': 12, 'ref-counters': 12.1, 'ref-particles': 12.2, 'ref-time': 12.3, 'ref-keigo': 12.4, 'ref-n4grammar': 12.5,
       'analytics-hub': 13, 'streak-zen': 13,
       'mazii-dict': 14, 'exam': 6
     };
@@ -4346,7 +4346,7 @@ function initQuickSearch() {
     { id: 'kanji', label: 'Chữ Hán' },
     { id: 'grammar', label: 'Ngữ pháp' },
     { id: 'kaiwa', label: 'Kaiwa' },
-    { id: 'ref', label: 'Bảng tra cứu' }
+    { id: 'ref', label: 'Tra cứu' }
   ];
 
   const renderScopeChipsBar = (currentScope) => {
@@ -4448,45 +4448,56 @@ function initQuickSearch() {
   }
 
   const triggerSearchAutoTranslate = (queryText, reqId) => {
-    if (typeof window !== 'undefined' && typeof document !== 'undefined' && !window.MINNA_TRANSLATE_PROXY_ENABLED) {
-      return;
-    }
     if (typeof DictionaryEngine === 'undefined' || typeof DictionaryEngine.translateText !== 'function') {
       return;
     }
+    const safeQuery = queryText.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+    const fallbackHtml = `<span style="color:var(--text-muted);font-size:12px;">Tra cứu nghĩa đầy đủ, chữ Hán &amp; ngữ pháp trực tuyến</span>`;
     DictionaryEngine.translateText(queryText).then(trans => {
       if (reqId !== searchRequestId) return;
-      if (!trans || !trans.translated) return;
-
-      const safeQuery = queryText.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
       const meanEl = list.querySelector(`.search-dict-auto-mean[data-query="${safeQuery}"]`);
-      if (meanEl) {
-        let meanHtml = `<span class="search-dict-trans-result" style="color:var(--accent-primary, #ff5a36);font-weight:600;font-size:13.5px;">${escapeHtml(trans.translated)}</span>`;
+      if (!meanEl) return;
+      if (!trans || !trans.translated) {
+        meanEl.innerHTML = fallbackHtml;
+        return;
+      }
+
+      const card = meanEl.closest('.search-dict-card');
+      const isJapaneseTarget = trans.targetLang === 'ja';
+
+      if (isJapaneseTarget) {
+        const termEl = card ? card.querySelector('.search-dict-term--hero') : null;
+        if (termEl) {
+          termEl.textContent = trans.translated;
+          termEl.setAttribute('lang', 'ja');
+        }
+        meanEl.innerHTML = trans.transliteration
+          ? `<div class="search-dict-trans-romaji">${escapeHtml(trans.transliteration)}</div>`
+          : '';
+      } else {
+        let meanHtml = `<div class="search-dict-trans-result">${escapeHtml(trans.translated)}</div>`;
         if (trans.transliteration) {
-          meanHtml += `<div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Phiên âm: ${escapeHtml(trans.transliteration)}</div>`;
+          meanHtml += `<div class="search-dict-trans-romaji">${escapeHtml(trans.transliteration)}</div>`;
         }
         meanEl.innerHTML = meanHtml;
+      }
 
-        const card = meanEl.closest('.search-dict-card');
-        if (card) {
-          const audioBtn = card.querySelector('.search-dict-audio-btn');
-          if (audioBtn) {
-            // Luôn ưu tiên phát âm tiếng Nhật chuẩn (nếu dịch sang Nhật thì phát câu dịch, nếu dịch sang Việt thì phát câu gốc)
-            const isJapaneseTarget = trans.targetLang === 'ja';
-            const speakWord = isJapaneseTarget ? trans.translated : trans.original;
-            audioBtn.setAttribute('data-speak-word', speakWord);
-            audioBtn.setAttribute('data-speak-lang', 'ja');
-            audioBtn.setAttribute('title', `Phát âm tiếng Nhật: ${speakWord}`);
-            audioBtn.style.display = 'inline-flex';
-          }
+      if (card) {
+        const audioBtn = card.querySelector('.search-dict-audio-btn');
+        if (audioBtn) {
+          // Luôn ưu tiên phát âm tiếng Nhật chuẩn (nếu dịch sang Nhật thì phát câu dịch, nếu dịch sang Việt thì phát câu gốc)
+          const speakWord = isJapaneseTarget ? trans.translated : trans.original;
+          audioBtn.setAttribute('data-speak-word', speakWord);
+          audioBtn.setAttribute('data-speak-lang', 'ja');
+          audioBtn.setAttribute('title', `Phát âm tiếng Nhật: ${speakWord}`);
+          audioBtn.style.display = 'inline-flex';
         }
       }
-    }).catch(err => {
+    }).catch(() => {
       if (reqId !== searchRequestId) return;
-      const safeQuery = queryText.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
       const meanEl = list.querySelector(`.search-dict-auto-mean[data-query="${safeQuery}"]`);
       if (meanEl) {
-        meanEl.innerHTML = `<span style="color:var(--text-muted);font-size:12px;">Tra cứu nghĩa đầy đủ, chữ Hán &amp; ngữ pháp trực tuyến</span>`;
+        meanEl.innerHTML = fallbackHtml;
       }
     });
   };
@@ -4672,7 +4683,7 @@ function initQuickSearch() {
 
         let html = renderScopeChipsBar(effectiveScope);
 
-        if (deinflectedHints.length > 0 && (effectiveScope === 'all' || effectiveScope === 'vocab' || effectiveScope === 'grammar')) {
+        if (!isPhraseOrSentence && deinflectedHints.length > 0 && (effectiveScope === 'all' || effectiveScope === 'vocab' || effectiveScope === 'grammar')) {
           const topD = deinflectedHints[0];
           html += `
             <div class="search-deinflect-banner" data-mazii-query="${escapeHtml(topD.root)}">
@@ -4686,35 +4697,38 @@ function initQuickSearch() {
         }
 
         if (effectiveScope === 'all' || effectiveScope === 'vocab' || effectiveScope === 'kanji') {
-          html += `
-            <div class="search-section-divider">
-              <div class="search-section-title">
-                <span class="search-section-icon">${APP_ICONS.book || '📖'}</span>
-                <span>Tra Cứu Từ Điển Nhật - Việt</span>
-              </div>
-            </div>
-          `;
-
           if (isPhraseOrSentence) {
             needAutoTranslate = true;
             html += `
-              <div class="search-dict-card" data-dict-word="${escapeHtml(effectiveQuery)}">
-                <div class="search-dict-main-row">
-                  <div class="search-dict-term-wrap">
-                    <span class="search-dict-term">${escapeHtml(effectiveQuery)}</span>
+              <div class="search-dict-card search-dict-card--hero" data-dict-word="${escapeHtml(effectiveQuery)}">
+                <div class="search-hero-layout">
+                  <div class="search-hero-left">
+                    <div class="search-dict-term search-dict-term--hero">${escapeHtml(effectiveQuery)}</div>
+                    <div class="search-dict-mean-row search-dict-auto-mean" data-query="${escapeHtml(effectiveQuery)}">
+                      <span style="color:var(--text-muted);font-style:italic;">Đang dịch...</span>
+                    </div>
+                    <div class="search-hero-footer">
+                      <button type="button" class="search-dict-open-btn search-dict-open-btn--hero" data-mazii-query="${escapeHtml(effectiveQuery)}" title="Xem chi tiết &amp; nét viết trong Từ điển">Mở từ điển đầy đủ →</button>
+                    </div>
                   </div>
-                  <div class="search-dict-actions">
-                    <button type="button" class="search-dict-audio-btn" data-speak-word="" title="Phát âm" aria-label="Phát âm" style="display:none;">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <div class="search-hero-right">
+                    <button type="button" class="search-dict-audio-btn search-dict-audio-btn--hero" data-speak-word="" title="Phát âm" aria-label="Phát âm" style="display:none;">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                         <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
                       </svg>
                     </button>
-                    <button type="button" class="search-dict-open-btn" data-mazii-query="${escapeHtml(effectiveQuery)}" title="Xem chi tiết &amp; nét viết trong Từ điển">Mở từ điển →</button>
                   </div>
                 </div>
-                <div class="search-dict-mean-row search-dict-auto-mean" data-query="${escapeHtml(effectiveQuery)}">
-                  <span style="color:var(--text-muted);font-style:italic;">Đang dịch...</span>
+              </div>
+            `;
+          } else if (dictWords.length > 0 || dictKanjis.length > 0) {
+            html += `
+              <div class="search-section-divider">
+                <div class="search-section-title">
+                  <span class="search-section-icon">${APP_ICONS.book || '📖'}</span>
+                  <span>Từ Điển Nhật - Việt</span>
                 </div>
               </div>
             `;
@@ -4774,23 +4788,26 @@ function initQuickSearch() {
           } else if (!isPhraseOrSentence) {
             needAutoTranslate = true;
             html += `
-              <div class="search-dict-card" data-dict-word="${escapeHtml(effectiveQuery)}">
-                <div class="search-dict-main-row">
-                  <div class="search-dict-term-wrap">
-                    <span class="search-dict-term">${escapeHtml(effectiveQuery)}</span>
+              <div class="search-dict-card search-dict-card--hero" data-dict-word="${escapeHtml(effectiveQuery)}">
+                <div class="search-hero-layout">
+                  <div class="search-hero-left">
+                    <div class="search-dict-term search-dict-term--hero">${escapeHtml(effectiveQuery)}</div>
+                    <div class="search-dict-mean-row search-dict-auto-mean" data-query="${escapeHtml(effectiveQuery)}">
+                      <span style="color:var(--text-muted);font-style:italic;">Đang dịch...</span>
+                    </div>
+                    <div class="search-hero-footer">
+                      <button type="button" class="search-dict-open-btn search-dict-open-btn--hero" data-mazii-query="${escapeHtml(effectiveQuery)}" title="Xem chi tiết &amp; nét viết trong Từ điển">Mở từ điển đầy đủ →</button>
+                    </div>
                   </div>
-                  <div class="search-dict-actions">
-                    <button type="button" class="search-dict-audio-btn" data-speak-word="" title="Phát âm" aria-label="Phát âm" style="display:none;">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <div class="search-hero-right">
+                    <button type="button" class="search-dict-audio-btn search-dict-audio-btn--hero" data-speak-word="" title="Phát âm" aria-label="Phát âm" style="display:none;">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                         <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
                       </svg>
                     </button>
-                    <button type="button" class="search-dict-open-btn" data-mazii-query="${escapeHtml(effectiveQuery)}" title="Xem chi tiết &amp; nét viết trong Từ điển">Mở từ điển →</button>
                   </div>
-                </div>
-                <div class="search-dict-mean-row search-dict-auto-mean" data-query="${escapeHtml(effectiveQuery)}">
-                  <span style="color:var(--text-muted);font-style:italic;">Đang dịch...</span>
                 </div>
               </div>
             `;
@@ -4801,15 +4818,10 @@ function initQuickSearch() {
           html += `
             <div class="search-section-divider">
               <div class="search-section-title">
-                <span class="search-section-icon">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                  </svg>
-                </span>
-                <span>Kết Quả Giáo Trình &amp; Tra Cứu (${lessonResults.length})</span>
+                <span>Kết Quả Giáo Trình (${lessonResults.length})</span>
               </div>
             </div>
+            <div class="search-lesson-group">
           `;
 
           html += lessonResults.slice(0, 15).map((r, idx) => `
@@ -4821,6 +4833,7 @@ function initQuickSearch() {
               <span class="search-badge">${escapeHtml(r.category)}</span>
             </div>
           `).join('');
+          html += `</div>`;
         } else {
           html += `
             <div class="search-empty-sub">Không có mục giáo trình nào khớp với "${escapeHtml(val)}"</div>
