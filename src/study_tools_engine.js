@@ -886,9 +886,9 @@
     n4grammar: {
       id: 'n4grammar',
       icon: 'sparkles',
-      label: 'Ngữ Pháp N4+ (12)',
-      heroTitle: '12 Mẫu Ngữ Pháp JLPT N4 Mở Rộng (Ngoài Minna 1–50)',
-      heroBadge: '12 Mẫu JLPT N4+'
+      label: 'Ngữ Pháp N4+ (22)',
+      heroTitle: '22 Mẫu Ngữ Pháp JLPT N4 Mở Rộng (Ngoài Minna 1–50)',
+      heroBadge: '22 Mẫu JLPT N4+'
     }
   };
 

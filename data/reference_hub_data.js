@@ -1215,6 +1215,146 @@
         { jp: '靴をはいたまま部屋に入らないでください。', reading: 'くつをはいたままへやにはいらないでください。', vi: 'Xin đừng đi nguyên giày mà bước vào phòng.' },
         { jp: 'テレビをつけたまま寝てしまいました。', reading: 'てれびをつけたままねてしまいました。', vi: 'Tôi đã ngủ quên trong khi vẫn bật tivi.' }
       ]
+    },
+    {
+      id: 'n4g_13',
+      pattern: 'V-方 (かた)',
+      level: 'JLPT N4+',
+      meaning: 'Cách làm một việc gì đó (danh từ hóa phương pháp)',
+      formation: 'V-bỏ ます + 方 (かた) — bổ nghĩa danh từ dùng N の V-方',
+      explanation: 'Gắn 方 vào thân động từ thể ます để tạo thành danh từ chỉ phương pháp, cách thức thực hiện hành động (VD: cách đọc 読み方, cách dùng 使い方, cách nấu 作り方).',
+      comparison: 'Khác V-て どうやって (hỏi cách làm trong câu). V-方 biến cả cụm động từ thành một Danh từ có thể đi với は, が, を.',
+      caution: 'Với động từ nhóm 3 dạng N + します, phải chèn の thành N の し方 (VD: 勉強のしかた), KHÔNG viết 勉強しかた.',
+      examples: [
+        { jp: 'この漢字の読み方を教えてください。', reading: 'このかんじのよみかたをおしえてください。', vi: 'Xin hãy chỉ cho tôi cách đọc chữ Hán này.' },
+        { jp: '日本の料理の作り方を習いたいです。', reading: 'にほんのりょうりのつくりかたをならいたいです。', vi: 'Tôi muốn học cách nấu các món ăn Nhật Bản.' }
+      ]
+    },
+    {
+      id: 'n4g_14',
+      pattern: '～あいだ / ～あいだに',
+      level: 'JLPT N4+',
+      meaning: 'Trong suốt khoảng thời gian / Trong lúc đang... thì...',
+      formation: 'V-ている / V-ない / A-い / A-な / N の + あいだ (に)',
+      explanation: 'あいだ diễn tả một hành động kéo dài xuyên suốt cùng với khoảng thời gian A; あいだに diễn tả một sự việc ngắn xảy ra tại một thời điểm nằm bên trong khoảng thời gian A.',
+      comparison: 'あいだ + V (kéo dài: ngủ suốt trong lúc tôi học); あいだに + V (điểm thời gian: chuông reo lúc tôi đang tắm).',
+      caution: 'Nhớ điền đúng に khi vế sau là hành động dứt điểm (đến, mất, gọi điện, xảy ra bất ngờ).',
+      examples: [
+        { jp: '夏休みのあいだ、ずっと田舎にいました。', reading: 'なつやすみのあいだ、ずっといなかにいました。', vi: 'Trong suốt kỳ nghỉ hè, tôi đã ở quê.' },
+        { jp: '私が寝ているあいだに、雨が降ったようです。', reading: 'わたしがねているあいだに、あめがふったようです。', vi: 'Hình như trời đã mưa trong lúc tôi đang ngủ.' }
+      ]
+    },
+    {
+      id: 'n4g_15',
+      pattern: 'A は B ほど ～ない',
+      level: 'JLPT N4+',
+      meaning: 'A không ... bằng B (so sánh kém)',
+      formation: 'N1 は N2 ほど + A-くない / Na-ではない / V-ない',
+      explanation: 'Dùng để so sánh hai đối tượng, trong đó đối tượng đứng trước ほど (N2) có mức độ cao hơn đối tượng chủ ngữ (N1).',
+      comparison: 'Tương đương nghĩa đảo ngược của N2 は N1 より A です (Hà Nội không lạnh bằng Tokyo = Tokyo lạnh hơn Hà Nội).',
+      caution: 'Trong cấu trúc so sánh với ほど ở trình độ N4, vị ngữ phía sau BẮT BUỘC ở dạng phủ định.',
+      examples: [
+        { jp: '今年の冬は去年ほど寒くないです。', reading: 'ことしのふゆはきょねんほどさむくないです。', vi: 'Mùa đông năm nay không lạnh bằng năm ngoái.' },
+        { jp: '日本語は漢字ほど難しくありません。', reading: 'にほんごはかんじほどむずかしくありません。', vi: 'Tiếng Nhật không khó bằng chữ Hán.' }
+      ]
+    },
+    {
+      id: 'n4g_16',
+      pattern: '～うちに',
+      level: 'JLPT N4+',
+      meaning: 'Nhân lúc / Tranh thủ trước khi trạng thái thay đổi',
+      formation: 'V-る / V-ている / V-ない / A-い / A-な / N の + うちに',
+      explanation: 'Khuyên hoặc diễn tả việc tranh thủ thực hiện hành động khi điều kiện thuận lợi vẫn còn tồn tại, vì nếu để chậm hơn trạng thái đó sẽ mất đi.',
+      comparison: 'Khác ～あいだに (chỉ mốc thời gian trung tính). ～うちに hàm ý "nếu không làm ngay bây giờ thì lát nữa sẽ hết cơ hội" (VD: ăn lúc còn nóng, về trước khi trời tối).',
+      caution: 'Thường đi kèm vế đầu mang nghĩa trạng thái còn duy trì (温かいうちに, 若いうちに, 暗くならないうちに).',
+      examples: [
+        { jp: 'スープが温かいうちに召し上がってください。', reading: 'すーぷがあたたかいうちにめしあがってください。', vi: 'Xin mời dùng súp khi còn nóng ạ.' },
+        { jp: '雨が降らないうちに、急いで帰りましょう。', reading: 'あめがふらないうちに、いそいでかえりましょう。', vi: 'Tranh thủ lúc trời chưa mưa, chúng ta hãy mau về nhà thôi.' }
+      ]
+    },
+    {
+      id: 'n4g_17',
+      pattern: 'Lượng từ + ずつ',
+      level: 'JLPT N4+',
+      meaning: 'Từng chút một / Chia đều mỗi phần bao nhiêu',
+      formation: 'Số đếm + Lượng từ + ずつ (hoặc 少しずつ)',
+      explanation: 'Biểu thị sự lặp lại đều đặn cùng một số lượng cho mỗi đơn vị thời gian, mỗi người hoặc diễn tiến từng bước đều đặn.',
+      comparison: 'Khác だけ (chỉ có một lần/một lượng cố định). ずつ diễn tả sự phân chia đồng đều hoặc tiến độ tích lũy từng bước.',
+      caution: 'Phó từ 少しずつ (từng chút một) rất hay đi với ～てくる / ～ようになる trong đề đọc hiểu N4.',
+      examples: [
+        { jp: 'この薬を一日三回、一錠ずつ飲んでください。', reading: 'このくすりをいちにちさんかい、いちじょうずつのんでください。', vi: 'Hãy uống thuốc này ngày 3 lần, mỗi lần 1 viên.' },
+        { jp: '毎日少しずつ日本語を覚えています。', reading: 'まいにちすこしずつにほんごをおぼえています。', vi: 'Mỗi ngày tôi đang ghi nhớ tiếng Nhật từng chút một.' }
+      ]
+    },
+    {
+      id: 'n4g_18',
+      pattern: 'V-(よ)うとする',
+      level: 'JLPT N4+',
+      meaning: 'Định làm / Cố gắng làm / Sắp sửa xảy ra',
+      formation: 'V-thể ý chí (意向形) + とする / としている',
+      explanation: 'Diễn tả ý định chuẩn bị bắt tay vào làm việc gì đó ngay lập tức, nỗ lực cố gắng làm (nhưng có thể chưa thành), hoặc sự vật sắp chuyển sang trạng thái mới.',
+      comparison: 'Khác V-(よ)うと思っている (dự định ấp ủ lâu dài). V-(よ)うとしている là ngay khoảnh khắc sắp sửa thực hiện hành động.',
+      caution: 'Thường dùng V-(よ)うとしたとき (đúng lúc tôi định làm thì...) hoặc V-(よ)うとしても～ない (dù cố gắng làm cũng không...).',
+      examples: [
+        { jp: '家を出ようとしたとき、電話がかかってきました。', reading: 'いえをでようとしたとき、でんわがかかってきました。', vi: 'Đúng lúc tôi định ra khỏi nhà thì có điện thoại gọi đến.' },
+        { jp: '電車に乗ろうとしましたが、人が多くて乗れませんでした。', reading: 'でんしゃにのろうとしましたが、ひとがおおくてのれませんでした。', vi: 'Tôi đã cố lên tàu nhưng đông người quá nên không lên được.' }
+      ]
+    },
+    {
+      id: 'n4g_19',
+      pattern: 'V-てほしい / V-ないでほしい',
+      level: 'JLPT N4+',
+      meaning: 'Muốn ai đó làm / không làm gì cho mình',
+      formation: 'N (người) に + V-てほしい / V-ないでほしい',
+      explanation: 'Diễn tả mong muốn của người nói đối với hành động của người khác (hy vọng đối phương làm hoặc đừng làm việc gì đó).',
+      comparison: 'Khác V-たい (muốn tự mình làm) và N がほしい (muốn có đồ vật). Muốn NGƯỜI KHÁC làm gì bắt buộc dùng N に V-てほしい.',
+      caution: 'Dùng ở dạng phủ định là V-ないでほしい (không dùng V-なくてほしい); không dùng trực tiếp với cấp trên vì hơi suồng sã.',
+      examples: [
+        { jp: '友達にもっと早く来てほしいです。', reading: 'ともだちにもっとはやくきてほしいです。', vi: 'Tôi muốn bạn tôi đến sớm hơn nữa.' },
+        { jp: '大事な秘密ですから、だれにも言わないでほしいです。', reading: 'だいじなひみつですから、だれにもいわないでほしいです。', vi: 'Vì là bí mật quan trọng nên tôi mong bạn đừng nói với ai cả.' }
+      ]
+    },
+    {
+      id: 'n4g_20',
+      pattern: 'V-ずに',
+      level: 'JLPT N4+',
+      meaning: 'Mà không làm... (dạng trang trọng/văn viết của V-ないで)',
+      formation: 'V-ない (bỏ ない) + ずに | Ngoại lệ nhóm 3: する → せずに',
+      explanation: 'Diễn tả việc thực hiện hành động chính mà không làm một hành động đáng lẽ phải đi kèm trước đó.',
+      comparison: 'Ý nghĩa giống hệt V1-ないで V2 (Bài 34) nhưng mang sắc thái văn viết, trang trọng hơn và thường gặp trong bài đọc JLPT N4.',
+      caution: 'Ngoại lệ hay ra thi nhất: します KHÔNG đổi thành しずに mà bắt buộc thành せずに (VD: 勉強せずに寝た).',
+      examples: [
+        { jp: '今朝は朝ごはんを食べずに会社へ行きました。', reading: 'けさはあさごはんをたべずにかいしゃへいきました。', vi: 'Sáng nay tôi đã đi làm mà không ăn bữa sáng.' },
+        { jp: '辞書を使わずにこの新聞を読みました。', reading: 'じしょをつかわずにこのしんぶんをよみました。', vi: 'Tôi đã đọc tờ báo này mà không dùng từ điển.' }
+      ]
+    },
+    {
+      id: 'n4g_21',
+      pattern: 'V-て / A-くて よかった',
+      level: 'JLPT N4+',
+      meaning: 'May quá vì đã... / Thật tốt vì...',
+      formation: 'V-て / V-なくて / A-くて / Na-で + よかった (です)',
+      explanation: 'Bày tỏ cảm xúc nhẹ nhõm, hài lòng hoặc biết ơn của người nói về một sự việc hay quyết định đã xảy ra mang lại kết quả tốt.',
+      comparison: 'Khác V-てみる (làm thử) và V-てしまう (hoàn tất/tiếc nuối). ～てよかった luôn mang sắc thái tích cực, may mắn.',
+      caution: 'Với động từ phủ định chia là V-なくてよかった (May quá vì đã không...), KHÔNG chia là V-ないでよかった.',
+      examples: [
+        { jp: '毎日日本語を勉強してよかったです。', reading: 'まいにちにほんごをべんきょうしてよかったです。', vi: 'Thật tốt vì tôi đã học tiếng Nhật mỗi ngày.' },
+        { jp: '傘を持って来てよかったです。雨が降り出しました。', reading: 'かさをもってきてよかったです。あめがふりだしました。', vi: 'May quá vì tôi đã mang theo ô. Trời bắt đầu đổ mưa rồi.' }
+      ]
+    },
+    {
+      id: 'n4g_22',
+      pattern: 'N1 とか N2 とか / V1 とか V2 とか',
+      level: 'JLPT N4+',
+      meaning: 'Như là ... như là ... (liệt kê ví dụ tiêu biểu trong hội thoại)',
+      formation: 'N / V-thể thông thường + とか + N / V-thể thông thường + とか',
+      explanation: 'Dùng trong giao tiếp tự nhiên để đưa ra một vài ví dụ đại diện cho danh sách nhiều thứ hoặc nhiều hành động.',
+      comparison: 'Tương đương N1 や N2 など (danh từ) và V1-たり V2-たり (động từ), nhưng とか linh hoạt hơn vì nối được cả danh từ, tính từ lẫn mệnh đề động từ trong văn nói.',
+      caution: 'Có thể dùng 1 lần とか ở cuối một ví dụ đơn lẻ (VD: コーヒーとか飲みませんか) để gợi ý nhẹ nhàng, không ép buộc.',
+      examples: [
+        { jp: '休みの日は映画を見るとか、本を読むとかしています。', reading: 'やすみのひはえいがをみるとか、ほんをよむとかしています。', vi: 'Ngày nghỉ tôi thường làm những việc như xem phim, đọc sách chẳng hạn.' },
+        { jp: 'スーパーでりんごとかバナナとかを買いました。', reading: 'すーぱーでりんごとかばななとかをかいました。', vi: 'Tôi đã mua những thứ như táo, chuối ở siêu thị.' }
+      ]
     }
   ];
 
