@@ -352,7 +352,7 @@
   }
 
   function initHubState(initialTab) {
-    const validSubs = ['kana', 'counters', 'particles', 'time', 'keigo'];
+    const validSubs = ['kana', 'counters', 'particles', 'time', 'keigo', 'n4grammar'];
     let safeSub = 'kana';
     if (typeof initialTab === 'string') {
       const clean = initialTab.replace(/^ref-/, '');
@@ -882,6 +882,13 @@
       label: 'Tự–tha động từ &amp; Kính ngữ',
       heroTitle: 'Cặp Tự – Tha Động Từ &amp; Bảng Kính Ngữ N4 Trọng Tâm',
       heroBadge: '12 Cặp & Kính Ngữ'
+    },
+    n4grammar: {
+      id: 'n4grammar',
+      icon: 'sparkles',
+      label: 'Ngữ Pháp N4+ (12)',
+      heroTitle: '12 Mẫu Ngữ Pháp JLPT N4 Mở Rộng (Ngoài Minna 1–50)',
+      heroBadge: '12 Mẫu JLPT N4+'
     }
   };
 
@@ -891,7 +898,8 @@
       referenceTopicsMeta.counters,
       referenceTopicsMeta.particles,
       referenceTopicsMeta.time,
-      referenceTopicsMeta.keigo
+      referenceTopicsMeta.keigo,
+      referenceTopicsMeta.n4grammar
     ];
     const buttons = subs.map((s) => (
       `<button type="button" role="tab" aria-selected="${activeSub === s.id ? 'true' : 'false'}" class="ms-subtab-btn ${activeSub === s.id ? 'is-active' : ''}" data-ms-action="ref-subtab" data-sub="${s.id}">${getMsIcon(s.icon)} <span>${s.label}</span></button>`
@@ -906,7 +914,7 @@
         <div class="hero-top-row">
           <div class="hero-meta">
             <span class="badge badge-sakura">Tra Cứu Nhanh</span>
-            <span class="badge badge-green">5 Chuyên Đề</span>
+            <span class="badge badge-green">6 Chuyên Đề</span>
             <span class="badge badge-primary">${meta.heroBadge}</span>
           </div>
         </div>
@@ -1272,6 +1280,43 @@
     `;
   }
 
+  function renderN4ExtendedGrammarTopic(ref) {
+    const items = Array.isArray(ref && ref.n4ExtendedGrammar) ? ref.n4ExtendedGrammar : [];
+    const cards = items.map((g, idx) => {
+      const examples = Array.isArray(g.examples) ? g.examples : [];
+      const examplesHtml = examples.map((ex) => {
+        const speakText = ex.reading || ex.jp || '';
+        return `
+          <div class="ms-example-item">
+            <div>
+              <div class="ms-jp-text" lang="ja">${escapeHtml(ex.jp || '')}</div>
+              ${ex.reading ? `<div class="ms-subtext ms-reference-reading" lang="ja">${escapeHtml(ex.reading)}</div>` : ''}
+              ${ex.vi ? `<div style="font-size:0.88rem;margin-top:2px;">${escapeHtml(ex.vi)}</div>` : ''}
+            </div>
+            ${renderReferenceAudio(speakText, `Nghe ví dụ ${g.pattern || ''}`)}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <details class="ms-details-drawer ms-topic-card ms-card">
+          <summary class="ms-details-summary ms-topic-summary">
+            <span class="ms-topic-title"><strong class="ms-jp-text" lang="ja">${idx + 1}. ${escapeHtml(g.pattern || '')}</strong> — ${escapeHtml(g.meaning || '')}</span>
+            <span class="ms-badge-indigo">${escapeHtml(g.level || 'JLPT N4+')}</span>
+          </summary>
+          <div class="ms-details-body">
+            ${g.formation ? `<div class="ms-formula-tag" style="margin:0.35rem 0;">${escapeHtml(g.formation)}</div>` : ''}
+            ${g.explanation ? `<p class="ms-subtext" style="color:var(--ms-text);margin:0.35rem 0;">${escapeHtml(g.explanation)}</p>` : ''}
+            ${g.comparison ? `<div class="ms-rule-box" style="margin:0.35rem 0;">${getMsIcon('lightbulb')} <strong>Phân biệt:</strong> ${escapeHtml(g.comparison)}</div>` : ''}
+            ${g.caution ? `<div class="ms-rule-box" style="margin:0.35rem 0;">${getMsIcon('alert')} <strong>Lưu ý thi JLPT:</strong> ${escapeHtml(g.caution)}</div>` : ''}
+            ${examplesHtml ? `<div class="ms-example-list"><div class="ms-subtext" style="font-weight:700;margin-top:0.25rem;">Ví dụ minh họa (${examples.length} câu):</div>${examplesHtml}</div>` : ''}
+          </div>
+        </details>
+      `;
+    }).join('');
+    return `<div class="ms-panel-stack">${cards}</div>`;
+  }
+
   function buildReferenceStageHtml(state) {
     const ref = refData || root.REFERENCE_HUB_DATA || { hiragana: [], katakana: [], counters: [], particles: [] };
     const sub = state.refSubTab || 'kana';
@@ -1281,6 +1326,7 @@
     else if (sub === 'counters') bodyHtml = renderCountersTopic(ref);
     else if (sub === 'particles') bodyHtml = renderParticlesTopic(ref);
     else if (sub === 'time') bodyHtml = renderTimeTopic(ref, state.timeSection);
+    else if (sub === 'n4grammar') bodyHtml = renderN4ExtendedGrammarTopic(ref);
     else bodyHtml = renderKeigoTopic(ref);
 
     return `
@@ -1808,7 +1854,7 @@
 
   function activateRefSubtab(actionBtn, state, updateView) {
     const sub = actionBtn.getAttribute('data-sub') || 'kana';
-    const validSubs = ['kana', 'counters', 'particles', 'time', 'keigo'];
+    const validSubs = ['kana', 'counters', 'particles', 'time', 'keigo', 'n4grammar'];
     const safeSub = validSubs.includes(sub) ? sub : 'kana';
     if (state.refSubTab === safeSub) return true;
     const prevSubIdx = validSubs.indexOf(state.refSubTab || 'kana');

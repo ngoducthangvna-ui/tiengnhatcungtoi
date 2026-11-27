@@ -1046,6 +1046,178 @@
     { id: 'a16', kanji: '親切', reading: 'しんせつ', adjType: 'na', meaning: 'Thân thiện, tử tế, chu đáo', jlpt: 'N5', exampleJp: '町の 人は みんな 親切です。', exampleVi: 'Người dân trong thị trấn đều rất thân thiện.' }
   ];
 
+  // 13. NGỮ PHÁP JLPT N4 MỞ RỘNG (12 Mẫu Cốt Lõi Ngoài Minna 1-50)
+  const n4ExtendedGrammar = [
+    {
+      id: 'n4g_01',
+      pattern: '～らしい',
+      level: 'JLPT N4+',
+      meaning: 'Nghe nói / Có vẻ như (suy đoán dựa trên nguồn tin hoặc dấu hiệu khách quan)',
+      formation: 'Thể thông thường (A-な / N bỏ だ) + らしい',
+      explanation: 'Dùng để truyền đạt thông tin nghe được hoặc suy đoán hợp lý từ dấu hiệu khách quan bên ngoài, có mức độ tin cậy trung lập.',
+      comparison: 'Khác ～そうだ (truyền đạt nguyên văn từ nguồn tin cụ thể) và ～ようだ (suy đoán chủ quan qua cảm nhận trực tiếp của bản thân).',
+      caution: 'Với tính từ đuôi な và danh từ, tuyệt đối KHÔNG giữ だ trước らしい (VD: 暇らしい, 雨らしい).',
+      examples: [
+        { jp: '天気予報によると、明日は雨が降るらしいです。', reading: 'てんきよほうによると、あしたはあめがふるらしいです。', vi: 'Theo dự báo thời tiết thì nghe nói ngày mai trời sẽ mưa.' },
+        { jp: '田中さんは来月結婚するらしいよ。', reading: 'たなかさんはらいげつけっこんするらしいよ。', vi: 'Nghe nói anh Tanaka tháng sau sẽ kết hôn đấy.' }
+      ]
+    },
+    {
+      id: 'n4g_02',
+      pattern: '～みたいだ / ～みたいです',
+      level: 'JLPT N4+',
+      meaning: 'Giống như / Hình như (dạng khẩu ngữ tự nhiên của ～ようだ)',
+      formation: 'Thể thông thường (A-な / N bỏ だ) + みたいだ',
+      explanation: 'Diễn tả phán đoán chủ quan dựa trên điều mắt thấy tai nghe hoặc so sánh ví von ("giống như là..."). Dùng phổ biến trong văn nói hàng ngày.',
+      comparison: 'Nghĩa tương đương ～ようだ nhưng thân mật, khẩu ngữ hơn; đi với danh từ trực tiếp (N + みたい) không cần の như N のようだ.',
+      caution: 'Không chia N の みたいだ mà bỏ luôn の và だ; khi bổ nghĩa cho danh từ dùng みたいな N.',
+      examples: [
+        { jp: '外は暗いし、雨が降るみたいです。', reading: 'そとはくらいし、あめがふるみたいです。', vi: 'Ngoài trời tối sầm lại, hình như sắp mưa rồi.' },
+        { jp: '佐藤さんは子どものように、いや、子どもみたいに笑います。', reading: 'さとうさんはこどものように、いや、こどもみたいにわらいます。', vi: 'Chị Sato cười giống như trẻ con vậy.' }
+      ]
+    },
+    {
+      id: 'n4g_03',
+      pattern: 'V-させられる',
+      level: 'JLPT N4+',
+      meaning: 'Thể sai khiến bị động (bị ép / phải miễn cưỡng làm gì)',
+      formation: 'Nhóm 1: Cột あ + される (hoặc させられる; đuôi す chỉ dùng させられる) | Nhóm 2: Bỏ る + させられる | Nhóm 3: させられる / こさせられる',
+      explanation: 'Kết hợp giữa Sai khiến và Bị động (使役受身形), biểu thị người thực hiện bị cấp trên, cha mẹ hoặc hoàn cảnh bắt buộc phải làm điều mình không muốn.',
+      comparison: 'Khác V-られる (bị người khác tác động lên mình) và V-させる (bắt người khác làm). Ở đây chủ ngữ chính là người chịu áp lực phải tự thực hiện hành động.',
+      caution: 'Nhóm 1 rất hay dùng dạng rút gọn ～される trong đề JLPT N4 (VD: 書かされる, 待たされる), riêng động từ kết thúc bằng す như 話す chỉ chia là 話させられる.',
+      examples: [
+        { jp: '部長に毎日残業させられました。', reading: 'ぶちょうにまいにちざんぎょうさせられました。', vi: 'Tôi bị trưởng phòng bắt tăng ca mỗi ngày.' },
+        { jp: '病院で一時間も待たされました。', reading: 'びょういんでいちじかんもまたされました。', vi: 'Tôi bị bắt đợi ở bệnh viện suốt một tiếng đồng hồ.' }
+      ]
+    },
+    {
+      id: 'n4g_04',
+      pattern: 'V-る / V-ない ことにする',
+      level: 'JLPT N4+',
+      meaning: 'Quyết định (chủ quan của bản thân) làm / không làm gì',
+      formation: 'V-る / V-ない + ことにする (Thói quen duy trì dùng ことにしている)',
+      explanation: 'Diễn tả sự lựa chọn hoặc quyết tâm mang tính chủ động của chính người nói sau khi suy nghĩ.',
+      comparison: 'Đối lập hoàn toàn với ～ことになる (quyết định từ tập thể, quy định công ty hoặc hoàn cảnh khách quan đưa đẩy).',
+      caution: 'Khi nói về thói quen hoặc nguyên tắc bản thân đang duy trì hằng ngày, dùng thì tiếp diễn ことにしています.',
+      examples: [
+        { jp: '健康のために、毎日歩くことにしました。', reading: 'けんこうのために、まいにちあるくことにしました。', vi: 'Vì sức khỏe, tôi đã quyết định mỗi ngày sẽ đi bộ.' },
+        { jp: '太りやすいので、夜は甘い物を食べないことにしています。', reading: 'ふとりやすいので、よるはあまいものをたべないことにしています。', vi: 'Vì dễ tăng cân nên buổi tối tôi đặt nguyên tắc không ăn đồ ngọt.' }
+      ]
+    },
+    {
+      id: 'n4g_05',
+      pattern: 'V-る / V-ない ことになる',
+      level: 'JLPT N4+',
+      meaning: 'Được quyết định là / Hóa ra là (quy định, hoàn cảnh khách quan)',
+      formation: 'V-る / V-ない + ことになる (Quy định đang hiệu lực dùng ことになっている)',
+      explanation: 'Diễn tả một kết quả, sự sắp xếp hoặc nội quy được quyết định bởi công ty, trường học hay hoàn cảnh bên ngoài chứ không phải ý riêng của người nói.',
+      comparison: 'Khác ～ことにする (ý chí cá nhân). Dùng ～ことになりました khi thông báo lịch công tác, chuyển chỗ làm, kết hôn mang tính khiêm tốn.',
+      caution: 'Nội quy lâu dài của trường học/công ty bắt buộc dùng ことになっています chứ không dùng ことになります.',
+      examples: [
+        { jp: '来月から大阪へ転勤することになりました。', reading: 'らいげつからおおさかへてんきんすることになりました。', vi: 'Tôi nhận quyết định chuyển công tác đến Osaka từ tháng sau.' },
+        { jp: 'この部屋では靴を脱ぐことになっています。', reading: 'このへやではくつをぬぐことになっています。', vi: 'Ở căn phòng này theo quy định là phải cởi giày.' }
+      ]
+    },
+    {
+      id: 'n4g_06',
+      pattern: 'V-ていく / V-てくる',
+      level: 'JLPT N4+',
+      meaning: 'Biến đổi theo dòng thời gian (tới hiện tại / về tương lai)',
+      formation: 'V-て + いく (từ nay về sau) | V-て + くる (từ quá khứ đến nay)',
+      explanation: 'Ngoài nghĩa không gian, trong N4 mẫu này diễn tả sự thay đổi, phát triển hoặc xuất hiện kéo dài trên trục thời gian.',
+      comparison: 'V-てくる mô tả quá trình biến đổi từ trước đến hiện tại (dùng nhiều với なる: 寒くなってきた); V-ていく mô tả xu hướng tiếp tục từ hiện tại về tương lai.',
+      caution: 'Động từ đi kèm thường là các động từ chỉ biến đổi (なる, 増える, 減る, 変わる) chứ không dùng cho hành động tức thời.',
+      examples: [
+        { jp: '最近、日本語が少しずつわかるようになってきました。', reading: 'さいきん、にほんごがすこしずつわかるようになってきました。', vi: 'Gần đây, tôi đã dần dần hiểu được tiếng Nhật hơn rồi.' },
+        { jp: 'これからもずっと日本語の勉強を続けていきます。', reading: 'これからもずっとにほんごのべんきょうをつづけていきます。', vi: 'Từ nay về sau tôi cũng sẽ tiếp tục học tiếng Nhật mãi.' }
+      ]
+    },
+    {
+      id: 'n4g_07',
+      pattern: 'N しか ～ない',
+      level: 'JLPT N4+',
+      meaning: 'Chỉ có... (nhấn mạnh sự ít ỏi, không còn lựa chọn nào khác)',
+      formation: 'Danh từ / Lượng từ (+ trợ từ に/で/と) + しか + Động từ / Tính từ phủ định',
+      explanation: 'Dùng để nhấn mạnh số lượng ít ỏi hoặc giới hạn duy nhất theo cảm nhận thiếu thốn của người nói.',
+      comparison: 'Khác N だけ (trung lập, đi với cả khẳng định lẫn phủ định). しか BẮT BUỘC đi với vị ngữ phủ định và thay thế trợ từ は・が・を.',
+      caution: 'Lỗi kinh điển trong JLPT N4: chọn しか nhưng cuối câu lại để khẳng định, hoặc giữ nguyên trợ từ を/が trước しか.',
+      examples: [
+        { jp: '財布の中に千円しかありません。', reading: 'さいふのなかにせんえんしかありません。', vi: 'Trong ví tôi chỉ còn có đúng 1.000 yên thôi.' },
+        { jp: '時間がないので、パンしか食べられませんでした。', reading: 'じかんがないので、ぱんしかたべられませんでした。', vi: 'Vì không có thời gian nên tôi chỉ ăn được mỗi bánh mì.' }
+      ]
+    },
+    {
+      id: 'n4g_08',
+      pattern: 'V-始める / V-終わる / V-続ける / V-出す',
+      level: 'JLPT N4+',
+      meaning: 'Động từ ghép chỉ giai đoạn (bắt đầu / xong / tiếp tục / bất chợt)',
+      formation: 'V-bỏ ます + 始める / 終わる / 続ける / 出す',
+      explanation: 'Gắn vào thân động từ thể ます để biểu thị thời điểm khởi đầu, kết thúc, duy trì liên tục hoặc bộc phát của hành động.',
+      comparison: 'V-始める là bắt đầu có chủ đích hoặc tiến trình dần dần; V-出す nhấn mạnh hành động đột ngột bùng phát bất ngờ (như trời bỗng đổ mưa, em bé bỗng khóc).',
+      caution: 'Chỉ ghép trực tiếp với V-bỏ ます, không chèn bất kỳ trợ từ nào vào giữa.',
+      examples: [
+        { jp: '急に強い雨が降り出しました。', reading: 'きゅうにつよいあめがふりだしました。', vi: 'Trời đột nhiên đổ mưa to.' },
+        { jp: 'この本を読み終わったら、友達に貸します。', reading: 'このほんをよみおわったら、ともだちにかします。', vi: 'Đọc xong cuốn sách này tôi sẽ cho bạn mượn.' }
+      ]
+    },
+    {
+      id: 'n4g_09',
+      pattern: '～に ちがいない',
+      level: 'JLPT N4+',
+      meaning: 'Chắc chắn là... / Nhất định là... (suy đoán độ tin cậy cao)',
+      formation: 'Thể thông thường (A-な / N bỏ だ) + にちがいない',
+      explanation: 'Diễn tả suy luận đầy tự tin của người nói dựa trên bằng chứng hoặc kinh nghiệm cá nhân (~90%).',
+      comparison: 'Mạnh hơn ～かもしれない (~50% có lẽ) và mang sắc thái phán đoán chủ quan hơn ～はずです (suy luận logic từ lịch trình/căn cứ).',
+      caution: 'Không dùng dạng lịch sự với だ ở giữa (VD: không nói 雨が降るだにちがいない).',
+      examples: [
+        { jp: '部屋の電気がついていますから、山田さんはもう帰ったにちがいありません。', reading: 'へやのでんきがついていますから、やまださんはもうかえったにちがいありません。', vi: 'Đèn phòng đang sáng nên anh Yamada chắc chắn đã về rồi.' },
+        { jp: '鍵はテーブルの上に置いたにちがいない。', reading: 'かぎはてーぶるのうえにおいたにちがいない。', vi: 'Chìa khóa nhất định là tôi đã đặt trên bàn rồi.' }
+      ]
+    },
+    {
+      id: 'n4g_10',
+      pattern: '～ばかり',
+      level: 'JLPT N4+',
+      meaning: 'Toàn là / Chỉ toàn... (lặp đi lặp lại một thứ hoặc một việc)',
+      formation: 'N + ばかり | V-て + ばかりいる',
+      explanation: 'Nhấn mạnh việc chỉ có một loại sự vật hay một hành động lặp đi lặp lại quá mức, thường mang sắc thái chê trách nhẹ hoặc than phiền.',
+      comparison: 'Khác V-たばかり (vừa mới làm xong — Bài 46). Ở đây N + ばかり hoặc V-てばかりいる mang nghĩa "toàn là / suốt ngày chỉ...".',
+      caution: 'Phân biệt rõ V-たばかり (vừa mới) với V-てばかりいる (suốt ngày cứ...).',
+      examples: [
+        { jp: '弟は毎日ゲームをしてばかりいます。', reading: 'おとうとはまいにちげーむをしてばかりいます。', vi: 'Em trai tôi ngày nào cũng suốt ngày chỉ chơi game.' },
+        { jp: '最近、仕事ばかりで全然休めません。', reading: 'さいきん、しごとばかりでぜんぜんやすめません。', vi: 'Dạo này toàn công việc là công việc, chẳng nghỉ ngơi được chút nào.' }
+      ]
+    },
+    {
+      id: 'n4g_11',
+      pattern: '～がる / ～たがる',
+      level: 'JLPT N4+',
+      meaning: 'Tỏ vẻ / Có vẻ muốn... (cảm xúc, mong muốn của ngôi thứ 3)',
+      formation: 'A-い (bỏ い) / A-な (bỏ な) + がる | V-bỏ ます + たがる (trạng thái hiện tại dùng ～がっている)',
+      explanation: 'Tiếng Nhật không nói thẳng cảm giác nội tâm của người khác (như 寒い, ほしい, たい). Phải chuyển sang ～がる / ～たがる để diễn tả qua biểu hiện bề ngoài của họ.',
+      comparison: 'Ngôi thứ 1 dùng 私は～たい / ほしい; ngôi thứ 3 bắt buộc dùng ～たがっている / ほしがっている (hoặc ～たいと言っている).',
+      caution: 'Chỉ dùng cho ngôi thứ 3; không dùng ～がる cho chính bản thân người nói ở hiện tại.',
+      examples: [
+        { jp: '妹は新しいパソコンをほしがっています。', reading: 'いもうとはあたらしいぱそこんをほしがっています。', vi: 'Em gái tôi đang rất muốn có một chiếc máy tính mới.' },
+        { jp: '子どもが動物を怖がっています。', reading: 'こどもがどうぶつをこわがっています。', vi: 'Đứa trẻ đang tỏ ra sợ động vật.' }
+      ]
+    },
+    {
+      id: 'n4g_12',
+      pattern: '～まま',
+      level: 'JLPT N4+',
+      meaning: 'Cứ để nguyên như thế / Giữ nguyên trạng thái',
+      formation: 'V-た / V-ない / A-い / A-な / N の + まま',
+      explanation: 'Diễn tả một hành động khác xảy ra trong khi trạng thái trước đó vẫn giữ nguyên không thay đổi (thường là trạng thái bất thường hoặc ngoài ý muốn).',
+      comparison: 'Khác V-て (nối hành động thông thường). V-たまま nhấn mạnh trạng thái kết quả vẫn tồn tại xuyên suốt hành động sau (VD: đi ngủ mà vẫn bật đèn).',
+      caution: 'Động từ khẳng định đi với まま phải chia thể た (つけたまま), KHÔNG chia thể từ điển.',
+      examples: [
+        { jp: '靴をはいたまま部屋に入らないでください。', reading: 'くつをはいたままへやにはいらないでください。', vi: 'Xin đừng đi nguyên giày mà bước vào phòng.' },
+        { jp: 'テレビをつけたまま寝てしまいました。', reading: 'てれびをつけたままねてしまいました。', vi: 'Tôi đã ngủ quên trong khi vẫn bật tivi.' }
+      ]
+    }
+  ];
+
   // 13. O(1) LOOKUP MAPS (Tier-2 Data Access Optimization)
   const verbMap = Object.freeze(
     verbBank.reduce(function (acc, v) {
@@ -1079,6 +1251,13 @@
     }, {})
   );
 
+  const n4GrammarMap = Object.freeze(
+    n4ExtendedGrammar.reduce(function (acc, g) {
+      acc[g.id] = g;
+      return acc;
+    }, {})
+  );
+
   // Helper query methods
   function getVerbById(id) {
     return verbMap[id] || null;
@@ -1098,6 +1277,10 @@
 
   function getAllParticles() {
     return particles.concat(extraParticles, focusedAdvancedParticles);
+  }
+
+  function getN4GrammarById(id) {
+    return n4GrammarMap[id] || null;
   }
 
   // Canonical normalization: ensure id & kana aliases exist for all kana tables
@@ -1137,15 +1320,18 @@
     transitivityPairs,
     verbBank,
     adjectiveBank,
+    n4ExtendedGrammar,
     // O(1) Maps & Accessors
     verbMap,
     adjectiveMap,
     counterMap,
     particleMap,
+    n4GrammarMap,
     getVerbById,
     getAdjectiveById,
     getCounterById,
     getParticleById,
-    getAllParticles
+    getAllParticles,
+    getN4GrammarById
   };
 });
