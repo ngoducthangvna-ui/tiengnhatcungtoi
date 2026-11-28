@@ -1375,10 +1375,16 @@
       }).join('');
 
       return `
-        <details class="ms-details-drawer ms-topic-card ms-card">
-          <summary class="ms-details-summary ms-topic-summary">
-            <span class="ms-topic-title"><strong class="ms-jp-text" lang="ja">${idx + 1}. ${escapeHtml(g.pattern || '')}</strong> — ${escapeHtml(g.meaning || '')}</span>
-            <span class="ms-badge-indigo">${escapeHtml(g.level || 'JLPT N4+')}</span>
+        <details class="ms-details-drawer ms-topic-card ms-card ms-grammar-card">
+          <summary class="ms-details-summary ms-topic-summary ms-grammar-summary">
+            <div class="ms-grammar-summary-content">
+              <div class="ms-grammar-summary-top">
+                <span class="ms-grammar-index">${String(idx + 1).padStart(2, '0')}</span>
+                <span class="ms-badge-indigo ms-grammar-level">${escapeHtml(g.level || 'JLPT N4+')}</span>
+              </div>
+              <strong class="ms-jp-text ms-grammar-pattern" lang="ja">${escapeHtml(g.pattern || '')}</strong>
+              <span class="ms-grammar-meaning">${escapeHtml(g.meaning || '')}</span>
+            </div>
           </summary>
           <div class="ms-details-body">
             ${g.formation ? `<div class="ms-formula-tag" style="margin:0.35rem 0;">${escapeHtml(g.formation)}</div>` : ''}
