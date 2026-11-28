@@ -85,8 +85,141 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon'
 };
 
-// Ghi nhận IP dính bẫy Honeypot
+// Ghi nhận IP dính bẫy Honeypot & Bộ giới hạn tốc độ tải âm thanh
 const blockedCrawlers = new Map();
+const audioRateStore = new Map();
+const MEDIA_COOKIE_NAME = 'minna_media_gate';
+const MEDIA_COOKIE_TTL_MS = 2 * 60 * 60 * 1000;
+const DEFAULT_AUDIO_RATE_LIMIT = parseInt(process.env.AUDIO_RATE_LIMIT_PER_MIN || '45', 10);
+const HONEYPOT_BAN_TTL_MS = 60 * 60 * 1000;
+const MAX_SERVER_MAP_ENTRIES = 2000;
+const MEDIA_SIGNING_KEY = process.env.MEDIA_SIGNING_KEY || process.env.SYNC_SIGNING_KEY || 'minna_media_gate_edge_key_2026';
+
+function isLoopbackIp(ip) {
+  const norm = String(ip || '').trim().toLowerCase();
+  return !norm || norm === '127.0.0.1' || norm === '::1' || norm === '::ffff:127.0.0.1';
+}
+
+function isLoopbackClient(clientIp, hostname) {
+  const host = String(hostname || '').toLowerCase();
+  return (host === 'localhost' || host === '127.0.0.1') && isLoopbackIp(clientIp);
+}
+
+function isProtectedAudioAsset(pathname) {
+  const p = String(pathname || '').toLowerCase();
+  if (p.startsWith('/audio/')) return true;
+  if (/\.(mp3|wav|ogg|m4a|aac)$/.test(p)) return true;
+  return p === '/data/study_audio_manifest.json' || p === '/data/kaiwa_audio_manifest.json';
+}
+
+function isSameOriginReferer(referer, reqHost, canonicalDomain) {
+  if (!referer || typeof referer !== 'string') return false;
+  try {
+    const refUrl = new URL(referer);
+    if (refUrl.protocol !== 'http:' && refUrl.protocol !== 'https:') return false;
+    const refHost = refUrl.hostname.toLowerCase();
+    const allowed = new Set(['localhost', '127.0.0.1']);
+    if (canonicalDomain) allowed.add(String(canonicalDomain).toLowerCase());
+    if (reqHost) allowed.add(String(reqHost).toLowerCase());
+    return allowed.has(refHost);
+  } catch (_err) {
+    return false;
+  }
+}
+
+function parseCookieValue(cookieHeader, name) {
+  if (!cookieHeader || typeof cookieHeader !== 'string' || !name) return '';
+  const parts = cookieHeader.split(';');
+  for (const part of parts) {
+    const eqIdx = part.indexOf('=');
+    if (eqIdx === -1) continue;
+    const k = part.slice(0, eqIdx).trim();
+    if (k === name) return part.slice(eqIdx + 1).trim();
+  }
+  return '';
+}
+
+function signMediaGateToken(domain, secret = MEDIA_SIGNING_KEY, nowMs = Date.now()) {
+  if (!secret) return null;
+  const ts = Math.floor(Number(nowMs) || Date.now());
+  const raw = `${String(domain || '').toLowerCase()}:${ts}`;
+  const hex = crypto.createHmac('sha256', String(secret)).update(raw).digest('hex');
+  return `${ts}.${hex.slice(0, 32)}`;
+}
+
+function verifyMediaGateToken(token, domain, secret = MEDIA_SIGNING_KEY, nowMs = Date.now()) {
+  if (!token || typeof token !== 'string' || !secret) return false;
+  const dotIdx = token.indexOf('.');
+  if (dotIdx <= 0) return false;
+  const ts = parseInt(token.slice(0, dotIdx), 10);
+  const sigHex = token.slice(dotIdx + 1);
+  if (!Number.isFinite(ts) || sigHex.length !== 32) return false;
+  const age = nowMs - ts;
+  if (age < 0 || age > MEDIA_COOKIE_TTL_MS) return false;
+  const expected = crypto.createHmac('sha256', String(secret))
+    .update(`${String(domain || '').toLowerCase()}:${ts}`)
+    .digest('hex')
+    .slice(0, 32);
+  return timingSafeEqualString(sigHex, expected);
+}
+
+function pruneMapIfOversized(map, maxEntries = MAX_SERVER_MAP_ENTRIES) {
+  if (!map || map.size < maxEntries) return;
+  const firstKey = map.keys().next().value;
+  if (firstKey !== undefined) map.delete(firstKey);
+}
+
+function checkAudioRateLimit(ip, maxPerMin = DEFAULT_AUDIO_RATE_LIMIT, nowMs = Date.now()) {
+  if (isLoopbackIp(ip)) return { allowed: true, remaining: maxPerMin, retryAfter: 0 };
+  const limit = Math.max(1, Number(maxPerMin) || DEFAULT_AUDIO_RATE_LIMIT);
+  const windowStart = nowMs - 60000;
+  const prev = audioRateStore.get(ip) || [];
+  const active = prev.filter(ts => ts > windowStart);
+  if (active.length >= limit) {
+    audioRateStore.set(ip, active);
+    return { allowed: false, remaining: 0, retryAfter: 60 };
+  }
+  active.push(nowMs);
+  pruneMapIfOversized(audioRateStore);
+  audioRateStore.set(ip, active);
+  return { allowed: true, remaining: Math.max(0, limit - active.length), retryAfter: 0 };
+}
+
+function evaluateAudioAccess(ctx) {
+  const {
+    hostname,
+    canonicalDomain,
+    clientIp,
+    secFetchSite,
+    secFetchMode,
+    secFetchDest,
+    referer,
+    hasValidCookie,
+    requireCookie
+  } = ctx || {};
+
+  if (secFetchSite === 'cross-site') {
+    return { allowed: false, reason: 'cross-site', header: 'X-Hotlink-Blocked', value: 'true' };
+  }
+  if (referer && !isSameOriginReferer(referer, hostname, canonicalDomain)) {
+    return { allowed: false, reason: 'foreign-referer', header: 'X-Hotlink-Blocked', value: 'true' };
+  }
+  if (secFetchMode === 'navigate' || secFetchDest === 'document' || secFetchSite === 'none') {
+    return { allowed: false, reason: 'direct-navigation', header: 'X-Audio-Direct-Access-Blocked', value: 'true' };
+  }
+  if (isLoopbackClient(clientIp, hostname)) {
+    return { allowed: true };
+  }
+  if (requireCookie && !hasValidCookie) {
+    return { allowed: false, reason: 'missing-media-cookie', header: 'X-Audio-Access-Denied', value: 'missing-media-cookie' };
+  }
+  const hasSameOriginFetch = secFetchSite === 'same-origin';
+  const hasSameOriginRef = Boolean(referer && isSameOriginReferer(referer, hostname, canonicalDomain));
+  if (!hasSameOriginFetch && !hasSameOriginRef && !hasValidCookie) {
+    return { allowed: false, reason: 'missing-app-context', header: 'X-Audio-Access-Denied', value: 'missing-app-context' };
+  }
+  return { allowed: true };
+}
 
 // Hệ thống quản lý phiên thi & khóa chống gian lận (Anti-Cheat Exam Session Manager)
 const activeExamSessions = new Map();
@@ -525,22 +658,50 @@ async function synthesizeEdgeNeuralTTS(text, voiceOrSpeaker, speed = 0.96, pitch
 async function handleRequest(req, res) {
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = parsedUrl.pathname || '/';
+  const reqHost = parsedUrl.hostname || '';
   const userAgent = req.headers['user-agent'] || '';
-  const clientIp = req.headers['x-forwarded-for'] || (req.socket && req.socket.remoteAddress) || '127.0.0.1';
+  const rawClientIp = req.headers['x-forwarded-for'] || (req.socket && req.socket.remoteAddress) || '127.0.0.1';
+  const clientIp = String(rawClientIp).split(',')[0].trim();
   const referer = req.headers['referer'] || '';
   const secFetchSite = req.headers['sec-fetch-site'] || '';
+  const secFetchMode = req.headers['sec-fetch-mode'] || '';
+  const secFetchDest = req.headers['sec-fetch-dest'] || '';
+  const cookieHeader = req.headers['cookie'] || '';
 
   // --------------------------------------------------------------------------
   // 1. CHỐNG BOT CÀO DỮ LIỆU & BẪY HONEYPOT (/hidden-crawler-trap/)
   // --------------------------------------------------------------------------
   const blockedBotPatterns = [
     /python-requests/i,
+    /curl\//i,
     /Scrapy/i,
     /GPTBot/i,
+    /OAI-SearchBot/i,
     /ClaudeBot/i,
+    /anthropic-ai/i,
     /Bytespider/i,
+    /CCBot/i,
+    /PerplexityBot/i,
+    /Google-Extended/i,
+    /Applebot-Extended/i,
+    /Amazonbot/i,
     /HTTrack/i,
-    /Wget/i
+    /Wget/i,
+    /HeadlessChrome/i,
+    /Playwright/i,
+    /Puppeteer/i,
+    /Go-http-client/i,
+    /axios\//i,
+    /node-fetch/i,
+    /undici/i,
+    /aiohttp/i,
+    /httpx/i,
+    /urllib/i,
+    /libwww-perl/i,
+    /yt-dlp/i,
+    /ffmpeg/i,
+    /IDM\//i,
+    /aria2/i
   ];
   if (blockedBotPatterns.some(p => p.test(userAgent))) {
     return sendResponse(res, 403, {
@@ -549,19 +710,35 @@ async function handleRequest(req, res) {
     }, '403 Forbidden - Automated scraping is strictly prohibited.');
   }
 
-  // Định tuyến Honeypot Trap
+  // Định tuyến Honeypot Trap & Chặn IP tái phạm theo TTL
   if (pathname === '/hidden-crawler-trap' || pathname.startsWith('/hidden-crawler-trap/')) {
-    blockedCrawlers.set(clientIp, {
-      timestamp: Date.now(),
-      userAgent,
-      hits: (blockedCrawlers.get(clientIp)?.hits || 0) + 1
-    });
+    if (!isLoopbackIp(clientIp)) {
+      pruneMapIfOversized(blockedCrawlers);
+      blockedCrawlers.set(clientIp, {
+        timestamp: Date.now(),
+        expiresAt: Date.now() + HONEYPOT_BAN_TTL_MS,
+        userAgent,
+        hits: (blockedCrawlers.get(clientIp)?.hits || 0) + 1
+      });
+    }
     return sendResponse(res, 403, {
       'Content-Type': 'text/plain; charset=utf-8',
       'X-Robots-Tag': 'noindex, nofollow, noarchive',
       'X-Crawler-Detected': 'true',
       'X-Trap-Client-IP': clientIp
     }, '403 Forbidden - Honeypot crawler trap triggered. Automated scraper activity has been logged and client IP has been flagged for mitigation.');
+  }
+
+  if (!isLoopbackIp(clientIp) && blockedCrawlers.has(clientIp)) {
+    const rec = blockedCrawlers.get(clientIp);
+    if (rec && rec.expiresAt > Date.now()) {
+      return sendResponse(res, 403, {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'X-Robots-Tag': 'noindex, nofollow, noarchive',
+        'X-Crawler-Blocked': 'true'
+      }, '403 Forbidden - Client IP blocked due to honeypot violation.');
+    }
+    blockedCrawlers.delete(clientIp);
   }
 
   // --------------------------------------------------------------------------
@@ -923,15 +1100,39 @@ async function handleRequest(req, res) {
   }
 
   // --------------------------------------------------------------------------
-  // 3. CHỐNG HOTLINK BĂNG THÔNG ÂM THANH (.mp3)
+  // 3. BẢO VỆ DỮ LIỆU ÂM THANH & AUDIO MANIFEST (HOTLINK, DIRECT NAV & RATE LIMIT)
   // --------------------------------------------------------------------------
-  if (pathname.endsWith('.mp3') || pathname.startsWith('/audio/')) {
-    const isForeignReferer = referer && !referer.includes(CANONICAL_DOMAIN) && !referer.includes('localhost') && !referer.includes('127.0.0.1');
-    if (secFetchSite === 'cross-site' || isForeignReferer) {
+  const isProtectedAudio = isProtectedAudioAsset(pathname);
+  if (isProtectedAudio) {
+    const mediaCookieVal = parseCookieValue(cookieHeader, MEDIA_COOKIE_NAME);
+    const hasValidCookie = verifyMediaGateToken(mediaCookieVal, CANONICAL_DOMAIN, MEDIA_SIGNING_KEY, Date.now());
+    const accessCheck = evaluateAudioAccess({
+      hostname: reqHost,
+      canonicalDomain: CANONICAL_DOMAIN,
+      clientIp,
+      secFetchSite,
+      secFetchMode,
+      secFetchDest,
+      referer,
+      hasValidCookie,
+      requireCookie: process.env.REQUIRE_MEDIA_COOKIE === 'true'
+    });
+    if (!accessCheck.allowed) {
       return sendResponse(res, 403, {
         'Content-Type': 'text/plain; charset=utf-8',
-        'X-Hotlink-Blocked': 'true'
-      }, '403 Forbidden - Direct audio hotlinking is not allowed.');
+        'X-Robots-Tag': 'noindex, nofollow, noarchive',
+        [accessCheck.header]: accessCheck.value
+      }, '403 Forbidden - Unauthorized audio data access is strictly prohibited.');
+    }
+
+    const rateCheck = checkAudioRateLimit(clientIp, DEFAULT_AUDIO_RATE_LIMIT, Date.now());
+    if (!rateCheck.allowed) {
+      return sendResponse(res, 429, {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Retry-After': String(rateCheck.retryAfter),
+        'X-Robots-Tag': 'noindex, nofollow, noarchive',
+        'X-Audio-Rate-Limited': 'true'
+      }, '429 Too Many Requests - Audio download rate limit exceeded.');
     }
   }
 
@@ -964,7 +1165,22 @@ async function handleRequest(req, res) {
     if (pathname === '/src/study-voice/v1/synth-worker.js') {
       headers['Content-Security-Policy'] = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'";
     }
-    if (ext === '.html' || ext === '.mp3' || pathname.startsWith('/data/kaiwa_')) {
+    if (pathname === '/' || pathname === '/index.html') {
+      const mediaToken = signMediaGateToken(CANONICAL_DOMAIN, MEDIA_SIGNING_KEY, Date.now());
+      if (mediaToken) {
+        const isHttps = req.headers['x-forwarded-proto'] === 'https' || Boolean(req.socket && req.socket.encrypted);
+        const secureAttr = isHttps ? '; Secure' : '';
+        headers['Set-Cookie'] = `${MEDIA_COOKIE_NAME}=${mediaToken}; Path=/; HttpOnly; SameSite=Strict${secureAttr}; Max-Age=7200`;
+      }
+    }
+    if (isProtectedAudio) {
+      headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive';
+      headers['Content-Disposition'] = 'inline';
+      headers['Vary'] = 'Cookie, Sec-Fetch-Site';
+      headers['Cache-Control'] = (ext === '.json')
+        ? 'private, max-age=3600'
+        : 'private, no-cache, no-store, must-revalidate';
+    } else if (ext === '.html' || ext === '.mp3' || pathname.startsWith('/data/kaiwa_')) {
       headers['Cache-Control'] = 'no-cache, no-store, must-revalidate';
     } else {
       headers['Cache-Control'] = 'public, max-age=86400';
@@ -1024,5 +1240,9 @@ module.exports = {
   mergeServerProgress,
   calculateUserStats,
   generateSyncToken,
-  verifySyncToken
+  verifySyncToken,
+  blockedCrawlers,
+  audioRateStore,
+  isProtectedAudioAsset,
+  isSameOriginReferer
 };

@@ -14,7 +14,20 @@
 
 /audio/*
   Accept-Ranges: bytes
-  Cache-Control: public, max-age=86400
+  Cache-Control: private, max-age=86400
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Content-Disposition: inline
+  Cross-Origin-Resource-Policy: same-origin
+
+/data/study_audio_manifest.json
+  Cache-Control: private, max-age=3600
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cross-Origin-Resource-Policy: same-origin
+
+/data/kaiwa_audio_manifest.json
+  Cache-Control: private, max-age=3600
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cross-Origin-Resource-Policy: same-origin
 
 /hidden-crawler-trap/*
   X-Robots-Tag: noindex, nofollow, noarchive

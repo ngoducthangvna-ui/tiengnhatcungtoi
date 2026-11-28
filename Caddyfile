@@ -65,7 +65,25 @@ tiengnhat-minna.pages.dev, tiengnhat.edu.vn {
     }
 
     # =========================================================================
-    # ĐỊNH TUYẾN 3: PHỤC VỤ TRANG TĨNH & SPA
+    # ĐỊNH TUYẾN 3: BẢO VỆ DỮ LIỆU ÂM THANH & AUDIO MANIFEST
+    # =========================================================================
+    @blocked_audio_direct {
+        path /audio/* *.mp3 *.wav *.ogg *.m4a /data/study_audio_manifest.json /data/kaiwa_audio_manifest.json
+        expression {header.Sec-Fetch-Site} == "cross-site" || {header.Sec-Fetch-Site} == "none" || {header.Sec-Fetch-Mode} == "navigate" || {header.Sec-Fetch-Dest} == "document"
+    }
+    respond @blocked_audio_direct "403 Forbidden - Direct audio scraping is strictly prohibited." 403
+
+    @protected_audio {
+        path /audio/* *.mp3 *.wav *.ogg *.m4a /data/study_audio_manifest.json /data/kaiwa_audio_manifest.json
+    }
+    header @protected_audio {
+        X-Robots-Tag "noindex, nofollow, noarchive"
+        Content-Disposition "inline"
+        Cache-Control "private, max-age=86400"
+    }
+
+    # =========================================================================
+    # ĐỊNH TUYẾN 4: PHỤC VỤ TRANG TĨNH & SPA
     # =========================================================================
     try_files {path} {path}/ /index.html
     file_server

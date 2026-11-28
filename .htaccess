@@ -32,6 +32,14 @@
     Header always set X-XSS-Protection "1; mode=block"
 </IfModule>
 
+<FilesMatch "\.(mp3|wav|ogg|m4a)$">
+    <IfModule mod_headers.c>
+        Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+        Header always set Content-Disposition "inline"
+        Header always set Cache-Control "private, max-age=86400"
+    </IfModule>
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
@@ -41,6 +49,15 @@
 
     # Bẫy Honeypot: Chặn 403 Forbidden đối với mọi truy cập /hidden-crawler-trap/
     RewriteRule ^hidden-crawler-trap(/.*)?$ - [F,L]
+
+    # Bảo vệ Audio & Audio Manifest: Chặn truy cập trực tiếp (navigate/document), cross-site và hotlink ngoại lai
+    RewriteCond %{REQUEST_URI} ^/(audio/|data/(study|kaiwa)_audio_manifest\.json$) [NC]
+    RewriteCond %{HTTP:Sec-Fetch-Mode} ^navigate$ [NC,OR]
+    RewriteCond %{HTTP:Sec-Fetch-Dest} ^document$ [NC,OR]
+    RewriteCond %{HTTP:Sec-Fetch-Site} ^(cross-site|none)$ [NC,OR]
+    RewriteCond %{HTTP_REFERER} !^$ [NC]
+    RewriteCond %{HTTP_REFERER} !^https?://(tiengnhat-minna\.pages\.dev|tiengnhat\.edu\.vn|[^/]+\.tiengnhat\.edu\.vn|localhost|127\.0\.0\.1)(:[0-9]+)?/ [NC]
+    RewriteRule ^ - [F,L]
 
     # SPA Routing Fallback
     RewriteCond %{REQUEST_FILENAME} !-f
