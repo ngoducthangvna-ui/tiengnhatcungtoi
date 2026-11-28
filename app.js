@@ -1126,6 +1126,8 @@ function prefetchRemainingDataForSearch() {
   scheduleNextSearch();
 }
 
+let lastUserInteractionAt = 0;
+
 function startIdlePrefetch() {
   if (typeof window === 'undefined') return;
   const fallbackQueue = [
@@ -1188,9 +1190,9 @@ function startIdlePrefetch() {
   };
   function processNextIdle() {
     if (queueIdx >= idleQueue.length) return;
-    const quietFor = Date.now() - lastMobileNavInteraction;
-    if (document.hidden || quietFor < 900) {
-      setTimeout(scheduleNextIdle, document.hidden ? 1000 : 900 - quietFor);
+    const quietFor = Date.now() - Math.max(lastMobileNavInteraction || 0, lastUserInteractionAt || 0);
+    if (document.hidden || quietFor < 1500) {
+      setTimeout(scheduleNextIdle, document.hidden ? 1000 : 1500 - quietFor);
       return;
     }
     const nextUrl = idleQueue[queueIdx++];
@@ -2547,7 +2549,7 @@ function renderContent(id, options = {}) {
       contentTransitionTimer = setTimeout(() => {
         if (transitionToken === contentTransitionToken) content.classList.remove('content-entering');
         contentTransitionTimer = null;
-      }, 260);
+      }, 120);
     });
   }
 
@@ -2609,11 +2611,32 @@ function renderContent(id, options = {}) {
     return;
   }
 
+  const scheduleModuleAudioPreload = (rawSampleText, secondSampleText) => {
+    if (typeof window === 'undefined' || !window.StudyVoiceEngine || typeof window.StudyVoiceEngine.preloadForText !== 'function') return;
+    const scheduleIdle = typeof window.requestIdleCallback === 'function'
+      ? (cb) => window.requestIdleCallback(cb, { timeout: 600 })
+      : (cb) => setTimeout(cb, 120);
+    scheduleIdle(() => {
+      try {
+        const clean1 = rawSampleText ? (typeof cleanSpeechText === 'function' ? cleanSpeechText(rawSampleText) : String(rawSampleText)) : '';
+        if (clean1) window.StudyVoiceEngine.preloadForText(clean1);
+        const clean2 = secondSampleText ? (typeof cleanSpeechText === 'function' ? cleanSpeechText(secondSampleText) : String(secondSampleText)) : '';
+        if (clean2 && clean2 !== clean1) window.StudyVoiceEngine.preloadForText(clean2);
+      } catch (_e) {}
+    });
+  };
+
   if (id.startsWith('bai-')) {
     if (typeof LessonViewRenderer !== 'undefined' && typeof LessonViewRenderer.renderLessonView === 'function') {
       const rendered = LessonViewRenderer.renderLessonView(id, content, _buildViewRendererDeps(isCompleted));
       if (rendered === false) {
         renderLazyLoadError(id, content, 'Không tìm thấy nội dung bài học cho mục này.');
+      } else {
+        const lessonObj = Array.isArray(lessonsData) ? lessonsData.find(l => l && l.id === id) : null;
+        const firstVocab = lessonObj && Array.isArray(lessonObj.vocabulary) && lessonObj.vocabulary[0];
+        const firstExample = firstVocab && firstVocab.example;
+        const sampleWord = firstVocab && (firstVocab.hiragana || firstVocab.kanji || firstVocab.jp || firstVocab.word);
+        scheduleModuleAudioPreload(sampleWord, firstExample);
       }
       return;
     }
@@ -2626,6 +2649,9 @@ function renderContent(id, options = {}) {
       const rendered = QuizDokkaiViewRenderer.renderQuizView(id, content, _buildViewRendererDeps(isCompleted));
       if (rendered === false) {
         renderLazyLoadError(id, content, 'Không tìm thấy dữ liệu bài tập cho mục này.');
+      } else {
+        const qList = (typeof practiceQuizData !== 'undefined' && practiceQuizData && Array.isArray(practiceQuizData[id])) ? practiceQuizData[id] : null;
+        if (qList && qList[0]) scheduleModuleAudioPreload(qList[0].question || qList[0].audioText);
       }
       return;
     }
@@ -2639,6 +2665,8 @@ function renderContent(id, options = {}) {
       renderLazyLoadError(id, content, 'Không tìm thấy bài đọc hiểu cho mục này.');
       return;
     }
+    const dObj = (typeof dokkaiData !== 'undefined' && Array.isArray(dokkaiData)) ? dokkaiData.find(d => d && d.id === id) : null;
+    if (dObj && dObj.passage) scheduleModuleAudioPreload(dObj.passage);
     restoreScrollPosition(getModuleScroll(id));
     return;
   }
@@ -2650,6 +2678,12 @@ function renderContent(id, options = {}) {
       renderLazyLoadError(id, content, 'Không tìm thấy dữ liệu Chữ Hán cho mục này.');
       return;
     }
+    const kNum = extractLessonNumber(id);
+    const kObj = (typeof kanjiLessonsData !== 'undefined' && Array.isArray(kanjiLessonsData))
+      ? kanjiLessonsData.find(k => k && (k.lesson === kNum || k.id === id || k.id === `kanji-${kNum}`))
+      : null;
+    const kFirst = kObj && ((Array.isArray(kObj.items) && kObj.items[0]) || (Array.isArray(kObj.kanjiList) && kObj.kanjiList[0]) || (Array.isArray(kObj.words) && kObj.words[0]));
+    if (kFirst) scheduleModuleAudioPreload(kFirst.reading || kFirst.word || kFirst.kanji);
     restoreScrollPosition(getModuleScroll(id));
     return;
   }
@@ -2661,6 +2695,9 @@ function renderContent(id, options = {}) {
       renderLazyLoadError(id, content, 'Không tìm thấy dữ liệu Bộ thủ cho mục này.');
       return;
     }
+    const rFirst = (typeof radicalsData !== 'undefined' && Array.isArray(radicalsData)) ? radicalsData[0] : null;
+    const rItem = rFirst && (Array.isArray(rFirst.radicals) ? rFirst.radicals[0] : rFirst);
+    if (rItem) scheduleModuleAudioPreload(rItem.reading || rItem.nameJp || rItem.kanji || rItem.character);
     restoreScrollPosition(getModuleScroll(id));
     return;
   }
@@ -4896,7 +4933,7 @@ function initQuickSearch() {
         } else if (needAutoTranslate) {
           triggerSearchAutoTranslate(effectiveQuery, currentReqId);
         }
-      }, 100);
+      }, 45);
     });
 
     input.addEventListener('keydown', (e) => {
@@ -5408,6 +5445,34 @@ function restoreScrollPosition(targetScroll) {
   scrollRestoreTimeouts.push(t1, t2, t3);
 }
 
+function syncSidebarActiveItem(targetId) {
+  if (typeof document === 'undefined') return null;
+  const resolvedId = (targetId === 'reference-hub' || targetId === 'master-hub') ? 'ref-kana' : targetId;
+  let targetBtn = null;
+  if (typeof document.querySelector === 'function' && typeof document.querySelectorAll === 'function') {
+    document.querySelectorAll('.menu-item-btn.active').forEach(b => {
+      const bid = b.getAttribute('data-id');
+      if (bid !== resolvedId) b.classList.remove('active');
+    });
+    const safeId = String(resolvedId || '').replace(/["\\]/g, '\\$&');
+    targetBtn = document.querySelector(`.menu-item-btn[data-id="${safeId}"]`);
+    if (targetBtn && targetBtn.classList) {
+      targetBtn.classList.add('active');
+    }
+    return targetBtn;
+  }
+  if (document.querySelectorAll) {
+    document.querySelectorAll('.menu-item-btn').forEach(b => {
+      const bid = b.getAttribute('data-id');
+      const isTarget = (bid === targetId) ||
+        ((targetId === 'reference-hub' || targetId === 'master-hub') && bid === 'ref-kana');
+      b.classList.toggle('active', isTarget);
+      if (isTarget) targetBtn = b;
+    });
+  }
+  return targetBtn;
+}
+
 function switchModule(targetId, updateHash = true) {
   if (!targetId) return;
   cancelAllViewRendererTimers();
@@ -5465,25 +5530,16 @@ function switchModule(targetId, updateHash = true) {
 
   closeMobileSidebar();
 
-  let targetBtn = null;
-  if (document && document.querySelectorAll) {
-    document.querySelectorAll('.menu-item-btn').forEach(b => {
-      const bid = b.getAttribute('data-id');
-      const isTarget = (bid === targetId) ||
-        ((targetId === 'reference-hub' || targetId === 'master-hub') && bid === 'ref-kana');
-      b.classList.toggle('active', isTarget);
-      if (isTarget) targetBtn = b;
-    });
-  }
+  const targetBtn = syncSidebarActiveItem(targetId);
 
   if (targetBtn && targetBtn.closest) {
     const parentGroup = targetBtn.closest('.accordion-group');
     if (parentGroup && parentGroup.classList.contains('open')) {
-      setTimeout(() => {
+      safeRAF(() => {
         if (targetBtn.scrollIntoView) {
-          targetBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          targetBtn.scrollIntoView({ block: 'nearest', behavior: 'auto' });
         }
-      }, 50);
+      });
     }
   }
 
@@ -5526,14 +5582,7 @@ window.syncActiveModuleRoute = function(targetId) {
     }
   }
 
-  if (typeof document !== 'undefined' && document.querySelectorAll) {
-    document.querySelectorAll('.menu-item-btn').forEach(btn => {
-      const bid = btn.getAttribute('data-id');
-      if (bid) {
-        btn.classList.toggle('active', bid === targetId || (targetId === 'ref-kana' && bid === 'reference-hub'));
-      }
-    });
-  }
+  syncSidebarActiveItem(targetId);
 };
 
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
@@ -6056,6 +6105,10 @@ window.enterApp = function(targetHash) {
     const cover = document.getElementById('cover-page-slide');
     if (cover) {
       if (coverTransitionTimer) clearTimeout(coverTransitionTimer);
+      if (typeof window._inlineCoverTimer === 'number') {
+        clearTimeout(window._inlineCoverTimer);
+        window._inlineCoverTimer = null;
+      }
       cover.classList.remove('is-opening');
       cover.classList.add('is-closing');
       cover.style.pointerEvents = 'none';
@@ -6065,7 +6118,7 @@ window.enterApp = function(targetHash) {
         cover.classList.remove('is-closing');
         cover.style.display = 'none';
         coverTransitionTimer = null;
-      }, 250);
+      }, 100);
       try { sessionStorage.setItem('minna_cover_closed', 'true'); } catch (e) {}
     }
 
@@ -6094,6 +6147,9 @@ window.enterAppAt = function(targetHash, el, label) {
 };
 
 window.returnToCoverPage = function() {
+  if (typeof closeMobileSidebar === 'function') {
+    closeMobileSidebar();
+  }
   try {
     sessionStorage.removeItem('minna_cover_closed');
   } catch (e) {}
@@ -6103,17 +6159,16 @@ window.returnToCoverPage = function() {
       clearTimeout(coverTransitionTimer);
       coverTransitionTimer = null;
     }
-    cover.classList.remove('hide-cover', 'is-closing');
-    cover.classList.add('is-opening');
+    if (typeof window._inlineCoverTimer === 'number') {
+      clearTimeout(window._inlineCoverTimer);
+      window._inlineCoverTimer = null;
+    }
+    cover.classList.remove('hide-cover', 'is-closing', 'is-opening');
     cover.style.display = 'flex';
+    cover.style.visibility = 'visible';
     cover.style.pointerEvents = 'auto';
     cover.style.opacity = '1';
     cover.scrollTop = 0;
-    safeRAF(() => {
-      safeRAF(() => {
-        cover.classList.remove('is-opening');
-      });
-    });
   }
   try {
     if (window.history && window.history.replaceState) {
@@ -7695,7 +7750,7 @@ function initPressFeedback() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const controls = 'button, a[href], summary, input[type="button"], input[type="submit"], input[type="checkbox"], input[type="radio"], [role="button"], [role="tab"], [role="menuitem"], [role="option"], [role="switch"]';
   const animations = new WeakMap();
-  const pressDuration = 85;
+  const pressDuration = 45;
   let press = null;
 
   const motionEnabled = () => !reducedMotion.matches && document.documentElement.dataset.thermalMode !== 'true';
@@ -7727,14 +7782,14 @@ function initPressFeedback() {
     const progress = animation.effect.getComputedTiming().progress ?? 0;
     const scale = 1 - (1 - depth) * progress;
     if (!rebound) {
-      animateScale(control, [{ scale }, { scale: 1 }], { duration: 120, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+      animateScale(control, [{ scale }, { scale: 1 }], { duration: 75, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
       return;
     }
 
     animateScale(control, [
       { scale },
       { scale: 1 }
-    ], { duration: 165, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+    ], { duration: 95, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
   }
 
   const capture = { capture: true, passive: true };
@@ -7770,10 +7825,51 @@ function initPressFeedback() {
     const control = findControl(event.target);
     if (typeof control?.animate !== 'function') return;
     animateScale(control, [{ scale: 1 }, { scale: 0.96, offset: 0.35 }, { scale: 1 }], {
-      duration: 165,
+      duration: 105,
       easing: 'cubic-bezier(0.32, 0.72, 0, 1)'
     });
   }, capture);
+}
+
+function initSpeculativePrefetchOnTouch() {
+  if (typeof document === 'undefined' || !document.addEventListener) return;
+  const prefetchedTargets = new Set();
+
+  document.addEventListener('pointerdown', (event) => {
+    lastUserInteractionAt = Date.now();
+    const targetEl = event.target && typeof event.target.closest === 'function' ? event.target : null;
+    if (!targetEl) return;
+
+    const navTrigger = targetEl.closest('.menu-item-btn[data-id], [data-module-id], [data-target]');
+    if (navTrigger) {
+      const rawTarget = navTrigger.getAttribute('data-id')
+        || navTrigger.getAttribute('data-module-id')
+        || navTrigger.getAttribute('data-target')
+        || '';
+      const cleanTarget = String(rawTarget).replace(/^#/, '').trim();
+      if (cleanTarget && !prefetchedTargets.has(cleanTarget) && typeof ensureModuleDataLoaded === 'function' && !isModuleDataReady(cleanTarget)) {
+        prefetchedTargets.add(cleanTarget);
+        Promise.resolve(ensureModuleDataLoaded(cleanTarget)).catch(() => {
+          prefetchedTargets.delete(cleanTarget);
+        });
+      }
+    }
+
+    if (!targetEl.closest('[class*="kaiwa-"], #kaiwa-section, [data-module="kaiwa"]')) {
+      const audioTrigger = targetEl.closest('.vocab-audio-btn, [data-speak], [data-audio-text], [onclick*="speakJapanese"]');
+      if (audioTrigger && typeof window !== 'undefined' && window.StudyVoiceEngine) {
+        if (typeof window.StudyVoiceEngine.warmup === 'function') {
+          window.StudyVoiceEngine.warmup();
+        }
+        const speakText = audioTrigger.getAttribute('data-speak')
+          || audioTrigger.getAttribute('data-audio-text')
+          || audioTrigger.getAttribute('data-text');
+        if (speakText && typeof window.StudyVoiceEngine.preloadForText === 'function') {
+          window.StudyVoiceEngine.preloadForText(speakText);
+        }
+      }
+    }
+  }, { capture: true, passive: true });
 }
 
 window.renderUserAccountChips = renderUserAccountChips;
@@ -7790,6 +7886,7 @@ if (document && document.addEventListener) {
     initModuleScrollPositions();
     initDeviceSettings();
     initPressFeedback();
+    initSpeculativePrefetchOnTouch();
     initThemeToggle();
     initFuriganaToggle();
     initFullscreenToggle();

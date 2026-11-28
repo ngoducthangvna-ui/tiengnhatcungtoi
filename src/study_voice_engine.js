@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const ASSET_VERSION = '20261128_02';
+  const ASSET_VERSION = '20261128_04';
   const STUDY_AUDIO_VERSION = '20261128_02';
   const currentScriptSrc = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src)
     ? document.currentScript.src
@@ -18,6 +18,7 @@
 
   const pending = new Map();
   const packBufferCache = new Map(); // LRU cache (max 10 decoded AudioBuffers)
+  const packLoadingPromises = new Map();
   const MAX_CACHED_PACKS = 10;
 
   let worker;
@@ -27,6 +28,7 @@
   let manifestPromise = null;
   let manifestData = undefined; // undefined = not loaded, null = unavailable, object = loaded
   let fuzzyItemsMap = null;
+  let warmedUp = false;
 
   function normalizeLookupKey(text) {
     if (!text) return '';
@@ -61,7 +63,7 @@
       .then(data => {
         if (data && Array.isArray(data.packs) && data.items) {
           manifestData = data;
-          fuzzyItemsMap = buildFuzzyIndex(data.items);
+          fuzzyItemsMap = null;
           ready = true;
         } else {
           manifestData = null;
@@ -83,6 +85,9 @@
     const stripped = key.replace(/[。．.！？?!]+$/, '');
     if (stripped && manifest.items[stripped]) return manifest.items[stripped];
     if (stripped && manifest.items[stripped + '。']) return manifest.items[stripped + '。'];
+    if (!fuzzyItemsMap) {
+      fuzzyItemsMap = buildFuzzyIndex(manifest.items);
+    }
     if (fuzzyItemsMap) {
       const fk = normalizeFuzzyKey(text);
       if (fk && fuzzyItemsMap.has(fk)) return fuzzyItemsMap.get(fk);
@@ -97,21 +102,32 @@
       packBufferCache.set(packRelPath, cached);
       return cached;
     }
+    if (packLoadingPromises.has(packRelPath)) {
+      return packLoadingPromises.get(packRelPath);
+    }
     const ver = packVersion || STUDY_AUDIO_VERSION;
     const url = baseRootUrl
       ? new URL(`${packRelPath}?v=${ver}`, baseRootUrl).href
       : `${packRelPath}?v=${ver}`;
-    const res = await fetch(url, { cache: 'default' });
-    if (!res || !res.ok) throw new Error(`Không tải được gói âm thanh ${packRelPath}`);
-    const arrBuf = await res.arrayBuffer();
-    const audioBuf = await ctx.decodeAudioData(arrBuf);
 
-    if (packBufferCache.size >= MAX_CACHED_PACKS) {
-      const oldestKey = packBufferCache.keys().next().value;
-      packBufferCache.delete(oldestKey);
-    }
-    packBufferCache.set(packRelPath, audioBuf);
-    return audioBuf;
+    const loadPromise = (async () => {
+      const res = await fetch(url, { cache: 'default' });
+      if (!res || !res.ok) throw new Error(`Không tải được gói âm thanh ${packRelPath}`);
+      const arrBuf = await res.arrayBuffer();
+      const audioBuf = await ctx.decodeAudioData(arrBuf);
+
+      if (packBufferCache.size >= MAX_CACHED_PACKS) {
+        const oldestKey = packBufferCache.keys().next().value;
+        packBufferCache.delete(oldestKey);
+      }
+      packBufferCache.set(packRelPath, audioBuf);
+      return audioBuf;
+    })().finally(() => {
+      packLoadingPromises.delete(packRelPath);
+    });
+
+    packLoadingPromises.set(packRelPath, loadPromise);
+    return loadPromise;
   }
 
   async function playSpriteEntry(ctx, manifest, entry, { speed, signal, onPlaying }) {
@@ -403,13 +419,58 @@
     if (!started) throw new Error('Văn bản không có nội dung để đọc.');
   }
 
-  // Preload nhẹ manifest sau khi trang rảnh để lần bấm loa đầu tiên phát tức thì 0ms
+  function getAudioContext() {
+    const AudioContextType = root.AudioContext || root.webkitAudioContext;
+    if (!AudioContextType) return null;
+    if (!context || context.state === 'closed') context = new AudioContextType();
+    return context;
+  }
+
+  function warmup() {
+    if (warmedUp) return;
+    warmedUp = true;
+    try {
+      const ctx = getAudioContext();
+      if (ctx && ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+    } catch (_) {}
+    loadStudyManifest().catch(() => {});
+  }
+
+  async function preloadForText(text) {
+    if (!text) return false;
+    try {
+      const ctx = getAudioContext();
+      if (!ctx) return false;
+      const manifest = await loadStudyManifest();
+      const entry = lookupSpriteEntry(manifest, text);
+      if (!entry) return false;
+      const [packIdx] = entry;
+      const packRelPath = manifest.packs[packIdx];
+      if (!packRelPath || packBufferCache.has(packRelPath)) return Boolean(packRelPath);
+      await loadPackAudioBuffer(ctx, packRelPath, manifest.version);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // Preload nhẹ manifest lúc rảnh và mở sẵn AudioContext ở lần chạm đầu tiên
   if (typeof window !== 'undefined' && typeof fetch === 'function') {
-    setTimeout(() => { loadStudyManifest(); }, 1200);
+    const scheduleIdle = typeof window.requestIdleCallback === 'function'
+      ? (cb) => window.requestIdleCallback(cb, { timeout: 600 })
+      : (cb) => setTimeout(cb, 300);
+    scheduleIdle(() => { loadStudyManifest(); });
+    if (typeof document !== 'undefined' && document.addEventListener) {
+      document.addEventListener('pointerdown', warmup, { once: true, passive: true });
+    }
   }
 
   root.StudyVoiceEngine = {
     play,
+    warmup,
+    preloadForText,
     isReady: () => ready,
     normalizeLookupKey,
     normalizeFuzzyKey,

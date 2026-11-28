@@ -4,8 +4,8 @@
  */
 'use strict';
 
-const ASSET_VERSION = '20261128_02';
-const CACHE_VERSION = 'minna-pwa-v20261128_02';
+const ASSET_VERSION = '20261128_04';
+const CACHE_VERSION = 'minna-pwa-v20261128_04';
 
 const CORE_ASSETS = [
   './',
@@ -93,6 +93,19 @@ function isCacheableRequest(request) {
     if (url.protocol !== 'http:' && url.protocol !== 'https:') return false;
     if (url.pathname.startsWith('/api/')) return false;
     return url.origin === self.location.origin;
+  } catch (_err) {
+    return false;
+  }
+}
+
+// Phase 3 Pure Helper: Detect immutable versioned static assets (?v=20261128_04)
+function isImmutableVersionedAsset(requestUrl) {
+  if (!requestUrl) return false;
+  try {
+    const url = new URL(requestUrl, self.location.origin);
+    if (url.origin !== self.location.origin) return false;
+    if (!url.searchParams.get('v')) return false;
+    return /\.(js|css|json|mp3|wav|ogg|png|svg|webp|woff2|wasm)$/i.test(url.pathname);
   } catch (_err) {
     return false;
   }
@@ -215,8 +228,13 @@ async function handleStaleWhileRevalidate(rawRequest) {
   }
 
   const cachedResponse = await caches.match(request, { ignoreSearch: false });
-  if (cachedResponse && new URL(request.url).pathname.startsWith('/src/study-voice/v1/') && !rangeHeader) {
-    return cachedResponse;
+  if (cachedResponse && !rangeHeader) {
+    if (new URL(request.url).pathname.startsWith('/src/study-voice/v1/') || isImmutableVersionedAsset(request.url)) {
+      return cachedResponse;
+    }
+  }
+  if (cachedResponse && rangeHeader && isImmutableVersionedAsset(request.url)) {
+    return await buildRangeResponse(cachedResponse, rangeHeader);
   }
   const networkPromise = fetchAndCache(request, CACHE_VERSION);
 
