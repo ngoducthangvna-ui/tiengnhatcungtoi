@@ -6910,7 +6910,7 @@ const kanji_11_15 = [
         "kanji": "上の妹",
         "reading": "うえのいもうと",
         "hanViet": "THƯỢNG MUỘI",
-        "meaning": "Chị gái kế",
+        "meaning": "Em gái lớn hơn trong các em gái",
         "type": "Danh từ",
         "kanjiCount": 2,
         "kanjis": [
@@ -6941,8 +6941,8 @@ const kanji_11_15 = [
             "kunyomi": "いもうと"
           }
         ],
-        "mnemonic": "【Cấu thành】: 上 (THƯỢNG: Bên trên [Đường chân trời]) + 妹 (MUỘI: Em gái [Nữ (女: người con gái)])\n【Mẹo nhớ từ】: Nét nghĩa của 上 (THƯỢNG: Bên trên) khéo léo kết duyên cùng 妹 (MUỘI: Em gái) mở ra hình ảnh biểu trưng cho Chị gái kế ➔ 上の妹 (うえのいもうと).",
-        "example": "上の妹は 病院で 働いています。 (Người em gái kế của tôi đang làm việc ở bệnh viện.)"
+        "mnemonic": "【Mẹo nhớ】: 上 chỉ người lớn tuổi hơn, 妹 là em gái. 上の妹 là người lớn hơn trong hai em gái của mình.",
+        "example": "上の妹は 病院で 働いています。 (Em lớn trong hai em gái của tôi đang làm việc ở bệnh viện.)"
       },
       {
         "id": "v-15-28",
@@ -6950,7 +6950,7 @@ const kanji_11_15 = [
         "kanji": "下の妹",
         "reading": "したのいもうと",
         "hanViet": "HẠ MUỘI",
-        "meaning": "Em gái kế",
+        "meaning": "Em gái nhỏ hơn trong các em gái",
         "type": "Danh từ",
         "kanjiCount": 2,
         "kanjis": [
@@ -6981,8 +6981,8 @@ const kanji_11_15 = [
             "kunyomi": "いもうと"
           }
         ],
-        "mnemonic": "【Cấu thành】: 下 (HẠ: Dưới [Đường chân trời]) + 妹 (MUỘI: Em gái [Nữ (女: người con gái)])\n【Mẹo nhớ từ】: Nét nghĩa của 下 (HẠ: Dưới) khéo léo kết duyên cùng 妹 (MUỘI: Em gái) mở ra hình ảnh biểu trưng cho Em gái kế ➔ 下の妹 (したのいもうと).",
-        "example": "下の妹は まだ 高校生です。 (Cô em gái út của tôi vẫn còn là học sinh cấp 3.)"
+        "mnemonic": "【Mẹo nhớ】: 下 chỉ người nhỏ tuổi hơn, 妹 là em gái. 下の妹 là người nhỏ hơn trong hai em gái của mình.",
+        "example": "下の妹は まだ 高校生です。 (Em nhỏ trong hai em gái của tôi vẫn còn là học sinh cấp 3.)"
       }
     ]
   }

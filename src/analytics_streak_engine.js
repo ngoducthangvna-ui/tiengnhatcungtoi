@@ -4,11 +4,11 @@
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory();
+    module.exports = factory(root);
   } else {
-    root.AnalyticsStreakEngine = factory();
+    root.AnalyticsStreakEngine = factory(root);
   }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof self !== 'undefined' ? self : this, function (root) {
   'use strict';
 
   const STREAK_KEY = 'minna_daily_streak_v1';
@@ -17,6 +17,7 @@
   const memCache = {};
 
   function readJson(key, fallback) {
+    if (root.StorageEngine?.secureGetJson) return root.StorageEngine.secureGetJson(key, fallback);
     try {
       if (typeof localStorage !== 'undefined' && localStorage !== null) {
         const raw = localStorage.getItem(key);
@@ -29,6 +30,10 @@
   }
 
   function writeJson(key, value) {
+    if (root.StorageEngine?.secureSet) {
+      root.StorageEngine.secureSet(key, JSON.stringify(value));
+      return value;
+    }
     memCache[key] = value;
     try {
       if (typeof localStorage !== 'undefined' && localStorage !== null) {

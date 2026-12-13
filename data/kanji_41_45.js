@@ -6376,41 +6376,21 @@ const kanji_41_45 = [
       },
       {
         "id": "v-45-26",
-        "word": "美味く行く",
-        "kanji": "美味く行く",
+        "word": "うまく行く",
+        "kanji": "うまく行く",
         "reading": "うまくいく",
-        "hanViet": "MỸ VỊ HÀNH",
-        "meaning": "Tiến hành thuận lợi",
+        "hanViet": "HÀNH",
+        "meaning": "Diễn ra suôn sẻ, tiến triển thuận lợi",
         "type": "Động từ",
-        "kanjiCount": 3,
+        "kanjiCount": 1,
         "kanjis": [
-          "美",
-          "味",
           "行"
         ],
-        "strokes": 23,
-        "radicals": "dương 羊 (+3 nét)",
-        "onyomi": "ビ ミ",
-        "kunyomi": "うつく.しい",
+        "strokes": 6,
+        "radicals": "hành 行 (+0 nét)",
+        "onyomi": "コウ ギョウ アン",
+        "kunyomi": "い.く ゆ.く -ゆ.き -ゆき -い.き -いき おこな.う おこ.なう",
         "components": [
-          {
-            "kanji": "美",
-            "hanViet": "MỸ",
-            "meaning": "Xinh đẹp",
-            "strokes": 9,
-            "radical": "dương 羊 (+3 nét)",
-            "onyomi": "ビ ミ",
-            "kunyomi": "うつく.しい"
-          },
-          {
-            "kanji": "味",
-            "hanViet": "VỊ",
-            "meaning": "Hương vị",
-            "strokes": 8,
-            "radical": "khẩu 口 (+5 nét)",
-            "onyomi": "ミ",
-            "kunyomi": "あじ あじ.わう"
-          },
           {
             "kanji": "行",
             "hanViet": "HÀNH",
@@ -6421,8 +6401,8 @@ const kanji_41_45 = [
             "kunyomi": "い.く ゆ.く -ゆ.き -ゆき -い.き -いき おこな.う おこ.なう"
           }
         ],
-        "mnemonic": "【Cấu thành】: 美 (MỸ: Xinh đẹp [Dương (羊: con cừu non)]) + 味 (VỊ: Hương vị [Khẩu (口: miệng nếm)]) + 行 (HÀNH: Đi [Xích (彳: bước chân trái)])\n【Mẹo nhớ từ】: Chuỗi ý niệm liên hoàn: 美 (MỸ: Xinh đẹp) + 味 (VỊ: Hương vị) + 行 (HÀNH: Đi) cùng tương trợ bồi đắp ngữ nghĩa để phác họa hoàn chỉnh hình ảnh Tiến hành thuận lợi ➔ 美味く行く (うまくいく).",
-        "example": "色々 準備したのに、仕事が 美味く行きませんでした。 (Mặc dù đã chuẩn bị đủ thứ nhưng công việc vẫn không diễn ra suôn sẻ.)"
+        "mnemonic": "【Chiết tự】: 行 mang nghĩa đi.\n【Mẹo nhớ】: Khi mọi việc “đi” đúng hướng, ta nói うまくいく. Cụm này thường được viết bằng kana.",
+        "example": "色々 準備したのに、仕事が うまくいきませんでした。 (Mặc dù đã chuẩn bị đủ thứ nhưng công việc vẫn không diễn ra suôn sẻ.)"
       },
       {
         "id": "v-45-27",

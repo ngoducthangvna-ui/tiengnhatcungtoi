@@ -6350,7 +6350,7 @@ const kanji_1_5 = [
         "kanji": "彼女",
         "reading": "かのじょ",
         "hanViet": "BỈ - NỮ",
-        "meaning": "Cố ấy",
+        "meaning": "Cô ấy",
         "type": "Danh từ",
         "kanjiCount": 2,
         "kanjis": [

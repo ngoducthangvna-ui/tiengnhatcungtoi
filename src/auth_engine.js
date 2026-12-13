@@ -401,7 +401,9 @@
       const examBests = se.secureGetJsonRaw(getPhysicalKey('jlpt_exam_bests'), {}) || {};
 
       // Phase 3: Pure Logic
-      const completedModulesCount = Array.isArray(completedModules) ? completedModules.length : 0;
+      const completedIds = new Set(Array.isArray(completedModules) ? completedModules : []);
+      const completedModulesCount = completedIds.size;
+      const completedLessonsCount = [...completedIds].filter(id => /^bai-(?:[1-9]|[1-4]\d|50)$/.test(id)).length;
       const learnedRadicalsCount = Array.isArray(radicals) ? radicals.length : 0;
 
       let learnedKanjiCount = 0;
@@ -418,7 +420,8 @@
         const item = practice[qk];
         if (item && (item.submitted || typeof item.score === 'number')) {
           quizCompletedCount++;
-          quizTotalScore += Number(item.score || 0);
+          const percent = typeof item.score === 'number' ? item.score : item.score?.percentage;
+          quizTotalScore += Number.isFinite(percent) ? Math.min(100, Math.max(0, percent)) : 0;
         }
       }
       const quizAvgScore = quizCompletedCount > 0 ? Math.round(quizTotalScore / quizCompletedCount) : 0;
@@ -488,6 +491,7 @@
       return {
         uid: cleanUid,
         completedModulesCount,
+        completedLessonsCount,
         learnedKanjiCount,
         learnedRadicalsCount,
         quizCompletedCount,

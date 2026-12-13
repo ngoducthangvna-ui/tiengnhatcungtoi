@@ -21,7 +21,7 @@ const kanji_46_50 = [
         "reading": "わたす",
         "hanViet": "ĐỘ",
         "meaning": "Đưa cho, trao cho",
-        "type": "Danh từ",
+        "type": "Động từ",
         "kanjiCount": 1,
         "kanjis": [
           "渡"
@@ -271,7 +271,7 @@ const kanji_46_50 = [
         "reading": "ちょうど",
         "hanViet": "ĐINH ĐỘ",
         "meaning": "Vừa vặn, đúng lúc, hợp, vừa",
-        "type": "Danh từ",
+        "type": "Phó từ",
         "kanjiCount": 2,
         "kanjis": [
           "丁",
@@ -591,7 +591,7 @@ const kanji_46_50 = [
         "reading": "いまいいでしょうか",
         "hanViet": "KIM LƯƠNG",
         "meaning": "Bây giờ có được không",
-        "type": "Danh từ",
+        "type": "Câu giao tiếp",
         "kanjiCount": 2,
         "kanjis": [
           "今",
@@ -986,33 +986,33 @@ const kanji_46_50 = [
       },
       {
         "id": "v-47-2",
-        "word": "指す",
-        "kanji": "指す",
+        "word": "差す",
+        "kanji": "差す",
         "reading": "さす",
-        "hanViet": "CHỈ",
-        "meaning": "Che ( dù )",
-        "type": "Danh từ",
+        "hanViet": "SOA",
+        "meaning": "Giương ô, che ô",
+        "type": "Động từ",
         "kanjiCount": 1,
         "kanjis": [
-          "指"
+          "差"
         ],
-        "strokes": 9,
-        "radicals": "thủ 手 (+6 nét)",
-        "onyomi": "シ",
-        "kunyomi": "ゆび さ.す -さ.し",
+        "strokes": 10,
+        "radicals": "công 工 (+7 nét)",
+        "onyomi": "サ",
+        "kunyomi": "さ.す さ.し",
         "components": [
           {
-            "kanji": "指",
-            "hanViet": "CHỈ",
-            "meaning": "Ngón tay",
-            "strokes": 9,
-            "radical": "thủ 手 (+6 nét)",
-            "onyomi": "シ",
-            "kunyomi": "ゆび さ.す -さ.し"
+            "kanji": "差",
+            "hanViet": "SOA",
+            "meaning": "Chênh lệch, giương lên",
+            "strokes": 10,
+            "radical": "công 工 (+7 nét)",
+            "onyomi": "サ",
+            "kunyomi": "さ.す さ.し"
           }
         ],
-        "mnemonic": "【Chiết tự】: Gồm Bộ Thủ (扌: bàn tay khéo léo) kết hợp với Chữ Chỉ (旨: hướng về phía trước)\n【Mẹo nhớ】: Bàn tay (扌) đưa một ngón tay thon dài chỉ hướng về phía trước và để đeo nhẫn quý: NGÓN TAY, CHỈ ĐẠO (指).",
-        "example": "外は 傘を 指している 人が いますから、雨が 降っているようです。 (Bên ngoài có người đang che ô nên hình như trời đang mưa.)"
+        "mnemonic": "【Chiết tự】: Phía dưới chữ 差 là bộ Công (工).\n【Mẹo nhớ】: Hình dung nét ngang như tán ô được giương lên. Che ô là 傘を差す, còn chỉ tay là 指を指す.",
+        "example": "外は 傘を 差している 人が いますから、雨が 降っているようです。 (Bên ngoài có người đang che ô nên hình như trời đang mưa.)"
       },
       {
         "id": "v-47-3",
@@ -1911,7 +1911,7 @@ const kanji_46_50 = [
         "reading": "におい",
         "hanViet": "CÁI",
         "meaning": "Mùi",
-        "type": "Tính từ",
+        "type": "Danh từ",
         "kanjiCount": 1,
         "kanjis": [
           "匂"
@@ -2271,7 +2271,7 @@ const kanji_46_50 = [
         "reading": "おろす",
         "hanViet": "GIÁNG",
         "meaning": "Dỡ hàng, thả khách, trả khách",
-        "type": "Danh từ",
+        "type": "Động từ",
         "kanjiCount": 1,
         "kanjis": [
           "降"
@@ -2300,8 +2300,8 @@ const kanji_46_50 = [
         "kanji": "下ろす",
         "reading": "おろす",
         "hanViet": "HẠ",
-        "meaning": "Tháo xuống, gỡ xuống, lấy xuống, hạ xuống",
-        "type": "Danh từ",
+        "meaning": "Hạ xuống, lấy xuống, rút tiền",
+        "type": "Động từ",
         "kanjiCount": 1,
         "kanjis": [
           "下"
@@ -2711,7 +2711,7 @@ const kanji_46_50 = [
         "reading": "いや",
         "hanViet": "HIỀM",
         "meaning": "Không thích, không ưa, bực bội, ghét",
-        "type": "Danh từ",
+        "type": "Tính từ đuôi な",
         "kanjiCount": 1,
         "kanjis": [
           "嫌"
@@ -3070,8 +3070,8 @@ const kanji_46_50 = [
         "kanji": "厳酷",
         "reading": "げんこく",
         "hanViet": "NGHIÊM KHỐC",
-        "meaning": "Nghiêm khắc",
-        "type": "Danh từ",
+        "meaning": "Khắc nghiệt, nghiêm khắc",
+        "type": "Tính từ đuôi な",
         "kanjiCount": 2,
         "kanjis": [
           "厳",
@@ -3220,7 +3220,7 @@ const kanji_46_50 = [
         "kanji": "載せる",
         "reading": "のせる",
         "hanViet": "TẢI",
-        "meaning": "Đặt lên, chất lên",
+        "meaning": "Đăng bài, đăng tải trên báo",
         "type": "Động từ",
         "kanjiCount": 1,
         "kanjis": [
@@ -3361,7 +3361,7 @@ const kanji_46_50 = [
         "reading": "すごす",
         "hanViet": "QUÁ",
         "meaning": "Trải qua, sống",
-        "type": "Danh từ",
+        "type": "Động từ",
         "kanjiCount": 1,
         "kanjis": [
           "過"
@@ -4251,7 +4251,7 @@ const kanji_46_50 = [
         "reading": "せかいてきに",
         "hanViet": "THẾ GIỚI ĐÍCH",
         "meaning": "Phạm vi toàn cầu, tính toàn cầu",
-        "type": "Danh từ",
+        "type": "Phó từ",
         "kanjiCount": 3,
         "kanjis": [
           "世",

@@ -3650,8 +3650,8 @@ const kanji_6_10 = [
         "kanji": "いいえ、結構です",
         "reading": "いいえ、けっこうです",
         "hanViet": "KẾT CẤU",
-        "meaning": "Không, tôi đủ rồi / Dạ thôi được rồi",
-        "type": "Danh từ",
+        "meaning": "Dạ thôi, tôi đủ rồi ạ",
+        "type": "Câu giao tiếp",
         "kanjiCount": 2,
         "kanjis": [
           "結",
@@ -3682,7 +3682,7 @@ const kanji_6_10 = [
           }
         ],
         "mnemonic": "【Cấu thành】: 結 (KẾT: Kết nối [Mịch (糸: sợi tơ hồng)]) + 構 (CẤU: Kết cấu [Mộc (木: xà gỗ)])\n【Mẹo nhớ từ】: Kết (結: thắt lại) + Cấu (構: kết cấu vừa vặn). Lời từ chối nhã nhặn: 'Dạ thôi, mọi thứ đã rất trọn vẹn và đủ đầy rồi ạ' ➔ KHÔNG, TÔI ĐỦ RỒI / DẠ THÔI ĐƯỢC RỒI.",
-        "example": "いいえ、結構です。おなかいっぱいです。 (Không, cảm ơn tôi đủ rồi. Tôi no rồi ạ.)"
+        "example": "いいえ、結構です。おなかいっぱいです。 (Dạ thôi, cảm ơn. Tôi no rồi ạ.)"
       },
       {
         "id": "v-8-46",

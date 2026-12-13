@@ -110,7 +110,7 @@
     const link = document.createElement('link');
     link.id = 'exam-engine-styles';
     link.rel = 'stylesheet';
-    link.href = 'src/exam_style.css?v=20261128_04';
+    link.href = 'src/exam_style.css?v=20261214_01';
     document.head.appendChild(link);
   }
 
@@ -120,12 +120,12 @@
   function ensureFuriganaMapLoaded() {
     if (root.EXAM_FURIGANA && typeof root.EXAM_FURIGANA === 'object') return Promise.resolve();
     if (root.NavigationEngine && typeof root.NavigationEngine.loadScriptAsync === 'function') {
-      return root.NavigationEngine.loadScriptAsync('data/exam_furigana.js?v=20261128_04');
+      return root.NavigationEngine.loadScriptAsync('data/exam_furigana.js?v=20261214_01');
     }
     return new Promise((resolve) => {
       if (typeof document === 'undefined') return resolve();
       const s = document.createElement('script');
-      s.src = 'data/exam_furigana.js?v=20261128_04';
+      s.src = 'data/exam_furigana.js?v=20261214_01';
       s.onload = () => resolve();
       s.onerror = () => resolve();
       document.head.appendChild(s);
@@ -147,7 +147,7 @@
       return Promise.all(promises);
     }
 
-    const scriptUrl = isN5 ? 'data/exams_n5.js?v=20261128_04' : 'data/exams_n4.js?v=20261128_04';
+    const scriptUrl = isN5 ? 'data/exams_n5.js?v=20261214_01' : 'data/exams_n4.js?v=20261214_01';
     if (root.NavigationEngine && typeof root.NavigationEngine.loadScriptAsync === 'function') {
       promises.push(root.NavigationEngine.loadScriptAsync(scriptUrl));
       return Promise.all(promises);
@@ -428,9 +428,10 @@
     clearInterval(state.timerInterval); state.timerInterval = null;
     if (state.examMode !== 'timed') return;
 
+    const deadline = Date.now() + state.timeRemainingSeconds * 1000;
     state.timerInterval = setInterval(() => {
       if (state.timeRemainingSeconds > 0) {
-        state.timeRemainingSeconds--;
+        state.timeRemainingSeconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
         updateTimerDisplay();
         if (state.timeRemainingSeconds === 0) {
           clearInterval(state.timerInterval); state.timerInterval = null;
@@ -567,8 +568,8 @@
     if (root.StorageEngine && root.StorageEngine.KEYS) {
       root.StorageEngine.secureSet(root.StorageEngine.KEYS.EXAM_HISTORY, JSON.stringify(trimmed));
       const bests = root.StorageEngine.secureGetJson(root.StorageEngine.KEYS.EXAM_BESTS, {}) || {};
-      const curBest = bests[result.examCode] || 0;
-      if (result.score > curBest) {
+      const curBest = bests[result.examCode];
+      if (curBest === undefined || result.score > curBest) {
         bests[result.examCode] = result.score;
         root.StorageEngine.secureSet(root.StorageEngine.KEYS.EXAM_BESTS, JSON.stringify(bests));
       }
@@ -581,7 +582,14 @@
 
   function getBestScores() {
     if (root.StorageEngine && root.StorageEngine.KEYS) {
-      return root.StorageEngine.secureGetJson(root.StorageEngine.KEYS.EXAM_BESTS, {}) || {};
+      const bests = root.StorageEngine.secureGetJson(root.StorageEngine.KEYS.EXAM_BESTS, {}) || {};
+      // Earlier versions omitted first attempts scoring zero.
+      for (const result of getExamHistory()) {
+        if (result?.status === 'SUBMITTED' && result.score === 0 && bests[result.examCode] === undefined) {
+          bests[result.examCode] = 0;
+        }
+      }
+      return bests;
     }
     return {};
   }
@@ -1841,6 +1849,7 @@
         date: new Date().toISOString().split('T')[0],
         status: 'SUBMITTED',
         locked: true,
+        submittedAt: Date.now(),
         reason: isAuto ? 'timer_timeout' : 'user_manual_submit',
         answers
       };

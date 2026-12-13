@@ -1205,7 +1205,15 @@ function startIdlePrefetch() {
 function updateHeaderProgress() {
   const completed = getCompletedModules();
   const total = getTotalCurriculumModules();
-  const count = completed.length;
+  const count = new Set(completed).size;
+  const lessons = new Set(completed.filter(id => /^bai-(?:[1-9]|[1-4]\d|50)$/.test(id))).size;
+  const ring = document.querySelector?.('.neo-hero-ring-center .ring-fill');
+  const label = document.querySelector?.('.neo-ring-pct');
+  if (label) label.textContent = `${lessons * 2}%`;
+  if (ring?.setAttribute) {
+    ring.setAttribute('stroke-dasharray', `${2 * Math.PI * 46 * lessons / 50} 290`);
+    ring.setAttribute('stroke-linecap', lessons ? 'round' : 'butt');
+  }
   const percent = total > 0 ? Math.min(100, Math.round((count / total) * 100)) : 0;
 
   const sub = document.getElementById('header-goal-subtitle');
@@ -2483,6 +2491,8 @@ function renderContent(id, options = {}) {
   if (!content) return;
 
   cancelAllViewRendererTimers();
+  clearInterval(quizTimerInterval);
+  quizTimerInterval = null;
   const prevActiveId = currentActiveId;
   if (prevActiveId && prevActiveId !== id) {
     window.KaiwaEngine?.cancelRecording?.(false);
@@ -3316,84 +3326,68 @@ let quizTimerInterval = null;
 let quizSecondsLeft = 30 * 60;
 let isQuizTimerPaused = false;
 
-window.initQuizTimer = function() {
-  if (quizTimerInterval) {
-    clearInterval(quizTimerInterval);
-    quizTimerInterval = null;
+let quizDeadline = 0;
+let timedQuizId = '';
+
+function storeQuizClock() {
+  if (!/^quiz-\d+$/.test(timedQuizId)) return;
+  const state = getPracticeQuizState(timedQuizId);
+  if (state.submitted) return;
+  state.timer = isQuizTimerPaused ? { pausedSeconds: quizSecondsLeft } : { deadline: quizDeadline };
+  savePracticeQuizState(timedQuizId, state);
+}
+
+function updateQuizPauseButton() {
+  const pauseBtn = document.getElementById('btn-pause-timer');
+  if (!pauseBtn) return;
+  const label = isQuizTimerPaused ? 'Tiếp tục' : 'Tạm dừng';
+  pauseBtn.textContent = label;
+  pauseBtn.setAttribute?.('title', label + ' tính giờ');
+  pauseBtn.setAttribute?.('aria-label', label);
+  pauseBtn.classList?.toggle?.('is-paused', isQuizTimerPaused);
+  pauseBtn.style.display = 'inline-flex';
+}
+
+function tickQuizClock() {
+  if (!isQuizTimerPaused) quizSecondsLeft = Math.max(0, Math.ceil((quizDeadline - Date.now()) / 1000));
+  const time = [Math.floor(quizSecondsLeft / 60), quizSecondsLeft % 60].map(n => String(n).padStart(2, '0')).join(':');
+  for (const id of ['quiz-timer-clock', 'quizMiniClockText']) {
+    const clock = document.getElementById(id);
+    if (!clock) continue;
+    clock.textContent = time;
+    clock.classList?.remove?.('timer-finished');
+    clock.classList?.toggle?.('timer-warning', quizSecondsLeft <= 300);
   }
-  if (typeof removeQuizMiniTimerWidget === 'function') {
-    removeQuizMiniTimerWidget();
+  document.getElementById('quizMiniTimerPill')?.classList?.toggle?.('timer-warning', quizSecondsLeft <= 300);
+  if (quizSecondsLeft || timedQuizId !== currentActiveId) return;
+  clearInterval(quizTimerInterval);
+  quizTimerInterval = null;
+  if (!getPracticeQuizState(timedQuizId).submitted) {
+    showToast('Đã hết 30 phút làm bài! Hệ thống đang tự động nộp bài...');
+    finalizePracticeQuizSubmission(timedQuizId);
   }
+}
+
+window.initQuizTimer = function(quizId = currentActiveId) {
+  clearInterval(quizTimerInterval);
+  removeQuizMiniTimerWidget();
   const topActions = document.getElementById('quizTopBarActions');
   if (topActions) topActions.style.display = 'inline-flex';
-
   if (typeof stopMaziiVoiceSearch === 'function') {
     try { stopMaziiVoiceSearch(true); } catch (e) {}
   }
-  quizSecondsLeft = 30 * 60;
-  isQuizTimerPaused = false;
-
-  const clockEl = document.getElementById('quiz-timer-clock');
-  const pauseBtn = document.getElementById('btn-pause-timer');
-  const miniClock = document.getElementById('quizMiniClockText');
-  const miniPill = document.getElementById('quizMiniTimerPill');
-  if (clockEl) {
-    clockEl.textContent = '30:00';
-    clockEl.classList.remove('timer-warning');
-    clockEl.classList.remove('timer-finished');
-  }
-  if (miniClock) {
-    miniClock.textContent = '30:00';
-  }
-  if (miniPill) {
-    miniPill.classList.remove('timer-warning');
-  }
-  if (pauseBtn) {
-    pauseBtn.textContent = 'Tạm dừng';
-    if (pauseBtn.classList) {
-      pauseBtn.classList.remove('is-paused');
-    }
-    pauseBtn.style.display = 'inline-flex';
-  }
-
-  quizTimerInterval = setInterval(() => {
-    if (isQuizTimerPaused) return;
-
-    quizSecondsLeft--;
-    if (quizSecondsLeft <= 0) {
-      clearInterval(quizTimerInterval);
-      quizTimerInterval = null;
-      if (clockEl) clockEl.textContent = '00:00';
-      if (miniClock) miniClock.textContent = '00:00';
-      showToast('Đã hết 30 phút làm bài! Hệ thống đang tự động nộp bài...');
-      if (typeof finalizePracticeQuizSubmission === 'function') {
-        finalizePracticeQuizSubmission(currentActiveId);
-      }
-      return;
-    }
-
-    const mins = Math.floor(quizSecondsLeft / 60);
-    const secs = quizSecondsLeft % 60;
-    const timeStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-
-    if (clockEl) {
-      clockEl.textContent = timeStr;
-      if (quizSecondsLeft <= 300) {
-        clockEl.classList.add('timer-warning');
-      }
-    }
-    const curMiniClock = document.getElementById('quizMiniClockText');
-    const curMiniPill = document.getElementById('quizMiniTimerPill');
-    if (curMiniClock) {
-      curMiniClock.textContent = timeStr;
-    }
-    if (curMiniPill) {
-      curMiniPill.classList.toggle('timer-warning', quizSecondsLeft <= 300);
-    }
-  }, 1000);
-  if (quizTimerInterval && typeof quizTimerInterval.unref === 'function') quizTimerInterval.unref();
+  timedQuizId = quizId;
+  const timer = getPracticeQuizState(quizId).timer;
+  isQuizTimerPaused = Number.isFinite(timer?.pausedSeconds) && timer.pausedSeconds > 0;
+  quizSecondsLeft = isQuizTimerPaused ? Math.min(1800, timer.pausedSeconds) : 1800;
+  const limit = Date.now() + 1800000;
+  quizDeadline = Number.isFinite(timer?.deadline) ? Math.min(limit, timer.deadline) : limit;
+  if (!timer) storeQuizClock();
+  updateQuizPauseButton();
+  quizTimerInterval = setInterval(tickQuizClock, 1000);
+  quizTimerInterval?.unref?.();
+  tickQuizClock();
 };
-
 
 window.ensureQuizMiniTimerWidget = function(quizId) {
   if (typeof document === 'undefined') return null;
@@ -3416,25 +3410,21 @@ window.setupQuizScrollObserver = function(quizId) {
 };
 
 window.toggleQuizTimer = function() {
-  const pauseBtn = document.getElementById('btn-pause-timer');
+  if (!quizTimerInterval) return;
+  if (!isQuizTimerPaused) tickQuizClock();
+  if (!quizSecondsLeft) return;
   isQuizTimerPaused = !isQuizTimerPaused;
-  if (pauseBtn) {
-    pauseBtn.textContent = isQuizTimerPaused ? 'Tiếp tục' : 'Tạm dừng';
-    if (typeof pauseBtn.setAttribute === 'function') {
-      pauseBtn.setAttribute('title', isQuizTimerPaused ? 'Tiếp tục tính giờ' : 'Tạm dừng tính giờ');
-      pauseBtn.setAttribute('aria-label', isQuizTimerPaused ? 'Tiếp tục' : 'Tạm dừng');
-    }
-    if (pauseBtn.classList) {
-      pauseBtn.classList.toggle('is-paused', isQuizTimerPaused);
-    }
-  }
+  if (!isQuizTimerPaused) quizDeadline = Date.now() + quizSecondsLeft * 1000;
+  storeQuizClock();
+  updateQuizPauseButton();
   showToast(isQuizTimerPaused ? 'Đã tạm dừng thời gian làm bài' : 'Tiếp tục tính giờ làm bài');
 };
 
 window.togglePaletteView = function() {
   const container = document.getElementById('quiz-palette-container');
   if (container) {
-    container.classList.toggle('collapsed');
+    const hidden = container.classList.toggle('collapsed');
+    document.querySelector?.('[aria-controls="quiz-palette-container"]')?.setAttribute?.('aria-expanded', String(!hidden));
   }
 };
 
@@ -7606,7 +7596,7 @@ function updateAchievementStats(uid) {
     ? window.AuthEngine.calculateUserStats(uid)
     : {};
   const fields = {
-    'stat-lessons-count': `${stats.completedModulesCount || 0}/50`,
+    'stat-lessons-count': `${stats.completedLessonsCount || 0}/50`,
     'stat-kanji-count': String(stats.learnedKanjiCount || 0),
     'stat-radicals-count': `${stats.learnedRadicalsCount || 0}/191`,
     'stat-quiz-count': String(stats.quizCompletedCount || 0),

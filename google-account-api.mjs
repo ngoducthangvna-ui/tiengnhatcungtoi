@@ -149,6 +149,129 @@ async function readChanges(request) {
   return JSON.parse(parts.join('') + streamDecoder.decode());
 }
 
+// KV cannot atomically compare and swap. Keep one branch per device and collection.
+// Each branch owns only the items it changed, including explicit removals.
+function splitRows(key, raw) {
+  if (key === 'minna_kaiwa_progress_v1') {
+    const progress = JSON.parse(raw || '{}');
+    const lines = new Set([...Object.keys(progress.scores || {}), ...Object.keys(progress.evalData || {})]);
+    return { rows: new Map([...lines].map(id => [id, { score: progress.scores?.[id], evaluation: progress.evalData?.[id] }])) };
+  }
+  const list = /^(?:minna_(?:completed_modules|rfc_learned_ids|kfc_learned_l\d+|bookmarks_v1)|jlpt_exam_history)$/.test(key);
+  const data = raw === null ? (list ? [] : {}) : JSON.parse(raw);
+  if (!data || typeof data !== 'object' || list !== Array.isArray(data)) throw new Error('Invalid collection');
+  const rows = list ? data.map(item => [String(item?.id ?? item?.sessionId ?? JSON.stringify(item)), item]) : Object.entries(data);
+  return { list, rows: new Map(rows) };
+}
+
+function updateBranch(key, previous, update, branch) {
+  const { rows } = splitRows(key, previous?.value ?? null);
+  const next = splitRows(key, update.value).rows;
+  const edits = new Map(branch?.edits || []);
+  for (const id of new Set([...rows.keys(), ...next.keys()])) {
+    if (JSON.stringify(rows.get(id)) === JSON.stringify(next.get(id))) continue;
+    if (key === 'jlpt_exam_bests' && next.has(id)) {
+      // After a reset, an older device's previous best must stay cleared.
+      const floor = rows.has(id) ? (edits.get(id)?.[2] || 0) : (previous?.revision || 0);
+      edits.set(id, [update.revision, next.get(id), floor]);
+    } else {
+      edits.set(id, next.has(id) ? [update.revision, next.get(id)] : [update.revision]);
+    }
+  }
+  return { edits: [...edits], revision: update.revision, cleared: update.value === null };
+}
+
+function combineBranches(key, seed, branches) {
+  const { list, rows } = splitRows(key, seed?.value ?? null);
+  const stamps = new Map();
+  const attempts = new Map();
+  let newest = seed;
+  for (const branch of branches) {
+    if (!newest || branch.revision > newest.revision) newest = branch;
+    for (const [id, edit] of branch.edits) {
+      if (key === 'jlpt_exam_bests' && edit[0] > (seed?.revision || 0)) {
+        if (!attempts.has(id)) attempts.set(id, []);
+        attempts.get(id).push(edit);
+        continue;
+      }
+      if (edit[0] <= (stamps.get(id) || seed?.revision || 0)) continue;
+      stamps.set(id, edit[0]);
+      if (edit.length === 1) rows.delete(id);
+      else rows.set(id, edit[1]);
+    }
+  }
+  // Parallel attempts on the same exam keep the highest score, including zero.
+  for (const [id, scores] of attempts) {
+    let floor = 0;
+    for (const edit of scores) floor = Math.max(floor, edit.length === 1 ? edit[0] : edit[2] || 0);
+    if (floor) rows.delete(id);
+    for (const [stamp, score] of scores) {
+      if (stamp > floor && (!rows.has(id) || score > rows.get(id))) rows.set(id, score);
+    }
+  }
+  let result = list ? [...rows.values()] : Object.fromEntries(rows);
+  if (key === 'minna_kaiwa_progress_v1') {
+    const scores = Object.create(null), evalData = Object.create(null);
+    for (const [id, item] of rows) {
+      scores[id] = item.score;
+      evalData[id] = item.evaluation;
+    }
+    result = { scores, evalData };
+  }
+  if (key === 'jlpt_exam_history') {
+    result.sort((a, b) => (b.submittedAt || Date.parse(b.date) || 0) - (a.submittedAt || Date.parse(a.date) || 0));
+    result = result.slice(0, 50);
+  }
+  if (key === 'minna_bookmarks_v1') result.sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+  const value = !rows.size && (newest.cleared || newest.value === null) ? null : JSON.stringify(result);
+  return { value, revision: newest.revision };
+}
+
+export function createProgressStore(kv) {
+  if (!kv) return null;
+  return {
+    async sync(uid, updates, expected = {}, device) {
+      const prefix = 'google-data:' + uid + ':';
+      const entries = {};
+      const branches = new Map();
+      let cursor;
+      do {
+        const page = await kv.list({ prefix, cursor });
+        const records = await Promise.all(page.keys.map(({ name }) => kv.get(name, 'json')));
+        page.keys.forEach(({ name }, i) => {
+          const [key, owner] = name.slice(prefix.length).split(':');
+          if (!allowedKey.test(key) || !records[i]) return;
+          if (!owner) entries[key] = records[i];
+          else {
+            if (!branches.has(key)) branches.set(key, new Map());
+            branches.get(key).set(owner, records[i]);
+          }
+        });
+        cursor = page.list_complete ? undefined : page.cursor;
+      } while (cursor);
+      for (const [key, replicas] of branches) {
+        entries[key] = combineBranches(key, entries[key], replicas.values());
+      }
+      if (!matchesRevisions(entries, expected)) return null;
+      await Promise.all(Object.entries(updates).map(async ([key, update]) => {
+        const current = entries[key];
+        update.revision = Math.max(update.revision, (current?.revision || 0) + 1);
+        if (device && Object.hasOwn(expected, key)) {
+          const branch = updateBranch(key, current, update, branches.get(key)?.get(device));
+          await kv.put(prefix + key + ':' + device, JSON.stringify(branch));
+        } else {
+          await kv.put(prefix + key, JSON.stringify(update));
+        }
+      }));
+      return Object.assign(entries, updates);
+    }
+  };
+}
+
+function matchesRevisions(entries, expected) {
+  return Object.entries(expected).every(([key, version]) => (entries[key]?.revision || 0) === version);
+}
+
 export async function handleGoogleAccount(request, env, store, fetcher = fetch) {
   const pathname = new URL(request.url).pathname.replace(/\/+$/, '');
   const config = configFrom(env);
@@ -173,17 +296,26 @@ export async function handleGoogleAccount(request, env, store, fetcher = fetch) 
   if (isLogout) return json({ success: true }, 200, { 'Set-Cookie': cookie(sessionCookie, '', 0) });
   if (!request.headers.get('content-type')?.startsWith('application/json')) return json({ error: 'Dữ liệu không hợp lệ.' }, 415);
 
-  let changes;
+  let changes, expected;
+  const device = request.headers.get('X-Minna-Device');
+  if (device && !/^[a-f0-9-]{36}$/i.test(device)) return json({ error: 'Thiết bị không hợp lệ.' }, 400);
   try {
+    expected = JSON.parse(request.headers.get('X-Minna-Revisions') || '{}');
     changes = await readChanges(request);
   } catch {
     return json({ error: 'Dữ liệu không hợp lệ.' }, 400);
   }
   if (!validChanges(changes)) return json({ error: 'Dữ liệu đồng bộ không hợp lệ hoặc quá lớn.' }, 400);
   try {
+    if (!expected || typeof expected !== 'object' || Array.isArray(expected) ||
+        Object.keys(expected).some(key => !Object.hasOwn(changes, key) || !Number.isSafeInteger(expected[key]) ||
+          !/^(?:minna_(?:completed_modules|practice_answers|dokkai_answers(?:_v1)?|kaiwa_progress_v1|rfc_learned_ids|kfc_learned_l\d+|bookmarks_v1|mistake_bank_v1|study_heatmap_v1)|jlpt_exam_(?:history|bests|locked_sessions))$/.test(key))) {
+      return json({ error: 'Phiên bản không hợp lệ.' }, 400);
+    }
     const revision = Date.now();
     const updates = Object.fromEntries(Object.entries(changes).map(([key, value]) => [key, { value, revision }]));
-    const entries = await store.sync(session.user.uid, updates);
+    const entries = await store.sync(session.user.uid, updates, expected, device);
+    if (!entries) return json({ error: 'Dữ liệu đã thay đổi.' }, 412);
     return json({ entries });
   } catch {
     return json({ error: 'Chưa thể lưu dữ liệu. Vui lòng thử lại.' }, 503);

@@ -5491,6 +5491,31 @@ border-radius: var(--radius-md);
 padding: 16px;
 }
 
+@media (max-width: 820px), (pointer: coarse) {
+  #lesson-content :is(.vocab-cat-chip, .kaiwa-seg-btn, .pager-btn, .kcard-expand-btn, .btn-redo, .q-palette-btn,
+      .speak-btn-mini, .radical-group-pill, .radical-expand-toggle, .sync-tab-btn, .step-nav-btn, .btn-complete-lesson) {
+    min-height: 44px;
+    min-width: 44px;
+    touch-action: manipulation;
+  }
+  #lesson-content .quiz-palette-container {
+    max-height: 40vh;
+    overflow-y: auto;
+  }
+  #lesson-content .quiz-palette-grid {
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: 5px;
+  }
+  #lesson-content .vocab-category-chips { gap: 4px; }
+  #lesson-content .vocab-cat-chip { padding-inline: 9px; }
+}
+#vocab-filter-empty {
+  margin: 0;
+  padding: 16px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
 .quiz-palette-container.collapsed {
 display: none !important;
 }

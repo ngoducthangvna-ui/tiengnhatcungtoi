@@ -32,7 +32,7 @@ function createGoogleStore() {
   const relative = path.relative(ROOT_DIR, directory);
   if (!relative || (!relative.startsWith('..' + path.sep) && !path.isAbsolute(relative))) return null;
   return {
-    sync(uid, changes) {
+    sync(uid, changes, expected = {}) {
       fs.mkdirSync(directory, { recursive: true, mode: 0o700 });
       const file = path.join(directory, uid + '.json');
       let entries = {};
@@ -42,6 +42,12 @@ function createGoogleStore() {
         if (error.code !== 'ENOENT') throw error;
       }
       if (Object.keys(changes).length === 0) return entries;
+      for (const [key, version] of Object.entries(expected)) {
+        if ((entries[key]?.revision || 0) !== version) return null;
+      }
+      for (const [key, change] of Object.entries(changes)) {
+        change.revision = Math.max(change.revision, (entries[key]?.revision || 0) + 1);
+      }
       Object.assign(entries, changes);
       const temporary = file + '.' + crypto.randomUUID() + '.tmp';
       try {

@@ -4,8 +4,8 @@
  */
 'use strict';
 
-const ASSET_VERSION = '20261128_04';
-const CACHE_VERSION = 'minna-pwa-v20261128_04';
+const ASSET_VERSION = '20261214_01';
+const CACHE_VERSION = 'minna-pwa-v20261214_01';
 
 const CORE_ASSETS = [
   './',
@@ -98,7 +98,7 @@ function isCacheableRequest(request) {
   }
 }
 
-// Phase 3 Pure Helper: Detect immutable versioned static assets (?v=20261128_04)
+// Phase 3 Pure Helper: Detect immutable versioned static assets (?v=20261214_01)
 function isImmutableVersionedAsset(requestUrl) {
   if (!requestUrl) return false;
   try {
@@ -130,7 +130,7 @@ function isInvalidHtmlFallbackForAsset(requestUrl, response) {
 async function purgeOutdatedCaches(activeCacheName) {
   const keys = await caches.keys();
   const deletions = keys
-    .filter((key) => key !== activeCacheName)
+    .filter((key) => key.startsWith('minna-pwa-v') && key !== activeCacheName)
     .map((key) => caches.delete(key));
   return Promise.all(deletions);
 }
@@ -145,7 +145,7 @@ async function fetchAndCache(request, cacheName) {
       !isInvalidHtmlFallbackForAsset(request.url, networkResponse)
     ) {
       const cache = await caches.open(cacheName);
-      cache.put(request, networkResponse.clone()).catch(() => {});
+      await cache.put(request, networkResponse.clone()).catch(() => {});
     }
     return networkResponse;
   } catch (_err) {
@@ -179,8 +179,10 @@ async function buildRangeResponse(fullResponse, rangeHeader) {
   if (!total) return fullResponse;
 
   const parts = rangeHeader.replace('bytes=', '').split('-');
-  const start = parseInt(parts[0], 10);
-  let end = (parts[1] && parts[1].trim() !== '') ? parseInt(parts[1], 10) : total - 1;
+  if (!/^bytes=\d*-\d*$/.test(rangeHeader)) return fullResponse;
+  const suffix = !parts[0] && parts[1];
+  const start = suffix ? Math.max(0, total - Number(suffix)) : parseInt(parts[0], 10);
+  let end = (!suffix && parts[1] && parts[1].trim() !== '') ? parseInt(parts[1], 10) : total - 1;
 
   if (isNaN(start) || isNaN(end)) {
     return fullResponse;
@@ -259,7 +261,12 @@ self.addEventListener('install', (event) => {
   if (!event) return;
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
+    caches.open(CACHE_VERSION).then(async cache => {
+      // Keep the previous working shell if the new release cannot be installed.
+      const shell = CORE_ASSETS.filter(url => !url.includes('study_audio_manifest'));
+      await cache.addAll(shell);
+      await cache.add(CORE_ASSETS.find(url => url.includes('study_audio_manifest'))).catch(() => {});
+    })
   );
 });
 

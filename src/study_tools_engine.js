@@ -990,7 +990,7 @@
         <div class="hero-top-row">
           <div class="hero-meta">
             <span class="badge badge-sakura">Tra Cứu Nhanh</span>
-            <span class="badge badge-green">6 Chuyên Đề</span>
+            <span class="badge badge-green">${Object.keys(referenceTopicsMeta).length} Chuyên Đề</span>
             <span class="badge badge-primary">${meta.heroBadge}</span>
           </div>
         </div>
@@ -2145,6 +2145,8 @@
 
   function bindSubtabBarGestures(bar, onActivateSub) {
     if (!bar || typeof bar.addEventListener !== 'function') return;
+    // The same tab bar can survive a route change. Always use the latest view state.
+    bar._msActivateSub = onActivateSub;
     if (bar.dataset && bar.dataset.msGesturesBound === '1') return;
     if (bar.dataset) bar.dataset.msGesturesBound = '1';
 
@@ -2164,7 +2166,7 @@
       if (cur.moved || !cur.btn || (Date.now() - cur.t) >= 700) return;
       bar._msTouchHandledUntil = Date.now() + 450;
       bar._msTouchHandledSub = cur.sub;
-      onActivateSub(cur.btn);
+      bar._msActivateSub(cur.btn);
     };
 
     if (typeof root.PointerEvent !== 'undefined') {
@@ -2286,6 +2288,7 @@
       const existingPanel = typeof container.querySelector === 'function' ? container.querySelector('.ms-tab-panel') : null;
 
       if (existingBar && existingPanel && existingPanel.parentNode) {
+        bindSubtabBarGestures(existingBar, (btn) => activateRefSubtab(btn, state, updateView));
         existingBar.querySelectorAll('.ms-subtab-btn').forEach((btn) => {
           const isActive = btn.getAttribute('data-sub') === sub;
           btn.classList.toggle('is-active', isActive);

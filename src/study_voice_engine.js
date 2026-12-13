@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const ASSET_VERSION = '20261128_04';
+  const ASSET_VERSION = '20261214_01';
   const STUDY_AUDIO_VERSION = '20261128_02';
   const currentScriptSrc = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src)
     ? document.currentScript.src
@@ -10,8 +10,8 @@
     ? new URL('study-voice/v1/synth-worker.js', currentScriptSrc)
     : 'src/study-voice/v1/synth-worker.js';
   const manifestUrl = currentScriptSrc
-    ? new URL(`../data/study_audio_manifest.json?v=${STUDY_AUDIO_VERSION}`, currentScriptSrc).href
-    : `data/study_audio_manifest.json?v=${STUDY_AUDIO_VERSION}`;
+    ? new URL(`../data/study_audio_manifest.json?v=${ASSET_VERSION}`, currentScriptSrc).href
+    : `data/study_audio_manifest.json?v=${ASSET_VERSION}`;
   const baseRootUrl = currentScriptSrc
     ? new URL('../', currentScriptSrc).href
     : '';
@@ -52,7 +52,7 @@
   }
 
   function loadStudyManifest() {
-    if (manifestData !== undefined) return Promise.resolve(manifestData);
+    if (manifestData) return Promise.resolve(manifestData);
     if (manifestPromise) return manifestPromise;
     if (typeof fetch !== 'function') {
       manifestData = null;
@@ -73,7 +73,7 @@
       .catch(() => {
         manifestData = null;
         return null;
-      });
+      }).finally(() => { manifestPromise = null; });
     return manifestPromise;
   }
 
@@ -343,8 +343,11 @@
 
   async function play(text, { speed = 1.0, pitch = 1.0, signal, onPlaying } = {}) {
     signal?.throwIfAborted?.();
-    const AudioContextType = root.AudioContext || root.webkitAudioContext;
-    if (!context || context.state === 'closed') context = new AudioContextType();
+    context = getAudioContext();
+    if (!context) {
+      if (await playWebSpeechFemaleFallback(text, { speed, pitch, signal, onPlaying })) return;
+      throw new Error('Trình duyệt không hỗ trợ phát âm thanh.');
+    }
     // Mở AudioContext trong thao tác bấm để Safari cho phát sau khi tải/tổng hợp xong.
     await context.resume();
 
@@ -462,6 +465,7 @@
       ? (cb) => window.requestIdleCallback(cb, { timeout: 600 })
       : (cb) => setTimeout(cb, 300);
     scheduleIdle(() => { loadStudyManifest(); });
+    root.addEventListener?.('online', loadStudyManifest);
     if (typeof document !== 'undefined' && document.addEventListener) {
       document.addEventListener('pointerdown', warmup, { once: true, passive: true });
     }

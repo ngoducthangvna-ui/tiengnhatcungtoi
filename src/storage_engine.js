@@ -463,7 +463,15 @@
           const arrA = Array.isArray(valA) ? valA : [];
           const arrB = Array.isArray(valB) ? valB : [];
 
-          if (k === 'jlpt_exam_history') {
+          if (k === 'minna_bookmarks_v1') {
+            const bookmarks = new Map();
+            for (const entry of [...arrA, ...arrB]) {
+              const id = typeof entry === 'string' ? entry : entry?.id;
+              if (!id || bookmarks.get(id)?.savedAt > (entry?.savedAt || 0)) continue;
+              bookmarks.set(id, StorageEngine.sanitizeDeepObject(entry));
+            }
+            result[k] = [...bookmarks.values()].sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+          } else if (k === 'jlpt_exam_history') {
             // Lịch sử thi JLPT: gộp theo sessionId hoặc examCode + date + score, lấy mới nhất tối đa 50 bài
             const seen = new Set();
             const combined = [];
@@ -475,7 +483,8 @@
                 combined.push(StorageEngine.sanitizeDeepObject(item));
               }
             }
-            combined.sort((a, b) => (b.date || b.timestamp || 0) - (a.date || a.timestamp || 0));
+            const time = item => item.submittedAt || Number(item.timestamp) || Date.parse(item.date) || 0;
+            combined.sort((a, b) => time(b) - time(a));
             result[k] = combined.slice(0, 50);
           } else {
             // Danh sách ID duy nhất
@@ -493,6 +502,10 @@
           for (const code of examCodes) {
             const itemA = bestsA[code];
             const itemB = bestsB[code];
+            if (itemB === undefined || itemA === undefined) {
+              mergedBests[code] = StorageEngine.sanitizeDeepObject(itemA ?? itemB);
+              continue;
+            }
             if (typeof itemA === 'number' && typeof itemB === 'number') {
               mergedBests[code] = Math.max(itemA, itemB);
             } else {
@@ -519,8 +532,8 @@
             } else if (!recB) {
               mergedDict[id] = StorageEngine.sanitizeDeepObject(recA);
             } else {
-              const scoreA = Number(recA && recA.score ? recA.score : 0);
-              const scoreB = Number(recB && recB.score ? recB.score : 0);
+              const scoreA = Number(recA.score?.percentage ?? recA.score ?? 0);
+              const scoreB = Number(recB.score?.percentage ?? recB.score ?? 0);
               if (scoreB > scoreA) {
                 mergedDict[id] = StorageEngine.sanitizeDeepObject(recB);
               } else if (scoreA > scoreB) {

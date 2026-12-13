@@ -263,7 +263,7 @@ const kanjiLessonsData = [
         "reading": "がくせい",
         "hanViet": "HỌC - SINH",
         "meaning": "Học sinh",
-        "type": "Động từ",
+        "type": "Danh từ",
         "kanjiCount": 2,
         "kanjis": [
           "学",
@@ -723,7 +723,7 @@ const kanjiLessonsData = [
         "reading": "はじめまして",
         "hanViet": "SƠ",
         "meaning": "Xin chào ( Chào khi lần đầu tiên gặp mặt nhau )",
-        "type": "Danh từ",
+        "type": "Cụm từ",
         "kanjiCount": 1,
         "kanjis": [
           "初"
@@ -1163,7 +1163,7 @@ const kanjiLessonsData = [
         "reading": "～からきました",
         "hanViet": "LAI",
         "meaning": "Đến từ~",
-        "type": "Động từ",
+        "type": "Cụm từ",
         "kanjiCount": 1,
         "kanjis": [
           "来"
@@ -1193,7 +1193,7 @@ const kanjiLessonsData = [
         "reading": "しつれいですが、おなまえは？",
         "hanViet": "THẤT LỄ DANH TIỀN",
         "meaning": "Xin lỗi, tên của bạn là gì ?",
-        "type": "Danh từ",
+        "type": "Cụm từ",
         "kanjiCount": 4,
         "kanjis": [
           "失",
@@ -1333,7 +1333,7 @@ const kanjiLessonsData = [
         "reading": "どうぞ、よろしくおねがいします",
         "hanViet": "NGUYỆN",
         "meaning": "Rất hân hạnh được làm quen",
-        "type": "Động từ",
+        "type": "Cụm từ",
         "kanjiCount": 1,
         "kanjis": [
           "願"
@@ -6352,7 +6352,7 @@ const kanjiLessonsData = [
         "kanji": "彼女",
         "reading": "かのじょ",
         "hanViet": "BỈ - NỮ",
-        "meaning": "Cố ấy",
+        "meaning": "Cô ấy",
         "type": "Danh từ",
         "kanjiCount": 2,
         "kanjis": [
@@ -10352,8 +10352,8 @@ const kanjiLessonsData = [
         "kanji": "いいえ、結構です",
         "reading": "いいえ、けっこうです",
         "hanViet": "KẾT CẤU",
-        "meaning": "Không, tôi đủ rồi / Dạ thôi được rồi",
-        "type": "Danh từ",
+        "meaning": "Dạ thôi, tôi đủ rồi ạ",
+        "type": "Câu giao tiếp",
         "kanjiCount": 2,
         "kanjis": [
           "結",
@@ -10384,7 +10384,7 @@ const kanjiLessonsData = [
           }
         ],
         "mnemonic": "【Cấu thành】: 結 (KẾT: Kết nối [Mịch (糸: sợi tơ hồng)]) + 構 (CẤU: Kết cấu [Mộc (木: xà gỗ)])\n【Mẹo nhớ từ】: Kết (結: thắt lại) + Cấu (構: kết cấu vừa vặn). Lời từ chối nhã nhặn: 'Dạ thôi, mọi thứ đã rất trọn vẹn và đủ đầy rồi ạ' ➔ KHÔNG, TÔI ĐỦ RỒI / DẠ THÔI ĐƯỢC RỒI.",
-        "example": "いいえ、結構です。おなかいっぱいです。 (Không, cảm ơn tôi đủ rồi. Tôi no rồi ạ.)"
+        "example": "いいえ、結構です。おなかいっぱいです。 (Dạ thôi, cảm ơn. Tôi no rồi ạ.)"
       },
       {
         "id": "v-8-46",
@@ -20692,7 +20692,7 @@ const kanjiLessonsData = [
         "kanji": "上の妹",
         "reading": "うえのいもうと",
         "hanViet": "THƯỢNG MUỘI",
-        "meaning": "Chị gái kế",
+        "meaning": "Em gái lớn hơn trong các em gái",
         "type": "Danh từ",
         "kanjiCount": 2,
         "kanjis": [
@@ -20723,8 +20723,8 @@ const kanjiLessonsData = [
             "kunyomi": "いもうと"
           }
         ],
-        "mnemonic": "【Cấu thành】: 上 (THƯỢNG: Bên trên [Đường chân trời]) + 妹 (MUỘI: Em gái [Nữ (女: người con gái)])\n【Mẹo nhớ từ】: Nét nghĩa của 上 (THƯỢNG: Bên trên) khéo léo kết duyên cùng 妹 (MUỘI: Em gái) mở ra hình ảnh biểu trưng cho Chị gái kế ➔ 上の妹 (うえのいもうと).",
-        "example": "上の妹は 病院で 働いています。 (Người em gái kế của tôi đang làm việc ở bệnh viện.)"
+        "mnemonic": "【Mẹo nhớ】: 上 chỉ người lớn tuổi hơn, 妹 là em gái. 上の妹 là người lớn hơn trong hai em gái của mình.",
+        "example": "上の妹は 病院で 働いています。 (Em lớn trong hai em gái của tôi đang làm việc ở bệnh viện.)"
       },
       {
         "id": "v-15-28",
@@ -20732,7 +20732,7 @@ const kanjiLessonsData = [
         "kanji": "下の妹",
         "reading": "したのいもうと",
         "hanViet": "HẠ MUỘI",
-        "meaning": "Em gái kế",
+        "meaning": "Em gái nhỏ hơn trong các em gái",
         "type": "Danh từ",
         "kanjiCount": 2,
         "kanjis": [
@@ -20763,8 +20763,8 @@ const kanjiLessonsData = [
             "kunyomi": "いもうと"
           }
         ],
-        "mnemonic": "【Cấu thành】: 下 (HẠ: Dưới [Đường chân trời]) + 妹 (MUỘI: Em gái [Nữ (女: người con gái)])\n【Mẹo nhớ từ】: Nét nghĩa của 下 (HẠ: Dưới) khéo léo kết duyên cùng 妹 (MUỘI: Em gái) mở ra hình ảnh biểu trưng cho Em gái kế ➔ 下の妹 (したのいもうと).",
-        "example": "下の妹は まだ 高校生です。 (Cô em gái út của tôi vẫn còn là học sinh cấp 3.)"
+        "mnemonic": "【Mẹo nhớ】: 下 chỉ người nhỏ tuổi hơn, 妹 là em gái. 下の妹 là người nhỏ hơn trong hai em gái của mình.",
+        "example": "下の妹は まだ 高校生です。 (Em nhỏ trong hai em gái của tôi vẫn còn là học sinh cấp 3.)"
       }
     ]
   },
@@ -54380,9 +54380,9 @@ const kanjiLessonsData = [
         "id": "v-40-30",
         "word": "～本",
         "kanji": "～本",
-        "reading": "～/ぼん/ぽん",
+        "reading": "～ほん",
         "hanViet": "BẢN",
-        "meaning": "…cây",
+        "meaning": "Đếm vật dài, hình trụ. Đọc ほん, ぼん hoặc ぽん tùy số đứng trước.",
         "type": "Danh từ",
         "kanjiCount": 1,
         "kanjis": [
@@ -54482,7 +54482,7 @@ const kanjiLessonsData = [
         "kanji": "望み",
         "reading": "のぞみ",
         "hanViet": "VỌNG",
-        "meaning": "Tên 1 loại tàu Shinkansen",
+        "meaning": "Niềm hy vọng, điều mong ước. Tên tàu Nozomi viết là のぞみ.",
         "type": "Danh từ",
         "kanjiCount": 1,
         "kanjis": [
@@ -54504,7 +54504,7 @@ const kanjiLessonsData = [
           }
         ],
         "mnemonic": "【Chiết tự】: Gồm Bộ Vong (亡: mất) kết hợp với Nguyệt (月: vầng trăng) kết hợp với Vương (王: vua)\n【Mẹo nhớ】: Vị vua (王) đứng trên đỉnh đồi dõi mắt ngắm vầng trăng (月) sáng ngời, lòng đau đáu ước mong (亡): MONG MỎI, TRÔNG XA (trong 希望, 望む).",
-        "example": "東京まで 新幹線の「望み」で 行ってみましょう。 (Chúng ta hãy thử đi đến Tokyo bằng tàu Shinkansen \"Nozomi\" nhé.)"
+        "example": "東京まで 新幹線の「のぞみ」で 行ってみましょう。 (Chúng ta hãy thử đi đến Tokyo bằng tàu Shinkansen \"Nozomi\" nhé.)"
       },
       {
         "id": "v-40-34",
@@ -61628,41 +61628,21 @@ const kanjiLessonsData = [
       },
       {
         "id": "v-45-26",
-        "word": "美味く行く",
-        "kanji": "美味く行く",
+        "word": "うまく行く",
+        "kanji": "うまく行く",
         "reading": "うまくいく",
-        "hanViet": "MỸ VỊ HÀNH",
-        "meaning": "Tiến hành thuận lợi",
+        "hanViet": "HÀNH",
+        "meaning": "Diễn ra suôn sẻ, tiến triển thuận lợi",
         "type": "Động từ",
-        "kanjiCount": 3,
+        "kanjiCount": 1,
         "kanjis": [
-          "美",
-          "味",
           "行"
         ],
-        "strokes": 23,
-        "radicals": "dương 羊 (+3 nét)",
-        "onyomi": "ビ ミ",
-        "kunyomi": "うつく.しい",
+        "strokes": 6,
+        "radicals": "hành 行 (+0 nét)",
+        "onyomi": "コウ ギョウ アン",
+        "kunyomi": "い.く ゆ.く -ゆ.き -ゆき -い.き -いき おこな.う おこ.なう",
         "components": [
-          {
-            "kanji": "美",
-            "hanViet": "MỸ",
-            "meaning": "Xinh đẹp",
-            "strokes": 9,
-            "radical": "dương 羊 (+3 nét)",
-            "onyomi": "ビ ミ",
-            "kunyomi": "うつく.しい"
-          },
-          {
-            "kanji": "味",
-            "hanViet": "VỊ",
-            "meaning": "Hương vị",
-            "strokes": 8,
-            "radical": "khẩu 口 (+5 nét)",
-            "onyomi": "ミ",
-            "kunyomi": "あじ あじ.わう"
-          },
           {
             "kanji": "行",
             "hanViet": "HÀNH",
@@ -61673,8 +61653,8 @@ const kanjiLessonsData = [
             "kunyomi": "い.く ゆ.く -ゆ.き -ゆき -い.き -いき おこな.う おこ.なう"
           }
         ],
-        "mnemonic": "【Cấu thành】: 美 (MỸ: Xinh đẹp [Dương (羊: con cừu non)]) + 味 (VỊ: Hương vị [Khẩu (口: miệng nếm)]) + 行 (HÀNH: Đi [Xích (彳: bước chân trái)])\n【Mẹo nhớ từ】: Chuỗi ý niệm liên hoàn: 美 (MỸ: Xinh đẹp) + 味 (VỊ: Hương vị) + 行 (HÀNH: Đi) cùng tương trợ bồi đắp ngữ nghĩa để phác họa hoàn chỉnh hình ảnh Tiến hành thuận lợi ➔ 美味く行く (うまくいく).",
-        "example": "色々 準備したのに、仕事が 美味く行きませんでした。 (Mặc dù đã chuẩn bị đủ thứ nhưng công việc vẫn không diễn ra suôn sẻ.)"
+        "mnemonic": "【Chiết tự】: 行 mang nghĩa đi.\n【Mẹo nhớ】: Khi mọi việc “đi” đúng hướng, ta nói うまくいく. Cụm này thường được viết bằng kana.",
+        "example": "色々 準備したのに、仕事が うまくいきませんでした。 (Mặc dù đã chuẩn bị đủ thứ nhưng công việc vẫn không diễn ra suôn sẻ.)"
       },
       {
         "id": "v-45-27",
@@ -61853,7 +61833,7 @@ const kanjiLessonsData = [
         "reading": "わたす",
         "hanViet": "ĐỘ",
         "meaning": "Đưa cho, trao cho",
-        "type": "Danh từ",
+        "type": "Động từ",
         "kanjiCount": 1,
         "kanjis": [
           "渡"
@@ -62103,7 +62083,7 @@ const kanjiLessonsData = [
         "reading": "ちょうど",
         "hanViet": "ĐINH ĐỘ",
         "meaning": "Vừa vặn, đúng lúc, hợp, vừa",
-        "type": "Danh từ",
+        "type": "Phó từ",
         "kanjiCount": 2,
         "kanjis": [
           "丁",
@@ -62423,7 +62403,7 @@ const kanjiLessonsData = [
         "reading": "いまいいでしょうか",
         "hanViet": "KIM LƯƠNG",
         "meaning": "Bây giờ có được không",
-        "type": "Danh từ",
+        "type": "Câu giao tiếp",
         "kanjiCount": 2,
         "kanjis": [
           "今",
@@ -62818,33 +62798,33 @@ const kanjiLessonsData = [
       },
       {
         "id": "v-47-2",
-        "word": "指す",
-        "kanji": "指す",
+        "word": "差す",
+        "kanji": "差す",
         "reading": "さす",
-        "hanViet": "CHỈ",
-        "meaning": "Che ( dù )",
-        "type": "Danh từ",
+        "hanViet": "SOA",
+        "meaning": "Giương ô, che ô",
+        "type": "Động từ",
         "kanjiCount": 1,
         "kanjis": [
-          "指"
+          "差"
         ],
-        "strokes": 9,
-        "radicals": "thủ 手 (+6 nét)",
-        "onyomi": "シ",
-        "kunyomi": "ゆび さ.す -さ.し",
+        "strokes": 10,
+        "radicals": "công 工 (+7 nét)",
+        "onyomi": "サ",
+        "kunyomi": "さ.す さ.し",
         "components": [
           {
-            "kanji": "指",
-            "hanViet": "CHỈ",
-            "meaning": "Ngón tay",
-            "strokes": 9,
-            "radical": "thủ 手 (+6 nét)",
-            "onyomi": "シ",
-            "kunyomi": "ゆび さ.す -さ.し"
+            "kanji": "差",
+            "hanViet": "SOA",
+            "meaning": "Chênh lệch, giương lên",
+            "strokes": 10,
+            "radical": "công 工 (+7 nét)",
+            "onyomi": "サ",
+            "kunyomi": "さ.す さ.し"
           }
         ],
-        "mnemonic": "【Chiết tự】: Gồm Bộ Thủ (扌: bàn tay khéo léo) kết hợp với Chữ Chỉ (旨: hướng về phía trước)\n【Mẹo nhớ】: Bàn tay (扌) đưa một ngón tay thon dài chỉ hướng về phía trước và để đeo nhẫn quý: NGÓN TAY, CHỈ ĐẠO (指).",
-        "example": "外は 傘を 指している 人が いますから、雨が 降っているようです。 (Bên ngoài có người đang che ô nên hình như trời đang mưa.)"
+        "mnemonic": "【Chiết tự】: Phía dưới chữ 差 là bộ Công (工).\n【Mẹo nhớ】: Hình dung nét ngang như tán ô được giương lên. Che ô là 傘を差す, còn chỉ tay là 指を指す.",
+        "example": "外は 傘を 差している 人が いますから、雨が 降っているようです。 (Bên ngoài có người đang che ô nên hình như trời đang mưa.)"
       },
       {
         "id": "v-47-3",
@@ -63743,7 +63723,7 @@ const kanjiLessonsData = [
         "reading": "におい",
         "hanViet": "CÁI",
         "meaning": "Mùi",
-        "type": "Tính từ",
+        "type": "Danh từ",
         "kanjiCount": 1,
         "kanjis": [
           "匂"
@@ -64103,7 +64083,7 @@ const kanjiLessonsData = [
         "reading": "おろす",
         "hanViet": "GIÁNG",
         "meaning": "Dỡ hàng, thả khách, trả khách",
-        "type": "Danh từ",
+        "type": "Động từ",
         "kanjiCount": 1,
         "kanjis": [
           "降"
@@ -64132,8 +64112,8 @@ const kanjiLessonsData = [
         "kanji": "下ろす",
         "reading": "おろす",
         "hanViet": "HẠ",
-        "meaning": "Tháo xuống, gỡ xuống, lấy xuống, hạ xuống",
-        "type": "Danh từ",
+        "meaning": "Hạ xuống, lấy xuống, rút tiền",
+        "type": "Động từ",
         "kanjiCount": 1,
         "kanjis": [
           "下"
@@ -64543,7 +64523,7 @@ const kanjiLessonsData = [
         "reading": "いや",
         "hanViet": "HIỀM",
         "meaning": "Không thích, không ưa, bực bội, ghét",
-        "type": "Danh từ",
+        "type": "Tính từ đuôi な",
         "kanjiCount": 1,
         "kanjis": [
           "嫌"
@@ -64902,8 +64882,8 @@ const kanjiLessonsData = [
         "kanji": "厳酷",
         "reading": "げんこく",
         "hanViet": "NGHIÊM KHỐC",
-        "meaning": "Nghiêm khắc",
-        "type": "Danh từ",
+        "meaning": "Khắc nghiệt, nghiêm khắc",
+        "type": "Tính từ đuôi な",
         "kanjiCount": 2,
         "kanjis": [
           "厳",
@@ -65052,7 +65032,7 @@ const kanjiLessonsData = [
         "kanji": "載せる",
         "reading": "のせる",
         "hanViet": "TẢI",
-        "meaning": "Đặt lên, chất lên",
+        "meaning": "Đăng bài, đăng tải trên báo",
         "type": "Động từ",
         "kanjiCount": 1,
         "kanjis": [
@@ -65193,7 +65173,7 @@ const kanjiLessonsData = [
         "reading": "すごす",
         "hanViet": "QUÁ",
         "meaning": "Trải qua, sống",
-        "type": "Danh từ",
+        "type": "Động từ",
         "kanjiCount": 1,
         "kanjis": [
           "過"
@@ -66083,7 +66063,7 @@ const kanjiLessonsData = [
         "reading": "せかいてきに",
         "hanViet": "THẾ GIỚI ĐÍCH",
         "meaning": "Phạm vi toàn cầu, tính toàn cầu",
-        "type": "Danh từ",
+        "type": "Phó từ",
         "kanjiCount": 3,
         "kanjis": [
           "世",
@@ -66533,7 +66513,7 @@ const kanjiLessonsData = [
         "reading": "もうす",
         "hanViet": "THÂN",
         "meaning": "Nói ( khiêm nhường ngữ của 言う )",
-        "type": "Danh từ",
+        "type": "Động từ",
         "kanjiCount": 1,
         "kanjis": [
           "申"
@@ -66563,7 +66543,7 @@ const kanjiLessonsData = [
         "reading": "いたす",
         "hanViet": "TRÍ",
         "meaning": "Làm (khiêm nhường ngữ của する )",
-        "type": "Danh từ",
+        "type": "Động từ",
         "kanjiCount": 1,
         "kanjis": [
           "致"
@@ -66953,7 +66933,7 @@ const kanjiLessonsData = [
         "reading": "しょうきん",
         "hanViet": "THƯỞNG KIM",
         "meaning": "Tiền thưởng",
-        "type": "Động từ",
+        "type": "Danh từ",
         "kanjiCount": 2,
         "kanjis": [
           "賞",

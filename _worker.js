@@ -463,26 +463,8 @@ export default {
     const normalizedPath = url.pathname.replace(/\/+$/, '') || '/';
 
     if (/^\/api\/account\/(?:google\/(?:start|callback)|session|sync|logout)$/.test(normalizedPath)) {
-      const { handleGoogleAccount } = await import('./google-account-api.mjs');
-      const kv = env.MINNA_USERS_KV;
-      const store = kv && {
-        async sync(uid, changes) {
-          const prefix = 'google-data:' + uid + ':';
-          await Promise.all(Object.entries(changes).map(([key, value]) =>
-            kv.put(prefix + key, JSON.stringify(value))
-          ));
-          const entries = {};
-          let cursor;
-          do {
-            const page = await kv.list({ prefix, cursor });
-            await Promise.all(page.keys.map(async ({ name }) => {
-              entries[name.slice(prefix.length)] = await kv.get(name, 'json');
-            }));
-            cursor = page.list_complete ? undefined : page.cursor;
-          } while (cursor);
-          return Object.assign(entries, changes);
-        }
-      };
+      const { handleGoogleAccount, createProgressStore } = await import('./google-account-api.mjs');
+      const store = createProgressStore(env.MINNA_USERS_KV);
       return applySecurityHeaders(await handleGoogleAccount(request, env, store), { 'referrer-policy': 'no-referrer' });
     }
 

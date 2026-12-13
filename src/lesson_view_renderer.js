@@ -372,16 +372,16 @@
           <div class="vocab-toolbar">
             <div class="vocab-filter-search">
               <input type="text"
-                     id="vocab-inline-search"
+                     id="vocab-inline-search" aria-label="Lọc từ vựng trong bài"
                      class="vocab-search-input"
                      placeholder="Lọc nhanh từ vựng trong bài..."
                      oninput="filterLessonVocab(this.value)">
             </div>
-            <div class="vocab-category-chips" role="tablist" aria-label="Lọc theo từ loại">
-              <button type="button" class="vocab-cat-chip active" data-cat="all" onclick="filterLessonVocabByCategory('all', this)">Tất cả</button>
-              <button type="button" class="vocab-cat-chip" data-cat="noun" onclick="filterLessonVocabByCategory('noun', this)">Danh từ</button>
-              <button type="button" class="vocab-cat-chip" data-cat="verb" onclick="filterLessonVocabByCategory('verb', this)">Động từ</button>
-              <button type="button" class="vocab-cat-chip" data-cat="adj" onclick="filterLessonVocabByCategory('adj', this)">Tính từ</button>
+            <div class="vocab-category-chips" role="group" aria-label="Lọc theo từ loại">
+              <button type="button" class="vocab-cat-chip active" data-cat="all" aria-pressed="true" onclick="filterLessonVocabByCategory('all', this)">Tất cả</button>
+              <button type="button" class="vocab-cat-chip" data-cat="noun" aria-pressed="false" onclick="filterLessonVocabByCategory('noun', this)">Danh từ</button>
+              <button type="button" class="vocab-cat-chip" data-cat="verb" aria-pressed="false" onclick="filterLessonVocabByCategory('verb', this)">Động từ</button>
+              <button type="button" class="vocab-cat-chip" data-cat="adj" aria-pressed="false" onclick="filterLessonVocabByCategory('adj', this)">Tính từ</button>
             </div>
           </div>
         </div>
@@ -425,6 +425,7 @@
               }).join('')}
             </tbody>
           </table>
+          <p id="vocab-filter-empty" role="status" hidden>Không có từ phù hợp. Hãy thử từ khác hoặc chọn “Tất cả”.</p>
         </div>
       </section>
 
@@ -945,12 +946,16 @@
     const q = norm(query || '');
     const raw = String(query || '').trim().toLowerCase();
     const rows = document.querySelectorAll ? document.querySelectorAll('#vocab-table-body .vocab-row') : [];
+    let visible = 0;
     rows.forEach(row => {
       const catMatch = (activeVocabCat === 'all') || (row.getAttribute('data-cat') === activeVocabCat);
       const text = row.textContent || '';
       const textMatch = !q || norm(text).includes(q) || text.toLowerCase().includes(raw);
       row.style.display = (catMatch && textMatch) ? '' : 'none';
+      if (catMatch && textMatch) visible++;
     });
+    const empty = document.getElementById('vocab-filter-empty');
+    if (empty) empty.hidden = visible > 0;
   }
 
   function filterLessonVocabByCategory(cat, btn, deps) {
@@ -958,7 +963,9 @@
     activeVocabCat = cat || 'all';
     if (document.querySelectorAll) {
       document.querySelectorAll('.vocab-cat-chip').forEach(c => {
-        c.classList.toggle('active', c === btn || c.getAttribute('data-cat') === activeVocabCat);
+        const selected = c === btn || c.getAttribute('data-cat') === activeVocabCat;
+        c.classList.toggle('active', selected);
+        c.setAttribute?.('aria-pressed', String(selected));
       });
     }
     const input = document.getElementById('vocab-inline-search');

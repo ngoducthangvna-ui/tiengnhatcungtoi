@@ -6998,9 +6998,9 @@ const kanji_36_40 = [
         "id": "v-40-30",
         "word": "～本",
         "kanji": "～本",
-        "reading": "～/ぼん/ぽん",
+        "reading": "～ほん",
         "hanViet": "BẢN",
-        "meaning": "…cây",
+        "meaning": "Đếm vật dài, hình trụ. Đọc ほん, ぼん hoặc ぽん tùy số đứng trước.",
         "type": "Danh từ",
         "kanjiCount": 1,
         "kanjis": [
@@ -7100,7 +7100,7 @@ const kanji_36_40 = [
         "kanji": "望み",
         "reading": "のぞみ",
         "hanViet": "VỌNG",
-        "meaning": "Tên 1 loại tàu Shinkansen",
+        "meaning": "Niềm hy vọng, điều mong ước. Tên tàu Nozomi viết là のぞみ.",
         "type": "Danh từ",
         "kanjiCount": 1,
         "kanjis": [
@@ -7122,7 +7122,7 @@ const kanji_36_40 = [
           }
         ],
         "mnemonic": "【Chiết tự】: Gồm Bộ Vong (亡: mất) kết hợp với Nguyệt (月: vầng trăng) kết hợp với Vương (王: vua)\n【Mẹo nhớ】: Vị vua (王) đứng trên đỉnh đồi dõi mắt ngắm vầng trăng (月) sáng ngời, lòng đau đáu ước mong (亡): MONG MỎI, TRÔNG XA (trong 希望, 望む).",
-        "example": "東京まで 新幹線の「望み」で 行ってみましょう。 (Chúng ta hãy thử đi đến Tokyo bằng tàu Shinkansen \"Nozomi\" nhé.)"
+        "example": "東京まで 新幹線の「のぞみ」で 行ってみましょう。 (Chúng ta hãy thử đi đến Tokyo bằng tàu Shinkansen \"Nozomi\" nhé.)"
       },
       {
         "id": "v-40-34",

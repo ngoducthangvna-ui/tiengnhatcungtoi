@@ -242,11 +242,13 @@
     if (questions.length === 0) return null;
 
     const state = getModuleState(moduleId, isDokkai);
+    if (state.submitted) return state.score;
     const selections = state.selections || {};
     const totalCount = questions.length;
     const correctCount = applySubmittedQuestionStates(moduleId, questions, selections, isDokkai, true);
     const percentage = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
 
+    delete state.timer;
     state.submitted = true;
     state.score = { correct: correctCount, total: totalCount, percentage };
     saveModuleState(moduleId, state, isDokkai);
@@ -298,8 +300,9 @@
 
     const correctCount = applySubmittedQuestionStates(moduleId, questions, selections, isDokkai, false);
     const totalCount = questions.length;
-    const percentage = state.score
-      ? state.score.percentage
+    const savedPercent = typeof state.score === 'number' ? state.score : state.score?.percentage;
+    const percentage = Number.isFinite(savedPercent)
+      ? Math.min(100, Math.max(0, savedPercent))
       : (totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0);
     renderResultBanner(moduleId, isDokkai, correctCount, totalCount, percentage);
   }
@@ -347,7 +350,7 @@
             <span class="btn-label-text">Tự chuyển</span>
             <strong class="autoadvance-status" id="autoadvance-status-label">${isAutoAdvanceActive ? 'BẬT' : 'TẮT'}</strong>
           </button>
-          <button class="quiz-palette-toggle-btn btn-palette-toggle btn-icon-only" onclick="togglePaletteView()" title="Ẩn/Hiện Bảng câu hỏi (1-${quizList.length})" aria-label="Bảng câu hỏi">
+          <button class="quiz-palette-toggle-btn btn-palette-toggle btn-icon-only" onclick="togglePaletteView()" aria-controls="quiz-palette-container" aria-expanded="true" title="Ẩn/Hiện Bảng câu hỏi (1-${quizList.length})" aria-label="Bảng câu hỏi">
             <svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
             <span class="btn-label-text">Bảng câu hỏi</span>
           </button>
@@ -432,7 +435,7 @@
 
     const state = getModuleState(id, false);
     if (!state.submitted) {
-      if (typeof root.initQuizTimer === 'function') root.initQuizTimer();
+      if (typeof root.initQuizTimer === 'function') root.initQuizTimer(id);
       if (typeof root.ensureQuizMiniTimerWidget === 'function') root.ensureQuizMiniTimerWidget(id);
       if (typeof root.setupQuizScrollObserver === 'function') root.setupQuizScrollObserver(id);
     } else {
@@ -684,6 +687,7 @@
 
     const executeReset = () => {
       cancelPendingTimers();
+      if (!isDokkai) d.stopQuizTimer?.();
       if (typeof document !== 'undefined' && document.querySelector) {
         const wrapper = document.querySelector('.quiz-wrapper');
         if (wrapper && wrapper.classList) wrapper.classList.add('quiz-fade-reset');

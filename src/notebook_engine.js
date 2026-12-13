@@ -16,6 +16,7 @@
   const memStore = { [BOOKMARKS_KEY]: [], [MISTAKES_KEY]: {} };
 
   function readStorage(key, fallback) {
+    if (root.StorageEngine?.secureGetJson) return root.StorageEngine.secureGetJson(key, fallback);
     try {
       if (typeof localStorage !== 'undefined' && localStorage !== null) {
         const raw = localStorage.getItem(key);
@@ -28,6 +29,10 @@
   }
 
   function writeStorage(key, value) {
+    if (root.StorageEngine?.secureSet) {
+      root.StorageEngine.secureSet(key, JSON.stringify(value));
+      return value;
+    }
     memStore[key] = value;
     try {
       if (typeof localStorage !== 'undefined' && localStorage !== null) {
