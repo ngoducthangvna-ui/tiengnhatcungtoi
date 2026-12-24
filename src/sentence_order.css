@@ -1,0 +1,144 @@
+/* Share the quiz header, toolbar, cards, Japanese option typography and global ruby toggle. */
+.so-practice {
+  --so-good: #087568;
+  --so-accent: #b83d20;
+  --so-fill: color-mix(in srgb, var(--accent-primary) 6%, var(--bg-secondary));
+  --so-line: color-mix(in srgb, var(--accent-primary) 35%, var(--border-color));
+  margin-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+  color: var(--text-primary);
+  font-family: var(--font-vietnamese);
+  color-scheme: light;
+}
+[data-theme="dark"] .so-practice {
+  --so-accent: #ff9879;
+  --so-good: #5eead4;
+  color-scheme: dark;
+}
+.so-practice, .so-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+.so-practice :is(button, select):focus-visible, .so-practice [aria-current="true"] {
+  outline: 2px solid var(--so-accent);
+  outline-offset: 2px;
+}
+.so-practice button:disabled { opacity: .55; cursor: default; }
+.so-nav.quiz-top-bar { margin: 0; gap: 8px; }
+.so-nav select, .so-review, .so-tools button, .so-footer button, .so-finish button, .so-body > button {
+  font: 600 .875rem/1.4 var(--font-vietnamese);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.so-nav select { flex: 1; min-width: 0; max-width: 210px; margin-right: auto; color: var(--text-primary); }
+.so-review { color: var(--so-accent); white-space: nowrap; }
+.so-nav button[aria-expanded="true"] { color: var(--so-accent); border-color: var(--accent-primary); }
+.so-prompt, .so-feedback { outline: none; overflow-wrap: anywhere; }
+.so-practice .so-prompt { font: 600 1em/1.55 var(--font-vietnamese); margin: 0; color: inherit; }
+.so-scene { font: 600 .9rem/1.5 var(--font-vietnamese); color: var(--text-secondary); }
+.so-scene + .so-prompt { display: block; margin-top: 6px; }
+.so-caption, .so-tools, .so-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.so-caption, .so-note, .so-pool > span { color: var(--text-secondary); font-size: .875rem; }
+.so-caption { margin-bottom: 8px; font-weight: 600; }
+.so-answer, .so-pool {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  border: 1px dashed transparent;
+  min-height: 60px;
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+}
+.so-answer, .so-example, .so-feedback ruby {
+  font-family: var(--font-mincho);
+  font-feature-settings: "palt" 1;
+  font-weight: 600;
+  line-height: 2;
+}
+.so-answer { background: var(--so-fill); border-color: var(--so-line); min-height: 80px; padding: 12px; }
+.so-gap { width: 38px; border-bottom: 2px solid var(--so-accent); height: 28px; }
+.so-note, .so-pool { text-align: center; }
+.so-pool { justify-content: center; }
+.so-practice .option-btn {
+  padding: 10px 16px;
+  width: auto;
+  max-width: 100%;
+  background: var(--bg-secondary);
+  text-align: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.so-answer button[data-piece] { border-color: var(--so-line); color: var(--so-accent); }
+.so-answer button[data-piece]:disabled { opacity: 1; cursor: default; }
+.so-practice .so-drop { border-color: var(--so-good); }
+.so-practice button.so-dragging {
+  pointer-events: none;
+  z-index: 2;
+  position: relative;
+  border-color: var(--so-good);
+  cursor: grabbing;
+  transition: none;
+  box-shadow: var(--shadow-md);
+}
+.so-tools { justify-content: center; }
+.so-tools button { background: transparent; border-color: transparent; color: var(--so-accent); }
+.so-footer { scroll-margin-bottom: 95px; border-top: 1px solid var(--border-color); padding-top: 16px; }
+.so-footer button { min-height: 48px; font-size: 1rem; }
+.so-practice button.so-primary { color: white; background: #c34222; border-color: transparent; flex: 1; }
+.so-practice .so-feedback {
+  color: var(--so-good);
+  background: color-mix(in srgb, currentColor 7%, var(--bg-secondary));
+  margin: 0;
+  white-space: normal;
+}
+.so-feedback.so-wrong { color: var(--so-accent); }
+.so-feedback b, .so-example { color: var(--text-primary); }
+.so-example { margin: 8px 0; font-size: 1.09375rem; }
+.so-feedback p { margin: 4px 0 0; color: var(--text-secondary); }
+.so-finish { text-align: center; }
+.so-finish strong { font-size: 36px; color: var(--so-good); }
+@media (hover:hover) {
+  .so-practice :is(.so-tools,.so-footer,.so-finish) button:enabled:hover { border-color: var(--so-accent); filter: brightness(.96); }
+}
+@media (max-width: 768px) {
+  .so-practice, .so-body { gap: 14px; }
+  .so-header .hero-meta { flex-wrap: nowrap; gap: 5px; }
+  .so-header .badge { padding-inline: 7px; }
+  .so-header .so-score { flex-shrink: 0; }
+  .so-header .badge:first-child { white-space: normal; line-height: 1.4; }
+  .so-header .btn-redo { flex: 0 0 44px; padding: 0; justify-content: center; }
+  .so-header .btn-redo span { display: none; }
+  .so-nav.quiz-top-bar { gap: 5px; }
+  .so-nav select, .so-review { padding-inline: 8px; font-size: .8125rem; }
+  .so-practice .quiz-card { gap: 12px; }
+  .so-practice .quiz-question-title { margin-bottom: 0; }
+  .so-practice .option-btn { padding-inline: 10px; }
+  .so-answer { min-height: 72px; padding: 9px; gap: 6px; font-size: .9375rem; }
+  .so-note { font-size: .8125rem; }
+  .so-example { font-size: 1rem; }
+  .so-footer { padding-top: 12px; }
+}
+.so-cover {
+  position: relative; display: flex; justify-content: center; align-items: center; gap: 12px;
+  margin: 10px auto 0; padding: 8px 18px; min-height: 44px; color: var(--text-primary);
+  background: var(--bg-glass); border: 1px solid var(--border-color); border-radius: 18px;
+  cursor: pointer; font: inherit; font-size: 15px; font-weight: 750;
+}
+.so-cover small { color: var(--text-secondary); font-weight: 500; }
+@media(max-width:380px){.so-cover small{display:none}}

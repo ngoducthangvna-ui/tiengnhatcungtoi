@@ -563,7 +563,7 @@ const quizzes_26_30 = {
         "んですが"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 4 • Sắp xếp câu ★ Mondai 5 | Độ khó: Trung bình | Trọng tâm: 〜んですが + V-て いただけませんか]\n• Dịch nghĩa: Tôi không hiểu chữ Hán, bạn có thể làm ơn đọc cái này giúp tôi được không ạ?\n• Quy tắc & Loại trừ: (Trật tự đúng: わからない → んですが → ★読んで → いただけませんか). Cấu trúc 「〜んですが」 dùng để dẫn nhập lý do trước khi nhờ vả 「〜ていただけませんか」."
+      "explanation": "[Phần 4 • Sắp xếp câu ★ Mondai 5 | Độ khó: Trung bình | Trọng tâm: 〜んですが + V-て いただけませんか]\n• Dịch nghĩa: Tôi không hiểu chữ Hán, bạn có thể làm ơn đọc cái này giúp tôi được không ạ?\n• Quy tắc & Loại trừ: (Trật tự đúng: わからない → んですが → ★これを → 読んで). Cấu trúc 「〜んですが」 dùng để dẫn nhập lý do trước khi nhờ vả 「〜ていただけませんか」."
     },
     {
       "id": "pq26-48",
@@ -845,7 +845,7 @@ const quizzes_26_30 = {
   "quiz-27": [
     {
       "id": "pq27-1",
-      "question": "<u>鳥</u>の <ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby>は どれですか。\nあそこに <ruby>小<rt>ちい</rt></ruby>な <u>鳥</u>が います。",
+      "question": "<ruby>小<rt>ちい</rt></ruby>さな <u>鳥</u>を <ruby>見<rt>み</rt></ruby>ました。",
       "options": [
         "とり",
         "いぬ",
@@ -853,7 +853,8 @@ const quizzes_26_30 = {
         "ねこ"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 1A • Đọc Kanji | Độ khó: Dễ | Trọng tâm: Đọc đúng Kanji chỉ động vật]\n• Dịch nghĩa: Ở đằng kia có con chim nhỏ.\n• Quy tắc & Loại trừ: Chữ 「鳥」 đọc là 「とり」 trong 「とり」, còn 「いぬ」 là chó, 「ねこ」 là mèo, 「さかな」 là cá."
+      "explanation": "[Phần 1A • Đọc Kanji | Độ khó: Dễ | Trọng tâm: Đọc đúng Kanji chỉ động vật]\n• Dịch nghĩa: Tôi đã thấy một con chim nhỏ.\n• Quy tắc & Loại trừ: 「鳥」 đứng riêng đọc là 「とり」 (chim). Các lựa chọn còn lại là 「いぬ」 (chó), 「さかな」 (cá) và 「ねこ」 (mèo).",
+      "cue": "Chọn cách đọc của chữ được gạch chân."
     },
     {
       "id": "pq27-2",
@@ -893,7 +894,7 @@ const quizzes_26_30 = {
     },
     {
       "id": "pq27-5",
-      "question": "<u>道具</u>の <ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby>は どれですか。\n<ruby>日<rt>にち</rt></ruby><ruby>曜<rt>よう</rt></ruby><ruby>大<rt>おお</rt></ruby><ruby>工<rt>こう</rt></ruby>の <u>道具</u>を <ruby>買<rt>か</rt></ruby>いました。",
+      "question": "<u>道具</u>の <ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby>は どれですか。\n<ruby>日<rt>にち</rt></ruby><ruby>曜<rt>よう</rt></ruby><ruby>大工<rt>だいく</rt></ruby>の <u>道具</u>を <ruby>買<rt>か</rt></ruby>いました。",
       "options": [
         "のみもの",
         "たべもの",
@@ -1831,7 +1832,7 @@ const quizzes_26_30 = {
     },
     {
       "id": "pq28-13",
-      "question": "あの <ruby>人<rt>ひと</rt></ruby>は <ruby>毎日<rt>まいにち</rt></ruby> <ruby>走<rt>はし</rt></ruby>って（　　　） います。",
+      "question": "あの <ruby>人<rt>ひと</rt></ruby>は <ruby>毎日<rt>まいにち</rt></ruby> <ruby>走<rt>はし</rt></ruby>って（　　　）ます。",
       "options": [
         "し",
         "ながら",
@@ -2349,10 +2350,10 @@ const quizzes_26_30 = {
       "id": "pq28-56",
       "question": "A：「<ruby>毎日<rt>まいにち</rt></ruby> <ruby>何<rt>なに</rt></ruby>を して いますか。」\nB：「（　　　）。」",
       "options": [
-        "<ruby>音楽<rt>おんがく</rt></ruby>を <ruby>聞<rt>き</rt></ruby>きながら <ruby>勉強<rt>べんきょう</rt></ruby>します。",
-        "<ruby>音楽<rt>おんがく</rt></ruby>を <ruby>聞<rt>き</rt></ruby>きながら <ruby>勉強<rt>べんきょう</rt></ruby>しました。",
-        "<ruby>音楽<rt>おんがく</rt></ruby>を <ruby>聞<rt>き</rt></ruby>いて <ruby>勉強<rt>べんきょう</rt></ruby>します。",
-        "<ruby>音楽<rt>おんがく</rt></ruby>を <ruby>聞<rt>き</rt></ruby>きながら <ruby>勉強<rt>べんきょう</rt></ruby>して います。"
+        "<ruby>音楽<rt>おんがく</rt></ruby>を <ruby>聞<rt>き</rt></ruby>きながら <ruby>勉強<rt>べんきょう</rt></ruby>します",
+        "<ruby>音楽<rt>おんがく</rt></ruby>を <ruby>聞<rt>き</rt></ruby>きながら <ruby>勉強<rt>べんきょう</rt></ruby>しました",
+        "<ruby>音楽<rt>おんがく</rt></ruby>を <ruby>聞<rt>き</rt></ruby>いて <ruby>勉強<rt>べんきょう</rt></ruby>します",
+        "<ruby>音楽<rt>おんがく</rt></ruby>を <ruby>聞<rt>き</rt></ruby>きながら <ruby>勉強<rt>べんきょう</rt></ruby>して います"
       ],
       "correctIdx": 3,
       "explanation": "[Phần 5 • Đối thoại | Độ khó: Dễ | Trọng tâm: V-て います (Thói quen duy trì)]\n• Dịch nghĩa: Hằng ngày bạn làm gì? - Tôi vừa nghe nhạc vừa học bài.\n• Quy tắc & Loại trừ: Câu hỏi về thói quen duy trì 「毎日...していますか」 nên đáp án phải dùng 「V-て います」, loại bỏ các phương án dùng thể ngắn hoặc quá khứ."
@@ -2361,10 +2362,10 @@ const quizzes_26_30 = {
       "id": "pq28-57",
       "question": "A：「<ruby>田中<rt>たなか</rt></ruby>さんは どうして <ruby>毎日<rt>まいにち</rt></ruby> <ruby>走<rt>はし</rt></ruby>って いますか。」\nB：「（　　　）。」",
       "options": [
-        "<ruby>健康<rt>けんこう</rt></ruby>に いいし、<ruby>気持ち<rt>きもち</rt></ruby>も いいです。",
-        "<ruby>健康<rt>けんこう</rt></ruby>に いいし、<ruby>気持ち<rt>きもち</rt></ruby>も いいですから。",
-        "<ruby>健康<rt>けんこう</rt></ruby>に いいし、<ruby>気持ち<rt>きもち</rt></ruby>も いいだ。",
-        "<ruby>健康<rt>けんこう</rt></ruby>に いいし、<ruby>気持ち<rt>きもち</rt></ruby>も いいで。"
+        "<ruby>健康<rt>けんこう</rt></ruby>に いいし、<ruby>気持ち<rt>きもち</rt></ruby>も いいです",
+        "<ruby>健康<rt>けんこう</rt></ruby>に いいし、<ruby>気持ち<rt>きもち</rt></ruby>も いいですから",
+        "<ruby>健康<rt>けんこう</rt></ruby>に いいし、<ruby>気持ち<rt>きもち</rt></ruby>も いいだ",
+        "<ruby>健康<rt>けんこう</rt></ruby>に いいし、<ruby>気持ち<rt>きもち</rt></ruby>も いいで"
       ],
       "correctIdx": 1,
       "explanation": "[Phần 5 • Đối thoại | Độ khó: Trung bình | Trọng tâm: Liệt kê lý do ～し]\n• Dịch nghĩa: Tại sao anh Tanaka ngày nào cũng chạy bộ vậy? - Vì nó tốt cho sức khỏe, hơn nữa tâm trạng cũng thoải mái.\n• Quy tắc & Loại trừ: Câu hỏi 「どうして」 cần câu trả lời kết thúc bằng 「から」, loại bỏ các phương án không có 「から」."
@@ -2385,10 +2386,10 @@ const quizzes_26_30 = {
       "id": "pq28-59",
       "question": "A：「<ruby>佐藤<rt>さとう</rt></ruby>さんは <ruby>仕事<rt>しごと</rt></ruby>を しながら、<ruby>大学<rt>だいがく</rt></ruby>に <ruby>通<rt>かよ</rt></ruby>って いますか。」\nB：「（　　　）。」",
       "options": [
-        "はい、<ruby>大変<rt>たいへん</rt></ruby>で、<ruby>頑張<rt>がんば</rt></ruby>ります。",
-        "はい、<ruby>大変<rt>たいへん</rt></ruby>ですが、<ruby>頑張<rt>がんば</rt></ruby>って います。",
-        "はい、<ruby>大変<rt>たいへん</rt></ruby>し、<ruby>頑張<rt>がんば</rt></ruby>ります。",
-        "はい、<ruby>大変<rt>たいへん</rt></ruby>ですから、<ruby>頑張<rt>がんば</rt></ruby>って います。"
+        "はい、<ruby>大変<rt>たいへん</rt></ruby>で、<ruby>頑張<rt>がんば</rt></ruby>ります",
+        "はい、<ruby>大変<rt>たいへん</rt></ruby>ですが、<ruby>頑張<rt>がんば</rt></ruby>って います",
+        "はい、<ruby>大変<rt>たいへん</rt></ruby>し、<ruby>頑張<rt>がんば</rt></ruby>ります",
+        "はい、<ruby>大変<rt>たいへん</rt></ruby>ですから、<ruby>頑張<rt>がんば</rt></ruby>って います"
       ],
       "correctIdx": 1,
       "explanation": "[Phần 5 • Đối thoại | Độ khó: Trung bình | Trọng tâm: V-ながら & Thói quen]\n• Dịch nghĩa: Anh Sato vừa đi làm vừa đi học đại học à? - Vâng, vất vả nhưng tôi đang cố gắng.\n• Quy tắc & Loại trừ: Câu trả lời cần diễn đạt sự đối lập nhẹ nhàng giữa vất vả và nỗ lực, 「大変ですが」 là phù hợp nhất."
@@ -2397,10 +2398,10 @@ const quizzes_26_30 = {
       "id": "pq28-60",
       "question": "A：「<ruby>明日<rt>あした</rt></ruby>の <ruby>会議<rt>かいぎ</rt></ruby>に <ruby>出<rt>で</rt></ruby>ますか。」\nB：「（　　　）。」",
       "options": [
-        "いいえ、<ruby>用事<rt>ようじ</rt></ruby>も あるし、<ruby>体<rt>からだ</rt></ruby>の <ruby>調子<rt>ちょうし</rt></ruby>も <ruby>悪<rt>わる</rt></ruby>いですから。",
-        "いいえ、<ruby>用事<rt>ようじ</rt></ruby>も あるし、<ruby>体<rt>からだ</rt></ruby>の <ruby>調子<rt>ちょうし</rt></ruby>も <ruby>悪<rt>わる</rt></ruby>いですか。",
-        "いいえ、<ruby>用事<rt>ようじ</rt></ruby>も あるし、<ruby>体<rt>からだ</rt></ruby>の <ruby>調子<rt>ちょうし</rt></ruby>も <ruby>悪<rt>わる</rt></ruby>いし。",
-        "いいえ、<ruby>用事<rt>ようじ</rt></ruby>も あるし、<ruby>体<rt>からだ</rt></ruby>の <ruby>調子<rt>ちょうし</rt></ruby>も <ruby>悪<rt>わる</rt></ruby>いから。"
+        "いいえ、<ruby>用事<rt>ようじ</rt></ruby>も あるし、<ruby>体<rt>からだ</rt></ruby>の <ruby>調子<rt>ちょうし</rt></ruby>も <ruby>悪<rt>わる</rt></ruby>いですから",
+        "いいえ、<ruby>用事<rt>ようじ</rt></ruby>も あるし、<ruby>体<rt>からだ</rt></ruby>の <ruby>調子<rt>ちょうし</rt></ruby>も <ruby>悪<rt>わる</rt></ruby>いですか",
+        "いいえ、<ruby>用事<rt>ようじ</rt></ruby>も あるし、<ruby>体<rt>からだ</rt></ruby>の <ruby>調子<rt>ちょうし</rt></ruby>も <ruby>悪<rt>わる</rt></ruby>いし",
+        "いいえ、<ruby>用事<rt>ようじ</rt></ruby>も あるし、<ruby>体<rt>からだ</rt></ruby>の <ruby>調子<rt>ちょうし</rt></ruby>も <ruby>悪<rt>わる</rt></ruby>いから"
       ],
       "correctIdx": 0,
       "explanation": "[Phần 5 • Đối thoại | Độ khó: Trung bình | Trọng tâm: Liệt kê lý do ～し + から]\n• Dịch nghĩa: Ngày mai bạn có tham gia cuộc họp không? - Không, vì tôi có việc bận, hơn nữa sức khỏe cũng không tốt.\n• Quy tắc & Loại trừ: Khi liệt kê lý do để đưa ra kết luận, cấu trúc 「～し、～し、～から」 là chuẩn xác nhất."
@@ -2409,10 +2410,10 @@ const quizzes_26_30 = {
       "id": "pq28-61",
       "question": "A：「<ruby>最近<rt>さいきん</rt></ruby> <ruby>何<rt>なに</rt></ruby>か <ruby>新<rt>あたら</rt></ruby>しい <ruby>習慣<rt>しゅうかん</rt></ruby>を <ruby>始<rt>はじ</rt></ruby>めましたか。」\nB：「（　　　）。」",
       "options": [
-        "ええ、<ruby>毎朝<rt>まいあさ</rt></ruby> <ruby>散歩<rt>さんぽ</rt></ruby>しました。",
-        "ええ、<ruby>毎朝<rt>まいあさ</rt></ruby> <ruby>散歩<rt>さんぽ</rt></ruby>して いますから。",
-        "ええ、<ruby>毎朝<rt>まいあさ</rt></ruby> <ruby>散歩<rt>さんぽ</rt></ruby>して います。",
-        "ええ、<ruby>毎朝<rt>まいあさ</rt></ruby> <ruby>散歩<rt>さんぽ</rt></ruby>します。"
+        "ええ、<ruby>毎朝<rt>まいあさ</rt></ruby> <ruby>散歩<rt>さんぽ</rt></ruby>しました",
+        "ええ、<ruby>毎朝<rt>まいあさ</rt></ruby> <ruby>散歩<rt>さんぽ</rt></ruby>して いますから",
+        "ええ、<ruby>毎朝<rt>まいあさ</rt></ruby> <ruby>散歩<rt>さんぽ</rt></ruby>して います",
+        "ええ、<ruby>毎朝<rt>まいあさ</rt></ruby> <ruby>散歩<rt>さんぽ</rt></ruby>します"
       ],
       "correctIdx": 2,
       "explanation": "[Phần 5 • Đối thoại | Độ khó: Dễ | Trọng tâm: V-て います (Thói quen)]\n• Dịch nghĩa: Gần đây bạn có bắt đầu thói quen mới nào không? - Vâng, tôi đang đi bộ mỗi sáng.\n• Quy tắc & Loại trừ: Thói quen duy trì dùng 「V-て います」, loại bỏ các phương án khác."
@@ -2421,10 +2422,10 @@ const quizzes_26_30 = {
       "id": "pq28-62",
       "question": "A：「この <ruby>本<rt>ほん</rt></ruby>は <ruby>面白<rt>おもしろ</rt></ruby>いですか。」\nB：「ええ、<ruby>話<rt>はなし</rt></ruby>も <ruby>面白<rt>おもしろ</rt></ruby>いし、（　　　）。」",
       "options": [
-        "<ruby>絵<rt>え</rt></ruby>も きれいで。",
-        "<ruby>絵<rt>え</rt></ruby>も きれいです。",
-        "<ruby>絵<rt>え</rt></ruby>も きれいから。",
-        "<ruby>絵<rt>え</rt></ruby>も きれいし。"
+        "<ruby>絵<rt>え</rt></ruby>も きれいで",
+        "<ruby>絵<rt>え</rt></ruby>も きれいです",
+        "<ruby>絵<rt>え</rt></ruby>も きれいから",
+        "<ruby>絵<rt>え</rt></ruby>も きれいし"
       ],
       "correctIdx": 1,
       "explanation": "[Phần 5 • Đối thoại | Độ khó: Trung bình | Trọng tâm: Liệt kê tính chất ～し]\n• Dịch nghĩa: Cuốn sách này có thú vị không? - Vâng, nội dung thú vị, tranh vẽ cũng đẹp nữa.\n• Quy tắc & Loại trừ: Sau khi dùng 「～し」 để liệt kê, vế cuối kết thúc bằng câu bình thường, không dùng thêm 「し」 hay 「から」 ở cuối câu."
@@ -2433,10 +2434,10 @@ const quizzes_26_30 = {
       "id": "pq28-63",
       "question": "A：「<ruby>田中<rt>たなか</rt></ruby>さんは <ruby>歌<rt>うた</rt></ruby>いながら <ruby>上手<rt>じょうず</rt></ruby>に <ruby>踊<rt>おど</rt></ruby>れますね。」\nB：「（　　　）。」",
       "options": [
-        "いいえ、まだまだです。",
-        "いいえ、<ruby>上手<rt>じょうず</rt></ruby>です。",
-        "いいえ、<ruby>踊<rt>おど</rt></ruby>りません。",
-        "いいえ、<ruby>歌<rt>うた</rt></ruby>いません。"
+        "いいえ、まだまだです",
+        "いいえ、<ruby>上手<rt>じょうず</rt></ruby>です",
+        "いいえ、<ruby>踊<rt>おど</rt></ruby>りません",
+        "いいえ、<ruby>歌<rt>うた</rt></ruby>いません"
       ],
       "correctIdx": 0,
       "explanation": "[Phần 5 • Đối thoại | Độ khó: Dễ | Trọng tâm: Phản hồi lời khen]\n• Dịch nghĩa: Anh Tanaka vừa hát vừa nhảy giỏi thật đấy. - Không, tôi vẫn còn kém lắm.\n• Quy tắc & Loại trừ: Khi được khen, người Nhật thường khiêm tốn đáp lại bằng 「まだまだです」."
@@ -2445,10 +2446,10 @@ const quizzes_26_30 = {
       "id": "pq28-64",
       "question": "A：「<ruby>今日<rt>きょう</rt></ruby>は <ruby>雨<rt>あめ</rt></ruby>ですね。それに <ruby>寒<rt>さむ</rt></ruby>いですね。」\nB：「（　　　）。」",
       "options": [
-        "ええ、<ruby>本当<rt>ほんとう</rt></ruby>に <ruby>嫌<rt>いや</rt></ruby>ので。",
-        "ええ、<ruby>本当<rt>ほんとう</rt></ruby>に <ruby>嫌<rt>いや</rt></ruby>ですね。",
-        "ええ、<ruby>本当<rt>ほんとう</rt></ruby>に <ruby>嫌<rt>いや</rt></ruby>し。",
-        "ええ、<ruby>本当<rt>ほんとう</rt></ruby>に <ruby>嫌<rt>いや</rt></ruby>から。"
+        "ええ、<ruby>本当<rt>ほんとう</rt></ruby>に <ruby>嫌<rt>いや</rt></ruby>ので",
+        "ええ、<ruby>本当<rt>ほんとう</rt></ruby>に <ruby>嫌<rt>いや</rt></ruby>ですね",
+        "ええ、<ruby>本当<rt>ほんとう</rt></ruby>に <ruby>嫌<rt>いや</rt></ruby>し",
+        "ええ、<ruby>本当<rt>ほんとう</rt></ruby>に <ruby>嫌<rt>いや</rt></ruby>から"
       ],
       "correctIdx": 1,
       "explanation": "[Phần 5 • Đối thoại | Độ khó: Dễ | Trọng tâm: Liên từ それに]\n• Dịch nghĩa: Hôm nay mưa nhỉ. Hơn nữa còn lạnh nữa. - Vâng, thật là chán quá đi.\n• Quy tắc & Loại trừ: Câu trả lời đồng tình với nhận xét về thời tiết, dùng tính từ đuôi na 「嫌」."
@@ -2457,10 +2458,10 @@ const quizzes_26_30 = {
       "id": "pq28-65",
       "question": "A：「<ruby>新<rt>あたら</rt></ruby>しい <ruby>仕事<rt>しごと</rt></ruby>は どうですか。」\nB：「<ruby>忙<rt>いそが</rt></ruby>しいし、<ruby>覚<rt>おぼ</rt></ruby>えることも <ruby>多<rt>おお</rt></ruby>いですが、（　　　）。」",
       "options": [
-        "<ruby>面白<rt>おもしろ</rt></ruby>いですが。",
-        "<ruby>面白<rt>おもしろ</rt></ruby>いから。",
-        "<ruby>面白<rt>おもしろ</rt></ruby>いです。",
-        "<ruby>面白<rt>おもしろ</rt></ruby>いし。"
+        "<ruby>面白<rt>おもしろ</rt></ruby>いですが",
+        "<ruby>面白<rt>おもしろ</rt></ruby>いから",
+        "<ruby>面白<rt>おもしろ</rt></ruby>いです",
+        "<ruby>面白<rt>おもしろ</rt></ruby>いし"
       ],
       "correctIdx": 2,
       "explanation": "[Phần 5 • Đối thoại | Độ khó: Trung bình | Trọng tâm: Liệt kê lý do & Kết luận]\n• Dịch nghĩa: Công việc mới thế nào? - Bận rộn, nhiều thứ phải nhớ, nhưng rất thú vị.\n• Quy tắc & Loại trừ: Sau khi liệt kê lý do bằng 「～し」, vế sau là kết luận chính nên dùng câu khẳng định bình thường."
@@ -2469,10 +2470,10 @@ const quizzes_26_30 = {
       "id": "pq28-66",
       "question": "A：「<ruby>昨日<rt>きのう</rt></ruby>は <ruby>遅<rt>おそ</rt></ruby>くまで <ruby>働<rt>はたら</rt></ruby>きましたね。」\nB：「ええ、<ruby>仕事<rt>しごと</rt></ruby>も <ruby>多<rt>おお</rt></ruby>かったし、（　　　）。」",
       "options": [
-        "<ruby>急<rt>いそ</rt></ruby>ぐ <ruby>用事<rt>ようじ</rt></ruby>も ありましたし。",
-        "<ruby>急<rt>いそ</rt></ruby>ぐ <ruby>用事<rt>ようじ</rt></ruby>も ありました。",
-        "<ruby>急<rt>いそ</rt></ruby>ぐ <ruby>用事<rt>ようじ</rt></ruby>も ありましたけれど。",
-        "<ruby>急<rt>いそ</rt></ruby>ぐ <ruby>用事<rt>ようじ</rt></ruby>も ありましたから。"
+        "<ruby>急<rt>いそ</rt></ruby>ぐ <ruby>用事<rt>ようじ</rt></ruby>も ありましたし",
+        "<ruby>急<rt>いそ</rt></ruby>ぐ <ruby>用事<rt>ようじ</rt></ruby>も ありました",
+        "<ruby>急<rt>いそ</rt></ruby>ぐ <ruby>用事<rt>ようじ</rt></ruby>も ありましたけれど",
+        "<ruby>急<rt>いそ</rt></ruby>ぐ <ruby>用事<rt>ようじ</rt></ruby>も ありましたから"
       ],
       "correctIdx": 3,
       "explanation": "[Phần 5 • Đối thoại | Độ khó: Trung bình | Trọng tâm: Liệt kê lý do quá khứ]\n• Dịch nghĩa: Hôm qua bạn làm việc đến muộn nhỉ. - Vâng, vì việc nhiều, hơn nữa lại có việc gấp nữa.\n• Quy tắc & Loại trừ: Khi liệt kê lý do cho một kết quả đã xảy ra, dùng 「～し、～し、～から」."
@@ -2481,10 +2482,10 @@ const quizzes_26_30 = {
       "id": "pq28-67",
       "question": "A：「<ruby>週末<rt>しゅうまつ</rt></ruby>は <ruby>何<rt>なに</rt></ruby>を して いますか。」\nB：「（　　　）。」",
       "options": [
-        "<ruby>家<rt>いえ</rt></ruby>で <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んだり、<ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>たりしました。",
-        "<ruby>家<rt>いえ</rt></ruby>で <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んだり、<ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>たりして いますから。",
-        "<ruby>家<rt>いえ</rt></ruby>で <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んだり、<ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>たりして います。",
-        "<ruby>家<rt>いえ</rt></ruby>で <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んだり、<ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>たりします。"
+        "<ruby>家<rt>いえ</rt></ruby>で <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んだり、<ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>たりしました",
+        "<ruby>家<rt>いえ</rt></ruby>で <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んだり、<ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>たりして いますから",
+        "<ruby>家<rt>いえ</rt></ruby>で <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んだり、<ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>たりして います",
+        "<ruby>家<rt>いえ</rt></ruby>で <ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んだり、<ruby>映画<rt>えいが</rt></ruby>を <ruby>見<rt>み</rt></ruby>たりします"
       ],
       "correctIdx": 2,
       "explanation": "[Phần 5 • Đối thoại | Độ khó: Dễ | Trọng tâm: V-て います (Thói quen)]\n• Dịch nghĩa: Cuối tuần bạn thường làm gì? - Tôi thường đọc sách hoặc xem phim ở nhà.\n• Quy tắc & Loại trừ: Câu hỏi về thói quen duy trì dùng 「V-て います」, cấu trúc liệt kê hành động 「～たり～たり」."
@@ -2493,10 +2494,10 @@ const quizzes_26_30 = {
       "id": "pq28-68",
       "question": "A：「<ruby>田中<rt>たなか</rt></ruby>さんは <ruby>毎日<rt>まいにち</rt></ruby> <ruby>何<rt>なに</rt></ruby>で <ruby>会社<rt>かいしゃ</rt></ruby>に <ruby>通<rt>かよ</rt></ruby>って いますか。」\nB：「（　　　）。」",
       "options": [
-        "<ruby>電車<rt>でんしゃ</rt></ruby>で <ruby>通<rt>かよ</rt></ruby>って いますから。",
-        "<ruby>電車<rt>でんしゃ</rt></ruby>で <ruby>通<rt>かよ</rt></ruby>って います。",
-        "<ruby>電車<rt>でんしゃ</rt></ruby>で <ruby>通<rt>かよ</rt></ruby>いました。",
-        "<ruby>電車<rt>でんしゃ</rt></ruby>で <ruby>通<rt>かよ</rt></ruby>います。"
+        "<ruby>電車<rt>でんしゃ</rt></ruby>で <ruby>通<rt>かよ</rt></ruby>って いますから",
+        "<ruby>電車<rt>でんしゃ</rt></ruby>で <ruby>通<rt>かよ</rt></ruby>って います",
+        "<ruby>電車<rt>でんしゃ</rt></ruby>で <ruby>通<rt>かよ</rt></ruby>いました",
+        "<ruby>電車<rt>でんしゃ</rt></ruby>で <ruby>通<rt>かよ</rt></ruby>います"
       ],
       "correctIdx": 1,
       "explanation": "[Phần 5 • Đối thoại | Độ khó: Dễ | Trọng tâm: V-て います (Thói quen)]\n• Dịch nghĩa: Anh Tanaka hằng ngày đi làm bằng gì? - Tôi đi bằng tàu điện.\n• Quy tắc & Loại trừ: Câu hỏi về thói quen đi lại dùng 「通って います」, trả lời tương ứng."
@@ -2505,10 +2506,10 @@ const quizzes_26_30 = {
       "id": "pq28-69",
       "question": "A：「<ruby>今日<rt>きょう</rt></ruby>は <ruby>疲<rt>つか</rt></ruby>れましたね。」\nB：「ええ、<ruby>仕事<rt>しごと</rt></ruby>も <ruby>多<rt>おお</rt></ruby>いし、（　　　）。」",
       "options": [
-        "<ruby>会議<rt>かいぎ</rt></ruby>も <ruby>長<rt>なが</rt></ruby>かったですから。",
-        "<ruby>会議<rt>かいぎ</rt></ruby>も <ruby>長<rt>なが</rt></ruby>かったですし。",
-        "<ruby>会議<rt>かいぎ</rt></ruby>も <ruby>長<rt>なが</rt></ruby>かったですが。",
-        "<ruby>会議<rt>かいぎ</rt></ruby>も <ruby>長<rt>なが</rt></ruby>いです。"
+        "<ruby>会議<rt>かいぎ</rt></ruby>も <ruby>長<rt>なが</rt></ruby>かったですから",
+        "<ruby>会議<rt>かいぎ</rt></ruby>も <ruby>長<rt>なが</rt></ruby>かったですし",
+        "<ruby>会議<rt>かいぎ</rt></ruby>も <ruby>長<rt>なが</rt></ruby>かったですが",
+        "<ruby>会議<rt>かいぎ</rt></ruby>も <ruby>長<rt>なが</rt></ruby>いです"
       ],
       "correctIdx": 0,
       "explanation": "[Phần 5 • Đối thoại | Độ khó: Trung bình | Trọng tâm: Liệt kê lý do & Kết luận]\n• Dịch nghĩa: Hôm nay mệt nhỉ. - Vâng, việc nhiều, hơn nữa cuộc họp cũng dài nữa.\n• Quy tắc & Loại trừ: Liệt kê lý do cho trạng thái mệt mỏi, kết thúc bằng 「から」 để giải thích nguyên nhân."
@@ -2517,10 +2518,10 @@ const quizzes_26_30 = {
       "id": "pq28-70",
       "question": "A：「<ruby>新<rt>あたら</rt></ruby>しい <ruby>靴<rt>くつ</rt></ruby>を <ruby>買<rt>か</rt></ruby>いましたか。」\nB：「ええ、<ruby>形<rt>かたち</rt></ruby>も いいし、（　　　）。」",
       "options": [
-        "<ruby>色<rt>いろ</rt></ruby>も きれいですが。",
-        "<ruby>色<rt>いろ</rt></ruby>も きれいから。",
-        "<ruby>色<rt>いろ</rt></ruby>も きれいし。",
-        "<ruby>色<rt>いろ</rt></ruby>も きれいですから。"
+        "<ruby>色<rt>いろ</rt></ruby>も きれいですが",
+        "<ruby>色<rt>いろ</rt></ruby>も きれいから",
+        "<ruby>色<rt>いろ</rt></ruby>も きれいし",
+        "<ruby>色<rt>いろ</rt></ruby>も きれいですから"
       ],
       "correctIdx": 3,
       "explanation": "[Phần 5 • Đối thoại | Độ khó: Trung bình | Trọng tâm: Liệt kê tính chất ～し]\n• Dịch nghĩa: Bạn đã mua giày mới à? - Vâng, kiểu dáng đẹp, màu sắc cũng đẹp nữa.\n• Quy tắc & Loại trừ: Liệt kê tính chất của đồ vật, dùng 「～し」 để nối và kết thúc bằng câu khẳng định."
@@ -3587,7 +3588,7 @@ const quizzes_26_30 = {
     },
     {
       "id": "pq30-19",
-      "question": "<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>に ビールが <ruby>入<rt>い</rt></ruby>れて （　　　） あります。",
+      "question": "<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>に ビールが <ruby>入<rt>い</rt></ruby>れて （　　　）。",
       "options": [
         "います",
         "あります",
@@ -3611,7 +3612,7 @@ const quizzes_26_30 = {
     },
     {
       "id": "pq30-21",
-      "question": "<ruby>窓<rt>まど</rt></ruby>が <ruby>開<rt>あ</rt></ruby>けて （　　　） あります。",
+      "question": "<ruby>窓<rt>まど</rt></ruby>が <ruby>開<rt>あ</rt></ruby>けて （　　　）。",
       "options": [
         "おきます",
         "あります",
@@ -3623,7 +3624,7 @@ const quizzes_26_30 = {
     },
     {
       "id": "pq30-22",
-      "question": "<ruby>電気<rt>でんき</rt></ruby>が <ruby>消<rt>け</rt></ruby>して （　　　） あります。",
+      "question": "<ruby>電気<rt>でんき</rt></ruby>が <ruby>消<rt>け</rt></ruby>して （　　　）。",
       "options": [
         "おきます",
         "なります",
@@ -3647,7 +3648,7 @@ const quizzes_26_30 = {
     },
     {
       "id": "pq30-24",
-      "question": "<ruby>部屋<rt>へや</rt></ruby>に <ruby>花<rt>はな</rt></ruby>が <ruby>飾<rt>かざ</rt></ruby>って （　　　） あります。",
+      "question": "<ruby>部屋<rt>へや</rt></ruby>に <ruby>花<rt>はな</rt></ruby>が <ruby>飾<rt>かざ</rt></ruby>って （　　　）。",
       "options": [
         "います",
         "なります",
@@ -3659,7 +3660,7 @@ const quizzes_26_30 = {
     },
     {
       "id": "pq30-25",
-      "question": "<ruby>名前<rt>なまえ</rt></ruby>を <ruby>書<rt>か</rt></ruby>いて （　　　） おきます。",
+      "question": "<ruby>名前<rt>なまえ</rt></ruby>を <ruby>書<rt>か</rt></ruby>いて （　　　）。",
       "options": [
         "なります",
         "おきます",
@@ -3667,11 +3668,12 @@ const quizzes_26_30 = {
         "あります"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 2 • Chia thể | Độ khó: Trung bình | Trọng tâm: V-ておきます]\n• Dịch nghĩa: Tôi sẽ viết sẵn tên vào.\n• Quy tắc & Loại trừ: 「V-ておきます」 diễn tả hành động chuẩn bị trước."
+      "explanation": "[Phần 2 • Chia thể | Độ khó: Trung bình | Trọng tâm: V-ておきます]\n• Dịch nghĩa: Tôi sẽ viết sẵn tên vào.\n• Quy tắc & Loại trừ: 「V-ておきます」 diễn tả hành động chuẩn bị trước.",
+      "cue": "Bạn nói về một việc mình sẽ làm trước để chuẩn bị."
     },
     {
       "id": "pq30-26",
-      "question": "<ruby>地図<rt>ちず</rt></ruby>が <ruby>壁<rt>かべ</rt></ruby>に <ruby>貼<rt>は</rt></ruby>って （　　　） あります。",
+      "question": "<ruby>地図<rt>ちず</rt></ruby>が <ruby>壁<rt>かべ</rt></ruby>に <ruby>貼<rt>は</rt></ruby>って （　　　）。",
       "options": [
         "います",
         "おきます",
@@ -3683,7 +3685,7 @@ const quizzes_26_30 = {
     },
     {
       "id": "pq30-27",
-      "question": "<ruby>次<rt>つぎ</rt></ruby>の <ruby>会議<rt>かいぎ</rt></ruby>の <ruby>場所<rt>ばしょ</rt></ruby>を <ruby>決<rt>き</rt></ruby>めて （　　　） おきます。",
+      "question": "<ruby>次<rt>つぎ</rt></ruby>の <ruby>会議<rt>かいぎ</rt></ruby>の <ruby>場所<rt>ばしょ</rt></ruby>を <ruby>決<rt>き</rt></ruby>めて （　　　）。",
       "options": [
         "おきます",
         "あります",
@@ -3691,11 +3693,12 @@ const quizzes_26_30 = {
         "います"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 2 • Chia thể | Độ khó: Trung bình | Trọng tâm: V-ておきます]\n• Dịch nghĩa: Tôi sẽ quyết định trước địa điểm cho cuộc họp tới.\n• Quy tắc & Loại trừ: 「V-ておきます」 diễn tả hành động chuẩn bị."
+      "explanation": "[Phần 2 • Chia thể | Độ khó: Trung bình | Trọng tâm: V-ておきます]\n• Dịch nghĩa: Tôi sẽ quyết định trước địa điểm cho cuộc họp tới.\n• Quy tắc & Loại trừ: 「V-ておきます」 diễn tả hành động chuẩn bị.",
+      "cue": "Bạn nói về một việc mình sẽ làm trước để chuẩn bị."
     },
     {
       "id": "pq30-28",
-      "question": "<ruby>傘<rt>かさ</rt></ruby>を <ruby>持<rt>も</rt></ruby>って （　　　） おきます。",
+      "question": "<ruby>傘<rt>かさ</rt></ruby>を <ruby>持<rt>も</rt></ruby>って （　　　）。",
       "options": [
         "います",
         "あります",
@@ -3703,11 +3706,12 @@ const quizzes_26_30 = {
         "なります"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 2 • Chia thể | Độ khó: Trung bình | Trọng tâm: V-ておきます]\n• Dịch nghĩa: Tôi sẽ mang sẵn ô theo.\n• Quy tắc & Loại trừ: 「V-ておきます」 diễn tả hành động chuẩn bị."
+      "explanation": "[Phần 2 • Chia thể | Độ khó: Trung bình | Trọng tâm: V-ておきます]\n• Dịch nghĩa: Tôi sẽ mang sẵn ô theo.\n• Quy tắc & Loại trừ: 「V-ておきます」 diễn tả hành động chuẩn bị.",
+      "cue": "Bạn nói về một việc mình sẽ làm trước để chuẩn bị."
     },
     {
       "id": "pq30-29",
-      "question": "<ruby>料理<rt>りょうり</rt></ruby>を <ruby>作<rt>つく</rt></ruby>って （　　　） おきます。",
+      "question": "<ruby>料理<rt>りょうり</rt></ruby>を <ruby>作<rt>つく</rt></ruby>って （　　　）。",
       "options": [
         "います",
         "あります",
@@ -3715,11 +3719,12 @@ const quizzes_26_30 = {
         "なります"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 2 • Chia thể | Độ khó: Trung bình | Trọng tâm: V-ておきます]\n• Dịch nghĩa: Tôi sẽ nấu sẵn món ăn.\n• Quy tắc & Loại trừ: 「V-ておきます」 diễn tả hành động chuẩn bị."
+      "explanation": "[Phần 2 • Chia thể | Độ khó: Trung bình | Trọng tâm: V-ておきます]\n• Dịch nghĩa: Tôi sẽ nấu sẵn món ăn.\n• Quy tắc & Loại trừ: 「V-ておきます」 diễn tả hành động chuẩn bị.",
+      "cue": "Bạn nói về một việc mình sẽ làm trước để chuẩn bị."
     },
     {
       "id": "pq30-30",
-      "question": "<ruby>電気<rt>でんき</rt></ruby>を <ruby>点<rt>つ</rt></ruby>けて （　　　） おきます。",
+      "question": "<ruby>電気<rt>でんき</rt></ruby>を <ruby>点<rt>つ</rt></ruby>けて （　　　）。",
       "options": [
         "おきます",
         "あります",
@@ -3727,7 +3732,8 @@ const quizzes_26_30 = {
         "います"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 2 • Chia thể | Độ khó: Trung bình | Trọng tâm: V-ておきます]\n• Dịch nghĩa: Tôi sẽ bật sẵn đèn.\n• Quy tắc & Loại trừ: 「V-ておきます」 diễn tả hành động chuẩn bị."
+      "explanation": "[Phần 2 • Chia thể | Độ khó: Trung bình | Trọng tâm: V-ておきます]\n• Dịch nghĩa: Tôi sẽ bật sẵn đèn.\n• Quy tắc & Loại trừ: 「V-ておきます」 diễn tả hành động chuẩn bị.",
+      "cue": "Bạn nói về một việc mình sẽ làm trước để chuẩn bị."
     },
     {
       "id": "pq30-31",
@@ -3775,7 +3781,8 @@ const quizzes_26_30 = {
         "あります"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Trung bình | Trọng tâm: Giữ nguyên hiện trạng]\n• Dịch nghĩa: Vì cửa sổ đang được mở sẵn, hãy cứ để nguyên như vậy đừng đóng lại.\n• Quy tắc & Loại trừ: 「V-ておきます」 còn mang nghĩa giữ nguyên hiện trạng để phục vụ mục đích tiếp theo, loại các phương án khác vì không tạo thành cấu trúc này."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Trung bình | Trọng tâm: Giữ nguyên hiện trạng]\n• Dịch nghĩa: Cửa sổ đã được mở sẵn nên tôi sẽ cứ để vậy, không đóng lại.\n• Quy tắc & Loại trừ: 「閉めないでおきます」 diễn tả quyết định không đóng cửa. 「閉めないでください」 là yêu cầu người khác đừng đóng.",
+      "cue": "Bạn quyết định giữ nguyên tình trạng hiện tại."
     },
     {
       "id": "pq30-35",
@@ -3871,7 +3878,8 @@ const quizzes_26_30 = {
         "ください"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Chuẩn bị trước]\n• Dịch nghĩa: Trước cuộc họp, tôi sẽ dọn dẹp phòng.\n• Quy tắc & Loại trừ: Hành động dọn dẹp là sự chuẩn bị trước cho cuộc họp nên dùng 「V-ておきます」."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Chuẩn bị trước]\n• Dịch nghĩa: Trước cuộc họp, tôi sẽ dọn dẹp phòng.\n• Quy tắc & Loại trừ: Hành động dọn dẹp là sự chuẩn bị trước cho cuộc họp nên dùng 「V-ておきます」.",
+      "cue": "Bạn nói về một việc mình sẽ làm trước để chuẩn bị."
     },
     {
       "id": "pq30-43",
@@ -3907,7 +3915,8 @@ const quizzes_26_30 = {
         "ください"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Chuẩn bị trước]\n• Dịch nghĩa: Tôi đã mua sẵn vé.\n• Quy tắc & Loại trừ: Hành động mua vé là sự chuẩn bị trước cho chuyến đi nên dùng 「V-ておきます」."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Chuẩn bị trước]\n• Dịch nghĩa: Tôi sẽ mua vé trước.\n• Quy tắc & Loại trừ: 「買っておきます」 là sẽ mua trước để chuẩn bị cho chuyến đi. Nếu kể việc đã làm, dùng 「買っておきました」.",
+      "cue": "Bạn nói về một việc mình sẽ làm trước để chuẩn bị."
     },
     {
       "id": "pq30-46",

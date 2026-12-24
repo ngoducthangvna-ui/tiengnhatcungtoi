@@ -21,6 +21,7 @@ const STORAGE_AUTO_ADVANCE_KEY = 'minna_quiz_auto_advance';
 const _rootScope = (typeof window !== 'undefined' ? window : (typeof global !== 'undefined' ? global : {}));
 if (typeof _rootScope.lessonsData === 'undefined') _rootScope.lessonsData = [];
 if (typeof _rootScope.practiceQuizData === 'undefined') _rootScope.practiceQuizData = {};
+if (typeof _rootScope.grammarPracticeQuizData === 'undefined') _rootScope.grammarPracticeQuizData = {};
 if (typeof _rootScope.dokkaiData === 'undefined') _rootScope.dokkaiData = [];
 if (typeof _rootScope.radicalsData === 'undefined') _rootScope.radicalsData = [];
 if (typeof _rootScope.kanjiLessonsData === 'undefined') _rootScope.kanjiLessonsData = [];
@@ -545,7 +546,7 @@ let _cleanedActiveRouteId = null;
 function extractLessonNumber(id) {
   if (!id) return null;
   const cleanId = String(id).trim().replace(/^#/, '');
-  const m = cleanId.match(/^(?:bai|quiz|kaiwa|dokkai|kanji|kanji-flashcard)-(\d+)$/);
+  const m = cleanId.match(/^(?:bai|g?quiz|kaiwa|dokkai|kanji|kanji-flashcard)-(\d+)$/);
   if (m) return parseInt(m[1], 10);
   if (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.resolveModuleDescriptor === 'function') {
     const desc = NavigationEngine.resolveModuleDescriptor(cleanId);
@@ -740,6 +741,27 @@ function syncLoadedData() {
     }
   });
 
+  const grammarQuizChunks = [
+    typeof grammar_quizzes_1_5 !== 'undefined' ? grammar_quizzes_1_5 : null,
+    typeof grammar_quizzes_6_10 !== 'undefined' ? grammar_quizzes_6_10 : null,
+    typeof grammar_quizzes_11_15 !== 'undefined' ? grammar_quizzes_11_15 : null,
+    typeof grammar_quizzes_16_20 !== 'undefined' ? grammar_quizzes_16_20 : null,
+    typeof grammar_quizzes_21_25 !== 'undefined' ? grammar_quizzes_21_25 : null,
+    typeof grammar_quizzes_26_30 !== 'undefined' ? grammar_quizzes_26_30 : null,
+    typeof grammar_quizzes_31_35 !== 'undefined' ? grammar_quizzes_31_35 : null,
+    typeof grammar_quizzes_36_40 !== 'undefined' ? grammar_quizzes_36_40 : null,
+    typeof grammar_quizzes_41_45 !== 'undefined' ? grammar_quizzes_41_45 : null,
+    typeof grammar_quizzes_46_50 !== 'undefined' ? grammar_quizzes_46_50 : null
+  ];
+  if (!root.grammarPracticeQuizData || typeof root.grammarPracticeQuizData !== 'object') {
+    root.grammarPracticeQuizData = {};
+  }
+  grammarQuizChunks.forEach(chunk => {
+    if (chunk && typeof chunk === 'object') {
+      Object.assign(root.grammarPracticeQuizData, chunk);
+    }
+  });
+
   if (typeof dokkaiData !== 'undefined' && Array.isArray(dokkaiData) && dokkaiData.length) {
     root.dokkaiData = dokkaiData;
   }
@@ -921,6 +943,7 @@ function loadScriptAsync(src) {
       resolve();
     };
     script.onerror = (err) => {
+      script.remove?.();
       _loadingScriptPromises.delete(src);
       console.warn(`[LazyLoader] Không thể nạp file ${src}:`, err);
       resolve();
@@ -933,6 +956,10 @@ function loadScriptAsync(src) {
 }
 
 function isModuleDataReady(id) {
+  if (/^gquiz-\d+$/.test(id)) {
+    syncLoadedData();
+    return Boolean(_rootScope.grammarPracticeQuizData?.[id]?.length);
+  }
   if (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.isModuleDataReady === 'function') {
     syncLoadedData();
     return NavigationEngine.isModuleDataReady(id, _rootScope);
@@ -1011,6 +1038,10 @@ function ensureKaiwaCompanionLoaded(id) {
 }
 
 function ensureModuleDataLoaded(id) {
+  if (/^gquiz-\d+$/.test(id)) {
+    const url = CURRICULUM_MANIFEST.getGrammarQuizScriptUrl(id);
+    return url ? loadScriptAsync(url).then(syncLoadedData) : Promise.resolve();
+  }
   if (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.ensureModuleDataLoaded === 'function') {
     return NavigationEngine.ensureModuleDataLoaded(id, {
       getUrl: getScriptUrlForModule,
@@ -1043,7 +1074,7 @@ function renderLazyLoader(id) {
   }
   if (!label) {
     const num = extractLessonNumber(id);
-    const typeText = id.startsWith('quiz-') ? 'Bài tập Trắc nghiệm'
+    const typeText = /^g?quiz-/.test(id) ? 'Bài tập Trắc nghiệm'
       : id.startsWith('kaiwa-') ? 'Hội thoại & Luyện tập C'
       : id.startsWith('dokkai-') ? 'Bài Đọc hiểu'
       : id.startsWith('kanji-') ? 'Chữ Hán & Mẹo nhớ'
@@ -1202,18 +1233,58 @@ function startIdlePrefetch() {
   setTimeout(scheduleNextIdle, 2500);
 }
 
+// Prefer the current lesson, then the next unfinished one, wrapping over gaps.
+function getCoverLesson(completed, lastActive, total) {
+  const done = new Set(completed);
+  const last = /^(?:bai|kanji|kanji-flashcard|g?quiz|dokkai)-([1-9]\d*)$/.exec(lastActive || '');
+  const start = last && Number(last[1]) <= total ? Number(last[1]) : 1;
+  let next = null;
+  let finished = 0;
+  for (let offset = 0; offset < total; offset++) {
+    const number = (start - 1 + offset) % total + 1;
+    if (done.has(`bai-${number}`)) finished++;
+    else if (next === null) next = number;
+  }
+  return { number: next ?? start, finished, review: next === null };
+}
+
+function updateCoverLesson(completed) {
+  const section = typeof CURRICULUM_MANIFEST !== 'undefined'
+    ? CURRICULUM_MANIFEST.getSection?.('bai-') : null;
+  const total = section?.count || 50;
+  const { number, finished, review } = getCoverLesson(completed, safeGetStorage(STORAGE_LAST_ACTIVE_KEY), total);
+  const course = section?.subtext?.(number) || (number <= 25 ? 'Minna N5' : 'Minna N4');
+  const action = review ? 'Ôn lại bài' : (finished || number > 1) ? 'Học tiếp' : 'Vào học ngay';
+  const title = `${action} · Bài ${number} · ${course}`;
+  const setText = (selector, value) => {
+    const node = document.querySelector?.(selector);
+    if (node) node.textContent = value;
+  };
+  setText('.cover-study-course', `${review ? 'Ôn tập' : 'Hôm nay'} · ${course}`);
+  setText('.cover-study-number', `Bài ${number}`);
+  setText('.cover-study-total', `/ ${total}`);
+  setText('.cover-study-action', action);
+  setText('.cover-quick-enter-btn span', action);
+  setText('.neo-ring-pct', `${Math.round(100 * finished / total)}%`);
+  const ring = document.querySelector?.('.neo-hero-ring-center .ring-fill');
+  if (ring?.setAttribute) {
+    ring.setAttribute('stroke-dasharray', `${2 * Math.PI * 46 * finished / total} 290`);
+    ring.setAttribute('stroke-linecap', finished ? 'round' : 'butt');
+  }
+  for (const selector of ['.bento-hero-card', '.cover-quick-enter-btn']) {
+    const button = document.querySelector?.(selector);
+    if (!button?.setAttribute) continue;
+    button.setAttribute('data-target', `#bai-${number}`);
+    button.setAttribute('title', title);
+    button.setAttribute('aria-label', `${title}. Đã học ${finished} trên ${total} bài.`);
+  }
+}
+
 function updateHeaderProgress() {
   const completed = getCompletedModules();
   const total = getTotalCurriculumModules();
   const count = new Set(completed).size;
-  const lessons = new Set(completed.filter(id => /^bai-(?:[1-9]|[1-4]\d|50)$/.test(id))).size;
-  const ring = document.querySelector?.('.neo-hero-ring-center .ring-fill');
-  const label = document.querySelector?.('.neo-ring-pct');
-  if (label) label.textContent = `${lessons * 2}%`;
-  if (ring?.setAttribute) {
-    ring.setAttribute('stroke-dasharray', `${2 * Math.PI * 46 * lessons / 50} 290`);
-    ring.setAttribute('stroke-linecap', lessons ? 'round' : 'butt');
-  }
+  updateCoverLesson(completed);
   const percent = total > 0 ? Math.min(100, Math.round((count / total) * 100)) : 0;
 
   const sub = document.getElementById('header-goal-subtitle');
@@ -2177,7 +2248,7 @@ function renderModuleSyncBar(lessonNum, activeMode) {
     : 50;
   const prevNum = num > 1 ? num - 1 : null;
   const nextNum = num < maxLessons ? num + 1 : null;
-  const modePrefix = activeMode === 'quiz' ? 'quiz' : (activeMode === 'kaiwa' ? 'kaiwa' : (activeMode === 'dokkai' ? 'dokkai' : (activeMode === 'kanji' ? 'kanji' : 'bai')));
+  const modePrefix = activeMode === 'quiz' && currentActiveId === `gquiz-${num}` ? 'gquiz' : ['quiz', 'kaiwa', 'dokkai', 'kanji', 'sap-xep-cau'].includes(activeMode) ? activeMode : 'bai';
   const isKanji = activeMode === 'kanji';
   const activeKanjiTab = (typeof window !== 'undefined' && window.currentKanjiTab) || currentKanjiTab || 'list';
   const isFcTab = isKanji && activeKanjiTab === 'flashcard';
@@ -2185,8 +2256,8 @@ function renderModuleSyncBar(lessonNum, activeMode) {
 
   return `
     <div class="module-sync-bar" aria-label="Chuyển nhanh chế độ học Bài ${num}">
-      <div class="module-sync-tabs">
-        <button type="button" class="sync-tab-btn ${activeMode === 'lesson' ? 'active' : ''}" onclick="switchModule('bai-${num}')" title="Lý thuyết Bài ${num}" aria-label="Lý thuyết Bài ${num}">
+      <div class="module-sync-tabs${activeMode === 'lesson' || activeMode === 'sap-xep-cau' ? ' so-quick-switch' : ''}">
+        <button type="button" class="sync-tab-btn so-lesson-tab ${activeMode === 'lesson' ? 'active' : ''}" onclick="switchModule('bai-${num}')" title="Lý thuyết Bài ${num}" aria-label="Lý thuyết Bài ${num}">
           <span class="sync-tab-icon">${APP_ICONS.book}</span>
           <span class="sync-tab-label">Lý thuyết</span>
         </button>
@@ -2205,6 +2276,10 @@ function renderModuleSyncBar(lessonNum, activeMode) {
         <button type="button" class="sync-tab-btn ${activeMode === 'quiz' ? 'active' : ''}" onclick="switchModule('quiz-${num}')" title="Trắc nghiệm Bài ${num} (70 câu)" aria-label="Trắc nghiệm Bài ${num} (70 câu)">
           <span class="sync-tab-icon">${APP_ICONS.pen}</span>
           <span class="sync-tab-label">Trắc nghiệm</span>
+        </button>
+        <button type="button" class="sync-tab-btn so-order-tab ${activeMode === 'sap-xep-cau' ? 'active' : ''}" onclick="switchModule('sap-xep-cau-${num}')" title="Sắp xếp câu Bài ${num} (50 câu)" aria-label="Sắp xếp câu Bài ${num} (50 câu)">
+          <span class="sync-tab-icon">${APP_ICONS.shuffle}</span>
+          <span class="sync-tab-label">Sắp xếp câu</span>
         </button>
         <button type="button" class="sync-tab-btn ${activeMode === 'dokkai' ? 'active' : ''}" onclick="switchModule('dokkai-${num}')" title="Đọc hiểu Bài ${num}" aria-label="Đọc hiểu Bài ${num}">
           <span class="sync-tab-icon">${APP_ICONS.exercise}</span>
@@ -2234,7 +2309,7 @@ function renderModuleFooterNav(lessonNum, activeMode) {
     : 50;
   const prevNum = num > 1 ? num - 1 : null;
   const nextNum = num < maxLessons ? num + 1 : null;
-  const modePrefix = activeMode === 'quiz' ? 'quiz' : (activeMode === 'kaiwa' ? 'kaiwa' : (activeMode === 'dokkai' ? 'dokkai' : (activeMode === 'kanji' ? 'kanji' : 'bai')));
+  const modePrefix = activeMode === 'quiz' ? (currentActiveId === `gquiz-${num}` ? 'gquiz' : 'quiz') : (activeMode === 'kaiwa' ? 'kaiwa' : (activeMode === 'dokkai' ? 'dokkai' : (activeMode === 'kanji' ? 'kanji' : 'bai')));
   const activeKanjiTab = (typeof window !== 'undefined' && window.currentKanjiTab) || currentKanjiTab || 'list';
   const isFc = activeKanjiTab === 'flashcard';
 
@@ -2409,6 +2484,7 @@ function _buildViewRendererDeps(isCompleted = false) {
     kanjiLessonsData: _rootScope.kanjiLessonsData || (typeof kanjiLessonsData !== 'undefined' ? kanjiLessonsData : []),
     radicalsData: _rootScope.radicalsData || (typeof radicalsData !== 'undefined' ? radicalsData : []),
     practiceQuizData: _rootScope.practiceQuizData || (typeof practiceQuizData !== 'undefined' ? practiceQuizData : {}),
+    grammarPracticeQuizData: _rootScope.grammarPracticeQuizData || (typeof grammarPracticeQuizData !== 'undefined' ? grammarPracticeQuizData : {}),
     dokkaiData: _rootScope.dokkaiData || (typeof dokkaiData !== 'undefined' ? dokkaiData : []),
     APP_ICONS,
     SPEAKER_ICON_HTML,
@@ -2435,6 +2511,7 @@ function _buildViewRendererDeps(isCompleted = false) {
     saveKanjiLearnedSet,
     loadRadicalLearnedSet,
     saveRadicalLearnedSet,
+    cancelScrollRestoration,
     formatKanjiMnemonic,
     formatKanjiExampleSentence,
     getLookalikeKanjiDistractors,
@@ -2512,7 +2589,7 @@ function renderContent(id, options = {}) {
     }
   }
 
-  if (!String(id).startsWith('quiz-')) {
+  if (!/^g?quiz-/.test(id)) {
     if (typeof removeQuizMiniTimerWidget === 'function') {
       removeQuizMiniTimerWidget();
     }
@@ -2654,7 +2731,7 @@ function renderContent(id, options = {}) {
     return;
   }
 
-  if (id.startsWith('quiz-')) {
+  if (/^g?quiz-/.test(id)) {
     if (typeof QuizDokkaiViewRenderer !== 'undefined' && typeof QuizDokkaiViewRenderer.renderQuizView === 'function') {
       const rendered = QuizDokkaiViewRenderer.renderQuizView(id, content, _buildViewRendererDeps(isCompleted));
       if (rendered === false) {
@@ -3330,10 +3407,21 @@ let quizDeadline = 0;
 let timedQuizId = '';
 
 function storeQuizClock() {
-  if (!/^quiz-\d+$/.test(timedQuizId)) return;
+  if (!/^(?:quiz|gquiz)-\d+$/.test(timedQuizId)) return;
   const state = getPracticeQuizState(timedQuizId);
   if (state.submitted) return;
   state.timer = isQuizTimerPaused ? { pausedSeconds: quizSecondsLeft } : { deadline: quizDeadline };
+  savePracticeQuizState(timedQuizId, state);
+}
+
+// Switching practice sets is navigation within one lesson, not a second simultaneous test.
+function pauseOutgoingQuiz() {
+  if (!quizTimerInterval || isQuizTimerPaused || timedQuizId !== currentActiveId) return;
+  tickQuizClock();
+  if (!quizSecondsLeft) return;
+  const state = getPracticeQuizState(timedQuizId);
+  if (state.submitted) return;
+  state.timer = { pausedSeconds: quizSecondsLeft, resumeOnReturn: true };
   savePracticeQuizState(timedQuizId, state);
 }
 
@@ -3363,7 +3451,8 @@ function tickQuizClock() {
   clearInterval(quizTimerInterval);
   quizTimerInterval = null;
   if (!getPracticeQuizState(timedQuizId).submitted) {
-    showToast('Đã hết 30 phút làm bài! Hệ thống đang tự động nộp bài...');
+    const minsLabel = String(timedQuizId).startsWith('gquiz-') ? '45 phút' : '30 phút';
+    showToast(`Đã hết ${minsLabel} làm bài! Hệ thống đang tự động nộp bài...`);
     finalizePracticeQuizSubmission(timedQuizId);
   }
 }
@@ -3377,12 +3466,19 @@ window.initQuizTimer = function(quizId = currentActiveId) {
     try { stopMaziiVoiceSearch(true); } catch (e) {}
   }
   timedQuizId = quizId;
+  const isGrammarSet = String(quizId || '').startsWith('gquiz-');
+  const maxSeconds = isGrammarSet ? 2700 : 1800;
   const timer = getPracticeQuizState(quizId).timer;
   isQuizTimerPaused = Number.isFinite(timer?.pausedSeconds) && timer.pausedSeconds > 0;
-  quizSecondsLeft = isQuizTimerPaused ? Math.min(1800, timer.pausedSeconds) : 1800;
-  const limit = Date.now() + 1800000;
+  quizSecondsLeft = isQuizTimerPaused ? Math.min(maxSeconds, timer.pausedSeconds) : maxSeconds;
+  const limit = Date.now() + maxSeconds * 1000;
   quizDeadline = Number.isFinite(timer?.deadline) ? Math.min(limit, timer.deadline) : limit;
-  if (!timer) storeQuizClock();
+  if (isQuizTimerPaused && timer.resumeOnReturn) {
+    isQuizTimerPaused = false;
+    quizDeadline = Date.now() + quizSecondsLeft * 1000;
+    storeQuizClock();
+  } else if (!timer) storeQuizClock();
+  document.getElementById('quizStickyBar')?.classList.toggle('is-paused', isQuizTimerPaused);
   updateQuizPauseButton();
   quizTimerInterval = setInterval(tickQuizClock, 1000);
   quizTimerInterval?.unref?.();
@@ -3410,12 +3506,13 @@ window.setupQuizScrollObserver = function(quizId) {
 };
 
 window.toggleQuizTimer = function() {
-  if (!quizTimerInterval) return;
+  if (!quizTimerInterval || timedQuizId !== currentActiveId) return;
   if (!isQuizTimerPaused) tickQuizClock();
   if (!quizSecondsLeft) return;
   isQuizTimerPaused = !isQuizTimerPaused;
   if (!isQuizTimerPaused) quizDeadline = Date.now() + quizSecondsLeft * 1000;
   storeQuizClock();
+  document.getElementById('quizStickyBar')?.classList.toggle('is-paused', isQuizTimerPaused);
   updateQuizPauseButton();
   showToast(isQuizTimerPaused ? 'Đã tạm dừng thời gian làm bài' : 'Tiếp tục tính giờ làm bài');
 };
@@ -3424,14 +3521,26 @@ window.togglePaletteView = function() {
   const container = document.getElementById('quiz-palette-container');
   if (container) {
     const hidden = container.classList.toggle('collapsed');
+    if (!hidden) {
+      cancelScrollRestoration();
+      container.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+    }
     document.querySelector?.('[aria-controls="quiz-palette-container"]')?.setAttribute?.('aria-expanded', String(!hidden));
   }
 };
 
 window.scrollToQuestion = function(qId) {
-  const card = document.getElementById(`card-${qId}`);
+  let card = document.getElementById(`card-${qId}`);
+  if (card && card.style && card.style.display === 'none' && typeof window.filterGrammarQuizPart === 'function') {
+    window.filterGrammarQuizPart(currentActiveId, 'all');
+  }
   if (card && card.scrollIntoView) {
-    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const palette = document.getElementById('quiz-palette-container');
+    if (palette && !palette.classList.contains('collapsed') && window.innerWidth <= 820) window.togglePaletteView();
+    cancelScrollRestoration();
+    const graded = card.querySelector?.('.quiz-feedback.show');
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    card.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: graded ? 'start' : 'center' });
     card.classList.remove('unanswered-pulse');
     setTimeout(() => {
       card.classList.add('unanswered-pulse');
@@ -3455,6 +3564,7 @@ window.toggleQuizAutoAdvance = function() {
   allBtns.forEach(btn => {
     btn.classList.toggle('active', next);
     if (typeof btn.setAttribute === 'function') {
+      btn.setAttribute('aria-pressed', String(next));
       btn.setAttribute('title', next ? 'Tự chuyển câu: Đang BẬT' : 'Tự chuyển câu: Đang TẮT');
       btn.setAttribute('aria-label', next ? 'Tự chuyển câu: Đang BẬT' : 'Tự chuyển câu: Đang TẮT');
     }
@@ -3473,6 +3583,11 @@ window.triggerQuizAutoAdvance = function(moduleId, questionId, isDokkai = false)
       ? dokkaiData.find(d => d.id === moduleId) 
       : null;
     if (dokkai) questions = dokkai.questions || [];
+  } else if (String(moduleId || '').startsWith('gquiz-')) {
+    const gMap = _rootScope.grammarPracticeQuizData || {};
+    questions = Array.isArray(gMap[moduleId]) ? gMap[moduleId] : [];
+    const part = getPracticeQuizState(moduleId).part;
+    if (part) questions = questions.filter(q => q.part === Number(part));
   } else {
     questions = (typeof practiceQuizData !== 'undefined') ? (practiceQuizData[moduleId] || []) : [];
   }
@@ -3516,6 +3631,11 @@ window.triggerQuizAutoAdvance = function(moduleId, questionId, isDokkai = false)
   if (nextTargetQuestion) {
     window.scrollToQuestion(nextTargetQuestion.id);
   } else {
+    if (moduleId.startsWith('gquiz-') && getPracticeQuizState(moduleId).part) {
+      showToast('Đã làm xong phần này. Chọn phần khác để tiếp tục.');
+      document.getElementById('quiz-grammar-filter-bar')?.scrollIntoView({ block: 'center' });
+      return;
+    }
     const submitSection = document.getElementById('quiz-bottom-panel') || document.getElementById('quiz-submit-section');
     if (submitSection && submitSection.scrollIntoView) {
       submitSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -3576,6 +3696,19 @@ function restoreDokkaiAnswers(dokkaiId) {
 
 window.resetPracticeProgress = function(quizId = currentActiveId) {
   if (typeof QuizDokkaiViewRenderer !== 'undefined') QuizDokkaiViewRenderer.resetPracticeProgress(quizId, _buildViewRendererDeps());
+};
+
+window.switchPracticeQuizSet = function(lessonNum, setKey = 'set1') {
+  if (typeof QuizDokkaiViewRenderer !== 'undefined' && typeof QuizDokkaiViewRenderer.switchPracticeQuizSet === 'function') {
+    return QuizDokkaiViewRenderer.switchPracticeQuizSet(lessonNum, setKey, _buildViewRendererDeps());
+  }
+  return Promise.resolve(false);
+};
+
+window.filterGrammarQuizPart = function(quizId, partKey = 'all') {
+  if (typeof QuizDokkaiViewRenderer !== 'undefined' && typeof QuizDokkaiViewRenderer.filterGrammarQuizPart === 'function') {
+    QuizDokkaiViewRenderer.filterGrammarQuizPart(quizId, partKey, _buildViewRendererDeps());
+  }
 };
 
 window.resetDokkaiProgress = function(dokkaiId) {
@@ -3720,7 +3853,7 @@ function searchEverything(keyword, scopeOverride = null) {
       ref: { category: 'Bảng Tra Cứu', title: 'Tra Cứu Kiến Thức Nhanh (5 Chuyên Đề)', sub: 'Kana, Lượng từ, 16 cặp Trợ từ, Thời gian & Kính ngữ', targetId: 'ref-kana' },
       exam: { category: 'Đề Thi JLPT', title: 'Phòng Thi Thử JLPT N5 & N4 (50 Đề)', sub: 'Luyện đề chuẩn cấu trúc JLPT có bấm giờ', targetId: 'exam' },
       dokkai: { category: 'Đọc Hiểu', title: 'Đọc Hiểu Dokkai Bài 1', sub: '50 bài đọc hiểu song ngữ Nhật - Việt', targetId: 'dokkai-1' },
-      quiz: { category: 'Luyện Tập', title: 'Bài Tập Trắc Nghiệm Bài 1', sub: '3.500 câu hỏi trắc nghiệm phản xạ', targetId: 'quiz-1' },
+      quiz: { category: 'Luyện Tập', title: 'Bài Tập Trắc Nghiệm Bài 1', sub: '3.500 câu tổng hợp và 5.000 câu ngữ pháp', targetId: 'quiz-1' },
       radical: { category: 'Bộ Thủ', title: '214 Bộ Thủ Kanji Chuẩn Quốc Tế', sub: 'Học bộ thủ kèm hoạt họa thứ tự nét viết', targetId: 'radicals-1' }
     };
     if (scopeDefaults[activeScope]) {
@@ -5167,7 +5300,7 @@ function syncMobileBottomNav(activeId) {
   if (pluginMobileNav && Number.isInteger(pluginMobileNav.activeIndex)) {
     activeIndex = pluginMobileNav.activeIndex;
   } else if (id.startsWith('kanji-')) activeIndex = 1;
-  else if (id.startsWith('quiz-')) activeIndex = 2;
+  else if (/^g?quiz-/.test(id)) activeIndex = 2;
   else if (id.startsWith('dokkai-')) activeIndex = 3;
   else if (id === 'exam' || id.startsWith('exam-') || id.startsWith('de-thi') || id.startsWith('radicals-')) activeIndex = 4;
 
@@ -5437,7 +5570,7 @@ function restoreScrollPosition(targetScroll) {
 
 function syncSidebarActiveItem(targetId) {
   if (typeof document === 'undefined') return null;
-  const resolvedId = (targetId === 'reference-hub' || targetId === 'master-hub') ? 'ref-kana' : targetId;
+  const resolvedId = (targetId === 'reference-hub' || targetId === 'master-hub') ? 'ref-kana' : String(targetId).replace(/^gquiz-/, 'quiz-');
   let targetBtn = null;
   if (typeof document.querySelector === 'function' && typeof document.querySelectorAll === 'function') {
     document.querySelectorAll('.menu-item-btn.active').forEach(b => {
@@ -5471,6 +5604,10 @@ function switchModule(targetId, updateHash = true) {
   pendingModuleId = targetId;
 
   if (currentActiveId && currentActiveId !== targetId) {
+    // Both the set tabs and browser history can switch between the two timers.
+    if (/^g?quiz-\d+$/.test(targetId) && targetId.replace(/^g/, '') === currentActiveId.replace(/^g/, '')) {
+      pauseOutgoingQuiz();
+    }
     const mainContent = document.getElementById('main-content');
     const curScroll = mainContent ? mainContent.scrollTop : (window.scrollY || (document.documentElement && document.documentElement.scrollTop) || 0);
     saveModuleScroll(currentActiveId, curScroll);
@@ -5535,7 +5672,7 @@ function switchModule(targetId, updateHash = true) {
 
   if (!isModuleDataReady(targetId)) {
     renderLazyLoader(targetId);
-    ensureModuleDataLoaded(targetId).then(() => {
+    return ensureModuleDataLoaded(targetId).then(() => {
       if (navigationToken !== moduleNavigationToken) return;
       renderContent(targetId, { skipLoadRetry: true });
       updateHeaderProgress();
@@ -5544,7 +5681,6 @@ function switchModule(targetId, updateHash = true) {
       console.warn('[LazyLoader] Lỗi chuyển module:', targetId, err);
       renderContent(targetId, { skipLoadRetry: true });
     });
-    return;
   }
 
   renderContent(targetId);
@@ -5737,6 +5873,7 @@ function initResetProgress() {
       () => {
         safeRemoveStorage(STORAGE_COMPLETED_KEY);
         safeRemoveStorage(STORAGE_PRACTICE_KEY);
+        safeRemoveStorage('minna_grammar_practice_answers');
         safeRemoveStorage(STORAGE_DOKKAI_KEY);
 
         try {
@@ -6137,6 +6274,7 @@ window.enterAppAt = function(targetHash, el, label) {
 };
 
 window.returnToCoverPage = function() {
+  updateCoverLesson(getCompletedModules());
   if (typeof closeMobileSidebar === 'function') {
     closeMobileSidebar();
   }
@@ -6198,7 +6336,7 @@ function initCoverPage() {
   }
 
   if (document && document.querySelectorAll) {
-    document.querySelectorAll('.cover-feature-card').forEach(card => {
+    document.querySelectorAll('.cover-feature-card, .cover-greeting-card, .cover-kanji-card').forEach(card => {
       if (card.addEventListener) {
         card.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {

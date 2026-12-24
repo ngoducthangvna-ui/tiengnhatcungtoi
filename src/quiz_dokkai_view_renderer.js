@@ -11,8 +11,35 @@
   'use strict';
 
   const STORAGE_PRACTICE_KEY = 'minna_practice_answers';
+  const STORAGE_GRAMMAR_PRACTICE_KEY = 'minna_grammar_practice_answers';
   const STORAGE_DOKKAI_KEY = 'minna_dokkai_answers_v1';
   const STORAGE_COMPLETED_KEY = 'minna_completed_modules';
+
+  let activeGrammarPartFilter = 'all';
+
+  function isGrammarSetId(moduleId) {
+    return /^gquiz-\d+$/.test(String(moduleId || ''));
+  }
+
+  function extractQuizNum(moduleId) {
+    const m = String(moduleId || '').match(/^(?:g?quiz-)(\d+)$/);
+    return m ? m[1] : String(moduleId || '').replace(/^g?quiz-/, '');
+  }
+
+  function getPracticeStorageKey(moduleId, isDokkai) {
+    if (isDokkai) return STORAGE_DOKKAI_KEY;
+    return isGrammarSetId(moduleId) ? STORAGE_GRAMMAR_PRACTICE_KEY : STORAGE_PRACTICE_KEY;
+  }
+
+  function escapeSimple(str) {
+    if (typeof root.escapeHtml === 'function') return root.escapeHtml(String(str || ''));
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
 
   let quizAutoAdvanceTimeout = null;
   let resetModuleTimer = null;
@@ -62,6 +89,10 @@
   }
 
   function getQuizList(quizId, deps = null) {
+    if (isGrammarSetId(quizId)) {
+      const gMap = (deps && deps.grammarPracticeQuizData) || root.grammarPracticeQuizData || {};
+      return Array.isArray(gMap[quizId]) ? gMap[quizId] : [];
+    }
     const map = (deps && deps.practiceQuizData) || root.practiceQuizData || {};
     return Array.isArray(map[quizId]) ? map[quizId] : [];
   }
@@ -82,32 +113,32 @@
 
   function getModuleState(moduleId, isDokkai) {
     if (!isSafeKey(moduleId)) return { submitted: false, selections: {}, score: null };
-    const storageKey = isDokkai ? STORAGE_DOKKAI_KEY : STORAGE_PRACTICE_KEY;
+    const storageKey = getPracticeStorageKey(moduleId, isDokkai);
     const all = getJsonStorage(storageKey, {}, d => typeof d === 'object' && !Array.isArray(d));
     return (all && all[moduleId]) || { submitted: false, selections: {}, score: null };
   }
 
   function saveModuleState(moduleId, state, isDokkai) {
     if (!isSafeKey(moduleId)) return;
-    const storageKey = isDokkai ? STORAGE_DOKKAI_KEY : STORAGE_PRACTICE_KEY;
+    const storageKey = getPracticeStorageKey(moduleId, isDokkai);
     const all = getJsonStorage(storageKey, {}, d => typeof d === 'object' && !Array.isArray(d));
     all[moduleId] = state;
     setSecureStorage(storageKey, JSON.stringify(all));
   }
 
-  function renderFeedbackMarkup(fb, isCorrect, q) {
+  function renderFeedbackMarkup(fb, isCorrect, q, skipped) {
     if (!fb) return;
     const letter = String.fromCharCode(65 + (Number.isFinite(Number(q.correctIdx)) ? Number(q.correctIdx) : 0));
     if (!isCorrect) {
-      fb.className = 'quiz-feedback show feedback-wrong';
+      fb.className = 'quiz-feedback show ' + (skipped ? 'feedback-skipped' : 'feedback-wrong');
       fb.innerHTML = `
-        <strong>✗ Chưa chính xác! (Đáp án đúng: ${letter})</strong>
+        <strong>${skipped ? 'Chưa trả lời' : 'Chưa chính xác'} · Đáp án ${letter}</strong>
         <div class="feedback-explanation"><em>Giải thích:</em> ${q.explanation || ''}</div>
       `;
     } else {
       fb.className = 'quiz-feedback show feedback-correct';
       fb.innerHTML = `
-        <strong>✓ Chính xác! (Đáp án đúng: ${letter})</strong>
+        <strong>✓ Chính xác · Đáp án ${letter}</strong>
         <div class="feedback-explanation"><em>Giải thích:</em> ${q.explanation || ''}</div>
       `;
     }
@@ -120,14 +151,16 @@
 
     safeQuestions.forEach(q => {
       const selectedIdx = safeSelections[q.id];
-      const isCorrect = (selectedIdx !== undefined && selectedIdx === q.correctIdx);
+      const skipped = !Number.isInteger(selectedIdx) || selectedIdx < 0 || selectedIdx >= q.options.length;
+      const isCorrect = !skipped && selectedIdx === q.correctIdx;
 
       if (isCorrect) {
         correctCount++;
-      } else if (recordMistakes && typeof root.NotebookEngine !== 'undefined' && typeof root.NotebookEngine.recordMistake === 'function') {
+      } else if (!skipped && recordMistakes && typeof root.NotebookEngine !== 'undefined' && typeof root.NotebookEngine.recordMistake === 'function') {
         root.NotebookEngine.recordMistake({
           id: `${moduleId}_${q.id}`,
-          question: q.question,
+          question: q.cue ? escapeSimple(q.cue) + '\n' + q.question : q.question,
+          explanation: q.explanation || '',
           correctAnswer: Array.isArray(q.options) ? q.options[q.correctIdx] : String(q.correctIdx),
           userAnswer: (selectedIdx !== undefined && Array.isArray(q.options)) ? q.options[selectedIdx] : '',
           category: isDokkai ? 'dokkai' : 'quiz',
@@ -140,6 +173,7 @@
         const buttons = document.querySelectorAll ? document.querySelectorAll(`[id^="btn-${q.id}-"]`) : [];
         buttons.forEach((btn, idx) => {
           btn.disabled = true;
+          btn.setAttribute?.('aria-pressed', String(idx === selectedIdx));
           btn.classList.remove('selected');
           if (idx === q.correctIdx) {
             btn.classList.add('correct');
@@ -149,14 +183,16 @@
         });
 
         const fb = document.getElementById(`feedback-${q.id}`);
-        renderFeedbackMarkup(fb, isCorrect, q);
+        renderFeedbackMarkup(fb, isCorrect, q, skipped);
 
         if (!isDokkai) {
           const palBtn = document.getElementById(`palette-btn-${q.id}`);
           if (palBtn) {
             palBtn.classList.remove('answered');
             palBtn.classList.toggle('correct', isCorrect);
-            palBtn.classList.toggle('wrong', !isCorrect);
+            palBtn.classList.toggle('wrong', !isCorrect && !skipped);
+            palBtn.classList.toggle('skipped', skipped);
+            palBtn.setAttribute?.('aria-label', `Câu ${palBtn.textContent.trim()} · ${skipped ? 'bỏ trống' : isCorrect ? 'đúng' : 'sai'}`);
           }
         }
       }
@@ -165,8 +201,8 @@
     return correctCount;
   }
 
-  function updateSubmitBarProgress(moduleId, isDokkai = false) {
-    const questions = getQuestionsForModule(moduleId, isDokkai);
+  function updateSubmitBarProgress(moduleId, isDokkai = false, deps = null) {
+    const questions = getQuestionsForModule(moduleId, isDokkai, deps);
     const total = questions.length;
     if (total === 0) return;
 
@@ -175,6 +211,12 @@
     const answeredCount = Object.keys(selections).length;
 
     if (typeof document === 'undefined') return;
+    const counter = document.getElementById('practice-count');
+    if (counter && !isDokkai) {
+      const visible = state.part ? questions.filter(q => q.part === state.part) : questions;
+      const done = visible.filter(q => Number.isInteger(selections[q.id])).length;
+      counter.textContent = state.submitted ? `${state.score?.percentage ?? state.score}%` : `${done}/${visible.length} câu`;
+    }
     const countEl = document.getElementById('submit-progress-count');
     const fillEl = document.getElementById('submit-progress-fill');
     if (countEl) countEl.textContent = `Đã chọn: ${answeredCount}/${total} câu`;
@@ -184,18 +226,18 @@
     }
   }
 
-  function renderResultBanner(moduleId, isDokkai, correctCount, totalCount, percentage) {
+  function renderResultBanner(moduleId, isDokkai, correctCount, totalCount, percentage, skipped = 0) {
     if (typeof document === 'undefined') return;
     const panel = document.getElementById('quiz-bottom-panel');
     if (!panel) return;
 
     const isPass = percentage >= 60;
-    const heading = percentage >= 80 ? 'Xuất Sắc!' : (isPass ? 'Đạt Yêu Cầu!' : 'Cần Ôn Tập Thêm!');
+    const heading = percentage >= 80 ? 'Làm tốt lắm!' : (isPass ? 'Đạt yêu cầu' : 'Cần ôn thêm');
     const redoFn = isDokkai ? `resetDokkaiProgress('${moduleId}')` : `resetPracticeProgress('${moduleId}')`;
-    const wrongCount = Math.max(0, totalCount - correctCount);
+    const wrongCount = Math.max(0, totalCount - correctCount - skipped);
 
     panel.innerHTML = `
-      <div class="quiz-result-banner ${isPass ? 'pass' : 'fail'}" id="quiz-result-banner">
+      <div class="quiz-result-banner ${isPass ? 'pass' : 'fail'}" id="quiz-result-banner" role="status">
         <div class="result-left">
           <div class="result-score-circle">
             <span class="score-main">${correctCount}/${totalCount}</span>
@@ -204,23 +246,37 @@
           <div class="result-text">
             <h3 class="result-heading">${heading}</h3>
             <p class="result-subtext">
-              Bạn làm đúng <strong>${correctCount}</strong> câu, sai <strong>${wrongCount}</strong> câu.
-              ${wrongCount > 0 ? '(Xem giải thích chi tiết các câu sai bên dưới)' : '(Tất cả câu trả lời đều chính xác!)'}
+              Đúng <strong>${correctCount}</strong> · Sai <strong>${wrongCount}</strong> · Bỏ trống <strong>${skipped}</strong>
             </p>
           </div>
         </div>
         <div class="result-actions">
+          ${wrongCount ? '<button type="button" class="btn-review-mistakes">Xem câu sai</button>' : ''}
           <button class="btn-redo-result" onclick="${redoFn}">
-            <span>↻ Làm Lại Bài</span>
+            <span>↻ Làm lại</span>
           </button>
         </div>
       </div>
     `;
+    const review = panel.querySelector?.('.btn-review-mistakes');
+    if (review) review.onclick = () => {
+      const first = document.querySelector('.quiz-card .option-btn.wrong')?.closest('.quiz-card');
+      if (first) root.scrollToQuestion?.(first.id.slice(5));
+    };
+    if (!isDokkai) {
+      const bar = document.getElementById('quizStickyBar');
+      if (bar) {
+        bar.classList.add('is-graded');
+        bar.before?.(panel);
+      }
+    }
   }
 
   function finalizeModuleSubmission(moduleId, isDokkai, deps = null) {
     cancelPendingTimers();
     const d = getDeps(deps);
+    const state = getModuleState(moduleId, isDokkai);
+    if (state.submitted) return state.score;
     if (!isDokkai) {
       if (typeof d.stopQuizTimer === 'function') d.stopQuizTimer();
       else if (typeof root.removeQuizMiniTimerWidget === 'function') root.removeQuizMiniTimerWidget();
@@ -230,6 +286,7 @@
         if (topActions) topActions.style.display = 'none';
         const clockEl = document.getElementById('quiz-timer-clock');
         const pauseBtn = document.getElementById('btn-pause-timer');
+        document.getElementById('quizStickyBar')?.classList.remove('is-paused');
         if (clockEl) {
           clockEl.textContent = 'Đã hoàn thành';
           clockEl.classList.add('timer-finished');
@@ -240,30 +297,37 @@
 
     const questions = getQuestionsForModule(moduleId, isDokkai, d);
     if (questions.length === 0) return null;
-
-    const state = getModuleState(moduleId, isDokkai);
-    if (state.submitted) return state.score;
     const selections = state.selections || {};
     const totalCount = questions.length;
+    const skipped = questions.filter(q => !Number.isInteger(selections[q.id])).length;
     const correctCount = applySubmittedQuestionStates(moduleId, questions, selections, isDokkai, true);
     const percentage = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
 
     delete state.timer;
     state.submitted = true;
-    state.score = { correct: correctCount, total: totalCount, percentage };
+    state.score = { correct: correctCount, total: totalCount, percentage, skipped };
+    delete state.part;
     saveModuleState(moduleId, state, isDokkai);
 
     if (percentage >= 60 && typeof d.getCompletedModules === 'function') {
       const list = d.getCompletedModules();
-      if (Array.isArray(list) && !list.includes(moduleId)) {
-        list.push(moduleId);
+      const completionId = isGrammarSetId(moduleId) ? `quiz-${extractQuizNum(moduleId)}` : moduleId;
+      if (Array.isArray(list) && !list.includes(completionId)) {
+        list.push(completionId);
         setSecureStorage(STORAGE_COMPLETED_KEY, JSON.stringify(list));
         if (typeof d.renderSidebar === 'function') d.renderSidebar();
         if (typeof d.updateHeaderProgress === 'function') d.updateHeaderProgress();
       }
     }
 
-    renderResultBanner(moduleId, isDokkai, correctCount, totalCount, percentage);
+    if (isGrammarSetId(moduleId)) filterGrammarQuizPart(moduleId, 'all', d);
+    else updateSubmitBarProgress(moduleId, isDokkai, d);
+    renderResultBanner(moduleId, isDokkai, correctCount, totalCount, percentage, skipped);
+    const banner = typeof document !== 'undefined' ? document.getElementById('quiz-result-banner') : null;
+    if (banner?.scrollIntoView) {
+      d.cancelScrollRestoration?.();
+      banner.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
     if (typeof d.showToast === 'function') {
       const msg = isDokkai
         ? `Đã nộp bài đọc hiểu! Kết quả: ${correctCount}/${totalCount} câu (${percentage}%).`
@@ -286,7 +350,10 @@
         questions.forEach(q => {
           if (selections[q.id] !== undefined) {
             const btn = document.getElementById(`btn-${q.id}-${selections[q.id]}`);
-            if (btn) btn.classList.add('selected');
+            if (btn) {
+              btn.classList.add('selected');
+              btn.setAttribute?.('aria-pressed', 'true');
+            }
             if (!isDokkai) {
               const palBtn = document.getElementById(`palette-btn-${q.id}`);
               if (palBtn) palBtn.classList.add('answered');
@@ -294,7 +361,7 @@
           }
         });
       }
-      updateSubmitBarProgress(moduleId, isDokkai);
+      updateSubmitBarProgress(moduleId, isDokkai, d);
       return;
     }
 
@@ -304,20 +371,138 @@
     const percentage = Number.isFinite(savedPercent)
       ? Math.min(100, Math.max(0, savedPercent))
       : (totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0);
-    renderResultBanner(moduleId, isDokkai, correctCount, totalCount, percentage);
+    const skipped = questions.filter(q => !Number.isInteger(selections[q.id])).length;
+    renderResultBanner(moduleId, isDokkai, correctCount, totalCount, percentage, skipped);
+  }
+
+  function formatScorePill(scoreObj) {
+    if (!scoreObj) return '';
+    const pct = typeof scoreObj === 'number' ? scoreObj : scoreObj.percentage;
+    if (!Number.isFinite(pct)) return '';
+    const cls = pct >= 60 ? 'is-pass' : 'is-fail';
+    return `<span class="quiz-set-pill ${cls}">${pct}%</span>`;
+  }
+
+  function renderQuizSetSwitcher(lessonNum, activeIsGrammar) {
+    const s1 = getModuleState(`quiz-${lessonNum}`, false);
+    const s2 = getModuleState(`gquiz-${lessonNum}`, false);
+    const pill1 = s1 && s1.submitted ? formatScorePill(s1.score) : '';
+    const pill2 = s2 && s2.submitted ? formatScorePill(s2.score) : '';
+    return `
+      <div class="quiz-set-switcher" role="group" aria-label="Chọn bộ đề bài tập Bài ${lessonNum}">
+        <button type="button"
+                aria-pressed="${!activeIsGrammar}"
+                class="quiz-set-tab ${!activeIsGrammar ? 'active' : ''}"
+                onclick="switchPracticeQuizSet(${lessonNum}, 'set1')">
+          <span class="quiz-set-tab-title"><span class="set-number">1</span> Tổng hợp JLPT</span>
+          <span class="quiz-set-tab-meta">70 câu · 30 phút ${pill1}</span>
+        </button>
+        <button type="button"
+                aria-pressed="${activeIsGrammar}"
+                class="quiz-set-tab ${activeIsGrammar ? 'active' : ''}"
+                onclick="switchPracticeQuizSet(${lessonNum}, 'set2')">
+          <span class="quiz-set-tab-title"><span class="set-number">2</span> Ngữ pháp</span>
+          <span class="quiz-set-tab-meta">100 câu · 45 phút ${pill2}</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function renderGrammarFilterBar(quizId, quizList) {
+    const counts = { all: quizList.length, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+    quizList.forEach(q => {
+      const p = Number(q && q.part);
+      if (p >= 1 && p <= 5) counts[p]++;
+    });
+    const tabs = [
+      { key: 'all', label: `Tất cả (${counts.all})` },
+      { key: '1', label: `P1: Nền tảng (${counts[1]})` },
+      { key: '2', label: `P2: Bẫy & So sánh (${counts[2]})` },
+      { key: '3', label: `P3: Hội thoại (${counts[3]})` },
+      { key: '4', label: `P4: Sắp xếp ★ (${counts[4]})` },
+      { key: '5', label: `P5: Vận dụng (${counts[5]})` }
+    ];
+    return `
+      <div class="quiz-grammar-filter-bar" id="quiz-grammar-filter-bar" role="group" aria-label="Lọc phần ngữ pháp">
+        <select class="quiz-part-select" aria-label="Lọc phần ngữ pháp" onchange="filterGrammarQuizPart('${quizId}', this.value)">
+          ${tabs.map(t => `<option value="${t.key}">${t.label}</option>`).join('')}
+        </select>
+        ${tabs.map(t => `
+          <button type="button"
+                  class="quiz-filter-pill ${String(activeGrammarPartFilter) === t.key ? 'active' : ''}"
+                  aria-pressed="${String(activeGrammarPartFilter) === t.key}"
+                  data-part-filter="${t.key}"
+                  onclick="filterGrammarQuizPart('${quizId}', '${t.key}')">
+            ${t.label}
+          </button>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function filterGrammarQuizPart(quizId, partKey = 'all', deps = null) {
+    const norm = /^[1-5]$/.test(String(partKey)) ? String(partKey) : 'all';
+    if (!isGrammarSetId(quizId)) return;
+    const state = getModuleState(quizId, false);
+    const part = norm === 'all' ? undefined : Number(norm);
+    if (state.part !== part) {
+      if (part) state.part = part;
+      else delete state.part;
+      saveModuleState(quizId, state, false);
+    }
+    activeGrammarPartFilter = norm;
+    if (quizAutoAdvanceTimeout) clearTimeout(quizAutoAdvanceTimeout);
+    quizAutoAdvanceTimeout = null;
+    if (typeof document === 'undefined') return;
+    const bar = document.getElementById('quiz-grammar-filter-bar');
+    if (bar && bar.querySelectorAll) {
+      const select = bar.querySelector?.('select');
+      if (select) select.value = norm;
+      bar.querySelectorAll('.quiz-filter-pill').forEach(btn => {
+        const active = btn.getAttribute('data-part-filter') === norm;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+    const cards = document.querySelectorAll ? document.querySelectorAll('.quiz-wrapper .quiz-card[data-part]') : [];
+    cards.forEach(card => {
+      const p = card.getAttribute('data-part');
+      const show = (norm === 'all' || p === norm);
+      card.style.display = show ? '' : 'none';
+      const number = document.getElementById(card.id.replace(/^card-/, 'palette-btn-'));
+      if (number) number.style.display = show ? '' : 'none';
+    });
+    updateSubmitBarProgress(quizId, false, deps);
+  }
+
+  function switchPracticeQuizSet(lessonNum, setKey = 'set1', deps = null) {
+    const d = getDeps(deps);
+    const num = Number(lessonNum);
+    if (!Number.isInteger(num) || num < 1 || num > 50 || !['set1','set2'].includes(setKey)) return Promise.resolve(false);
+    // Route both sets through the same loader, history and navigation token.
+    const id = (setKey === 'set2' ? 'gquiz-' : 'quiz-') + num;
+    if (typeof d.switchModule !== 'function') return Promise.resolve(false);
+    return Promise.resolve(d.switchModule(id)).then(() => root.currentActiveId === id && !!document.getElementById('quizStickyBar'));
   }
 
   function renderQuizView(id, content, deps) {
     cancelPendingTimers();
     if (!content || !id) return false;
     const d = getDeps(deps);
-    const quizMap = d.practiceQuizData || root.practiceQuizData || {};
+    const isGrammarSet = isGrammarSetId(id);
+    const quizMap = isGrammarSet
+      ? (d.grammarPracticeQuizData || root.grammarPracticeQuizData || {})
+      : (d.practiceQuizData || root.practiceQuizData || {});
     if (!Object.prototype.hasOwnProperty.call(quizMap, id) || !Array.isArray(quizMap[id])) {
       return false;
     }
+    if (isGrammarSet) {
+      activeGrammarPartFilter = 'all';
+    }
     const quizList = quizMap[id];
-    const lessonNum = String(id).replace('quiz-', '');
-    const lessonTitle = `Bài Tập - Bài ${lessonNum} Minna`;
+    const lessonNum = extractQuizNum(id);
+    const lessonTitle = `Trắc nghiệm · Bài ${lessonNum}`;
+    const defaultClock = isGrammarSet ? '45:00' : '30:00';
     const isAutoAdvanceActive = typeof root.isQuizAutoAdvanceEnabled === 'function' ? root.isQuizAutoAdvanceEnabled() : true;
     const renderSyncBar = d.renderModuleSyncBar || (() => '');
     const renderFooterNav = d.renderModuleFooterNav || (() => '');
@@ -326,16 +511,15 @@
     content.innerHTML = `
       ${renderSyncBar(lessonNum, 'quiz')}
 
-      <div class="lesson-hero-card">
-        <div class="hero-meta">
-          <span class="badge badge-sakura">Luyện Tập JLPT</span>
-          <span class="badge badge-primary">${quizList.length} Câu Hỏi</span>
-          <button class="btn-redo" onclick="resetPracticeProgress('${id}')" title="Làm lại ${quizList.length} câu trắc nghiệm này">
-            <span>↻ Làm lại bài</span>
-          </button>
+      <section class="practice-header" aria-label="${lessonTitle}">
+        <h2 class="practice-title">${lessonTitle}</h2>
+        ${renderQuizSetSwitcher(lessonNum, isGrammarSet)}
+        <div class="practice-details">
+          ${isGrammarSet ? renderGrammarFilterBar(id, quizList) : ''}
+          <span id="practice-count" aria-live="polite">0/${quizList.length} câu</span>
+          <button type="button" class="btn-redo" onclick="resetPracticeProgress('${id}')" title="Làm lại bộ đề này">↻ Làm lại</button>
         </div>
-        <h2 class="lesson-title">${lessonTitle}</h2>
-      </div>
+      </section>
 
       <!-- THANH ĐIỀU HƯỚNG CÂU HỎI & CÔNG CỤ LÀM BÀI HỢP NHẤT -->
       <div class="quiz-top-bar" id="quizStickyBar">
@@ -345,28 +529,28 @@
                   class="quiz-palette-toggle-btn btn-autoadvance btn-icon-only ${isAutoAdvanceActive ? 'active' : ''}"
                   onclick="toggleQuizAutoAdvance()"
                   title="Tự động chuyển câu khi chọn đáp án (${isAutoAdvanceActive ? 'Đang BẬT' : 'Đang TẮT'})"
-                  aria-label="Tự chuyển câu">
+                  aria-label="Tự chuyển câu" aria-pressed="${isAutoAdvanceActive}">
             <span class="autoadvance-icon"><svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
             <span class="btn-label-text">Tự chuyển</span>
             <strong class="autoadvance-status" id="autoadvance-status-label">${isAutoAdvanceActive ? 'BẬT' : 'TẮT'}</strong>
           </button>
-          <button class="quiz-palette-toggle-btn btn-palette-toggle btn-icon-only" onclick="togglePaletteView()" aria-controls="quiz-palette-container" aria-expanded="true" title="Ẩn/Hiện Bảng câu hỏi (1-${quizList.length})" aria-label="Bảng câu hỏi">
+          <button class="quiz-palette-toggle-btn btn-palette-toggle btn-icon-only" onclick="togglePaletteView()" aria-controls="quiz-palette-container" aria-expanded="false" title="Ẩn/Hiện Bảng câu hỏi (1-${quizList.length})" aria-label="Bảng câu hỏi">
             <svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
             <span class="btn-label-text">Bảng câu hỏi</span>
           </button>
         </div>
 
         <div class="quiz-topbar-actions" id="quizTopBarActions">
-          <div class="mini-timer-pill" id="quizMiniTimerPill" onclick="toggleQuizTimer()" title="Đồng hồ làm bài - Bấm để tạm dừng/tiếp tục" aria-label="Đồng hồ đếm ngược">
+          <button type="button" class="mini-timer-pill" id="quizMiniTimerPill" onclick="toggleQuizTimer()" title="Tạm dừng hoặc tiếp tục tính giờ">
             <span class="mini-timer-icon">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
             </span>
-            <strong class="mini-timer-val" id="quizMiniClockText">30:00</strong>
-            <span class="quiz-timer-display" id="quiz-timer-clock" style="display:none;" aria-hidden="true">30:00</span>
-          </div>
+            <strong class="mini-timer-val" id="quizMiniClockText">${defaultClock}</strong>
+            <span class="quiz-timer-display" id="quiz-timer-clock" style="display:none;" aria-hidden="true">${defaultClock}</span>
+          </button>
           <button type="button" class="mini-btn-submit btn-icon-only" onclick="submitPracticeQuiz('${id}')" title="Nộp bài và xem kết quả" aria-label="Nộp bài">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
@@ -377,10 +561,10 @@
       </div>
 
       <!-- BẢNG MA TRẬN CÂU HỎI ĐỂ NHẢY NHANH -->
-      <div class="quiz-palette-container" id="quiz-palette-container">
+      <div class="quiz-palette-container collapsed" id="quiz-palette-container">
         <div class="quiz-palette-grid">
           ${quizList.map((q, idx) => `
-            <button class="q-palette-btn" id="palette-btn-${q.id}" data-qid="${q.id}" onclick="scrollToQuestion('${q.id}')" title="Nhảy tới Câu ${idx + 1}">
+            <button type="button" class="q-palette-btn" id="palette-btn-${q.id}" data-qid="${q.id}" onclick="scrollToQuestion('${q.id}')" title="Nhảy tới Câu ${idx + 1}">
               ${idx + 1}
             </button>
           `).join('')}
@@ -388,20 +572,23 @@
       </div>
 
       <div class="quiz-wrapper">
-        ${quizList.map((q, qIdx) => `
-          <div class="quiz-card" id="card-${q.id}">
+        ${quizList.map((q, qIdx) => {
+          const shortOptions = q.options.every(opt => String(opt).replace(/<rt>.*?<\/rt>|<[^>]+>/g, '').trim().length <= 7);
+          const speakBtnHtml = isGrammarSet
+            ? ''
+            : `<button class="speak-btn-mini" onclick="speakQuizQuestion('${id}', '${q.id}', this, event)" title="Nghe câu hỏi này">${speakerIcon}</button>`;
+          return `
+          <div class="quiz-card" id="card-${q.id}"${isGrammarSet && q.part ? ` data-part="${q.part}"` : ''}>
             <div class="quiz-question-title">
               <div class="quiz-q-content">
                 <span class="quiz-q-badge">Câu ${qIdx + 1}</span>
-                <span class="quiz-q-text">${q.question}</span>
+                <span class="quiz-q-text" lang="ja">${q.cue ? `<span class="quiz-cue" lang="vi">${escapeSimple(q.cue)}</span>` : ''}${q.question}</span>
               </div>
-              <button class="speak-btn-mini" onclick="speakQuizQuestion('${id}', '${q.id}', this, event)" title="Nghe câu hỏi này">
-                ${speakerIcon}
-              </button>
+              ${speakBtnHtml}
             </div>
-            <div class="options-grid">
+            <div class="options-grid" lang="ja" data-short="${shortOptions}">
               ${q.options.map((opt, optIdx) => `
-                <button class="option-btn"
+                <button class="option-btn" aria-pressed="false"
                         id="btn-${q.id}-${optIdx}"
                         onclick="handleSelectOption('${id}', '${q.id}', ${optIdx}, false)">
                   <span class="option-letter">${String.fromCharCode(65 + optIdx)}</span>
@@ -410,8 +597,8 @@
               `).join('')}
             </div>
             <div class="quiz-feedback" id="feedback-${q.id}"></div>
-          </div>
-        `).join('')}
+          </div>`;
+        }).join('')}
       </div>
 
       <div id="quiz-bottom-panel">
@@ -425,7 +612,7 @@
             </div>
           </div>
           <button id="btn-submit-exam" class="btn-submit-exam" onclick="submitPracticeQuiz('${id}')">
-            <span>Nộp Bài &amp; Xem Kết Quả</span>
+            <span>Nộp cả đề và xem kết quả</span>
           </button>
         </div>
       </div>
@@ -434,8 +621,11 @@
     `;
 
     const state = getModuleState(id, false);
+    if (isGrammarSet && state.part) filterGrammarQuizPart(id, state.part, d);
     if (!state.submitted) {
       if (typeof root.initQuizTimer === 'function') root.initQuizTimer(id);
+      // An expired deadline can synchronously grade and render the whole quiz.
+      if (getModuleState(id, false).submitted) return true;
       if (typeof root.ensureQuizMiniTimerWidget === 'function') root.ensureQuizMiniTimerWidget(id);
       if (typeof root.setupQuizScrollObserver === 'function') root.setupQuizScrollObserver(id);
     } else {
@@ -452,6 +642,7 @@
     }
 
     restoreModuleAnswers(id, false, d);
+    updateSubmitBarProgress(id, false, d);
     if (typeof d.initScrollReveal === 'function') d.initScrollReveal();
     if (typeof d.restoreScrollPosition === 'function' && typeof d.getModuleScroll === 'function') {
       d.restoreScrollPosition(d.getModuleScroll(id));
@@ -604,7 +795,17 @@
     if (typeof d.triggerHaptic === 'function') d.triggerHaptic(12);
     const state = getModuleState(moduleId, isDokkai);
     if (state.submitted) return;
-
+    if (!isDokkai && state.timer?.pausedSeconds > 0) {
+      d.showToast?.('Hãy tiếp tục tính giờ để chọn đáp án.');
+      return;
+    }
+    if (!isDokkai && Number.isFinite(state.timer?.deadline) && state.timer.deadline <= Date.now()) {
+      finalizeModuleSubmission(moduleId, false, d);
+      return;
+    }
+    const question = getQuestionsForModule(moduleId, isDokkai, d).find(q => q.id === questionId);
+    if (!question || !Number.isInteger(optIdx) || optIdx < 0 || optIdx >= question.options.length) return;
+    if (isGrammarSetId(moduleId) && state.part && question.part !== state.part) return;
     state.selections = state.selections || {};
     state.selections[questionId] = optIdx;
     saveModuleState(moduleId, state, isDokkai);
@@ -613,7 +814,10 @@
       const card = document.getElementById(`card-${questionId}`);
       if (card && card.querySelectorAll) {
         const buttons = card.querySelectorAll('.option-btn');
-        buttons.forEach((btn, idx) => btn.classList.toggle('selected', idx === optIdx));
+        buttons.forEach((btn, idx) => {
+          btn.classList.toggle('selected', idx === optIdx);
+          btn.setAttribute?.('aria-pressed', String(idx === optIdx));
+        });
         card.classList.remove('unanswered-pulse');
         card.classList.add('card-just-answered');
         setTimeout(() => { if (card) card.classList.remove('card-just-answered'); }, 400);
@@ -625,7 +829,7 @@
       }
     }
 
-    updateSubmitBarProgress(moduleId, isDokkai);
+    updateSubmitBarProgress(moduleId, isDokkai, d);
 
     if (quizAutoAdvanceTimeout) {
       clearTimeout(quizAutoAdvanceTimeout);
@@ -652,6 +856,7 @@
     if (isDokkai && !getDokkaiItem(moduleId, d)) return;
 
     const state = getModuleState(moduleId, isDokkai);
+    if (state.submitted) return;
     const selections = state.selections || {};
     const missing = questions.filter(q => selections[q.id] === undefined);
 
@@ -659,10 +864,10 @@
       const title = isDokkai ? 'Nộp bài đọc hiểu?' : 'Nộp bài sớm?';
       const body = isDokkai
         ? `Bạn còn ${missing.length} câu chưa chọn đáp án.\nBạn có muốn nộp bài đọc hiểu ngay không? (Các câu chưa trả lời sẽ được tính 0 điểm)`
-        : `Bạn còn ${missing.length} câu chưa chọn đáp án.\nBạn có muốn nộp bài ngay bây giờ không? (Các câu chưa trả lời sẽ được tính 0 điểm)`;
+        : `Nộp cả đề ${questions.length} câu? Còn ${missing.length} câu bỏ trống${state.part ? ', kể cả các phần đang ẩn' : ''}. Các câu này nhận 0 điểm và không vào sổ lỗi sai.`;
       d.showAppConfirm(title, body, () => finalizeModuleSubmission(moduleId, isDokkai, d));
       if (typeof document !== 'undefined') {
-        const firstMissing = document.getElementById(`card-${missing[0].id}`);
+        const firstMissing = !state.part && document.getElementById(`card-${missing[0].id}`);
         if (firstMissing && firstMissing.scrollIntoView) {
           firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
           firstMissing.classList.remove('unanswered-pulse');
@@ -694,7 +899,7 @@
       }
       if (typeof root.removeQuizMiniTimerWidget === 'function') root.removeQuizMiniTimerWidget();
 
-      const storageKey = isDokkai ? STORAGE_DOKKAI_KEY : STORAGE_PRACTICE_KEY;
+      const storageKey = getPracticeStorageKey(targetId, isDokkai);
       try {
         const raw = getSecureStorageRaw(storageKey);
         const all = raw ? JSON.parse(raw) : {};
@@ -713,6 +918,10 @@
         if (isDokkai) {
           renderDokkaiRoom(targetId, d);
           if (typeof d.showToast === 'function') d.showToast('Đã đặt lại bài đọc hiểu! Bạn có thể làm lại từ đầu.');
+        } else if (isGrammarSetId(targetId)) {
+          const content = typeof document !== 'undefined' ? document.getElementById('lesson-content') : null;
+          if (content) renderQuizView(targetId, content, d);
+          if (typeof d.showToast === 'function') d.showToast('Đã đặt lại Bộ đề 2! Bạn có thể làm lại từ đầu.');
         } else {
           if (typeof d.renderContent === 'function') d.renderContent(targetId);
           if (typeof d.showToast === 'function') d.showToast('Đã đặt lại bài tập! Bạn có thể làm lại từ đầu.');
@@ -729,6 +938,9 @@
 
   const QuizDokkaiViewRenderer = {
     cancelPendingTimers,
+    isGrammarSetId,
+    switchPracticeQuizSet,
+    filterGrammarQuizPart,
     getPracticeQuizState: (quizId) => getModuleState(quizId, false),
     savePracticeQuizState: (quizId, state) => saveModuleState(quizId, state, false),
     getDokkaiState: (dokkaiId) => getModuleState(dokkaiId, true),

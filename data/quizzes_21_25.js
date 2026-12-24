@@ -3,7 +3,7 @@ const quizzes_21_25 = {
   "quiz-21": [
     {
       "id": "pq21-1",
-      "question": "<u>意見</u>を <ruby>言<rt>い</rt></ruby>って ください。\n1. いけん\n2. いげん\n3. いいけん\n4. いけん",
+      "question": "<u>意見</u>を <ruby>言<rt>い</rt></ruby>って ください。",
       "options": [
         "いけ",
         "いいけん",
@@ -15,7 +15,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-2",
-      "question": "<u>最近</u>、 <ruby>忙<rt>いそが</rt></ruby>しいです。\n1. さいきん\n2. ざいきん\n3. さいき\n4. さいきんん",
+      "question": "<u>最近</u>、 <ruby>忙<rt>いそが</rt></ruby>しいです。",
       "options": [
         "さいきん",
         "さいき",
@@ -27,7 +27,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-3",
-      "question": "<u>首相</u>は <ruby>日本<rt>にほん</rt></ruby>へ <ruby>来<rt>き</rt></ruby>ました。\n1. しゅしょう\n2. しゅうしょう\n3. しゅしょ\n4. しゅそう",
+      "question": "<u>首相</u>は <ruby>日本<rt>にほん</rt></ruby>へ <ruby>来<rt>き</rt></ruby>ました。",
       "options": [
         "しゅうしょう",
         "しゅしょ",
@@ -39,7 +39,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-4",
-      "question": "<u>試合</u>は 3<ruby>時<rt>じ</rt></ruby>に あります。\n1. しあい\n2. じあい\n3. しあ\n4. しあいい",
+      "question": "<u>試合</u>は 3<ruby>時<rt>じ</rt></ruby>に あります。",
       "options": [
         "しあい",
         "しあ",
@@ -51,7 +51,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-5",
-      "question": "<u>技術</u>は とても <ruby>大切<rt>たいせつ</rt></ruby>です。\n1. ぎじゅつ\n2. きじゅつ\n3. ぎじゅ\n4. ぎじゅっつ",
+      "question": "<u>技術</u>は とても <ruby>大切<rt>たいせつ</rt></ruby>です。",
       "options": [
         "ぎじゅつ",
         "ぎじゅっつ",
@@ -63,7 +63,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-6",
-      "question": "<u>質問</u>が あります。\n1. しつもん\n2. しつも\n3. しずもん\n4. しつもんん",
+      "question": "<u>質問</u>が あります。",
       "options": [
         "しつも",
         "しつもんん",
@@ -75,7 +75,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-7",
-      "question": "<u>かちます</u>は どう <ruby>書<rt>か</rt></ruby>きますか。\n1. <ruby>勝<rt>か</rt></ruby>ちます\n2. <ruby>負<rt>ま</rt></ruby>けます\n3. <ruby>買<rt>か</rt></ruby>います\n4. <ruby>貸<rt>か</rt></ruby>します",
+      "question": "<u>かちます</u>は どう <ruby>書<rt>か</rt></ruby>きますか。",
       "options": [
         "貸します",
         "勝ちます",
@@ -87,7 +87,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-8",
-      "question": "<u>まけます</u>は どう <ruby>書<rt>か</rt></ruby>きますか。\n1. <ruby>負<rt>ま</rt></ruby>けます\n2. <ruby>勝<rt>か</rt></ruby>ちます\n3. <ruby>抜<rt>ぬ</rt></ruby>けます\n4. <ruby>投<rt>な</rt></ruby>げます",
+      "question": "<u>まけます</u>は どう <ruby>書<rt>か</rt></ruby>きますか。",
       "options": [
         "負けます",
         "抜けます",
@@ -99,7 +99,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-9",
-      "question": "<u>うごきます</u>は どう <ruby>書<rt>か</rt></ruby>きますか。\n1. <ruby>動<rt>うご</rt></ruby>きます\n2. <ruby>働<rt>はたら</rt></ruby>きます\n3. <ruby>運<rt>はこ</rt></ruby>ぶます\n4. <ruby>泳<rt>およ</rt></ruby>ぎます",
+      "question": "<u>うごきます</u>は どう <ruby>書<rt>か</rt></ruby>きますか。",
       "options": [
         "運ぶます",
         "働きます",
@@ -111,7 +111,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-10",
-      "question": "<u>おなじ</u>は どう <ruby>書<rt>か</rt></ruby>きますか。\n1. <ruby>同<rt>おな</rt></ruby>じ\n2. <ruby>違<rt>ちが</rt></ruby>う\n3. <ruby>似<rt>に</rt></ruby>る\n4. <ruby>合<rt>あ</rt></ruby>う",
+      "question": "<u>おなじ</u>は どう <ruby>書<rt>か</rt></ruby>きますか。",
       "options": [
         "合う",
         "同じ",
@@ -123,7 +123,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-11",
-      "question": "あした <ruby>会議<rt>かいぎ</rt></ruby>が （　　　）。\n1. あります\n2. いいます\n3. おもいます\n4. かちます",
+      "question": "あした <ruby>会議<rt>かいぎ</rt></ruby>が （　　　）。",
       "options": [
         "おもいます",
         "かちます",
@@ -135,7 +135,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-12",
-      "question": "この <ruby>機械<rt>きかい</rt></ruby>は よく （　　　）。\n1. うごきます\n2. まけます\n3. かちます\n4. りゅうがくします",
+      "question": "この <ruby>機械<rt>きかい</rt></ruby>は よく （　　　）。",
       "options": [
         "うごきます",
         "りゅうがくします",
@@ -147,7 +147,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-13",
-      "question": "あの <ruby>人<rt>ひと</rt></ruby>は <ruby>日本<rt>にほん</rt></ruby>へ <ruby>留学<rt>りゅうがく</rt></ruby>（　　　）。\n1. します\n2. あります\n3. いいます\n4. おもいます",
+      "question": "あの <ruby>人<rt>ひと</rt></ruby>は <ruby>日本<rt>にほん</rt></ruby>へ <ruby>留学<rt>りゅうがく</rt></ruby>（　　　）。",
       "options": [
         "おもいます",
         "します",
@@ -159,7 +159,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-14",
-      "question": "それは <ruby>本当<rt>ほんとう</rt></ruby>に <ruby>不便<rt>ふべん</rt></ruby>（　　　）。\n1. です\n2. あります\n3. いいます\n4. おもいます",
+      "question": "それは <ruby>本当<rt>ほんとう</rt></ruby>に <ruby>不便<rt>ふべん</rt></ruby>（　　　）。",
       "options": [
         "いいます",
         "おもいます",
@@ -171,7 +171,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-15",
-      "question": "この <ruby>仕事<rt>しごと</rt></ruby>は <ruby>無駄<rt>むだ</rt></ruby>（　　　）と <ruby>思<rt>おも</rt></ruby>います。\n1. だ\n2. です\n3. な\n4. に",
+      "question": "この <ruby>仕事<rt>しごと</rt></ruby>は <ruby>無駄<rt>むだ</rt></ruby>（　　　）と <ruby>思<rt>おも</rt></ruby>います。",
       "options": [
         "な",
         "に",
@@ -183,7 +183,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-16",
-      "question": "わたしは <ruby>明日<rt>あした</rt></ruby> <ruby>雨<rt>あめ</rt></ruby>が <ruby>降<rt>ふ</rt></ruby>る （　　　）と <ruby>思<rt>おも</rt></ruby>います。\n1. と\n2. が\n3. を\n4. に",
+      "question": "わたしは <ruby>明日<rt>あした</rt></ruby> <ruby>雨<rt>あめ</rt></ruby>が <ruby>降<rt>ふ</rt></ruby>る （　　　） <ruby>思<rt>おも</rt></ruby>います。",
       "options": [
         "を",
         "と",
@@ -195,7 +195,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-17",
-      "question": "ミラーさんは <ruby>日本<rt>にほん</rt></ruby>は <ruby>便利<rt>べんり</rt></ruby>（　　　）と <ruby>言<rt>い</rt></ruby>いました。\n1. だ\n2. です\n3. な\n4. に",
+      "question": "ミラーさんは <ruby>日本<rt>にほん</rt></ruby>は <ruby>便利<rt>べんり</rt></ruby>（　　　）と <ruby>言<rt>い</rt></ruby>いました。",
       "options": [
         "だ",
         "な",
@@ -207,7 +207,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-18",
-      "question": "あの <ruby>映画<rt>えいが</rt></ruby>は <ruby>面白<rt>おもしろ</rt></ruby>かった （　　　）？\n1. でしょう\n2. です\n3. だ\n4. か",
+      "question": "あの <ruby>映画<rt>えいが</rt></ruby>は <ruby>面白<rt>おもしろ</rt></ruby>かった （　　　）？",
       "options": [
         "でしょう",
         "だ",
@@ -219,7 +219,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-19",
-      "question": "<ruby>今日<rt>きょう</rt></ruby>は <ruby>学校<rt>がっこう</rt></ruby> （　　　） <ruby>試験<rt>しけん</rt></ruby>が あります。\n1. で\n2. に\n3. を\n4. が",
+      "question": "<ruby>今日<rt>きょう</rt></ruby>は <ruby>学校<rt>がっこう</rt></ruby> （　　　） <ruby>試験<rt>しけん</rt></ruby>が あります。",
       "options": [
         "が",
         "を",
@@ -231,7 +231,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-20",
-      "question": "<ruby>何<rt>なに</rt></ruby> （　　　） <ruby>飲<rt>の</rt></ruby>みますか。\n1. でも\n2. が\n3. を\n4. に",
+      "question": "ジュース （　　　） <ruby>飲<rt>の</rt></ruby>みますか。",
       "options": [
         "を",
         "に",
@@ -239,11 +239,12 @@ const quizzes_21_25 = {
         "でも"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 2 • Trợ từ & Chia thể | Độ khó: Trung bình | Trọng tâm: Mẫu câu gợi ý Nでも]\n• Dịch nghĩa: Bạn uống gì đó (chẳng hạn như cái gì đó) không?\n• Quy tắc & Loại trừ: Mẫu câu đưa ra gợi ý đại diện là 「Nでも」."
+      "explanation": "[Phần 2 • Trợ từ & Chia thể | Độ khó: Trung bình | Trọng tâm: Mẫu câu gợi ý Nでも]\n• Dịch nghĩa: Bạn uống nước trái cây hay gì đó nhé?\n• Quy tắc & Loại trừ: 「ジュースでも」 gợi ý nước trái cây như một lựa chọn, người nghe có thể chọn món khác.",
+      "cue": "Nêu một lựa chọn làm ví dụ, không giới hạn ở lựa chọn đó."
     },
     {
       "id": "pq21-21",
-      "question": "わたしは <ruby>彼<rt>かれ</rt></ruby>が <ruby>勝<rt>か</rt></ruby>つ （　　　）と <ruby>思<rt>おも</rt></ruby>います。\n1. と\n2. が\n3. を\n4. に",
+      "question": "わたしは <ruby>彼<rt>かれ</rt></ruby>が <ruby>勝<rt>か</rt></ruby>つ （　　　） <ruby>思<rt>おも</rt></ruby>います。",
       "options": [
         "が",
         "に",
@@ -255,7 +256,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-22",
-      "question": "あの <ruby>人<rt>ひと</rt></ruby>は <ruby>明日<rt>あした</rt></ruby> <ruby>来<rt>く</rt></ruby>る （　　　）と <ruby>言<rt>い</rt></ruby>いました。\n1. と\n2. が\n3. を\n4. に",
+      "question": "あの <ruby>人<rt>ひと</rt></ruby>は <ruby>明日<rt>あした</rt></ruby> <ruby>来<rt>く</rt></ruby>る （　　　） <ruby>言<rt>い</rt></ruby>いました。",
       "options": [
         "と",
         "に",
@@ -267,19 +268,20 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-23",
-      "question": "この <ruby>町<rt>まち</rt></ruby>は <ruby>静<rt>しず</rt></ruby>か （　　　）でしょう？\n1. だ\n2. です\n3. な\n4. に",
+      "question": "この <ruby>町<rt>まち</rt></ruby>は <ruby>静<rt>しず</rt></ruby>か （　　　）？",
       "options": [
         "に",
         "な",
         "です",
-        "だ"
+        "でしょう"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 2 • Trợ từ & Chia thể | Độ khó: Trung bình | Trọng tâm: Na-adj trước でしょう]\n• Dịch nghĩa: Thị trấn này yên tĩnh đúng không nhỉ?\n• Quy tắc & Loại trừ: Trước 「でしょう」, Na-adj phải thêm 「だ」."
+      "explanation": "[Phần 2 • Trợ từ & Chia thể | Độ khó: Trung bình | Trọng tâm: Na-adj trước でしょう]\n• Dịch nghĩa: Thị trấn này yên tĩnh đúng không nhỉ?\n• Quy tắc & Loại trừ: Khi hỏi để xác nhận, đặt 「でしょう」 trực tiếp sau gốc tính từ đuôi な, bỏ 「だ」.",
+      "cue": "Hỏi xác nhận một điều bạn cho là đúng, với nghĩa “đúng không nhỉ?”."
     },
     {
       "id": "pq21-24",
-      "question": "<ruby>公園<rt>こうえん</rt></ruby> （　　　） <ruby>祭<rt>まつ</rt></ruby>りが あります。\n1. で\n2. に\n3. を\n4. が",
+      "question": "<ruby>公園<rt>こうえん</rt></ruby> （　　　） <ruby>祭<rt>まつ</rt></ruby>りが あります。",
       "options": [
         "が",
         "を",
@@ -291,7 +293,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-25",
-      "question": "<ruby>疲<rt>つか</rt></ruby>れましたから、コーヒー （　　　） <ruby>飲<rt>の</rt></ruby>みます。\n1. でも\n2. が\n3. を\n4. に",
+      "question": "<ruby>疲<rt>つか</rt></ruby>れましたから、コーヒー （　　　） <ruby>飲<rt>の</rt></ruby>みます。",
       "options": [
         "でも",
         "が",
@@ -299,11 +301,12 @@ const quizzes_21_25 = {
         "を"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 2 • Trợ từ & Chia thể | Độ khó: Trung bình | Trọng tâm: Mẫu câu gợi ý Nでも]\n• Dịch nghĩa: Vì mệt rồi nên tôi uống cái gì đó như cà phê.\n• Quy tắc & Loại trừ: Mẫu câu đưa ra gợi ý đại diện là 「Nでも」."
+      "explanation": "[Phần 2 • Trợ từ & Chia thể | Độ khó: Trung bình | Trọng tâm: Mẫu câu gợi ý Nでも]\n• Dịch nghĩa: Vì mệt rồi nên tôi uống cái gì đó như cà phê.\n• Quy tắc & Loại trừ: Mẫu câu đưa ra gợi ý đại diện là 「Nでも」.",
+      "cue": "Nêu một lựa chọn làm ví dụ, không giới hạn ở lựa chọn đó."
     },
     {
       "id": "pq21-26",
-      "question": "わたしは <ruby>彼<rt>かれ</rt></ruby>が <ruby>負<rt>ま</rt></ruby>けなかった （　　　）と <ruby>思<rt>おも</rt></ruby>います。\n1. と\n2. が\n3. を\n4. に",
+      "question": "わたしは <ruby>彼<rt>かれ</rt></ruby>が <ruby>負<rt>ま</rt></ruby>けなかった （　　　） <ruby>思<rt>おも</rt></ruby>います。",
       "options": [
         "が",
         "に",
@@ -315,7 +318,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-27",
-      "question": "あの <ruby>人<rt>ひと</rt></ruby>は <ruby>学生<rt>がくせい</rt></ruby> （　　　）と <ruby>言<rt>い</rt></ruby>いました。\n1. だ\n2. です\n3. な\n4. に",
+      "question": "あの <ruby>人<rt>ひと</rt></ruby>は <ruby>学生<rt>がくせい</rt></ruby> （　　　）と <ruby>言<rt>い</rt></ruby>いました。",
       "options": [
         "に",
         "だ",
@@ -327,19 +330,20 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-28",
-      "question": "あの <ruby>店<rt>みせ</rt></ruby>は <ruby>有名<rt>ゆうめい</rt></ruby> （　　　）でしょう？\n1. だ\n2. です\n3. な\n4. に",
+      "question": "あの <ruby>店<rt>みせ</rt></ruby>は <ruby>有名<rt>ゆうめい</rt></ruby> （　　　）？",
       "options": [
         "な",
         "に",
         "です",
-        "だ"
+        "でしょう"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 2 • Trợ từ & Chia thể | Độ khó: Trung bình | Trọng tâm: Na-adj trước でしょう]\n• Dịch nghĩa: Cửa hàng đó nổi tiếng đúng không nhỉ?\n• Quy tắc & Loại trừ: Trước 「でしょう」, Na-adj phải thêm 「だ」."
+      "explanation": "[Phần 2 • Trợ từ & Chia thể | Độ khó: Trung bình | Trọng tâm: Na-adj trước でしょう]\n• Dịch nghĩa: Cửa hàng đó nổi tiếng đúng không nhỉ?\n• Quy tắc & Loại trừ: Khi hỏi để xác nhận, đặt 「でしょう」 trực tiếp sau gốc tính từ đuôi な, bỏ 「だ」.",
+      "cue": "Hỏi xác nhận một điều bạn cho là đúng, với nghĩa “đúng không nhỉ?”."
     },
     {
       "id": "pq21-29",
-      "question": "<ruby>駅<rt>えき</rt></ruby> （　　　） コンサートが あります。\n1. で\n2. に\n3. を\n4. が",
+      "question": "<ruby>駅<rt>えき</rt></ruby> （　　　） コンサートが あります。",
       "options": [
         "を",
         "が",
@@ -351,7 +355,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq21-30",
-      "question": "<ruby>時間<rt>じかん</rt></ruby>が ありませんから、パン （　　　） <ruby>食<rt>た</rt></ruby>べます。\n1. でも\n2. が\n3. を\n4. に",
+      "question": "<ruby>時間<rt>じかん</rt></ruby>が ありませんから、パン （　　　） <ruby>食<rt>た</rt></ruby>べます。",
       "options": [
         "でも",
         "に",
@@ -359,7 +363,8 @@ const quizzes_21_25 = {
         "を"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 2 • Trợ từ & Chia thể | Độ khó: Trung bình | Trọng tâm: Mẫu câu gợi ý Nでも]\n• Dịch nghĩa: Vì không có thời gian nên tôi ăn cái gì đó như bánh mì.\n• Quy tắc & Loại trừ: Mẫu câu đưa ra gợi ý đại diện là 「Nでも」."
+      "explanation": "[Phần 2 • Trợ từ & Chia thể | Độ khó: Trung bình | Trọng tâm: Mẫu câu gợi ý Nでも]\n• Dịch nghĩa: Vì không có thời gian nên tôi ăn cái gì đó như bánh mì.\n• Quy tắc & Loại trừ: Mẫu câu đưa ra gợi ý đại diện là 「Nでも」.",
+      "cue": "Nêu một lựa chọn làm ví dụ, không giới hạn ở lựa chọn đó."
     },
     {
       "id": "pq21-31",
@@ -1405,7 +1410,7 @@ const quizzes_21_25 = {
         "<ruby>私<rt>わたし</rt></ruby>が"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: Mệnh đề bổ nghĩa cho danh từ]\n• Dịch nghĩa: Đây là bức ảnh mà tôi đã chụp ở Nhật Bản.\n• Quy tắc & Loại trừ: (Trật tự đúng: 私が → 日本で → 撮った ★ → 写真) - Mệnh đề bổ nghĩa cho danh từ 「写真」."
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: Mệnh đề bổ nghĩa cho danh từ]\n• Dịch nghĩa: Đây là bức ảnh mà tôi đã chụp ở Nhật Bản.\n• Quy tắc & Loại trừ: (Trật tự đúng: 私が → 日本 → ★で → 撮った) - Mệnh đề 「私が日本で撮った」 bổ nghĩa cho danh từ 「写真」."
     },
     {
       "id": "pq22-48",
@@ -1987,7 +1992,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq23-26",
-      "question": "<ruby>子<rt>こ</rt></ruby><ruby>供<rt>ども</rt></ruby>の （　　　）、あまり <ruby>野菜<rt>やさい</rt></ruby>を <ruby>食<rt>た</rt></ruby>べませんでした。",
+      "question": "<ruby>子<rt>こ</rt></ruby><ruby>供<rt>ども</rt></ruby> （　　　）、あまり <ruby>野菜<rt>やさい</rt></ruby>を <ruby>食<rt>た</rt></ruby>べませんでした。",
       "options": [
         "とき",
         "なとき",
@@ -2985,7 +2990,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq24-39",
-      "question": "<ruby>誰<rt>だれ</rt></ruby>に <ruby>日本語<rt>にほんご</rt></ruby>を （　　　） か。",
+      "question": "<ruby>誰<rt>だれ</rt></ruby>に <ruby>日本語<rt>にほんご</rt></ruby>を （　　　）。",
       "options": [
         "<ruby>教<rt>おし</rt></ruby>えてくれましたか",
         "<ruby>習<rt>なら</rt></ruby>いましたか",
@@ -3575,7 +3580,7 @@ const quizzes_21_25 = {
     },
     {
       "id": "pq25-18",
-      "question": "<ruby>何<rt>なに</rt></ruby>を （　　　） も、<ruby>好<rt>す</rt></ruby>きです。",
+      "question": "<ruby>何<rt>なに</rt></ruby>を （　　　）、<ruby>好<rt>す</rt></ruby>きです。",
       "options": [
         "しても",
         "するでも",
@@ -3697,10 +3702,10 @@ const quizzes_21_25 = {
       "id": "pq25-28",
       "question": "<ruby>道具<rt>どうぐ</rt></ruby>を （　　　）、<ruby>帰<rt>かえ</rt></ruby>ります。",
       "options": [
-        "<ruby>片<rt>かた</rt></ruby><ruby>付<rt>つ</rt></ruby>けるでも",
-        "<ruby>片<rt>かた</rt></ruby><ruby>付<rt>つ</rt></ruby>けるなら",
-        "<ruby>片<rt>かた</rt></ruby><ruby>付<rt>つ</rt></ruby>けても",
-        "<ruby>片<rt>かた</rt></ruby><ruby>付<rt>つ</rt></ruby>けたら"
+        "<ruby>片付<rt>かたづ</rt></ruby>けるでも",
+        "<ruby>片付<rt>かたづ</rt></ruby>けるなら",
+        "<ruby>片付<rt>かたづ</rt></ruby>けても",
+        "<ruby>片付<rt>かたづ</rt></ruby>けたら"
       ],
       "correctIdx": 3,
       "explanation": "[Phần 2 • Trợ từ & Chia thể | Độ khó: Trung bình | Trọng tâm: Bài 25]\n• Dịch nghĩa: Sau khi dọn dẹp dụng cụ, tôi sẽ về.\n• Quy tắc & Loại trừ: 「V-たら」 dùng cho thứ tự thời gian."

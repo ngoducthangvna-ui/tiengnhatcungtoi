@@ -4,8 +4,8 @@
  */
 'use strict';
 
-const ASSET_VERSION = '20261214_01';
-const CACHE_VERSION = 'minna-pwa-v20261214_01';
+const ASSET_VERSION = '20261225_05';
+const CACHE_VERSION = 'minna-pwa-v20261225_05' + '-order11';
 
 const CORE_ASSETS = [
   './',
@@ -56,9 +56,11 @@ const CORE_ASSETS = [
   `./src/study_worker.js?v=${ASSET_VERSION}`,
   `./src/domain_services.js?v=${ASSET_VERSION}`,
   `./src/study_tools_engine.js?v=${ASSET_VERSION}`,
-  `./src/lesson_view_renderer.js?v=${ASSET_VERSION}`,
+  `./src/sentence_order.js?v=${ASSET_VERSION}&order=11`,
+  `./src/sentence_order.css?v=${ASSET_VERSION}&order=11`,
+  `./src/lesson_view_renderer.js?v=${ASSET_VERSION}&order=2`,
   `./src/kanji_radical_view_renderer.js?v=${ASSET_VERSION}`,
-  `./src/quiz_dokkai_view_renderer.js?v=${ASSET_VERSION}`,
+  `./src/quiz_dokkai_view_renderer.js?v=${ASSET_VERSION}&order=2`,
   `./src/mazii_dict_view_renderer.js?v=${ASSET_VERSION}`,
   `./src/study_voice_engine.js?v=${ASSET_VERSION}`,
   `./app.js?v=${ASSET_VERSION}`
@@ -98,7 +100,7 @@ function isCacheableRequest(request) {
   }
 }
 
-// Phase 3 Pure Helper: Detect immutable versioned static assets (?v=20261214_01)
+// Phase 3 Pure Helper: Detect immutable versioned static assets (?v=20261225_05)
 function isImmutableVersionedAsset(requestUrl) {
   if (!requestUrl) return false;
   try {

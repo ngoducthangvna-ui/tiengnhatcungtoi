@@ -24,17 +24,17 @@
   <title>Tự Học Tiếng Nhật N5 - N4 | Minna no Nihongo & Luyện Thi JLPT</title>
   
   
-  <meta name="description" content="Nền tảng tự học tiếng Nhật N5 - N4 toàn diện: 50 bài Minna no Nihongo chuẩn SGK, 3.500 câu trắc nghiệm JLPT, 50 bài đọc hiểu Dokkai và 191 bộ thủ Kanji kèm hoạt họa bút thuận.">
+  <meta name="description" content="Nền tảng tự học tiếng Nhật N5 - N4 toàn diện: 50 bài Minna no Nihongo chuẩn SGK, 3.500 câu tổng hợp và 5.000 câu ngữ pháp, 50 bài đọc hiểu Dokkai và 191 bộ thủ Kanji kèm hoạt họa bút thuận.">
   <meta name="keywords" content="học tiếng nhật, minna no nihongo, tự học tiếng nhật n5, tự học n4, luyện thi jlpt, 191 bộ thủ, dokkai tiếng nhật">
   <meta property="og:title" content="Tự Học Tiếng Nhật N5 - N4 | Minna no Nihongo & Luyện Thi JLPT">
-  <meta property="og:description" content="Khóa học tiếng Nhật N5 & N4 toàn diện: 50 bài học, 3.500 câu trắc nghiệm, 50 bài đọc hiểu và 191 bộ thủ có phát âm giọng Tokyo.">
+  <meta property="og:description" content="Khóa học tiếng Nhật N5 & N4 toàn diện: 50 bài học, 8.500 câu trắc nghiệm, 50 bài đọc hiểu và 191 bộ thủ có phát âm giọng Tokyo.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#070b14">
 
   
-  <link rel="icon" type="image/png" sizes="16x16" href="icons/shiba-favicon-16.png?v=20261214_01">
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/shiba-favicon-32.png?v=20261214_01">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/shiba-180.png?v=20261214_01">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/shiba-favicon-16.png?v=20261225_05">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/shiba-favicon-32.png?v=20261225_05">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/shiba-180.png?v=20261225_05">
   
   
   <meta http-equiv="Content-Security-Policy" content="
@@ -64,9 +64,10 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Shippori+Mincho:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
   
   
-  <link rel="manifest" href="manifest.json?v=20261214_01">
-  <link rel="stylesheet" href="style.css?v=20261214_01">
-  <link rel="stylesheet" href="src/master_suite_style.css?v=20261214_01">
+  <link rel="manifest" href="manifest.json?v=20261225_05">
+  <link rel="stylesheet" href="style.css?v=20261225_05">
+  <link rel="stylesheet" href="src/sentence_order.css?v=20261225_05&order=11">
+  <link rel="stylesheet" href="src/master_suite_style.css?v=20261225_05">
 </head>
 <body>
   
@@ -255,8 +256,8 @@
   <span class="cover-top-edition-short" aria-hidden="true">N5 • N4</span>
   </div>
   <div class="cover-top-actions">
-  <button class="cover-quick-enter-btn" onclick="enterApp('#bai-1')" title="Bắt đầu vào học ngay">
-  <span>Vào Học Ngay</span>
+  <button type="button" class="cover-quick-enter-btn" data-target="#bai-1" onclick="enterApp(this.dataset.target)" title="Vào học ngay · Bài 1">
+  <span>Vào học ngay</span>
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
   <polyline points="9 18 15 12 9 6"></polyline>
   </svg>
@@ -335,7 +336,7 @@
   </h1>
 
   
-  <div class="cover-greeting-card neo-greeting-pill" onclick="speakTokyoGreeting(this, event)" role="button" tabindex="0" title="Chạm để nghe lời chào tiếng Nhật chuẩn giọng Tokyo">
+  <div class="cover-greeting-card neo-greeting-pill" aria-label="Nghe lời chào bằng tiếng Nhật" onclick="speakTokyoGreeting(this, event)" role="button" tabindex="0" title="Chạm để nghe lời chào tiếng Nhật chuẩn giọng Tokyo">
   <div class="greeting-speaker-badge neo-wave-circle">
   <div class="greeting-waveform" aria-hidden="true">
   <span class="wave-bar"></span>
@@ -350,7 +351,7 @@
   </svg>
   </div>
   <div class="greeting-text-wrap">
-  <span class="greeting-vi neo-greeting-prompt">Hôm nay học gì?</span>
+  <span class="greeting-vi neo-greeting-prompt">Nghe lời chào</span>
   <span class="greeting-jp">「こんにちは！日本語の世界へようこそ」</span>
   </div>
   <span class="greeting-listen-tag">Nghe thử</span>
@@ -387,8 +388,7 @@
   <stop offset="100%" stop-color="#f43f5e"/>
   </linearGradient>
   <filter id="neoToriiGlow" x="-25%" y="-25%" width="150%" height="150%">
-  <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#f43f5e" flood-opacity="0.75"/>
-  <feDropShadow dx="0" dy="0" stdDeviation="9" flood-color="#e11d48" flood-opacity="0.45"/>
+  <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#9f1239" flood-opacity="0.18"/>
   </filter>
   </defs>
 
@@ -436,7 +436,7 @@
   
   <div class="cover-features-grid neo-edo-bento-grid">
   
-  <div class="cover-feature-card bento-hero-card" data-target="#bai-1" onclick="enterApp('#bai-1')" role="button" tabindex="0" title="Vào học ngay: 50 Bài Học Minna N5 - N4">
+  <div class="cover-feature-card bento-hero-card" data-target="#bai-1" onclick="enterApp(this.dataset.target)" role="button" tabindex="0" title="Vào học ngay · Bài 1">
   <span class="bento-hanko-stamp" aria-hidden="true">初級</span>
 
   
@@ -469,9 +469,8 @@
 
   
   <div class="feature-info neo-hero-header-info">
-  <span class="bento-sub-badge badge-sakura">TRỌNG TÂM N5 • N4</span>
-  <h3 class="feature-title">50 Bài Học<br>Minna N5-N4</h3>
-  <span class="bento-card-meta"></span>
+  <span class="cover-study-course">Hôm nay · Minna N5</span>
+  <h3 class="feature-title"><span class="cover-study-number">Bài 1</span> <span class="cover-study-total">/ 50</span></h3>
   </div>
 
   
@@ -494,7 +493,15 @@
   </div>
 
   
-  <span class="neo-level-pill" aria-hidden="true">N5</span>
+  <div class="cover-study-path">
+    <span>Từ vựng</span><span>Ngữ pháp</span><span>Bài tập</span>
+  </div>
+  <span class="cover-study-cta">
+    <span class="cover-study-action">Vào học ngay</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 12h16m-6-6 6 6-6 6"></path>
+    </svg>
+  </span>
 
   <svg class="feature-card-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <path d="M9 18l6-6-6-6"></path>
@@ -502,7 +509,7 @@
   </div>
 
   
-  <div class="cover-feature-card bento-highlight-card" data-target="#quiz-1" onclick="enterApp('#quiz-1')" role="button" tabindex="0" title="Làm bài ngay: 3.500 Câu Trắc Nghiệm JLPT">
+  <div class="cover-feature-card bento-highlight-card" data-target="#quiz-1" onclick="enterApp('#quiz-1')" role="button" tabindex="0" title="Luyện 3.500 câu tổng hợp và 5.000 câu ngữ pháp">
   <span class="bento-hanko-stamp" aria-hidden="true">特訓</span>
 
   
@@ -520,13 +527,13 @@
   </div>
 
   <div class="feature-stat-box accent-amber neo-sr-stat">
-  <span class="stat-num">3.500</span>
+  <span class="stat-num">8.500</span>
   <span class="stat-unit">CÂU HỎI</span>
   </div>
 
   <div class="feature-info neo-highlight-info">
   <span class="bento-sub-badge badge-amber">PHẢN XẠ JLPT</span>
-  <h3 class="feature-title">3.500 Câu<br>Trắc Nghiệm<br>JLPT</h3>
+  <h3 class="feature-title">Trắc nghiệm JLPT<br><span class="cover-quiz-count">8.500 câu hỏi</span></h3>
   <span class="bento-card-meta"></span>
   </div>
 
@@ -642,7 +649,7 @@
   </div>
 
   
-  <div class="cover-feature-card bento-vertical-card bento-mini-card bento-accent-purple" data-target="#kanji-1" onclick="enterApp('#kanji-1')" role="button" tabindex="0" title="Vào xem ngay: Mẹo Nhớ &amp; Flashcard Kanji 50 Bài">
+  <div class="cover-feature-card bento-vertical-card bento-mini-card bento-accent-purple" data-target="#kanji-flashcard-1" onclick="enterApp(this.dataset.target)" role="button" tabindex="0" title="Vào xem ngay: Mẹo Nhớ &amp; Flashcard Kanji 50 Bài">
   <span class="bento-hanko-stamp" aria-hidden="true">漢字</span>
   <div class="neo-card-illust" aria-hidden="true">
   <svg class="neo-illust-svg bento-emblem-svg cover-emblem" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
@@ -698,9 +705,9 @@
   </svg>
   </div>
   </div>
+  <button type="button" class="so-cover" data-target="#sap-xep-cau" onclick="enterApp(this.dataset.target)">Sắp xếp câu <small>50 bài · 2.500 câu</small> →</button>
   </div>
 
-  
   <div class="cover-vertical-kanji cover-kanji-right">
   <div class="cover-kanji-card" onclick="speakCoverQuote('初心忘るべからず', this, event)" role="button" tabindex="0" title="Chạm để nghe phát âm: Chớ quên tâm niệm thuở ban đầu">
   <span class="kanji-vertical-text">初心忘るべからず</span>
@@ -1263,43 +1270,44 @@
   </button>
 
   
-  <script src="data/ui_icons.js?v=20261214_01" defer></script>
-  <script src="data/curriculum_manifest.js?v=20261214_01" defer></script>
-  <script src="data/exams_manifest.js?v=20261214_01" defer></script>
-  <script src="data/exam_furigana.js?v=20261214_01" defer></script>
-  <script src="data/data_normalizer.js?v=20261214_01" defer></script>
-  <script src="data/audio_prosody_rules.js?v=20261214_01" defer></script>
-  <script src="data/romaji_kana_map.js?v=20261214_01" defer></script>
-  <script src="data/phrasebook_data.js?v=20261214_01" defer></script>
-  <script src="data/kanji_lookalikes.js?v=20261214_01" defer></script>
-  <script src="data/reference_hub_data.js?v=20261214_01" defer></script>
+  <script src="data/ui_icons.js?v=20261225_05" defer></script>
+  <script src="data/curriculum_manifest.js?v=20261225_05" defer></script>
+  <script src="data/exams_manifest.js?v=20261225_05" defer></script>
+  <script src="data/exam_furigana.js?v=20261225_05" defer></script>
+  <script src="data/data_normalizer.js?v=20261225_05" defer></script>
+  <script src="data/audio_prosody_rules.js?v=20261225_05" defer></script>
+  <script src="data/romaji_kana_map.js?v=20261225_05" defer></script>
+  <script src="data/phrasebook_data.js?v=20261225_05" defer></script>
+  <script src="data/kanji_lookalikes.js?v=20261225_05" defer></script>
+  <script src="data/reference_hub_data.js?v=20261225_05" defer></script>
 
-  <script src="src/security_engine.js?v=20261214_01" defer></script>
-  <script src="src/storage_engine.js?v=20261214_01" defer></script>
-  <script src="src/auth_engine.js?v=20261214_01" defer></script>
-  <script src="src/google_account_engine.js?v=20261214_01" defer></script>
-  <script src="src/audio_engine.js?v=20261214_01" defer></script>
-  <script src="src/quiz_engine.js?v=20261214_01" defer></script>
-  <script src="src/kanji_engine.js?v=20261214_01" defer></script>
-  <script src="src/navigation_engine.js?v=20261214_01" defer></script>
-  <script src="src/dictionary_engine.js?v=20261214_01" defer></script>
-  <script src="src/exam_engine.js?v=20261214_01" defer></script>
-  <script src="src/acoustic_analyzer.js?v=20261214_01" defer></script>
-  <script src="src/kaiwa_engine.js?v=20261214_01" defer></script>
-  <script src="src/conjugation_engine.js?v=20261214_01" defer></script>
-  <script src="src/notebook_engine.js?v=20261214_01" defer></script>
-  <script src="src/analytics_streak_engine.js?v=20261214_01" defer></script>
-  <script src="src/study_worker.js?v=20261214_01" defer></script>
-  <script src="src/domain_services.js?v=20261214_01" defer></script>
-  <script src="src/study_tools_engine.js?v=20261214_01" defer></script>
-  <script src="src/lesson_view_renderer.js?v=20261214_01" defer></script>
-  <script src="src/kanji_radical_view_renderer.js?v=20261214_01" defer></script>
-  <script src="src/quiz_dokkai_view_renderer.js?v=20261214_01" defer></script>
-  <script src="src/mazii_dict_view_renderer.js?v=20261214_01" defer></script>
+  <script src="src/security_engine.js?v=20261225_05" defer></script>
+  <script src="src/storage_engine.js?v=20261225_05" defer></script>
+  <script src="src/auth_engine.js?v=20261225_05" defer></script>
+  <script src="src/google_account_engine.js?v=20261225_05" defer></script>
+  <script src="src/audio_engine.js?v=20261225_05" defer></script>
+  <script src="src/quiz_engine.js?v=20261225_05" defer></script>
+  <script src="src/kanji_engine.js?v=20261225_05" defer></script>
+  <script src="src/navigation_engine.js?v=20261225_05" defer></script>
+  <script src="src/dictionary_engine.js?v=20261225_05" defer></script>
+  <script src="src/exam_engine.js?v=20261225_05" defer></script>
+  <script src="src/acoustic_analyzer.js?v=20261225_05" defer></script>
+  <script src="src/kaiwa_engine.js?v=20261225_05" defer></script>
+  <script src="src/conjugation_engine.js?v=20261225_05" defer></script>
+  <script src="src/notebook_engine.js?v=20261225_05" defer></script>
+  <script src="src/analytics_streak_engine.js?v=20261225_05" defer></script>
+  <script src="src/study_worker.js?v=20261225_05" defer></script>
+  <script src="src/domain_services.js?v=20261225_05" defer></script>
+  <script src="src/study_tools_engine.js?v=20261225_05" defer></script>
+  <script src="src/sentence_order.js?v=20261225_05&order=11" defer></script>
+  <script src="src/lesson_view_renderer.js?v=20261225_05" defer></script>
+  <script src="src/kanji_radical_view_renderer.js?v=20261225_05" defer></script>
+  <script src="src/quiz_dokkai_view_renderer.js?v=20261225_05" defer></script>
+  <script src="src/mazii_dict_view_renderer.js?v=20261225_05" defer></script>
 
-  <script src="data/lessons_1_5.js?v=20261214_01" defer></script>
+  <script src="data/lessons_1_5.js?v=20261225_05" defer></script>
 
-  <script src="src/study_voice_engine.js?v=20261214_01" defer></script>
-  <script src="app.js?v=20261214_01" defer></script>
+  <script src="src/study_voice_engine.js?v=20261225_05" defer></script>
+  <script src="app.js?v=20261225_05" defer></script>
 </body>
 </html>

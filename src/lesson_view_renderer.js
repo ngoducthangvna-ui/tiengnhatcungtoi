@@ -10,6 +10,7 @@
 
   let activeVocabCat = 'all';
   let kqAdvanceTimer = null;
+  let detachLessonNav = null;
 
   function escAttr(raw) {
     return String(raw == null ? '' : raw)
@@ -32,6 +33,8 @@
   }
 
   function cancelPendingTimers() {
+    detachLessonNav?.();
+    detachLessonNav = null;
     if (kqAdvanceTimer) {
       clearTimeout(kqAdvanceTimer);
       kqAdvanceTimer = null;
@@ -348,7 +351,7 @@
           <div class="hero-meta">
             <span class="badge badge-sakura">${lesson.badge || `Bài ${lessonNum}`}</span>
             <span class="badge badge-green">${lesson.vocabulary.length} từ</span>
-            <span class="badge badge-primary">${lesson.grammar.length} ngữ pháp</span>
+            <span class="badge badge-primary">${lesson.grammar.length} mẫu câu</span>
           </div>
           <button class="btn-complete-icon ${isCompleted ? 'is-completed' : ''}"
                   onclick="toggleLessonComplete('${lesson.id}')"
@@ -360,21 +363,23 @@
         <h2 class="lesson-title">${lesson.title}</h2>
       </div>
 
-      <!-- KHỐI LUYỆN TẬP TƯƠNG TÁC NHANH: FLASHCARD & KANJI MINI-QUIZ -->
-      <div id="lesson-practice-mount"></div>
+      <nav class="lesson-jumps" aria-label="Trong bài học">
+        <button type="button" aria-controls="lesson-words" aria-current="location">Từ vựng</button>
+        <button type="button" aria-controls="lesson-patterns">Ngữ pháp</button>
+        <button type="button" aria-controls="lesson-practice-mount">Luyện tập</button>
+      </nav>
 
-      <!-- PHẦN 1: TỪ VỰNG CHUẨN SÁCH GIÁO KHOA -->
-      <section class="section-card">
+      <section class="section-card" id="lesson-words" tabindex="-1">
         <div class="section-header vocab-section-header">
           <div class="section-title-group">
-            <h3 class="section-title">Bảng Từ Vựng Trọng Tâm (${lesson.vocabulary.length} Từ)</h3>
+            <h3 class="section-title">Từ vựng · ${lesson.vocabulary.length} từ</h3>
           </div>
           <div class="vocab-toolbar">
             <div class="vocab-filter-search">
               <input type="text"
                      id="vocab-inline-search" aria-label="Lọc từ vựng trong bài"
                      class="vocab-search-input"
-                     placeholder="Lọc nhanh từ vựng trong bài..."
+                     placeholder="Tìm từ trong bài"
                      oninput="filterLessonVocab(this.value)">
             </div>
             <div class="vocab-category-chips" role="group" aria-label="Lọc theo từ loại">
@@ -410,7 +415,7 @@
                   </td>
                   <td class="vocab-col-kanji ${isLongWord ? 'vocab-is-long' : ''}">
                     <button class="speak-btn speak-btn-mobile" data-speak="${escAttr(speechTarget)}" onclick="speakJapanese(this.getAttribute('data-speak'), this, event)" title="Phát âm từ này">${speakerIcon}</button>
-                    <div class="vocab-term-group">
+                    <div class="vocab-term-group" lang="ja">
                       <strong class="vocab-term-main">${wordHasKanji ? v.kanji : `<span class="vocab-desktop-no-kanji">—</span><span class="vocab-mobile-no-kanji">${v.hiragana}</span>`}</strong>
                       ${showSubReading ? `<span class="vocab-mobile-hira">${v.hiragana}</span>` : ''}
                     </div>
@@ -430,10 +435,10 @@
       </section>
 
       <!-- PHẦN 2: CẤU TRÚC NGỮ PHÁP CHUẨN SÁCH & BẪY PHÒNG THI -->
-      <section class="section-card">
+      <section class="section-card" id="lesson-patterns" tabindex="-1">
         <div class="section-header grammar-section-header">
           <div class="section-title-group">
-            <h3 class="section-title">Cấu Trúc Ngữ Pháp &amp; Lưu Ý Phòng Thi (${lesson.grammar.length} Chủ điểm)</h3>
+            <h3 class="section-title">Ngữ pháp · ${lesson.grammar.length} mẫu</h3>
           </div>
           <button type="button" class="btn-tool btn-expand-pill btn-expand-all-grammar" onclick="toggleAllGrammarCards(this)" aria-expanded="false" title="Mở hoặc thu gọn tất cả chủ điểm ngữ pháp">
             ${icons.chevronsDown || '<svg class="icon-svg pill-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 13 12 18 17 13"></polyline><polyline points="7 6 12 11 17 6"></polyline></svg>'}
@@ -445,7 +450,7 @@
             <div class="grammar-item-card ${gIdx === 0 ? 'is-open' : 'is-collapsed'}" id="grammar-card-${gIdx}">
               <div class="grammar-formula-bar" role="button" tabindex="0" aria-expanded="${gIdx === 0 ? 'true' : 'false'}" onclick="toggleGrammarCard(${gIdx}, this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleGrammarCard(${gIdx}, this);}">
                 <span class="grammar-index-pill">Ngữ pháp ${String(gIdx + 1).padStart(2, '0')}</span>
-                <div class="grammar-formula">${escAttr(g.structure || g.pattern || g.title || '')}</div>
+                <div class="grammar-formula">${escAttr(String(g.structure || g.pattern || g.title || '').replace(/^\d+\.\s+/, ''))}</div>
                 ${g.register ? `<span class="grammar-register-pill">${escAttr(g.register)}</span>` : ''}
                 <span class="grammar-accordion-arrow" aria-hidden="true">${icons.chevronDown || '<svg class="icon-svg accordion-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>'}</span>
               </div>
@@ -454,7 +459,7 @@
 
                 <div class="grammar-examples-section">
                   <div class="examples-header">
-                    <span class="examples-header-title">VÍ DỤ MINH HỌA CHUẨN SÁCH:</span>
+                    <span class="examples-header-title">Ví dụ</span>
                   </div>
                   <div class="example-cards-list">
                     ${renderGrammarExamples(g.examples, g.example_html, deps)}
@@ -466,7 +471,7 @@
         </div>
       </section>
 
-      <!-- Khối đánh dấu hoàn thành bài học đặt ở cuối bài sau phần ngữ pháp -->
+      <section id="lesson-practice-mount" aria-label="Luyện tập từ vựng" tabindex="-1"></section>
       <div class="lesson-completion-card">
         <div class="completion-card-inner">
           <div class="completion-text-wrap">
@@ -491,10 +496,47 @@
       }
     } catch (_e) {}
 
+    bindLessonNavigation(content, deps);
     if (deps && typeof deps.restoreScrollPosition === 'function' && typeof deps.getModuleScroll === 'function') {
       deps.restoreScrollPosition(deps.getModuleScroll(id));
     }
     return true;
+  }
+
+  function bindLessonNavigation(content, deps) {
+    if (typeof document === 'undefined') return;
+    const nav = content.querySelector?.('.lesson-jumps');
+    const main = document.getElementById('main-content');
+    if (!nav?.querySelectorAll || !main?.addEventListener) return;
+    const buttons = Array.from(nav.querySelectorAll('button'));
+    const sections = buttons.map(b => document.getElementById(b.getAttribute('aria-controls')));
+    if (!sections.length || sections.some(el => !el?.getBoundingClientRect)) return;
+    let active = -1;
+    function update() {
+      const marker = nav.getBoundingClientRect().bottom + 20;
+      let next = 0;
+      sections.forEach((el, i) => {
+        if (el.getBoundingClientRect().top <= marker) next = i;
+      });
+      if (active === next) return;
+      active = next;
+      buttons.forEach((b, i) => {
+        if (i === active) b.setAttribute('aria-current', 'location');
+        else b.removeAttribute('aria-current');
+      });
+    }
+    buttons.forEach((btn, i) => btn.addEventListener('click', () => {
+      deps?.cancelScrollRestoration?.();
+      const target = sections[i];
+      const collapsed = target.querySelector('.practice-hub-accordion-bar[aria-expanded="false"]');
+      if (collapsed) toggleLessonPracticeHub(collapsed, deps);
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+      update();
+    }));
+    main.addEventListener('scroll', update, { passive: true });
+    detachLessonNav = () => main.removeEventListener('scroll', update);
+    update();
   }
 
   function renderLessonPractice(vocabList, containerSelector = '#lesson-practice-mount', deps = null) {
@@ -539,7 +581,7 @@
       <div class="practice-hub-accordion-bar" role="button" tabindex="0" aria-expanded="false" onclick="toggleLessonPracticeHub(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleLessonPracticeHub(this);}">
         <div class="practice-hub-bar-left">
           <span class="practice-icon-badge accent-amber">${icons.bolt}</span>
-          <span class="practice-hub-bar-title">Luyện phản xạ nhanh từ vựng bài này</span>
+          <span class="practice-hub-bar-title">Luyện từ vựng</span>
         </div>
         <div class="practice-hub-bar-right">
           <span class="practice-hub-toggle-pill">Bấm để mở</span>
@@ -551,11 +593,11 @@
         <div class="practice-box-header">
           <div class="practice-box-title">
             <span class="practice-icon-badge accent-sky">${icons.cards}</span>
-            <h4>Flashcard Ghi Nhớ Từ Mới</h4>
+            <h4>Thẻ ghi nhớ</h4>
           </div>
           <span class="practice-counter-pill" id="fc-counter">1 / ${cleanVocab.length}</span>
         </div>
-        <div class="fc-card" id="fc-card" role="button" tabindex="0" title="Chạm để lật thẻ">
+        <div class="fc-card" id="fc-card" role="button" tabindex="0" title="Chạm để lật thẻ" aria-pressed="false">
           <div class="fc-face fc-front">
             <span class="fc-mode-tag">Từ vựng Tiếng Nhật</span>
             <div class="fc-hiragana" id="fc-kana"></div>
@@ -564,7 +606,7 @@
               <span style="display:inline-flex;align-items:center;gap:4px;">${icons.flip} <span>Chạm để lật xem nghĩa Tiếng Việt</span></span>
             </div>
           </div>
-          <div class="fc-face fc-back">
+          <div class="fc-face fc-back" aria-hidden="true">
             <span class="fc-mode-tag accent-emerald">Ý nghĩa Tiếng Việt</span>
             <div class="fc-meaning" id="fc-vi"></div>
             <div class="fc-kanji-back" id="fc-kanji-back"></div>
@@ -621,10 +663,17 @@
     const fcVi = hub.querySelector('#fc-vi');
     const fcCounter = hub.querySelector('#fc-counter');
 
+    function showMeaning(visible) {
+      fcCard.classList.toggle('flipped', visible);
+      fcCard.setAttribute('aria-pressed', String(visible));
+      fcCard.querySelector('.fc-front')?.setAttribute('aria-hidden', String(visible));
+      fcCard.querySelector('.fc-back')?.setAttribute('aria-hidden', String(!visible));
+    }
+
     function updateFlashcard() {
       const item = fcDeck[fcIndex];
       if (!item) return;
-      fcCard.classList.remove('flipped');
+      showMeaning(false);
       fcKana.textContent = item.hiragana;
       const hasK = item.kanji && item.kanji !== item.hiragana;
       fcKanjiFront.textContent = hasK ? `Chữ Hán: ${item.kanji}` : 'Từ thuần Hiragana / Katakana';
@@ -636,7 +685,12 @@
     if (fcCard) {
       fcCard.onclick = () => {
         triggerHaptic(10);
-        fcCard.classList.toggle('flipped');
+        showMeaning(!fcCard.classList.contains('flipped'));
+      };
+      fcCard.onkeydown = event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        if (!event.repeat) fcCard.click();
       };
     }
     const prevBtn = hub.querySelector('#fc-prev');

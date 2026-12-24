@@ -171,7 +171,7 @@ const quizzes_6_10 = {
     },
     {
       "id": "pq6-15",
-      "question": "いっしょに <ruby>お茶<rt>おちゃ</rt></ruby>を （　　　）か。",
+      "question": "いっしょに <ruby>お茶<rt>おちゃ</rt></ruby>を （　　　）。",
       "options": [
         "たべませんか",
         "みませんか",
@@ -219,7 +219,7 @@ const quizzes_6_10 = {
     },
     {
       "id": "pq6-19",
-      "question": "<ruby>晩ご飯<rt>ばんごはん</rt></ruby>を <ruby>食<rt>た</rt></ruby>べ （　　　） か。",
+      "question": "いっしょに <ruby>晩ご飯<rt>ばんごはん</rt></ruby>を <ruby>食<rt>た</rt></ruby>べ （　　　）。",
       "options": [
         "ます",
         "ましょう",
@@ -227,7 +227,8 @@ const quizzes_6_10 = {
         "ませんか"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 2 • Chia thể | Độ khó: Dễ | Trọng tâm: Lời mời]\n• Dịch nghĩa: Bạn có ăn tối cùng tôi không?\n• Quy tắc & Loại trừ: 「V-ませんか」 là cấu trúc mời mọc lịch sự."
+      "explanation": "[Phần 2 • Chia thể | Độ khó: Dễ | Trọng tâm: Lời mời]\n• Dịch nghĩa: Bạn có ăn tối cùng tôi không?\n• Quy tắc & Loại trừ: 「V-ませんか」 là cấu trúc mời mọc lịch sự.",
+      "cue": "Đưa ra lời mời lịch sự dưới dạng câu hỏi phủ định."
     },
     {
       "id": "pq6-20",
@@ -267,7 +268,7 @@ const quizzes_6_10 = {
     },
     {
       "id": "pq6-23",
-      "question": "<ruby>明日<rt>あした</rt></ruby> <ruby>公園<rt>こうえん</rt></ruby>へ <ruby>行<rt>い</rt></ruby>き （　　　） か。",
+      "question": "<ruby>明日<rt>あした</rt></ruby> <ruby>公園<rt>こうえん</rt></ruby>へ <ruby>行<rt>い</rt></ruby>き （　　　）。",
       "options": [
         "ませんか",
         "ます",
@@ -275,7 +276,8 @@ const quizzes_6_10 = {
         "ましょう"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 2 • Chia thể | Độ khó: Dễ | Trọng tâm: Lời mời]\n• Dịch nghĩa: Ngày mai bạn có đi công viên cùng tôi không?\n• Quy tắc & Loại trừ: 「ませんか」 dùng để mời đối phương."
+      "explanation": "[Phần 2 • Chia thể | Độ khó: Dễ | Trọng tâm: Lời mời]\n• Dịch nghĩa: Ngày mai bạn có đi công viên cùng tôi không?\n• Quy tắc & Loại trừ: 「ませんか」 dùng để mời đối phương.",
+      "cue": "Đưa ra lời mời lịch sự dưới dạng câu hỏi phủ định."
     },
     {
       "id": "pq6-24",
@@ -315,7 +317,7 @@ const quizzes_6_10 = {
     },
     {
       "id": "pq6-27",
-      "question": "<ruby>明日<rt>あした</rt></ruby> <ruby>一緒<rt>いっしょ</rt></ruby>に テニスを （　　　） か。",
+      "question": "<ruby>明日<rt>あした</rt></ruby> <ruby>一緒<rt>いっしょ</rt></ruby>に テニスを （　　　）。",
       "options": [
         "します",
         "しませんか",
@@ -323,7 +325,8 @@ const quizzes_6_10 = {
         "しません"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 2 • Chia thể | Độ khó: Dễ | Trọng tâm: Lời mời]\n• Dịch nghĩa: Ngày mai bạn có chơi tennis cùng tôi không?\n• Quy tắc & Loại trừ: 「しませんか」 là cấu trúc mời mọc lịch sự."
+      "explanation": "[Phần 2 • Chia thể | Độ khó: Dễ | Trọng tâm: Lời mời]\n• Dịch nghĩa: Ngày mai bạn có chơi tennis cùng tôi không?\n• Quy tắc & Loại trừ: 「しませんか」 là cấu trúc mời mọc lịch sự.",
+      "cue": "Đưa ra lời mời lịch sự dưới dạng câu hỏi phủ định."
     },
     {
       "id": "pq6-28",
@@ -347,7 +350,8 @@ const quizzes_6_10 = {
         "ますか"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 2 • Chia thể | Độ khó: Dễ | Trọng tâm: Lời đề nghị]\n• Dịch nghĩa: Chúng ta cùng ăn tối nhé.\n• Quy tắc & Loại trừ: 「ましょう」 dùng để đề nghị cùng làm hành động."
+      "explanation": "[Phần 2 • Chia thể | Độ khó: Dễ | Trọng tâm: Lời đề nghị]\n• Dịch nghĩa: Chúng ta cùng ăn tối nhé.\n• Quy tắc & Loại trừ: 「ましょう」 dùng để đề nghị cùng làm hành động.",
+      "cue": "Rủ người nghe cùng ăn bằng một lời đề nghị khẳng định."
     },
     {
       "id": "pq6-30",
@@ -387,7 +391,7 @@ const quizzes_6_10 = {
     },
     {
       "id": "pq6-33",
-      "question": "<ruby>明日<rt>あした</rt></ruby> <ruby>一緒<rt>いっしょ</rt></ruby> に <ruby>映画<rt>えいが</rt></ruby> を <ruby>見<rt>み</rt></ruby> （　　　） か。",
+      "question": "<ruby>明日<rt>あした</rt></ruby> <ruby>一緒<rt>いっしょ</rt></ruby> に <ruby>映画<rt>えいが</rt></ruby> を <ruby>見<rt>み</rt></ruby> （　　　）。",
       "options": [
         "ました",
         "ましょう",
@@ -395,7 +399,8 @@ const quizzes_6_10 = {
         "ます"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Lời mời mọc]\n• Dịch nghĩa: Ngày mai cùng xem phim không?\n• Quy tắc & Loại trừ: Mẫu câu 「V-ませんか」 dùng để mời mọc đối phương một cách lịch sự, các phương án khác không tạo thành câu mời."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Lời mời mọc]\n• Dịch nghĩa: Ngày mai cùng xem phim không?\n• Quy tắc & Loại trừ: Mẫu câu 「V-ませんか」 dùng để mời mọc đối phương một cách lịch sự, các phương án khác không tạo thành câu mời.",
+      "cue": "Đưa ra lời mời lịch sự dưới dạng câu hỏi phủ định."
     },
     {
       "id": "pq6-34",
@@ -495,7 +500,7 @@ const quizzes_6_10 = {
     },
     {
       "id": "pq6-42",
-      "question": "<ruby>明日<rt>あした</rt></ruby> <ruby>一緒<rt>いっしょ</rt></ruby> に <ruby>お花見<rt>おはなみ</rt></ruby> に （　　　） か。",
+      "question": "<ruby>明日<rt>あした</rt></ruby> <ruby>一緒<rt>いっしょ</rt></ruby> に <ruby>お花見<rt>おはなみ</rt></ruby> に （　　　）。",
       "options": [
         "<ruby>行<rt>い</rt></ruby>きましたか",
         "<ruby>行<rt>い</rt></ruby>きます",
@@ -503,7 +508,8 @@ const quizzes_6_10 = {
         "<ruby>行<rt>い</rt></ruby>きませんか"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Lời mời mọc]\n• Dịch nghĩa: Ngày mai cùng đi ngắm hoa anh đào không?\n• Quy tắc & Loại trừ: 「行きませんか」 là mẫu câu mời mọc lịch sự, các phương án khác không mang nghĩa mời."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Lời mời mọc]\n• Dịch nghĩa: Ngày mai cùng đi ngắm hoa anh đào không?\n• Quy tắc & Loại trừ: 「行きませんか」 là mẫu câu mời mọc lịch sự, các phương án khác không mang nghĩa mời.",
+      "cue": "Đưa ra lời mời lịch sự dưới dạng câu hỏi phủ định."
     },
     {
       "id": "pq6-43",
@@ -836,10 +842,10 @@ const quizzes_6_10 = {
         "を",
         "へ",
         "で",
-        "に"
+        "の"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 5 • Trợ từ hướng đi へ (Ôn tập Bài 5) | Độ khó: Dễ | Trọng tâm: N(địa điểm) へ 行きます]\n• Dịch nghĩa: A: Bạn đi đâu thế? - B: Tôi đi Nhật Bản.\n• Quy tắc & Loại trừ: Chỉ phương hướng di chuyển đến một địa điểm với động từ 「行きます」, ta dùng trợ từ 「へ」 hoặc 「に」 (ở đây có 「へ」). Các phương án 「で」 và 「を」 không phù hợp."
+      "explanation": "[Phần 5 • Trợ từ hướng đi へ (Ôn tập Bài 5) | Độ khó: Dễ | Trọng tâm: N(địa điểm) へ 行きます]\n• Dịch nghĩa: A: Bạn đi đâu thế? - B: Tôi đi Nhật Bản.\n• Quy tắc & Loại trừ: 「へ」 (đọc là 「え」) đứng sau địa điểm để chỉ hướng di chuyển. Trong câu này cũng có thể dùng 「に」 để nhấn mạnh đích đến."
     }
   ],
   "quiz-7": [
@@ -2035,7 +2041,7 @@ const quizzes_6_10 = {
     },
     {
       "id": "pq8-30",
-      "question": "A: <ruby>今日<rt>きょう</rt></ruby>は （　　　）ですか。\nB: はい、とても <ruby>暑<rt>あつ</rt></ruby>いです。",
+      "question": "A: <ruby>今日<rt>きょう</rt></ruby>は （　　　）ですか。\nB: とても <ruby>暑<rt>あつ</rt></ruby>いです。",
       "options": [
         "そして",
         "どう",
@@ -2047,7 +2053,7 @@ const quizzes_6_10 = {
     },
     {
       "id": "pq8-31",
-      "question": "あの <ruby>町<rt>まち</rt></ruby>は （　　　） ですか。",
+      "question": "あの <ruby>町<rt>まち</rt></ruby>は （　　　）<ruby>町<rt>まち</rt></ruby>ですか。",
       "options": [
         "とても",
         "どう",
@@ -2055,11 +2061,11 @@ const quizzes_6_10 = {
         "あまり"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Hỏi tính chất]\n• Dịch nghĩa: Thị trấn kia thì như thế nào?\n• Quy tắc & Loại trừ: 「どんな」 dùng để hỏi tính chất cụ thể của danh từ, 「どう」 hỏi cảm nhận, 「とても」 và 「あまり」 là phó từ mức độ không dùng trong câu hỏi này."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Hỏi tính chất]\n• Dịch nghĩa: Thị trấn kia thì như thế nào?\n• Quy tắc & Loại trừ: 「どんな」 đứng trước danh từ 「町」. Nếu không có danh từ sau chỗ trống, dùng 「どうですか」."
     },
     {
       "id": "pq8-32",
-      "question": "この <ruby>寮<rt>りょう</rt></ruby>は （　　　） です。",
+      "question": "この <ruby>寮<rt>りょう</rt></ruby>は （　　　）。",
       "options": [
         "きれいな",
         "きれい",
@@ -2067,7 +2073,8 @@ const quizzes_6_10 = {
         "きれいです"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Tính từ đuôi な]\n• Dịch nghĩa: Ký túc xá này thì sạch đẹp.\n• Quy tắc & Loại trừ: Tính từ đuôi 「な」 khi làm vị ngữ phải bỏ 「な」 và thêm 「です」, loại bỏ các phương án sai cấu trúc."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Tính từ đuôi な]\n• Dịch nghĩa: Ký túc xá này thì sạch đẹp.\n• Quy tắc & Loại trừ: Tính từ đuôi 「な」 khi làm vị ngữ phải bỏ 「な」 và thêm 「です」, loại bỏ các phương án sai cấu trúc.",
+      "cue": "Dùng câu khẳng định lịch sự, nêu sự việc ở hiện tại."
     },
     {
       "id": "pq8-33",
@@ -2107,7 +2114,7 @@ const quizzes_6_10 = {
     },
     {
       "id": "pq8-36",
-      "question": "この <ruby>町<rt>まち</rt></ruby>は <ruby>静<rt>しず</rt></ruby>かです （　　　）、<ruby>便利<rt>べんり</rt></ruby>です。",
+      "question": "この <ruby>町<rt>まち</rt></ruby>は <ruby>静<rt>しず</rt></ruby>かです。（　　　）、<ruby>便利<rt>べんり</rt></ruby>です。",
       "options": [
         "そして",
         "とても",
@@ -2131,7 +2138,7 @@ const quizzes_6_10 = {
     },
     {
       "id": "pq8-38",
-      "question": "この <ruby>部屋<rt>へや</rt></ruby>は あまり （　　　） です。",
+      "question": "この <ruby>部屋<rt>へや</rt></ruby>は あまり （　　　）。",
       "options": [
         "きれいです",
         "きれいな",
@@ -2139,7 +2146,8 @@ const quizzes_6_10 = {
         "きれいじゃありません"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Trung bình | Trọng tâm: Phó từ あまり]\n• Dịch nghĩa: Căn phòng này không sạch lắm.\n• Quy tắc & Loại trừ: 「あまり」 bắt buộc đi với phủ định, 「きれい」 là tính từ đuôi 「な」 nên phủ định là 「じゃありません」."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Trung bình | Trọng tâm: Phó từ あまり]\n• Dịch nghĩa: Căn phòng này không sạch lắm.\n• Quy tắc & Loại trừ: 「あまり」 bắt buộc đi với phủ định, 「きれい」 là tính từ đuôi 「な」 nên phủ định là 「じゃありません」.",
+      "cue": "Phủ định một cách lịch sự."
     },
     {
       "id": "pq8-39",
@@ -2155,7 +2163,7 @@ const quizzes_6_10 = {
     },
     {
       "id": "pq8-40",
-      "question": "この <ruby>仕事<rt>しごと</rt></ruby>は （　　　） です。",
+      "question": "この <ruby>仕事<rt>しごと</rt></ruby>は （　　　）。",
       "options": [
         "<ruby>大変<rt>たいへん</rt></ruby>です",
         "<ruby>大変<rt>たいへん</rt></ruby>なです",
@@ -2163,11 +2171,12 @@ const quizzes_6_10 = {
         "<ruby>大変<rt>たいへん</rt></ruby>"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Tính từ đuôi な]\n• Dịch nghĩa: Công việc này thì vất vả.\n• Quy tắc & Loại trừ: Tính từ đuôi 「な」 làm vị ngữ bỏ 「な」 thêm 「です」, loại bỏ các phương án sai cấu trúc."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Tính từ đuôi な]\n• Dịch nghĩa: Công việc này thì vất vả.\n• Quy tắc & Loại trừ: Tính từ đuôi 「な」 làm vị ngữ bỏ 「な」 thêm 「です」, loại bỏ các phương án sai cấu trúc.",
+      "cue": "Dùng câu khẳng định lịch sự, nêu sự việc ở hiện tại."
     },
     {
       "id": "pq8-41",
-      "question": "あの <ruby>映画<rt>えいが</rt></ruby>は （　　　） です。",
+      "question": "あの <ruby>映画<rt>えいが</rt></ruby>は （　　　）。",
       "options": [
         "おもしろいです",
         "おもしろいなです",
@@ -2175,7 +2184,8 @@ const quizzes_6_10 = {
         "おもしろいな"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Tính từ đuôi い]\n• Dịch nghĩa: Bộ phim kia thì thú vị.\n• Quy tắc & Loại trừ: Tính từ đuôi 「い」 làm vị ngữ giữ nguyên 「い」 và thêm 「です」."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Tính từ đuôi い]\n• Dịch nghĩa: Bộ phim kia thì thú vị.\n• Quy tắc & Loại trừ: Tính từ đuôi 「い」 làm vị ngữ giữ nguyên 「い」 và thêm 「です」.",
+      "cue": "Dùng câu khẳng định lịch sự, nêu sự việc ở hiện tại."
     },
     {
       "id": "pq8-42",

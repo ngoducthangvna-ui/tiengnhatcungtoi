@@ -459,12 +459,12 @@
         counter: '〜回, 〜冊, 〜軒, 〜通',
         reading: 'かい, さつ, けん, つう',
         baseSound: 'Hàng K, S, T',
-        changes: '1, 8, 10 + [K, S] → いっ / はっ / じゅっ + [K, S]',
-        mnemonic: '1, 8, 10 ngắt âm thành [っ] trước các phụ âm k, s, t',
-        condition: 'Đi sau 1 (いち), 8 (はち), 10 (じゅう) với lượng từ bắt đầu bằng phụ âm [K, S]',
+        changes: '1, 8, 10 + [K, S, T] (và 6 + [K]) → いっ / ろっ / はっ / じゅっ + [K, S, T]',
+        mnemonic: '1, 8, 10 ngắt âm thành [っ] trước k, s, t; riêng trước âm k (〜回, 〜軒...) có thêm số 6 (ろっ)',
+        condition: 'Đi sau 1 (いち), 8 (はち), 10 (じゅう) với lượng từ [K, S, T]; thêm 6 (ろく) trước lượng từ [K]',
         phonetics: 'Đuôi số đếm biến thành âm ngắt [っ]',
-        formula: '1, 8, 10 + [K, S] → いっ / はっ / じゅっ + [K, S]',
-        examples: '1回 = いっかい, 8回 = はっかい, 10回 = じゅっかい | 1冊 = いっさつ, 8冊 = はっさつ, 10冊 = じゅっさつ'
+        formula: '1, 8, 10 + [K, S, T] (và 6 + [K]) → いっ / ろっ / はっ / じゅっ + [K, S, T]',
+        examples: '1回 = いっかい, 6回 = ろっかい, 8回 = はっかい, 10回 = じゅっかい | 6軒 = ろっけん | 1冊 = いっさつ, 8冊 = はっさつ, 10冊 = じゅっさつ'
       },
       {
         id: 'r_fun_pun',
@@ -751,7 +751,7 @@
       { jp: 'とても', reading: 'とても', meaning: 'Rất', usage: 'Bổ nghĩa mức độ cao cho tính từ/động từ', exampleJp: 'この 料理は とても おいしいです。', exampleVi: 'Món ăn này rất ngon.' },
       { jp: 'すこし', reading: 'すこし', meaning: 'Một chút, một ít', usage: 'Bổ nghĩa mức độ nhỏ hoặc số lượng', exampleJp: '日本語が すこし 話せます。', exampleVi: 'Tôi có thể nói được một chút tiếng Nhật.' },
       { jp: 'ちょうど', reading: 'ちょうど', meaning: 'Vừa đúng, đúng lúc', usage: 'Chỉ thời gian hoặc kích thước vừa vặn', exampleJp: '今 ちょうど 12時です。', exampleVi: 'Bây giờ vừa đúng 12 giờ.' },
-      { jp: 'もう', reading: 'もう', meaning: 'Đã, rồi', usage: 'Hành động đã hoàn tất trong quá khứ', exampleJp: 'もう 宿題を 終わりました。', exampleVi: 'Tôi đã hoàn thành xong bài tập về nhà rồi.' },
+      { jp: 'もう', reading: 'もう', meaning: 'Đã, rồi', usage: 'Hành động đã hoàn tất trong quá khứ', exampleJp: 'もう 宿題が 終わりました。', exampleVi: 'Tôi đã hoàn thành xong bài tập về nhà rồi.' },
       { jp: 'まだ', reading: 'まだ', meaning: 'Vẫn còn / Vẫn chưa', usage: 'Đi với khẳng định (vẫn đang) hoặc phủ định (vẫn chưa)', exampleJp: 'まだ 昼ご飯を 食べていません。', exampleVi: 'Tôi vẫn chưa ăn cơm trưa.' }
     ],
     questionWords: [
@@ -840,7 +840,7 @@
     },
     {
       id: 'k08',
-      dict: '聞く / 尋ねる',
+      dict: '聞く / 尋ねる / 訪ねる',
       meaning: 'Nghe / Hỏi / Thăm',
       sonkeigo: 'お聞きになる (おききになる)',
       kenjougo: '伺う (うかがう) / 拝聴する',
@@ -1039,7 +1039,7 @@
     { id: 'a09', kanji: '新しい', reading: 'あたらしい', adjType: 'i', meaning: 'Mới', jlpt: 'N5', exampleJp: '新しい 車を 買いました。', exampleVi: 'Tôi đã mua một chiếc xe ô tô mới.' },
     { id: 'a10', kanji: '古い', reading: 'ふるい', adjType: 'i', meaning: 'Cũ', jlpt: 'N5', exampleJp: 'この 時計は 古いです。', exampleVi: 'Chiếc đồng hồ này đã cũ.' },
     { id: 'a11', kanji: '難しい', reading: 'むずかしい', adjType: 'i', meaning: 'Khó', jlpt: 'N5', exampleJp: '日本語の 漢字は 難しいです。', exampleVi: 'Chữ Hán tiếng Nhật rất khó.' },
-    { id: 'a12', kanji: '優しい', reading: 'やさしい', adjType: 'i', meaning: 'Dễ dãi, hiền lành, tốt bụng', jlpt: 'N5', exampleJp: '先生は とても 優しくて 親切です。', exampleVi: 'Thầy giáo rất hiền từ và chu đáo.' },
+    { id: 'a12', kanji: '優しい', reading: 'やさしい', adjType: 'i', meaning: 'Hiền lành, dịu dàng, tốt bụng', jlpt: 'N5', exampleJp: '先生は とても 優しくて 親切です。', exampleVi: 'Thầy giáo rất hiền từ và chu đáo.' },
     { id: 'a13', kanji: '忙しい', reading: 'いそがしい', adjType: 'i', meaning: 'Bận rộn', jlpt: 'N5', exampleJp: '今日は 仕事で 忙しいです。', exampleVi: 'Hôm nay tôi bận rộn với công việc.' },
     { id: 'a14', kanji: '楽しい', reading: 'たのしい', adjType: 'i', meaning: 'Vui vẻ, thú vị', jlpt: 'N5', exampleJp: '旅行は とても 楽しかったです。', exampleVi: 'Chuyến du lịch đã rất vui vẻ.' },
     { id: 'a15', kanji: '有名', reading: 'ゆうめい', adjType: 'na', meaning: 'Nổi tiếng', jlpt: 'N5', exampleJp: '京都は 寺で 有名です。', exampleVi: 'Kyoto nổi tiếng với nhiều ngôi chùa.' },
@@ -1081,7 +1081,7 @@
       pattern: 'V-させられる',
       level: 'JLPT N4+',
       meaning: 'Thể sai khiến bị động (bị ép / phải miễn cưỡng làm gì)',
-      formation: 'Nhóm 1: Cột あ + される (hoặc させられる; đuôi す chỉ dùng させられる) | Nhóm 2: Bỏ る + させられる | Nhóm 3: させられる / こさせられる',
+      formation: 'Nhóm 1: Cột あ + せられる (rút gọn: Cột あ + される; riêng đuôi す chỉ dùng Cột あ + せられる như 話させられる) | Nhóm 2: Bỏ る + させられる | Nhóm 3: させられる / こさせられる',
       explanation: 'Kết hợp giữa Sai khiến và Bị động (使役受身形), biểu thị người thực hiện bị cấp trên, cha mẹ hoặc hoàn cảnh bắt buộc phải làm điều mình không muốn.',
       comparison: 'Khác V-られる (bị người khác tác động lên mình) và V-させる (bắt người khác làm). Ở đây chủ ngữ chính là người chịu áp lực phải tự thực hiện hành động.',
       caution: 'Nhóm 1 rất hay dùng dạng rút gọn ～される trong đề JLPT N4 (VD: 書かされる, 待たされる), riêng động từ kết thúc bằng す như 話す chỉ chia là 話させられる.',

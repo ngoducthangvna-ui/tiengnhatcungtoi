@@ -99,7 +99,7 @@
       key: 'causativePassive',
       label: 'Thể Sai khiến–Bị động (〜させられる)',
       desc: 'Bị bắt buộc hoặc bị ép phải làm gì',
-      formula: 'Nhóm 1: Cột う → あ + せられる (rút gọn: あ + される) | Nhóm 2: Bỏ る + させられる | Nhóm 3: こさせられる / させられる',
+      formula: 'Nhóm 1: Cột う → あ + せられる (rút gọn: あ + される, trừ đuôi す chỉ dùng せられる) | Nhóm 2: Bỏ る + させられる | Nhóm 3: こさせられる / させられる',
       usageTip: 'Diễn tả hành động bản thân không muốn nhưng bị bắt phải làm (Minna Bài 48).'
     }
   ];
@@ -144,20 +144,30 @@
     { kanji: '便利', reading: 'べんり', type: 'na', meaning: 'Tiện lợi' }
   ];
 
+  const KEIGO_GODAN = new Set(['いらっしゃる', 'おっしゃる', 'くださる', 'なさる', 'ござる']);
+
   function buildGodanForms(reading) {
     const stem = reading.slice(0, -1);
     const lastChar = reading.slice(-1);
     const map = GODAN_TABLE[lastChar];
     if (!map) return null;
     const isIku = reading === 'いく' || reading.endsWith('いく');
+    const isAru = reading === 'ある';
+    const isKeigoGodan = KEIGO_GODAN.has(reading);
     return {
-      masu: { stem: stem + map.i, suffix: 'ます', result: stem + map.i + 'ます' },
+      masu: isKeigoGodan
+        ? { stem: stem + 'い', suffix: 'ます', result: stem + 'います' }
+        : { stem: stem + map.i, suffix: 'ます', result: stem + map.i + 'ます' },
       te: { stem, suffix: isIku ? 'って' : map.te, result: stem + (isIku ? 'って' : map.te) },
-      nai: { stem: stem + map.a, suffix: 'ない', result: stem + map.a + 'ない' },
+      nai: isAru
+        ? { stem: '', suffix: 'ない', result: 'ない' }
+        : { stem: stem + map.a, suffix: 'ない', result: stem + map.a + 'ない' },
       ta: { stem, suffix: isIku ? 'った' : map.ta, result: stem + (isIku ? 'った' : map.ta) },
       potential: { stem: stem + map.e, suffix: 'る', result: stem + map.e + 'る' },
       volitional: { stem: stem + map.o, suffix: 'う', result: stem + map.o + 'う' },
-      imperative: { stem, suffix: map.e, result: stem + map.e },
+      imperative: isKeigoGodan
+        ? { stem, suffix: 'い', result: stem + 'い' }
+        : { stem, suffix: map.e, result: stem + map.e },
       prohibitive: { stem: reading, suffix: 'な', result: reading + 'な' },
       passive: { stem: stem + map.a, suffix: 'れる', result: stem + map.a + 'れる' },
       causative: { stem: stem + map.a, suffix: 'せる', result: stem + map.a + 'せる' },
@@ -256,7 +266,8 @@
     let forms = null;
     if (type === 'i') {
       const isIi = clean === 'いい' || clean === 'よい';
-      const stem = isIi ? 'よ' : (clean.endsWith('い') ? clean.slice(0, -1) : clean);
+      const isIiCompound = !isIi && /(?:かっこ|かっこう|あたまが|きもちが|つごうが|なかが|ちょうしが|てんきが)いい$/.test(clean);
+      const stem = isIi ? 'よ' : (isIiCompound ? clean.slice(0, -2) + 'よ' : (clean.endsWith('い') ? clean.slice(0, -1) : clean));
       forms = {
         present: clean,
         negative: stem + 'くない',
@@ -329,6 +340,13 @@
     if (!conj) return '';
 
     // Phase 3: Pure Explanation
+    if (clean === 'ある' && target === 'nai') {
+      return 'ある (Nhóm 1 bất quy tắc): thể ない là ない (không phải あらない)';
+    }
+    if (KEIGO_GODAN.has(clean)) {
+      if (target === 'masu') return `${clean} (Nhóm 1 kính ngữ bất quy tắc) → Đổi る thành い + ます = ${conj.result}`;
+      if (target === 'imperative') return `${clean} (Nhóm 1 kính ngữ bất quy tắc) → Đổi る thành い = ${conj.result}`;
+    }
     if (clean === 'いく' || clean.endsWith('いく')) {
       if (target === 'te') return `${clean} (Nhóm 1 bất quy tắc) → Đuôi く biến đổi đặc biệt thành って = ${conj.result}`;
       if (target === 'ta') return `${clean} (Nhóm 1 bất quy tắc) → Đuôi く biến đổi đặc biệt thành った = ${conj.result}`;
@@ -349,6 +367,13 @@
   }
 
   function getGodanContextualFormula(reading, lastChar, formKey, map) {
+    if (reading === 'ある' && formKey === 'nai') {
+      return 'ある (Nhóm 1 bất quy tắc): thể ない là ない (không phải あらない)';
+    }
+    if (KEIGO_GODAN.has(reading)) {
+      if (formKey === 'masu') return `Nhóm 1 kính ngữ (${reading}): Đổi る → い + ます`;
+      if (formKey === 'imperative') return `Nhóm 1 kính ngữ (${reading}): Đổi る → い`;
+    }
     if (reading === 'いく' || reading.endsWith('いく')) {
       if (formKey === 'te') return 'Nhóm 1 bất quy tắc (いく): Đuôi く đổi thành って (không phải いて)';
       if (formKey === 'ta') return 'Nhóm 1 bất quy tắc (いく): Đuôi く đổi thành った (không phải いた)';

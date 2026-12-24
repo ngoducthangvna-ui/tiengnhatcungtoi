@@ -125,10 +125,10 @@ const quizzes_46_50 = {
       "id": "pq46-11",
       "question": "いま から <ruby>会社<rt>かいしゃ</rt></ruby> を （　　　） ところです。",
       "options": [
-        "<ruby>出<rt>だ</rt></ruby><ruby>発<rt>はつ</rt></ruby>して",
-        "<ruby>出<rt>だ</rt></ruby><ruby>発<rt>はつ</rt></ruby>し",
-        "<ruby>出<rt>だ</rt></ruby><ruby>発<rt>はつ</rt></ruby>した",
-        "<ruby>出<rt>だ</rt></ruby><ruby>発<rt>はつ</rt></ruby>する"
+        "<ruby>出発<rt>しゅっぱつ</rt></ruby>して",
+        "<ruby>出発<rt>しゅっぱつ</rt></ruby>し",
+        "<ruby>出発<rt>しゅっぱつ</rt></ruby>した",
+        "<ruby>出発<rt>しゅっぱつ</rt></ruby>する"
       ],
       "correctIdx": 3,
       "explanation": "[Phần 1C • Từ vựng ngữ cảnh • V-る ところです | Độ khó: Trung bình | Trọng tâm: Diễn tả hành động sắp sửa xảy ra]\n• Dịch nghĩa: Bây giờ tôi chuẩn bị xuất phát rời công ty.\n• Quy tắc & Loại trừ: Mẫu 「V-る ところです」 dùng khi chuẩn bị làm hành động V, nên chọn 「出発する」; các dạng 「出発して」, 「出発した」, 「出発し」 sai cấu trúc ngữ pháp này."
@@ -291,7 +291,7 @@ const quizzes_46_50 = {
     },
     {
       "id": "pq46-25",
-      "question": "いま ちょうど <ruby>昼<rt>ひる</rt></ruby> ごはん を （　　　） ところです。",
+      "question": "いま ちょうど <ruby>昼<rt>ひる</rt></ruby> ごはん を （　　　）です。",
       "options": [
         "<ruby>食<rt>た</rt></ruby>べているところ",
         "<ruby>食<rt>た</rt></ruby>べたばかり",
@@ -329,10 +329,10 @@ const quizzes_46_50 = {
       "id": "pq46-28",
       "question": "あ、バス が （　　　） ところです。<ruby>急<rt>きゅう</rt></ruby>ぎましょう。",
       "options": [
-        "<ruby>出<rt>だ</rt></ruby><ruby>発<rt>はつ</rt></ruby>した",
-        "<ruby>出<rt>だ</rt></ruby><ruby>発<rt>はつ</rt></ruby>する",
-        "<ruby>出<rt>だ</rt></ruby><ruby>発<rt>はつ</rt></ruby>して",
-        "<ruby>出<rt>だ</rt></ruby><ruby>発<rt>はつ</rt></ruby>し"
+        "<ruby>出発<rt>しゅっぱつ</rt></ruby>した",
+        "<ruby>出発<rt>しゅっぱつ</rt></ruby>する",
+        "<ruby>出発<rt>しゅっぱつ</rt></ruby>して",
+        "<ruby>出発<rt>しゅっぱつ</rt></ruby>し"
       ],
       "correctIdx": 1,
       "explanation": "[Phần 2 • Trợ từ & Chia thể cốt lõi | Độ khó: Trung bình | Trọng tâm: V-る ところです (Sắp sửa)]\n• Dịch nghĩa: A, xe buýt sắp sửa khởi hành rồi. Chúng ta mau lên nào.\n• Quy tắc & Loại trừ: Hành động sắp xảy ra dùng 「V-る ところです」 nên chọn 「出発する」; các dạng quá khứ hoặc liên kết không phù hợp với ngữ cảnh chuẩn bị xuất phát."
@@ -551,7 +551,7 @@ const quizzes_46_50 = {
         "ごはんを"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Dễ | Trọng tâm: Cấu trúc V-る ところです]\n• Dịch nghĩa: Bây giờ tôi chuẩn bị ăn cơm.\n• Quy tắc & Loại trừ: (Trật tự đúng: いまから → ごはんを → ★食べる → ところです). Do đó vị trí ★ điền 「食べる」."
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Dễ | Trọng tâm: Cấu trúc V-る ところです]\n• Dịch nghĩa: Bây giờ tôi chuẩn bị ăn cơm.\n• Quy tắc & Loại trừ: (Trật tự đúng: ごはんを → 食べる → ★ところ → です). Vị trí ★ là 「ところ」."
     },
     {
       "id": "pq46-47",
@@ -587,7 +587,7 @@ const quizzes_46_50 = {
         "ところ"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Dễ | Trọng tâm: V-ている ところです]\n• Dịch nghĩa: Anh Tanaka bây giờ đang nói chuyện.\n• Quy tắc & Loại trừ: (Trật tự đúng: 田中さんは → 今 → ★話して → いるところです). Do đó vị trí ★ điền 「話して」."
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Dễ | Trọng tâm: V-ている ところです]\n• Dịch nghĩa: Anh Tanaka bây giờ đang nói chuyện.\n• Quy tắc & Loại trừ: (Trật tự đúng: 今 → 話して → ★いる → ところ). Vị trí ★ là 「いる」."
     },
     {
       "id": "pq46-50",
@@ -611,7 +611,7 @@ const quizzes_46_50 = {
         "<ruby>会社<rt>かいしゃ</rt></ruby>から"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: V-た ところです]\n• Dịch nghĩa: Tôi vừa mới từ công ty về đến nơi.\n• Quy tắc & Loại trừ: (Trật tự đúng: たったいま → 会社から → ★帰ってきた → ところです). Do đó vị trí ★ điền 「帰ってきた」."
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: V-た ところです]\n• Dịch nghĩa: Tôi vừa mới từ công ty về đến nơi.\n• Quy tắc & Loại trừ: (Trật tự đúng: 会社から → 帰ってきた → ★ところ → です). Vị trí ★ là 「ところ」."
     },
     {
       "id": "pq46-52",
@@ -647,7 +647,7 @@ const quizzes_46_50 = {
         "カメラが"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Khó | Trọng tâm: V-た ばかりの N]\n• Dịch nghĩa: Chiếc máy ảnh mới mua hôm qua đã bị hỏng mất rồi.\n• Quy tắc & Loại trừ: (Trật tự đúng: きのう → ★買った → ばかりのカメラが → こわれました). Do đó vị trí ★ điền 「買った」."
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Khó | Trọng tâm: V-た ばかりの N]\n• Dịch nghĩa: Chiếc máy ảnh mới mua hôm qua đã bị hỏng mất rồi.\n• Quy tắc & Loại trừ: (Trật tự đúng: 買った → ばかりの → ★カメラが → こわれました). Vị trí ★ là 「カメラが」."
     },
     {
       "id": "pq46-55",
@@ -1429,7 +1429,7 @@ const quizzes_46_50 = {
         "<ruby>明日<rt>あした</rt></ruby>"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: Truyền đạt tin đồn]\n• Dịch nghĩa: Nghe nói anh ấy đã nói là ngày mai sẽ nghỉ.\n• Quy tắc & Loại trừ: (Trật tự đúng: 彼は → 明日 → 休むと → ★言った → そうです。)"
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: Truyền đạt tin đồn]\n• Dịch nghĩa: Nghe nói anh ấy đã nói là ngày mai sẽ nghỉ.\n• Quy tắc & Loại trừ: (Trật tự đúng: 明日 → 休む → ★と → 言った)."
     },
     {
       "id": "pq47-50",
@@ -2071,7 +2071,7 @@ const quizzes_46_50 = {
     },
     {
       "id": "pq48-33",
-      "question": "<ruby>母<rt>はは</rt></ruby>は <ruby>私<rt>わたし</rt></ruby>に <ruby>野菜<rt>やさい</rt></ruby>を （　　　）させました。",
+      "question": "<ruby>母<rt>はは</rt></ruby>は <ruby>私<rt>わたし</rt></ruby>に <ruby>野菜<rt>やさい</rt></ruby>を （　　　）ました。",
       "options": [
         "<ruby>食<rt>た</rt></ruby>べる",
         "<ruby>食<rt>た</rt></ruby>べさせ",
@@ -2143,7 +2143,7 @@ const quizzes_46_50 = {
     },
     {
       "id": "pq48-39",
-      "question": "<ruby>子供<rt>こども</rt></ruby>のとき、<ruby>母<rt>はは</rt></ruby>に <ruby>嫌<rt>いや</rt></ruby>な<ruby>野菜<rt>やさい</rt></ruby>を （　　　）させられました。",
+      "question": "<ruby>子供<rt>こども</rt></ruby>のとき、<ruby>母<rt>はは</rt></ruby>に <ruby>嫌<rt>いや</rt></ruby>な<ruby>野菜<rt>やさい</rt></ruby>を （　　　）られました。",
       "options": [
         "<ruby>食<rt>た</rt></ruby>べる",
         "<ruby>食<rt>た</rt></ruby>べさ",
@@ -2235,7 +2235,7 @@ const quizzes_46_50 = {
         "させました"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 4 • Sắp xếp câu ★ Mondai 5 | Độ khó: Trung bình | Trọng tâm: Trật tự từ câu sai khiến tha động từ]\n• Dịch nghĩa: Mẹ bắt em trai làm bài tập về nhà.\n• Quy tắc & Loại trừ: (Trật tự đúng: 弟 → に → 宿題 → を → ★させました) • Quy tắc & Loại trừ: Vị trí thứ 3 (★) ứng với động từ sai khiến 「させました」, đằng trước là tân ngữ 「宿題を」."
+      "explanation": "[Phần 4 • Sắp xếp câu ★ Mondai 5 | Độ khó: Trung bình | Trọng tâm: Trật tự từ câu sai khiến tha động từ]\n• Dịch nghĩa: Mẹ bắt em trai làm bài tập về nhà.\n• Quy tắc & Loại trừ: (Trật tự đúng: に → 宿題 → ★を → させました). Vị trí thứ 3 (★) ứng với trợ từ 「を」 trước động từ sai khiến 「させました」."
     },
     {
       "id": "pq48-47",
@@ -2283,7 +2283,7 @@ const quizzes_46_50 = {
         "<ruby>私<rt>わたし</rt></ruby>"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 4 • Sắp xếp câu ★ Mondai 5 | Độ khó: Trung bình | Trọng tâm: Cấu trúc sai khiến tha động từ với 掃除する]\n• Dịch nghĩa: Bố bắt tôi dọn dẹp phòng.\n• Quy tắc & Loại trừ: (Trật tự đúng: 私 → に → 掃除 → を → ★させました) • Quy tắc & Loại trừ: Vị trí ★ là phần phụ tố 「させました」 của động từ nhóm 3."
+      "explanation": "[Phần 4 • Sắp xếp câu ★ Mondai 5 | Độ khó: Trung bình | Trọng tâm: Cấu trúc sai khiến tha động từ với 掃除する]\n• Dịch nghĩa: Bố bắt tôi dọn dẹp phòng.\n• Quy tắc & Loại trừ: (Trật tự đúng: 私 → に → ★掃除 → をさせました). Vị trí ★ là danh từ tân ngữ 「掃除」."
     },
     {
       "id": "pq48-51",
@@ -2331,7 +2331,7 @@ const quizzes_46_50 = {
         "は"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 4 • Sắp xếp câu ★ Mondai 5 | Độ khó: Trung bình | Trọng tâm: Xin nghỉ phép với thể sai khiến và いただけませんか]\n• Dịch nghĩa: Xin lỗi, xin hãy cho phép tôi nghỉ vào thứ hai tuần tới có được không ạ?\n• Quy tắc & Loại trừ: (Trật tự đúng: 月曜日には → 休ませて → いただけませんか) • Quy tắc & Loại trừ: Vị trí ★ đứng ngay trước cấu trúc xin phép lịch sự."
+      "explanation": "[Phần 4 • Sắp xếp câu ★ Mondai 5 | Độ khó: Trung bình | Trọng tâm: Xin nghỉ phép với thể sai khiến và いただけませんか]\n• Dịch nghĩa: Xin lỗi, xin hãy cho phép tôi nghỉ vào thứ hai tuần tới có được không ạ?\n• Quy tắc & Loại trừ: (Trật tự đúng: 月曜日に → は → ★休ませて → いただけませんか). Vị trí ★ là 「休ませて」 đứng ngay trước 「いただけませんか」."
     },
     {
       "id": "pq48-55",
@@ -3803,7 +3803,7 @@ const quizzes_46_50 = {
     },
     {
       "id": "pq50-37",
-      "question": "「<ruby>受付<rt>うけつけ</rt></ruby>は　あちらで　（　　　）。」",
+      "question": "「<ruby>受付<rt>うけつけ</rt></ruby>は　あちら（　　　）。」",
       "options": [
         "で　ございます",
         "おります",
@@ -4139,7 +4139,7 @@ const quizzes_46_50 = {
     },
     {
       "id": "pq50-65",
-      "question": "A：「お<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>は <ruby>何<rt>なに</rt></ruby>が よろしいでしょうか。」\nB：「お<ruby>茶<rt>ちゃ</rt></ruby>で （　　　）。」",
+      "question": "A：「お<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>は <ruby>何<rt>なに</rt></ruby>が よろしいでしょうか。」\nB：「お<ruby>茶<rt>ちゃ</rt></ruby>（　　　）。」",
       "options": [
         "いたします",
         "ございます",

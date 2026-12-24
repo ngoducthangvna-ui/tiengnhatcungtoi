@@ -138,7 +138,7 @@ const quizzes_11_15 = {
       "question": "<ruby>郵便局<rt>ゆうびんきょく</rt></ruby>で <ruby>切手<rt>きって</rt></ruby>を （　　　） <ruby>買<rt>か</rt></ruby>いました。",
       "options": [
         "<ruby>五<rt>ご</rt></ruby><ruby>枚<rt>まい</rt></ruby>",
-        "<ruby>五<rt>ご</rt></ruby><ruby>人<rt>ひと</rt></ruby>",
+        "<ruby>五人<rt>ごにん</rt></ruby>",
         "<ruby>五<rt>いつ</rt></ruby>つ",
         "<ruby>五<rt>ご</rt></ruby><ruby>台<rt>だい</rt></ruby>"
       ],
@@ -259,7 +259,7 @@ const quizzes_11_15 = {
       "options": [
         "いく",
         "どの",
-        "なん",
+        "いくら",
         "<ruby>何<rt>なん</rt></ruby>"
       ],
       "correctIdx": 3,
@@ -391,7 +391,7 @@ const quizzes_11_15 = {
       "options": [
         "<ruby>五<rt>ご</rt></ruby><ruby>台<rt>だい</rt></ruby>",
         "<ruby>五<rt>ご</rt></ruby><ruby>枚<rt>まい</rt></ruby>",
-        "<ruby>五<rt>ご</rt></ruby><ruby>人<rt>ひと</rt></ruby>",
+        "<ruby>五人<rt>ごにん</rt></ruby>",
         "<ruby>五<rt>いつ</rt></ruby>つ"
       ],
       "correctIdx": 1,
@@ -483,7 +483,7 @@ const quizzes_11_15 = {
     },
     {
       "id": "pq11-41",
-      "question": "<ruby>全部<rt>ぜんぶ</rt></ruby>で （　　　） いくらですか。",
+      "question": "<ruby>全部<rt>ぜんぶ</rt></ruby>で （　　　）ですか。",
       "options": [
         "<ruby>何人<rt>なんにん</rt></ruby>",
         "いくら",
@@ -491,7 +491,8 @@ const quizzes_11_15 = {
         "<ruby>何枚<rt>なんまい</rt></ruby>"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Hỏi tổng số tiền]\n• Dịch nghĩa: Tổng cộng là bao nhiêu tiền?\n• Quy tắc & Loại trừ: 「いくら」 hỏi về giá tiền, các từ còn lại hỏi số lượng."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Hỏi tổng số tiền]\n• Dịch nghĩa: Tổng cộng là bao nhiêu tiền?\n• Quy tắc & Loại trừ: 「いくら」 hỏi về giá tiền, các từ còn lại hỏi số lượng.",
+      "cue": "Hỏi giá tiền."
     },
     {
       "id": "pq11-42",
@@ -507,7 +508,7 @@ const quizzes_11_15 = {
     },
     {
       "id": "pq11-43",
-      "question": "<ruby>昨日<rt>きのう</rt></ruby> <ruby>八時間<rt>はちじかん</rt></ruby> （　　　） <ruby>寝<rt>ね</rt></ruby>ました。",
+      "question": "<ruby>昨日<rt>きのう</rt></ruby> <ruby>八時間<rt>はちじかん</rt></ruby> （　　　）。",
       "options": [
         "<ruby>寝<rt>ね</rt></ruby>ました",
         "<ruby>寝<rt>ね</rt></ruby>る",
@@ -533,7 +534,7 @@ const quizzes_11_15 = {
       "id": "pq11-45",
       "question": "<ruby>封筒<rt>ふうとう</rt></ruby>を （　　　） <ruby>買<rt>か</rt></ruby>いました。",
       "options": [
-        "<ruby>五<rt>ご</rt></ruby><ruby>人<rt>ひと</rt></ruby>",
+        "<ruby>五人<rt>ごにん</rt></ruby>",
         "<ruby>五<rt>ご</rt></ruby><ruby>台<rt>だい</rt></ruby>",
         "<ruby>五<rt>いつ</rt></ruby>つ",
         "<ruby>五<rt>ご</rt></ruby><ruby>枚<rt>まい</rt></ruby>"
@@ -723,9 +724,9 @@ const quizzes_11_15 = {
     },
     {
       "id": "pq11-61",
-      "question": "A：「<ruby>兄弟<rt>きょうだい</rt></ruby>が いますか。」\nB：「はい、<ruby>兄<rt>あに</rt></ruby>が（　　　） <ruby>一人<rt>ひとり</rt></ruby> います。」",
+      "question": "A：「<ruby>兄弟<rt>きょうだい</rt></ruby>が いますか。」\nB：「はい、<ruby>兄<rt>あに</rt></ruby>が（　　　） います。」",
       "options": [
-        "<ruby>一<rt>いち</rt></ruby><ruby>回<rt>かい</rt></ruby>",
+        "<ruby>一回<rt>いっかい</rt></ruby>",
         "<ruby>一人<rt>ひとり</rt></ruby>",
         "<ruby>一<rt>いち</rt></ruby><ruby>枚<rt>まい</rt></ruby>",
         "<ruby>一<rt>ひと</rt></ruby>つ"
@@ -1025,7 +1026,7 @@ const quizzes_11_15 = {
     },
     {
       "id": "pq12-16",
-      "question": "<ruby>昨日<rt>きのう</rt></ruby>は <ruby>寒<rt>さむ</rt></ruby>（　　　）でした。",
+      "question": "<ruby>昨日<rt>きのう</rt></ruby>は <ruby>寒<rt>さむ</rt></ruby>（　　　）です。",
       "options": [
         "い",
         "です",
@@ -1037,7 +1038,7 @@ const quizzes_11_15 = {
     },
     {
       "id": "pq12-17",
-      "question": "<ruby>先週<rt>せんしゅう</rt></ruby>は <ruby>忙<rt>いそが</rt></ruby>しく（　　　）でした。",
+      "question": "<ruby>先週<rt>せんしゅう</rt></ruby>は <ruby>忙<rt>いそが</rt></ruby>しく（　　　）です。",
       "options": [
         "ない",
         "い",
@@ -1100,12 +1101,12 @@ const quizzes_11_15 = {
       "question": "<ruby>昨日<rt>きのう</rt></ruby>の パーティーは <ruby>楽<rt>たの</rt></ruby>しかった（　　　）。",
       "options": [
         "でしたか",
-        "です",
         "でした",
+        "です",
         "ます"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 2 • Chia thể | Độ khó: Dễ | Trọng tâm: Quá khứ tính từ]\n• Dịch nghĩa: Bữa tiệc hôm qua rất vui.\n• Quy tắc & Loại trừ: Quá khứ tính từ đuôi い kết thúc bằng かったです, chọn 「でした」."
+      "explanation": "[Phần 2 • Chia thể | Độ khó: Dễ | Trọng tâm: Quá khứ tính từ]\n• Dịch nghĩa: Bữa tiệc hôm qua rất vui.\n• Quy tắc & Loại trừ: Đuôi 「かった」 đã biểu thị quá khứ của tính từ đuôi い. Chỉ cần thêm 「です」 để nói lịch sự."
     },
     {
       "id": "pq12-23",
@@ -1133,19 +1134,19 @@ const quizzes_11_15 = {
     },
     {
       "id": "pq12-25",
-      "question": "<ruby>昨日<rt>きのう</rt></ruby>は <ruby>雨<rt>あめ</rt></ruby>（　　　）でした。",
+      "question": "<ruby>東京<rt>とうきょう</rt></ruby>では、<ruby>昨日<rt>きのう</rt></ruby>は <ruby>雨<rt>あめ</rt></ruby>（　　　）。",
       "options": [
-        "が",
-        "で",
+        "でしたです",
+        "でした",
         "に",
         "は"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Quá khứ danh từ]\n• Dịch nghĩa: Hôm qua trời mưa.\n• Quy tắc & Loại trừ: Danh từ + でした, không cần trợ từ đặc biệt, chọn 「で」 (trong trường hợp danh từ chỉ thời tiết/trạng thái)."
+      "explanation": "[Phần 2 • Chia thể | Độ khó: Dễ | Trọng tâm: Quá khứ danh từ]\n• Dịch nghĩa: Hôm qua ở Tokyo trời mưa.\n• Quy tắc & Loại trừ: Với danh từ hoặc tính từ đuôi な, dùng 「でした」 ngay sau danh từ hoặc gốc tính từ để diễn đạt quá khứ lịch sự."
     },
     {
       "id": "pq12-26",
-      "question": "<ruby>私<rt>わたし</rt></ruby>の <ruby>部屋<rt>へや</rt></ruby>は <ruby>広<rt>ひろ</rt></ruby>く（　　　）です。",
+      "question": "<ruby>私<rt>わたし</rt></ruby>の <ruby>部屋<rt>へや</rt></ruby>は <ruby>広<rt>ひろ</rt></ruby>く（　　　）。",
       "options": [
         "い",
         "なかった",
@@ -1183,25 +1184,25 @@ const quizzes_11_15 = {
       "id": "pq12-29",
       "question": "<ruby>昨日<rt>きのう</rt></ruby>は <ruby>忙<rt>いそが</rt></ruby>しかった（　　　）。",
       "options": [
-        "でした",
         "です",
+        "でした",
         "ました",
         "ます"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 2 • Chia thể | Độ khó: Dễ | Trọng tâm: Quá khứ tính từ]\n• Dịch nghĩa: Hôm qua tôi đã bận.\n• Quy tắc & Loại trừ: Quá khứ tính từ đuôi い là かったです, chọn 「でした」."
+      "explanation": "[Phần 2 • Chia thể | Độ khó: Dễ | Trọng tâm: Quá khứ tính từ]\n• Dịch nghĩa: Hôm qua tôi đã bận.\n• Quy tắc & Loại trừ: Đuôi 「かった」 đã biểu thị quá khứ của tính từ đuôi い. Chỉ cần thêm 「です」 để nói lịch sự."
     },
     {
       "id": "pq12-30",
-      "question": "<ruby>料理<rt>りょうり</rt></ruby>は <ruby>簡単<rt>かんたん</rt></ruby>（　　　）でした。",
+      "question": "<ruby>料理<rt>りょうり</rt></ruby>は <ruby>簡単<rt>かんたん</rt></ruby>（　　　）。",
       "options": [
         "に",
-        "で",
+        "でした",
         "な",
         "が"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 2 • Chia thể | Độ khó: Dễ | Trọng tâm: Quá khứ danh từ/tính từ な]\n• Dịch nghĩa: Món ăn thì đơn giản.\n• Quy tắc & Loại trừ: Quá khứ tính từ đuôi な là でした, chọn 「で」."
+      "explanation": "[Phần 2 • Chia thể | Độ khó: Dễ | Trọng tâm: Quá khứ danh từ/tính từ な]\n• Dịch nghĩa: Món ăn thì đơn giản.\n• Quy tắc & Loại trừ: Với danh từ hoặc tính từ đuôi な, dùng 「でした」 ngay sau danh từ hoặc gốc tính từ để diễn đạt quá khứ lịch sự."
     },
     {
       "id": "pq12-31",
@@ -1209,7 +1210,7 @@ const quizzes_11_15 = {
       "options": [
         "<ruby>簡単<rt>かんたん</rt></ruby>",
         "<ruby>簡単<rt>かんたん</rt></ruby>な",
-        "かんたん",
+        "かんたんに",
         "<ruby>簡単<rt>かんたん</rt></ruby>でした"
       ],
       "correctIdx": 0,
@@ -1261,7 +1262,8 @@ const quizzes_11_15 = {
         "<ruby>海<rt>うみ</rt></ruby>のほうが"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Trả lời câu hỏi so sánh lựa chọn]\n• Dịch nghĩa: A: Biển và núi, bạn thích bên nào hơn? B: Tôi thích biển hơn.\n• Quy tắc & Loại trừ: Khi trả lời câu hỏi lựa chọn giữa 2 đối tượng, ta dùng cấu trúc 「N の ほうが A です」."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Trả lời câu hỏi so sánh lựa chọn]\n• Dịch nghĩa: A: Biển và núi, bạn thích bên nào hơn? B: Tôi thích biển hơn.\n• Quy tắc & Loại trừ: Khi trả lời câu hỏi lựa chọn giữa 2 đối tượng, ta dùng cấu trúc 「N の ほうが A です」.",
+      "cue": "Nhấn mạnh bên được ưa thích hơn bằng cấu trúc so sánh giữa hai lựa chọn."
     },
     {
       "id": "pq12-36",
@@ -1277,7 +1279,7 @@ const quizzes_11_15 = {
     },
     {
       "id": "pq12-37",
-      "question": "この <ruby>部屋<rt>へや</rt></ruby>は <ruby>前<rt>まえ</rt></ruby>より （　　　）。",
+      "question": "<ruby>以前<rt>いぜん</rt></ruby>、この<ruby>部屋<rt>へや</rt></ruby>は （　　　）。",
       "options": [
         "きれい",
         "きれいじゃありませんでした",
@@ -1285,7 +1287,8 @@ const quizzes_11_15 = {
         "きれいでしたでした"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Quá khứ phủ định tính từ đuôi な]\n• Dịch nghĩa: Căn phòng này trước đây không sạch sẽ.\n• Quy tắc & Loại trừ: Quá khứ phủ định của tính từ đuôi な là 「じゃありませんでした」."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Quá khứ phủ định tính từ đuôi な]\n• Dịch nghĩa: Căn phòng này trước đây không sạch sẽ.\n• Quy tắc & Loại trừ: Gốc tính từ đuôi な 「きれい」 đi với 「じゃありませんでした」 để diễn đạt phủ định trong quá khứ.",
+      "cue": "Nhớ lại căn phòng lúc trước, khi nó chưa được sạch sẽ."
     },
     {
       "id": "pq12-38",
@@ -1321,7 +1324,8 @@ const quizzes_11_15 = {
         "<ruby>好<rt>す</rt></ruby>きでした"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Từ vựng và cấu trúc so sánh]\n• Dịch nghĩa: A: Bạn thích thịt bò hay thịt lợn hơn? B: Tôi thích cả hai.\n• Quy tắc & Loại trừ: 「どちらも」 nghĩa là cả hai, đi với khẳng định 「好きです」."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Từ vựng và cấu trúc so sánh]\n• Dịch nghĩa: A: Bạn thích thịt bò hay thịt lợn hơn? B: Tôi thích cả hai.\n• Quy tắc & Loại trừ: 「どちらも」 nghĩa là cả hai, đi với khẳng định 「好きです」.",
+      "cue": "Nói rằng bạn thích cả hai loại."
     },
     {
       "id": "pq12-41",
@@ -1345,7 +1349,8 @@ const quizzes_11_15 = {
         "どこ"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: So sánh nhất]\n• Dịch nghĩa: Ở Nhật Bản, nơi nào là nổi tiếng nhất?\n• Quy tắc & Loại trừ: 「どこ」 dùng để hỏi về địa điểm, phù hợp với câu hỏi so sánh nhất về nơi chốn."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: So sánh nhất]\n• Dịch nghĩa: Ở Nhật Bản, nơi nào là nổi tiếng nhất?\n• Quy tắc & Loại trừ: 「どこ」 dùng để hỏi về địa điểm, phù hợp với câu hỏi so sánh nhất về nơi chốn.",
+      "cue": "Hỏi về địa điểm nổi tiếng nhất."
     },
     {
       "id": "pq12-43",
@@ -1357,7 +1362,8 @@ const quizzes_11_15 = {
         "<ruby>重<rt>おも</rt></ruby>いです"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Trung bình | Trọng tâm: Quá khứ tính từ đuôi い]\n• Dịch nghĩa: Hành lý này đã nặng hơn hành lý kia.\n• Quy tắc & Loại trừ: Câu so sánh hơn có thể dùng ở thì quá khứ, tính từ 「重い」 chia quá khứ là 「重かったです」."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Trung bình | Trọng tâm: Quá khứ tính từ đuôi い]\n• Dịch nghĩa: Hành lý này đã nặng hơn hành lý kia.\n• Quy tắc & Loại trừ: Câu so sánh hơn có thể dùng ở thì quá khứ, tính từ 「重い」 chia quá khứ là 「重かったです」.",
+      "cue": "Kể lại sự việc đã xảy ra bằng thể lịch sự."
     },
     {
       "id": "pq12-44",
@@ -1369,7 +1375,8 @@ const quizzes_11_15 = {
         "と"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Cấu trúc so sánh lựa chọn]\n• Dịch nghĩa: A: Bạn thích mùa xuân hay mùa thu hơn? B: Tôi thích mùa thu hơn.\n• Quy tắc & Loại trừ: Khi trả lời câu hỏi lựa chọn, dùng 「N の ほうが A です」."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Cấu trúc so sánh lựa chọn]\n• Dịch nghĩa: A: Bạn thích mùa xuân hay mùa thu hơn? B: Tôi thích mùa thu hơn.\n• Quy tắc & Loại trừ: Khi trả lời câu hỏi lựa chọn, dùng 「N の ほうが A です」.",
+      "cue": "Nhấn mạnh bên được ưa thích hơn bằng cấu trúc so sánh giữa hai lựa chọn."
     },
     {
       "id": "pq12-45",
@@ -1905,7 +1912,7 @@ const quizzes_11_15 = {
       "id": "pq13-19",
       "question": "<ruby>今日<rt>きょう</rt></ruby>は <ruby>喫茶店<rt>きっさてん</rt></ruby> （　　　） <ruby>入<rt>はい</rt></ruby>ります。",
       "options": [
-        "へ",
+        "で",
         "が",
         "を",
         "に"
@@ -1917,13 +1924,13 @@ const quizzes_11_15 = {
       "id": "pq13-20",
       "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>市役所<rt>しやくしょ</rt></ruby> （　　　） <ruby>行<rt>い</rt></ruby>きます。",
       "options": [
-        "に",
+        "で",
         "へ",
         "が",
         "を"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Trợ từ chỉ phương hướng]\n• Dịch nghĩa: Ngày mai tôi đi đến tòa thị chính.\n• Quy tắc & Loại trừ: 「行く」 dùng trợ từ 「へ」 hoặc 「に」 để chỉ phương hướng/đích đến."
+      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Trợ từ chỉ phương hướng]\n• Dịch nghĩa: Ngày mai tôi đi đến tòa thị chính.\n• Quy tắc & Loại trừ: 「へ」 (đọc là 「え」) đứng sau địa điểm để chỉ hướng di chuyển. Trong câu này cũng có thể dùng 「に」 để nhấn mạnh đích đến."
     },
     {
       "id": "pq13-21",
@@ -1979,11 +1986,11 @@ const quizzes_11_15 = {
       "options": [
         "へ",
         "を",
-        "に",
+        "で",
         "が"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Trợ từ chỉ phương hướng]\n• Dịch nghĩa: Tôi muốn về Nhật.\n• Quy tắc & Loại trừ: 「帰る」 dùng trợ từ 「へ」 hoặc 「に」 để chỉ phương hướng."
+      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Trợ từ chỉ phương hướng]\n• Dịch nghĩa: Tôi muốn về Nhật.\n• Quy tắc & Loại trừ: 「へ」 (đọc là 「え」) đứng sau địa điểm để chỉ hướng di chuyển. Trong câu này cũng có thể dùng 「に」 để nhấn mạnh đích đến."
     },
     {
       "id": "pq13-26",
@@ -2004,10 +2011,10 @@ const quizzes_11_15 = {
         "を",
         "が",
         "へ",
-        "に"
+        "で"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Trợ từ chỉ phương hướng]\n• Dịch nghĩa: Cuối tuần tôi muốn đi đâu đó.\n• Quy tắc & Loại trừ: 「行く」 dùng trợ từ 「へ」 hoặc 「に」 để chỉ phương hướng."
+      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Trợ từ chỉ phương hướng]\n• Dịch nghĩa: Cuối tuần tôi muốn đi đâu đó.\n• Quy tắc & Loại trừ: 「へ」 (đọc là 「え」) đứng sau địa điểm để chỉ hướng di chuyển. Trong câu này cũng có thể dùng 「に」 để nhấn mạnh đích đến."
     },
     {
       "id": "pq13-28",
@@ -2109,7 +2116,7 @@ const quizzes_11_15 = {
       "id": "pq13-36",
       "question": "あの <ruby>喫茶店<rt>きっさてん</rt></ruby> （　　　） <ruby>入<rt>はい</rt></ruby>りましょう。",
       "options": [
-        "へ",
+        "で",
         "に",
         "が",
         "を"
@@ -2203,7 +2210,7 @@ const quizzes_11_15 = {
     },
     {
       "id": "pq13-44",
-      "question": "あの <ruby>人<rt>ひと</rt></ruby>は <ruby>何<rt>なに</rt></ruby>を <ruby>欲<rt>ほ</rt></ruby>しく （　　　） か。",
+      "question": "あなたは <ruby>何<rt>なに</rt></ruby>が <ruby>欲<rt>ほ</rt></ruby>しく （　　　） か。",
       "options": [
         "でした",
         "ないです",
@@ -2211,7 +2218,7 @@ const quizzes_11_15 = {
         "です"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Trung bình | Trọng tâm: Phủ định của ほしい]\n• Dịch nghĩa: Người kia không muốn có cái gì vậy?\n• Quy tắc & Loại trừ: Phủ định của 「ほしい」 là 「ほしくないです」."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Trung bình | Trọng tâm: Phủ định của ほしい]\n• Dịch nghĩa: Bạn không muốn có cái gì vậy?\n• Quy tắc & Loại trừ: Với ngôi thứ nhất/hai, 「ほしい」 đi với trợ từ 「が」 và phủ định là 「ほしくないです」."
     },
     {
       "id": "pq13-45",
@@ -2491,7 +2498,7 @@ const quizzes_11_15 = {
     },
     {
       "id": "pq13-68",
-      "question": "A：「<ruby>日本<rt>にほん</rt></ruby>の <ruby>料理<rt>りょうり</rt></ruby>は どうですか。」\nB：「とても <ruby>美味<rt>おい</rt></ruby>しいです。たくさん （　　　）です。」",
+      "question": "A：「<ruby>日本<rt>にほん</rt></ruby>の <ruby>料理<rt>りょうり</rt></ruby>は どうですか。」\nB：「とても <ruby>美味<rt>おい</rt></ruby>しいです。たくさん （　　　）。」",
       "options": [
         "<ruby>食<rt>た</rt></ruby>べたい",
         "<ruby>食<rt>た</rt></ruby>べたいの",
@@ -2515,7 +2522,7 @@ const quizzes_11_15 = {
     },
     {
       "id": "pq13-70",
-      "question": "A：「<ruby>今日<rt>きょう</rt></ruby>は <ruby>疲<rt>つか</rt></ruby>れましたね。」\nB：「ええ、<ruby>早<rt>はや</rt></ruby>く （　　　）です。」",
+      "question": "A：「<ruby>今日<rt>きょう</rt></ruby>は <ruby>疲<rt>つか</rt></ruby>れましたね。」\nB：「ええ、<ruby>早<rt>はや</rt></ruby>く （　　　）。」",
       "options": [
         "<ruby>帰<rt>かえ</rt></ruby>りたいです",
         "<ruby>帰<rt>かえ</rt></ruby>る",
@@ -3551,7 +3558,7 @@ const quizzes_11_15 = {
     },
     {
       "id": "pq15-16",
-      "question": "ここで <ruby>靴<rt>くつ</rt></ruby>を （　　　） も いいですか。",
+      "question": "ここで <ruby>靴<rt>くつ</rt></ruby>を （　　　） いいですか。",
       "options": [
         "<ruby>脱<rt>ぬ</rt></ruby>いでも",
         "<ruby>脱<rt>ぬ</rt></ruby>ぎ",
@@ -3563,7 +3570,7 @@ const quizzes_11_15 = {
     },
     {
       "id": "pq15-17",
-      "question": "ここで <ruby>煙草<rt>たばこ</rt></ruby>を （　　　） は いけません。",
+      "question": "ここで <ruby>煙草<rt>たばこ</rt></ruby>を （　　　） いけません。",
       "options": [
         "<ruby>吸<rt>す</rt></ruby>う",
         "<ruby>吸<rt>す</rt></ruby>い",
@@ -3587,7 +3594,7 @@ const quizzes_11_15 = {
     },
     {
       "id": "pq15-19",
-      "question": "ここで <ruby>大声<rt>おおごえ</rt></ruby>で （　　　） は いけません。",
+      "question": "ここで <ruby>大声<rt>おおごえ</rt></ruby>で （　　　） いけません。",
       "options": [
         "<ruby>話<rt>はなし</rt></ruby>し",
         "<ruby>話<rt>はな</rt></ruby>して",
@@ -3611,7 +3618,7 @@ const quizzes_11_15 = {
     },
     {
       "id": "pq15-21",
-      "question": "ここで <ruby>車<rt>くるま</rt></ruby>を （　　　） は いけません。",
+      "question": "ここで <ruby>車<rt>くるま</rt></ruby>を （　　　） いけません。",
       "options": [
         "<ruby>止<rt>と</rt></ruby>め",
         "<ruby>止<rt>と</rt></ruby>めて",

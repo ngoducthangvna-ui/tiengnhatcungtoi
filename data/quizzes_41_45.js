@@ -665,10 +665,10 @@ const quizzes_41_45 = {
       "id": "pq41-56",
       "question": "A：「<ruby>部長<rt>ぶちょう</rt></ruby>、<ruby>先月<rt>せんじつ</rt></ruby>は<ruby>資料<rt>しりょう</rt></ruby>の<ruby>作成<rt>さくせい</rt></ruby>を<ruby>手伝<rt>てつだ</rt></ruby>ってくださって、ありがとうございました。」\nB：「（　　　）。」",
       "options": [
-        "いいえ、<ruby>手伝<rt>てつだ</rt></ruby>ってくださいます。",
-        "いいえ、どういたしまして。",
-        "いいえ、<ruby>手伝<rt>てつだ</rt></ruby>っていただきます。",
-        "いいえ、<ruby>手伝<rt>てつだ</rt></ruby>ってやります。"
+        "いいえ、<ruby>手伝<rt>てつだ</rt></ruby>ってくださいます",
+        "いいえ、どういたしまして",
+        "いいえ、<ruby>手伝<rt>てつだ</rt></ruby>っていただきます",
+        "いいえ、<ruby>手伝<rt>てつだ</rt></ruby>ってやります"
       ],
       "correctIdx": 1,
       "explanation": "[Phần 5 • Hội thoại | Độ khó: Dễ | Trọng tâm: Cảm ơn người trên]\n• Dịch nghĩa: Trưởng phòng, cảm ơn ông đã giúp tôi làm tài liệu hôm trước. - Không có chi.\n• Quy tắc & Loại trừ: Khi được người trên giúp đỡ, ta dùng 「V-て いただきます」. Khi đáp lại lời cảm ơn, dùng 「どういたしまして」. Các phương án khác sai về kính ngữ hoặc ngữ cảnh."
@@ -677,10 +677,10 @@ const quizzes_41_45 = {
       "id": "pq41-57",
       "question": "A：「<ruby>田中<rt>たなか</rt></ruby>さん、この<ruby>重<rt>おも</rt></ruby>い<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>運<rt>はこ</rt></ruby>んでいただけませんか。」\nB：「（　　　）。」",
       "options": [
-        "はい、<ruby>運<rt>はこ</rt></ruby>んでくださいます。",
-        "はい、<ruby>運<rt>はこ</rt></ruby>んでさしあげます。",
-        "はい、<ruby>運<rt>はこ</rt></ruby>んでやります。",
-        "はい、<ruby>運<rt>はこ</rt></ruby>んでいただきます。"
+        "はい、<ruby>運<rt>はこ</rt></ruby>んでくださいます",
+        "はい、<ruby>運<rt>はこ</rt></ruby>んでさしあげます",
+        "はい、<ruby>運<rt>はこ</rt></ruby>んでやります",
+        "はい、<ruby>運<rt>はこ</rt></ruby>んでいただきます"
       ],
       "correctIdx": 1,
       "explanation": "[Phần 5 • Hội thoại | Độ khó: Trung bình | Trọng tâm: Cho nhận khiêm nhường]\n• Dịch nghĩa: Anh Tanaka, anh có thể giúp tôi chuyển hành lý nặng này được không? - Vâng, tôi xin phép giúp anh/chị.\n• Quy tắc & Loại trừ: Khi làm giúp người khác, dùng 「V-て さしあげます」 (khiêm nhường). 「やります」 dùng cho cấp dưới/động vật, 「くださいます」 là người trên làm cho mình."
@@ -689,10 +689,10 @@ const quizzes_41_45 = {
       "id": "pq41-58",
       "question": "A：「<ruby>先生<rt>せんせい</rt></ruby>、この<ruby>文法<rt>ぶんぽう</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてくださいませんか。」\nB：「（　　　）。」",
       "options": [
-        "はい、<ruby>教<rt>おし</rt></ruby>えてやります。",
-        "はい、<ruby>教<rt>おし</rt></ruby>えてくださいます。",
-        "はい、<ruby>教<rt>おし</rt></ruby>えていただきます。",
-        "はい、いいですよ。お<ruby>教<rt>おし</rt></ruby>えしましょう。"
+        "はい、<ruby>教<rt>おし</rt></ruby>えてやります",
+        "はい、<ruby>教<rt>おし</rt></ruby>えてくださいます",
+        "はい、<ruby>教<rt>おし</rt></ruby>えていただきます",
+        "はい、いいですよ。お<ruby>教<rt>おし</rt></ruby>えしましょう"
       ],
       "correctIdx": 3,
       "explanation": "[Phần 5 • Hội thoại | Độ khó: Dễ | Trọng tâm: Nhờ vả lịch sự]\n• Dịch nghĩa: Thầy ơi, thầy có thể dạy giúp em ngữ pháp này được không ạ? - Ừ, được chứ. Để thầy dạy cho.\n• Quy tắc & Loại trừ: 「V-て くださいませんか」 là cách nhờ vả lịch sự. Người trên đáp lại bằng cách nói mình sẽ thực hiện hành động đó, không dùng các động từ cho nhận ở đây."
@@ -701,10 +701,10 @@ const quizzes_41_45 = {
       "id": "pq41-59",
       "question": "A：「<ruby>息子<rt>むすこ</rt></ruby>の<ruby>誕生日<rt>たんじょうび</rt></ruby>に、<ruby>何<rt>なに</rt></ruby>をあげますか。」\nB：「（　　　）。」",
       "options": [
-        "おもちゃを<ruby>買<rt>か</rt></ruby>っていただきます。",
-        "おもちゃを<ruby>買<rt>か</rt></ruby>ってさしあげます。",
-        "おもちゃを<ruby>買<rt>か</rt></ruby>ってやります。",
-        "おもちゃを<ruby>買<rt>か</rt></ruby>ってくださいます。"
+        "おもちゃを<ruby>買<rt>か</rt></ruby>っていただきます",
+        "おもちゃを<ruby>買<rt>か</rt></ruby>ってさしあげます",
+        "おもちゃを<ruby>買<rt>か</rt></ruby>ってやります",
+        "おもちゃを<ruby>買<rt>か</rt></ruby>ってくださいます"
       ],
       "correctIdx": 2,
       "explanation": "[Phần 5 • Hội thoại | Độ khó: Dễ | Trọng tâm: Cho nhận với cấp dưới]\n• Dịch nghĩa: Bạn sẽ tặng gì cho con trai vào ngày sinh nhật? - Tôi sẽ mua đồ chơi cho nó.\n• Quy tắc & Loại trừ: Đối với con cái (cấp dưới), ta dùng 「V-て やります」. Các phương án khác dùng cho người trên hoặc người ngang hàng."
@@ -713,10 +713,10 @@ const quizzes_41_45 = {
       "id": "pq41-60",
       "question": "A：「<ruby>昨日<rt>きのう</rt></ruby>、<ruby>部長<rt>ぶちょう</rt></ruby>に<ruby>空港<rt>くうこう</rt></ruby>まで<ruby>送<rt>おく</rt></ruby>っていただきました。」\nB：「（　　　）。」",
       "options": [
-        "それはよかったですね。",
-        "それは<ruby>送<rt>おく</rt></ruby>ってやりましたね。",
-        "それは<ruby>送<rt>おく</rt></ruby>ってくださいますね。",
-        "それは<ruby>親切<rt>しんせつ</rt></ruby>にしましたね。"
+        "それはよかったですね",
+        "それは<ruby>送<rt>おく</rt></ruby>ってやりましたね",
+        "それは<ruby>送<rt>おく</rt></ruby>ってくださいますね",
+        "それは<ruby>親切<rt>しんせつ</rt></ruby>にしましたね"
       ],
       "correctIdx": 0,
       "explanation": "[Phần 5 • Hội thoại | Độ khó: Trung bình | Trọng tâm: Phản hồi thông tin]\n• Dịch nghĩa: Hôm qua, tôi được trưởng phòng đưa ra sân bay. - Thế thì tốt quá nhỉ.\n• Quy tắc & Loại trừ: Khi nghe người khác kể về việc được người trên giúp, ta dùng câu cảm thán lịch sự. 「それはよかったですね」 là phù hợp nhất."
@@ -725,10 +725,10 @@ const quizzes_41_45 = {
       "id": "pq41-61",
       "question": "A：「<ruby>犬<rt>いぬ</rt></ruby>に<ruby>餌<rt>えさ</rt></ruby>を<ruby>与<rt>あた</rt></ruby>えましたか。」\nB：「はい、さっき（　　　）。」",
       "options": [
-        "くださいました。",
-        "やりました。",
-        "いただきました。",
-        "あげました。"
+        "くださいました",
+        "やりました",
+        "いただきました",
+        "あげました"
       ],
       "correctIdx": 1,
       "explanation": "[Phần 5 • Hội thoại | Độ khó: Dễ | Trọng tâm: Cho nhận với động vật]\n• Dịch nghĩa: Bạn đã cho chó ăn chưa? - Vâng, tôi vừa cho nó ăn xong.\n• Quy tắc & Loại trừ: Đối với động vật, ta dùng 「やります」. 「あげます」 cũng có thể dùng nhưng trong ngữ cảnh này 「やります」 nhấn mạnh hành động chăm sóc thú cưng."
@@ -737,10 +737,10 @@ const quizzes_41_45 = {
       "id": "pq41-62",
       "question": "A：「<ruby>田中<rt>たなか</rt></ruby>さんに<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>発音<rt>はつおん</rt></ruby>を<ruby>直<rt>なお</rt></ruby>していただきました。」\nB：「（　　　）。」",
       "options": [
-        "それは<ruby>親切<rt>しんせつ</rt></ruby>にしましたね。",
-        "それは<ruby>直<rt>なお</rt></ruby>してくださいますね。",
-        "よかったですね。",
-        "それは<ruby>直<rt>なお</rt></ruby>してやりましたね。"
+        "それは<ruby>親切<rt>しんせつ</rt></ruby>にしましたね",
+        "それは<ruby>直<rt>なお</rt></ruby>してくださいますね",
+        "よかったですね",
+        "それは<ruby>直<rt>なお</rt></ruby>してやりましたね"
       ],
       "correctIdx": 2,
       "explanation": "[Phần 5 • Hội thoại | Độ khó: Trung bình | Trọng tâm: Phản hồi]\n• Dịch nghĩa: Tôi đã được anh Tanaka sửa giúp phát âm tiếng Nhật. - Tốt quá nhỉ.\n• Quy tắc & Loại trừ: Tương tự câu 60, đây là phản hồi khi nghe người khác nhận được sự giúp đỡ. Các phương án khác sai về chủ ngữ hoặc cách dùng động từ cho nhận."
@@ -749,10 +749,10 @@ const quizzes_41_45 = {
       "id": "pq41-63",
       "question": "A：「<ruby>明日<rt>あした</rt></ruby>、<ruby>駅<rt>えき</rt></ruby>まで<ruby>迎<rt>むか</rt></ruby>えに<ruby>来<rt>き</rt></ruby>ていただけませんか。」\nB：「（　　　）。」",
       "options": [
-        "はい、<ruby>迎<rt>むか</rt></ruby>えに<ruby>来<rt>き</rt></ruby>てくださいます。",
-        "はい、<ruby>迎<rt>むか</rt></ruby>えに<ruby>行<rt>い</rt></ruby>きます。",
-        "はい、<ruby>迎<rt>むか</rt></ruby>えに<ruby>来<rt>き</rt></ruby>てやります。",
-        "はい、<ruby>迎<rt>むか</rt></ruby>えに<ruby>来<rt>き</rt></ruby>ていただきます。"
+        "はい、<ruby>迎<rt>むか</rt></ruby>えに<ruby>来<rt>き</rt></ruby>てくださいます",
+        "はい、<ruby>迎<rt>むか</rt></ruby>えに<ruby>行<rt>い</rt></ruby>きます",
+        "はい、<ruby>迎<rt>むか</rt></ruby>えに<ruby>来<rt>き</rt></ruby>てやります",
+        "はい、<ruby>迎<rt>むか</rt></ruby>えに<ruby>来<rt>き</rt></ruby>ていただきます"
       ],
       "correctIdx": 1,
       "explanation": "[Phần 5 • Hội thoại | Độ khó: Trung bình | Trọng tâm: Đáp lại nhờ vả]\n• Dịch nghĩa: Ngày mai, bạn có thể đến ga đón tôi được không? - Vâng, tôi sẽ đến đón.\n• Quy tắc & Loại trừ: Khi người khác nhờ mình, mình trả lời bằng hành động của bản thân 「行きます」. Không dùng các động từ cho nhận khi nói về hành động của chính mình."
@@ -761,10 +761,10 @@ const quizzes_41_45 = {
       "id": "pq41-64",
       "question": "A：「<ruby>祖母<rt>そぼ</rt></ruby>に<ruby>花<rt>はな</rt></ruby>を<ruby>送<rt>おく</rt></ruby>りました。」\nB：「（　　　）。」",
       "options": [
-        "それは<ruby>喜<rt>よろこ</rt></ruby>んでいただきますね。",
-        "それは<ruby>喜<rt>よろこ</rt></ruby>びますね。",
-        "それは<ruby>喜<rt>よろこ</rt></ruby>んでくださいますね。",
-        "それは<ruby>喜<rt>よろこ</rt></ruby>んでやりますね。"
+        "それは<ruby>喜<rt>よろこ</rt></ruby>んでいただきますね",
+        "それは<ruby>喜<rt>よろこ</rt></ruby>びますね",
+        "それは<ruby>喜<rt>よろこ</rt></ruby>んでくださいますね",
+        "それは<ruby>喜<rt>よろこ</rt></ruby>んでやりますね"
       ],
       "correctIdx": 1,
       "explanation": "[Phần 5 • Hội thoại | Độ khó: Dễ | Trọng tâm: Cảm xúc người khác]\n• Dịch nghĩa: Tôi đã gửi hoa cho bà. - Bà chắc sẽ vui lắm nhỉ.\n• Quy tắc & Loại trừ: 「喜ぶ」 là cảm xúc của người khác, dùng dạng thông thường hoặc 「～ます」. Không dùng các động từ cho nhận ở đây."
@@ -773,10 +773,10 @@ const quizzes_41_45 = {
       "id": "pq41-65",
       "question": "A：「<ruby>誰<rt>だれ</rt></ruby>に<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてもらいましたか。」\nB：「<ruby>先生<rt>せんせい</rt></ruby>に（　　　）。」",
       "options": [
-        "<ruby>教<rt>おし</rt></ruby>えていただきました。",
-        "<ruby>教<rt>おし</rt></ruby>えてくださいます。",
-        "<ruby>教<rt>おし</rt></ruby>えてやりました。",
-        "<ruby>教<rt>おし</rt></ruby>えてもらいました。"
+        "<ruby>教<rt>おし</rt></ruby>えていただきました",
+        "<ruby>教<rt>おし</rt></ruby>えてくださいます",
+        "<ruby>教<rt>おし</rt></ruby>えてやりました",
+        "<ruby>教<rt>おし</rt></ruby>えてもらいました"
       ],
       "correctIdx": 0,
       "explanation": "[Phần 5 • Hội thoại | Độ khó: Trung bình | Trọng tâm: Khiêm nhường ngữ]\n• Dịch nghĩa: Bạn được ai dạy tiếng Nhật vậy? - Tôi được thầy dạy cho.\n• Quy tắc & Loại trừ: Khi nhận sự giúp đỡ từ người trên (thầy), phải dùng 「V-て いただきます」 để thể hiện sự khiêm nhường."
@@ -785,10 +785,10 @@ const quizzes_41_45 = {
       "id": "pq41-66",
       "question": "A：「<ruby>昨日<rt>きのう</rt></ruby>、<ruby>田中<rt>たなか</rt></ruby>さんが<ruby>重<rt>おも</rt></ruby>い<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってくれました。」\nB：「（　　　）。」",
       "options": [
-        "よかったですね。",
-        "それは<ruby>持<rt>も</rt></ruby>ってやりましたね。",
-        "それは<ruby>持<rt>も</rt></ruby>ってくださいますね。",
-        "それは<ruby>持<rt>も</rt></ruby>っていただきますね。"
+        "よかったですね",
+        "それは<ruby>持<rt>も</rt></ruby>ってやりましたね",
+        "それは<ruby>持<rt>も</rt></ruby>ってくださいますね",
+        "それは<ruby>持<rt>も</rt></ruby>っていただきますね"
       ],
       "correctIdx": 0,
       "explanation": "[Phần 5 • Hội thoại | Độ khó: Dễ | Trọng tâm: Phản hồi]\n• Dịch nghĩa: Hôm qua, anh Tanaka đã mang giúp tôi hành lý nặng. - Tốt quá nhỉ.\n• Quy tắc & Loại trừ: Phản hồi lịch sự khi nghe người khác được giúp đỡ. Các phương án khác sai về cấu trúc cho nhận."
@@ -809,10 +809,10 @@ const quizzes_41_45 = {
       "id": "pq41-68",
       "question": "A：「<ruby>部長<rt>ぶちょう</rt></ruby>が<ruby>私<rt>わたし</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>を<ruby>手伝<rt>てつだ</rt></ruby>ってくださいました。」\nB：「（　　　）。」",
       "options": [
-        "それはよかったですね。",
-        "それは<ruby>手伝<rt>てつだ</rt></ruby>ってくださいますね。",
-        "それは<ruby>手伝<rt>てつだ</rt></ruby>っていただきますね。",
-        "それは<ruby>手伝<rt>てつだ</rt></ruby>ってやりましたね。"
+        "それはよかったですね",
+        "それは<ruby>手伝<rt>てつだ</rt></ruby>ってくださいますね",
+        "それは<ruby>手伝<rt>てつだ</rt></ruby>っていただきますね",
+        "それは<ruby>手伝<rt>てつだ</rt></ruby>ってやりましたね"
       ],
       "correctIdx": 0,
       "explanation": "[Phần 5 • Hội thoại | Độ khó: Trung bình | Trọng tâm: Phản hồi]\n• Dịch nghĩa: Trưởng phòng đã giúp tôi làm việc. - Tốt quá nhỉ.\n• Quy tắc & Loại trừ: Phản hồi lịch sự khi nghe người khác được người trên giúp đỡ."
@@ -2059,7 +2059,7 @@ const quizzes_41_45 = {
     },
     {
       "id": "pq43-32",
-      "question": "コートの ボタンが （　　　）ですよ。<ruby>気<rt>き</rt></ruby>を つけて ください。",
+      "question": "コートの ボタンが （　　　）よ。<ruby>気<rt>き</rt></ruby>を つけて ください。",
       "options": [
         "<ruby>取<rt>と</rt></ruby>れそうです",
         "<ruby>取<rt>と</rt></ruby>って います",
@@ -2071,7 +2071,7 @@ const quizzes_41_45 = {
     },
     {
       "id": "pq43-33",
-      "question": "テーブルの <ruby>端<rt>はし</rt></ruby>から お<ruby>皿<rt>さら</rt></ruby>が （　　　）ですよ。",
+      "question": "テーブルの <ruby>端<rt>はし</rt></ruby>から お<ruby>皿<rt>さら</rt></ruby>が （　　　）よ。",
       "options": [
         "<ruby>落<rt>お</rt></ruby>ちました",
         "<ruby>落<rt>お</rt></ruby>ちそうです",

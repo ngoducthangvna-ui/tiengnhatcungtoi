@@ -243,6 +243,7 @@
       return {
         id: safeTrim(raw.id || `pq-${idx + 1}`),
         question: safeTrim(raw.question || 'Câu hỏi trắc nghiệm:'),
+        ...(raw.cue ? { cue: safeTrim(raw.cue) } : {}),
         options,
         correctIdx,
         explanation: safeTrim(raw.explanation || '')

@@ -575,7 +575,7 @@ const quizzes_36_40 = {
         "メモを"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: V-ない ように V]\n• Dịch nghĩa: Để không quên, tôi luôn ghi chú.\n• Quy tắc & Loại trừ: (Trật tự đúng: ★忘れない → ように → いつも → メモをしています)"
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: V-ないように + しています]\n• Dịch nghĩa: Để không quên, tôi luôn ghi chú lại.\n• Quy tắc & Loại trừ: (Trật tự đúng: ように → いつも → ★メモを → しています)."
     },
     {
       "id": "pq36-49",
@@ -599,7 +599,7 @@ const quizzes_36_40 = {
         "<ruby>出<rt>で</rt></ruby>ます"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: V-ない ように V]\n• Dịch nghĩa: Để không bị muộn, tôi ra khỏi nhà sớm.\n• Quy tắc & Loại trừ: (Trật tự đúng: ★遅刻しない → ように → 早く → 家を出ます)"
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: V-ないように]\n• Dịch nghĩa: Để không bị muộn, tôi rời nhà sớm.\n• Quy tắc & Loại trừ: (Trật tự đúng: ように → 早く → ★家を → 出ます)."
     },
     {
       "id": "pq36-51",
@@ -1943,7 +1943,7 @@ const quizzes_36_40 = {
       "options": [
         "<ruby>上手<rt>じょうず</rt></ruby>",
         "<ruby>好<rt>す</rt></ruby>",
-        "<ruby>苦<rt>く</rt></ruby><ruby>手<rt>て</rt></ruby>",
+        "<ruby>苦手<rt>にがて</rt></ruby>",
         "<ruby>下手<rt>へた</rt></ruby>"
       ],
       "correctIdx": 2,
@@ -2047,7 +2047,7 @@ const quizzes_36_40 = {
     },
     {
       "id": "pq38-31",
-      "question": "<ruby>毎日<rt>まいにち</rt></ruby> <ruby>運動<rt>うんどう</rt></ruby>（　　　）は <ruby>健康<rt>けんこう</rt></ruby>に いいです。",
+      "question": "<ruby>毎日<rt>まいにち</rt></ruby> <ruby>運動<rt>うんどう</rt></ruby>（　　　） <ruby>健康<rt>けんこう</rt></ruby>に いいです。",
       "options": [
         "するのが",
         "するのを",
@@ -2059,7 +2059,7 @@ const quizzes_36_40 = {
     },
     {
       "id": "pq38-32",
-      "question": "わたしは <ruby>料理<rt>りょうり</rt></ruby>を（　　　）が <ruby>好き<rt>すき</rt></ruby>です。",
+      "question": "わたしは <ruby>料理<rt>りょうり</rt></ruby>を（　　　） <ruby>好き<rt>すき</rt></ruby>です。",
       "options": [
         "<ruby>作<rt>つく</rt></ruby>るのが",
         "<ruby>作<rt>つく</rt></ruby>るのを",
@@ -2071,7 +2071,7 @@ const quizzes_36_40 = {
     },
     {
       "id": "pq38-33",
-      "question": "<ruby>昨日<rt>きのう</rt></ruby> <ruby>宿題<rt>しゅくだい</rt></ruby>を（　　　）を <ruby>忘れました<rt>わすれました</rt></ruby>。",
+      "question": "<ruby>昨日<rt>きのう</rt></ruby> <ruby>宿題<rt>しゅくだい</rt></ruby>を（　　　） <ruby>忘れました<rt>わすれました</rt></ruby>。",
       "options": [
         "するのは",
         "するのが",
@@ -2107,7 +2107,7 @@ const quizzes_36_40 = {
     },
     {
       "id": "pq38-36",
-      "question": "<ruby>子供<rt>こども</rt></ruby>を（　　　）は <ruby>大変<rt>たいへん</rt></ruby>です。",
+      "question": "ひとりで <ruby>子供<rt>こども</rt></ruby>を（　　　） <ruby>大変<rt>たいへん</rt></ruby>です。",
       "options": [
         "<ruby>育<rt>そだ</rt></ruby>てるのを",
         "<ruby>育<rt>そだ</rt></ruby>てるのが",
@@ -2115,11 +2115,12 @@ const quizzes_36_40 = {
         "<ruby>育<rt>そだ</rt></ruby>てるのは"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Danh từ hóa làm chủ ngữ]\n• Dịch nghĩa: Việc nuôi dạy con cái rất vất vả.\n• Quy tắc & Loại trừ: Cấu trúc 「V-る のは」 làm chủ ngữ, loại bỏ các phương án dùng trợ từ không phù hợp với vị trí chủ ngữ."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Danh từ hóa làm chủ ngữ]\n• Dịch nghĩa: Nuôi con một mình rất vất vả.\n• Quy tắc & Loại trừ: Cấu trúc 「V-る のは」 làm chủ ngữ, loại bỏ các phương án dùng trợ từ không phù hợp với vị trí chủ ngữ.",
+      "cue": "Đưa hành động nuôi con lên làm chủ đề của câu."
     },
     {
       "id": "pq38-37",
-      "question": "<ruby>日本語<rt>にほんご</rt></ruby>を <ruby>勉強<rt>べんきょう</rt></ruby>（　　　）は <ruby>楽しい<rt>たのしい</rt></ruby>です。",
+      "question": "<ruby>日本語<rt>にほんご</rt></ruby>を <ruby>勉強<rt>べんきょう</rt></ruby>（　　　） <ruby>楽しい<rt>たのしい</rt></ruby>です。",
       "options": [
         "するのを",
         "するの",
@@ -2131,7 +2132,7 @@ const quizzes_36_40 = {
     },
     {
       "id": "pq38-38",
-      "question": "<ruby>彼<rt>かれ</rt></ruby>は <ruby>絵<rt>え</rt></ruby>を（　　　）が <ruby>上手<rt>じょうず</rt></ruby>です。",
+      "question": "<ruby>彼<rt>かれ</rt></ruby>は <ruby>絵<rt>え</rt></ruby>を（　　　） <ruby>上手<rt>じょうず</rt></ruby>です。",
       "options": [
         "<ruby>描<rt>えが</rt></ruby>くのが",
         "<ruby>描<rt>えが</rt></ruby>くのは",
@@ -2143,7 +2144,7 @@ const quizzes_36_40 = {
     },
     {
       "id": "pq38-39",
-      "question": "<ruby>電気<rt>でんき</rt></ruby>を（　　　）を <ruby>忘れました<rt>わすれました</rt></ruby>。",
+      "question": "<ruby>電気<rt>でんき</rt></ruby>を（　　　） <ruby>忘れました<rt>わすれました</rt></ruby>。",
       "options": [
         "<ruby>切<rt>き</rt></ruby>るのは",
         "<ruby>切<rt>き</rt></ruby>るのが",
@@ -2155,7 +2156,7 @@ const quizzes_36_40 = {
     },
     {
       "id": "pq38-40",
-      "question": "<ruby>明日<rt>あした</rt></ruby> <ruby>雨<rt>あめ</rt></ruby>が <ruby>降る<rt>ふる</rt></ruby>（　　　）を <ruby>知っています<rt>しっています</rt></ruby>か。",
+      "question": "<ruby>明日<rt>あした</rt></ruby> <ruby>雨<rt>あめ</rt></ruby>が <ruby>降る<rt>ふる</rt></ruby>（　　　） <ruby>知っています<rt>しっています</rt></ruby>か。",
       "options": [
         "のを",
         "の",
@@ -2167,7 +2168,7 @@ const quizzes_36_40 = {
     },
     {
       "id": "pq38-41",
-      "question": "<ruby>私<rt>わたし</rt></ruby>が <ruby>住んで<rt>すんで</rt></ruby>いる（　　　）は <ruby>駅前<rt>えきまえ</rt></ruby>です。",
+      "question": "<ruby>私<rt>わたし</rt></ruby>が <ruby>住んで<rt>すんで</rt></ruby>いる（　　　） <ruby>駅前<rt>えきまえ</rt></ruby>です。",
       "options": [
         "のを",
         "の",
@@ -2179,7 +2180,7 @@ const quizzes_36_40 = {
     },
     {
       "id": "pq38-42",
-      "question": "<ruby>重い<rt>おもい</rt></ruby> <ruby>荷物<rt>にもつ</rt></ruby>を（　　　）は <ruby>大変<rt>たいへん</rt></ruby>です。",
+      "question": "<ruby>重い<rt>おもい</rt></ruby> <ruby>荷物<rt>にもつ</rt></ruby>を（　　　） <ruby>大変<rt>たいへん</rt></ruby>です。",
       "options": [
         "<ruby>運<rt>はこ</rt></ruby>ぶのが",
         "<ruby>運<rt>はこ</rt></ruby>ぶの",
@@ -2191,7 +2192,7 @@ const quizzes_36_40 = {
     },
     {
       "id": "pq38-43",
-      "question": "<ruby>彼<rt>かれ</rt></ruby>は <ruby>歌<rt>うた</rt></ruby>を（　　　）が <ruby>下手<rt>へた</rt></ruby>です。",
+      "question": "<ruby>彼<rt>かれ</rt></ruby>は <ruby>歌<rt>うた</rt></ruby>を（　　　） <ruby>下手<rt>へた</rt></ruby>です。",
       "options": [
         "<ruby>歌<rt>うた</rt></ruby>うの",
         "<ruby>歌<rt>うた</rt></ruby>うのを",
@@ -2203,7 +2204,7 @@ const quizzes_36_40 = {
     },
     {
       "id": "pq38-44",
-      "question": "<ruby>鍵<rt>かぎ</rt></ruby>を（　　　）を <ruby>忘れました<rt>わすれました</rt></ruby>。",
+      "question": "<ruby>鍵<rt>かぎ</rt></ruby>を（　　　） <ruby>忘れました<rt>わすれました</rt></ruby>。",
       "options": [
         "<ruby>掛<rt>か</rt></ruby>けるのを",
         "<ruby>掛<rt>か</rt></ruby>けるの",
@@ -2215,7 +2216,7 @@ const quizzes_36_40 = {
     },
     {
       "id": "pq38-45",
-      "question": "<ruby>彼<rt>かれ</rt></ruby>が <ruby>日本<rt>にほん</rt></ruby>へ <ruby>来る<rt>くる</rt></ruby>（　　　）を <ruby>知っています<rt>しっています</rt></ruby>か。",
+      "question": "<ruby>彼<rt>かれ</rt></ruby>が <ruby>日本<rt>にほん</rt></ruby>へ <ruby>来る<rt>くる</rt></ruby>（　　　） <ruby>知っています<rt>しっています</rt></ruby>か。",
       "options": [
         "の",
         "のを",
@@ -2271,7 +2272,7 @@ const quizzes_36_40 = {
         "のは"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: Danh từ hóa]\n• Dịch nghĩa: Nơi tôi đang làm việc chính là phòng nghiên cứu này.\n• Quy tắc & Loại trừ: (Trật tự đúng: 私が → 働いて → ★いるのは → この研究室です). Cấu trúc 「[Thể thông thường] のは N です」."
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: [Thể thông thường] のは N です]\n• Dịch nghĩa: Nơi tôi đang làm việc là phòng nghiên cứu này.\n• Quy tắc & Loại trừ: (Trật tự đúng: 働いて → いる → ★のは → この)."
     },
     {
       "id": "pq38-50",
@@ -2283,7 +2284,7 @@ const quizzes_36_40 = {
         "とても"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: Danh từ hóa]\n• Dịch nghĩa: Việc nuôi dạy con cái rất vất vả.\n• Quy tắc & Loại trừ: (Trật tự đúng: 子供を → 育てる → ★のは → とても大変です). Cấu trúc 「V-る のは」."
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: V-る のは]\n• Dịch nghĩa: Việc nuôi dạy con cái rất vất vả.\n• Quy tắc & Loại trừ: (Trật tự đúng: 育てる → の → ★は → とても)."
     },
     {
       "id": "pq38-51",
@@ -3077,7 +3078,7 @@ const quizzes_36_40 = {
         "で"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: N + で / V-て]\n• Dịch nghĩa: Do tai nạn nên tàu dừng và tôi đã đến muộn.\n• Quy tắc & Loại trừ: (Trật tự đúng: 事故で → 電車が → ★止まって → 遅刻しました)。"
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: N で (nguyên nhân)]\n• Dịch nghĩa: Do tai nạn tàu điện dừng lại nên tôi bị trễ giờ.\n• Quy tắc & Loại trừ: (Trật tự đúng: で → 電車 → ★が → 止まって)."
     },
     {
       "id": "pq39-47",
@@ -3101,7 +3102,7 @@ const quizzes_36_40 = {
         "が"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: N + で]\n• Dịch nghĩa: Do động đất nên nhiều tòa nhà đã đổ.\n• Quy tắc & Loại trừ: (Trật tự đúng: 地震で → たくさん → ★ビルが → 倒れました)."
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: N で (nguyên nhân)]\n• Dịch nghĩa: Do động đất nhiều tòa nhà đã bị sập.\n• Quy tắc & Loại trừ: (Trật tự đúng: で → たくさん → ★ビル → が)."
     },
     {
       "id": "pq39-49",
@@ -3125,19 +3126,19 @@ const quizzes_36_40 = {
         "<ruby>騒<rt>さわ</rt></ruby>がしくて"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: N + で / A-くて]\n• Dịch nghĩa: Do hỏa hoạn nên hàng xóm ồn ào và rất vất vả.\n• Quy tắc & Loại trừ: (Trật tự đúng: 火事で → 近所が → ★騒がしくて → 大変でした)."
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: N で (nguyên nhân)]\n• Dịch nghĩa: Do hỏa hoạn nên khu phố ồn ào rất vất vả.\n• Quy tắc & Loại trừ: (Trật tự đúng: で → 近所 → ★が → 騒がしくて)."
     },
     {
       "id": "pq39-51",
       "question": "★に <ruby>入<rt>はい</rt></ruby>る ものは どれですか。\n<ruby>雨<rt>あめ</rt></ruby> ＿＿ ＿＿ ★ ＿＿ <ruby>中止<rt>ちゅうし</rt></ruby>です。",
       "options": [
-        "<ruby>残念<rt>ざんねん</rt></ruby>な",
+        "<ruby>残念<rt>ざんねん</rt></ruby>ながら",
         "<ruby>試合<rt>しあい</rt></ruby>",
         "は",
         "で"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: N + で]\n• Dịch nghĩa: Do mưa nên trận đấu đáng tiếc là bị hủy.\n• Quy tắc & Loại trừ: (Trật tự đúng: 雨で → 試合は → ★残念な → 中止です)."
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: N + で]\n• Dịch nghĩa: Do mưa nên đáng tiếc là trận đấu bị hủy.\n• Quy tắc & Loại trừ: (Trật tự đúng: で → 試合 → ★は → 残念ながら)."
     },
     {
       "id": "pq39-52",
@@ -3173,7 +3174,7 @@ const quizzes_36_40 = {
         "は"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: N + な + ので]\n• Dịch nghĩa: Vì hôm nay là chủ nhật nên tôi nghỉ.\n• Quy tắc & Loại trừ: (Trật tự đúng: 今日は → 日曜日な → ★ので → 休みます)."
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: N なので]\n• Dịch nghĩa: Vì hôm nay là Chủ nhật nên tôi nghỉ.\n• Quy tắc & Loại trừ: (Trật tự đúng: は → 日曜日 → ★な → ので)."
     },
     {
       "id": "pq39-55",

@@ -315,7 +315,7 @@ const quizzes_31_35 = {
     },
     {
       "id": "pq31-27",
-      "question": "まだ <ruby>宿題<rt>しゅくだい</rt></ruby>を （　　　） いません。",
+      "question": "まだ <ruby>宿題<rt>しゅくだい</rt></ruby>が （　　　） いません。",
       "options": [
         "<ruby>終<rt>お</rt></ruby>わって",
         "<ruby>終<rt>お</rt></ruby>わり",
@@ -575,7 +575,7 @@ const quizzes_31_35 = {
         "<ruby>書<rt>か</rt></ruby>いて"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: まだ + V-ていません]\n• Dịch nghĩa: Vì tôi vẫn chưa viết báo cáo.\n• Quy tắc & Loại trừ: (Trật tự đúng: まだ → レポートを → ★書いて → いませんから). Cấu trúc 「まだ + V-ていません」."
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: まだ + V-ていません]\n• Dịch nghĩa: Vì tôi vẫn chưa viết báo cáo.\n• Quy tắc & Loại trừ: (Trật tự đúng: レポートを → 書いて → ★いません → から). Cấu trúc 「まだ + V-ていません」."
     },
     {
       "id": "pq31-49",
@@ -587,7 +587,7 @@ const quizzes_31_35 = {
         "3<ruby>時<rt>じ</rt></ruby>に"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: V-る + 予定です]\n• Dịch nghĩa: Cuộc họp theo kế hoạch sẽ không bắt đầu lúc 3 giờ.\n• Quy tắc & Loại trừ: (Trật tự đúng: 会議は → 3時に → ★始まらない → 予定です). Cấu trúc 「V-ない + 予定です」."
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: V-ない + 予定です]\n• Dịch nghĩa: Cuộc họp theo kế hoạch sẽ không bắt đầu lúc 3 giờ.\n• Quy tắc & Loại trừ: (Trật tự đúng: 3時に → 始まらない → ★予定 → です). Cấu trúc 「V-ない + 予定です」."
     },
     {
       "id": "pq31-50",
@@ -611,7 +611,7 @@ const quizzes_31_35 = {
         "では"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: V-る + つもりです]\n• Dịch nghĩa: Kỳ nghỉ hè tôi không có dự định đi du lịch.\n• Quy tắc & Loại trừ: (Trật tự đúng: 夏休みは → 旅行する → ★つもり → ではありません). Cấu trúc 「V-る + つもりではありません」."
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: V-る + つもりではありません]\n• Dịch nghĩa: Kỳ nghỉ hè tôi không dự định đi du lịch.\n• Quy tắc & Loại trừ: (Trật tự đúng: 旅行する → つもり → ★では → ありません)."
     },
     {
       "id": "pq31-52",
@@ -623,7 +623,7 @@ const quizzes_31_35 = {
         "<ruby>来週<rt>らいしゅう</rt></ruby>"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: V-る + 予定です]\n• Dịch nghĩa: Kỳ thi theo kế hoạch sẽ diễn ra vào tuần sau.\n• Quy tắc & Loại trừ: (Trật tự đúng: 試験は → 来週 → ★受ける → 予定です). Cấu trúc 「V-る + 予定です」."
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: V-る + 予定です]\n• Dịch nghĩa: Kỳ thi theo lịch sẽ diễn ra vào tuần sau.\n• Quy tắc & Loại trừ: (Trật tự đúng: 来週 → 受ける → ★予定 → です)."
     },
     {
       "id": "pq31-53",
@@ -635,7 +635,7 @@ const quizzes_31_35 = {
         "<ruby>食<rt>た</rt></ruby>べて"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: まだ + V-ていません]\n• Dịch nghĩa: Vì tôi vẫn chưa ăn cơm tối.\n• Quy tắc & Loại trừ: (Trật tự đúng: 晩ごはんを → まだ → ★食べて → いませんから). Cấu trúc 「まだ + V-ていません」."
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: まだ + V-ていません]\n• Dịch nghĩa: Vì tôi vẫn chưa ăn cơm tối.\n• Quy tắc & Loại trừ: (Trật tự đúng: まだ → 食べて → ★いません → から)."
     },
     {
       "id": "pq31-54",
@@ -659,7 +659,7 @@ const quizzes_31_35 = {
         "ありません"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: V-る + つもりです]\n• Dịch nghĩa: Tháng sau tôi không có dự định chuyển nhà.\n• Quy tắc & Loại trừ: (Trật tự đúng: 来月 → 引っ越す → ★つもり → ではありません). Cấu trúc 「V-る + つもりではありません」."
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: V-る + つもりではありません]\n• Dịch nghĩa: Tháng sau tôi không dự định chuyển nhà.\n• Quy tắc & Loại trừ: (Trật tự đúng: 引っ越す → つもり → ★では → ありません)."
     },
     {
       "id": "pq31-56",
@@ -989,19 +989,19 @@ const quizzes_31_35 = {
     },
     {
       "id": "pq32-13",
-      "question": "<ruby>今夜<rt>こんや</rt></ruby>は <ruby>星<rt>ほし</rt></ruby>が <ruby>見<rt>み</rt></ruby>える （　　　） です。",
+      "question": "<ruby>晴<rt>は</rt></ruby>れていますから、<ruby>今夜<rt>こんや</rt></ruby>は <ruby>星<rt>ほし</rt></ruby>が <ruby>見<rt>み</rt></ruby>える （　　　）。",
       "options": [
         "つもり",
         "でしょう",
-        "かもしれません",
-        "よてい"
+        "<ruby>予定<rt>よてい</rt></ruby>",
+        "<ruby>方<rt>ほう</rt></ruby>がいい"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 1C • Ngữ pháp | Độ khó: Trung bình | Trọng tâm: でしょう]\n• Dịch nghĩa: Tối nay có lẽ sẽ nhìn thấy sao.\n• Quy tắc & Loại trừ: 「でしょう」 dùng để phán đoán với căn cứ, phù hợp với ngữ cảnh thời tiết."
+      "explanation": "[Phần 1C • Ngữ pháp | Độ khó: Trung bình | Trọng tâm: でしょう]\n• Dịch nghĩa: Vì trời đang quang đãng nên tối nay có lẽ sẽ nhìn thấy sao.\n• Quy tắc & Loại trừ: Dùng 「でしょう」 để phỏng đoán có căn cứ từ thời tiết (trời quang đãng). Các phương án khác không hợp nghĩa/cấu trúc."
     },
     {
       "id": "pq32-14",
-      "question": "<ruby>試験<rt>しけん</rt></ruby>に <ruby>合格<rt>ごうかく</rt></ruby>する （　　　） です。",
+      "question": "<ruby>試験<rt>しけん</rt></ruby>に <ruby>合格<rt>ごうかく</rt></ruby>する （　　　）。",
       "options": [
         "かもしれません",
         "ほうがいい",
@@ -1025,7 +1025,7 @@ const quizzes_31_35 = {
     },
     {
       "id": "pq32-16",
-      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>晴<rt>は</rt></ruby>れる （　　　） です。",
+      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>晴<rt>は</rt></ruby>れる （　　　）。",
       "options": [
         "つもり",
         "かもしれません",
@@ -1085,7 +1085,7 @@ const quizzes_31_35 = {
     },
     {
       "id": "pq32-21",
-      "question": "<ruby>宝<rt>たから</rt></ruby>くじが <ruby>当<rt>あ</rt></ruby>たる （　　　） です。",
+      "question": "<ruby>宝<rt>たから</rt></ruby>くじが <ruby>当<rt>あ</rt></ruby>たる （　　　）。",
       "options": [
         "ほうがいい",
         "かもしれません",
@@ -1109,7 +1109,7 @@ const quizzes_31_35 = {
     },
     {
       "id": "pq32-23",
-      "question": "<ruby>彼<rt>かれ</rt></ruby>は <ruby>成功<rt>せいこう</rt></ruby>する （　　　） です。",
+      "question": "<ruby>彼<rt>かれ</rt></ruby>は <ruby>成功<rt>せいこう</rt></ruby>する （　　　）。",
       "options": [
         "つもり",
         "よてい",
@@ -1157,7 +1157,7 @@ const quizzes_31_35 = {
     },
     {
       "id": "pq32-27",
-      "question": "<ruby>試験<rt>しけん</rt></ruby>に <ruby>合格<rt>ごうかく</rt></ruby>した （　　　） です。",
+      "question": "<ruby>試験<rt>しけん</rt></ruby>に <ruby>合格<rt>ごうかく</rt></ruby>した （　　　）。",
       "options": [
         "ほうがいい",
         "つもり",
@@ -1193,7 +1193,7 @@ const quizzes_31_35 = {
     },
     {
       "id": "pq32-30",
-      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>曇<rt>くも</rt></ruby>る （　　　） です。",
+      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>曇<rt>くも</rt></ruby>る （　　　）。",
       "options": [
         "つもり",
         "よてい",
@@ -1301,7 +1301,7 @@ const quizzes_31_35 = {
     },
     {
       "id": "pq32-39",
-      "question": "<ruby>彼<rt>かれ</rt></ruby>は <ruby>十分<rt>じゅうぶん</rt></ruby> <ruby>運動<rt>うんどう</rt></ruby>する （　　　） です。",
+      "question": "<ruby>彼<rt>かれ</rt></ruby>は <ruby>十分<rt>じゅうぶん</rt></ruby> <ruby>運動<rt>うんどう</rt></ruby>する （　　　）。",
       "options": [
         "かもしれません",
         "ほうがいい",
@@ -1337,7 +1337,7 @@ const quizzes_31_35 = {
     },
     {
       "id": "pq32-42",
-      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>忙<rt>いそが</rt></ruby>しい （　　　） です。",
+      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>忙<rt>いそが</rt></ruby>しい （　　　）。",
       "options": [
         "ほうがいい",
         "かもしれません",
@@ -1349,7 +1349,7 @@ const quizzes_31_35 = {
     },
     {
       "id": "pq32-43",
-      "question": "<ruby>今日<rt>きょう</rt></ruby>は <ruby>雨<rt>あめ</rt></ruby>が <ruby>降<rt>ふ</rt></ruby>る （　　　） です。",
+      "question": "<ruby>今日<rt>きょう</rt></ruby>は <ruby>雨<rt>あめ</rt></ruby>が <ruby>降<rt>ふ</rt></ruby>る （　　　）。",
       "options": [
         "でしょう",
         "かもしれません",
@@ -1373,7 +1373,7 @@ const quizzes_31_35 = {
     },
     {
       "id": "pq32-45",
-      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>試験<rt>しけん</rt></ruby>に <ruby>合格<rt>ごうかく</rt></ruby>する （　　　） です。",
+      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>試験<rt>しけん</rt></ruby>に <ruby>合格<rt>ごうかく</rt></ruby>する （　　　）。",
       "options": [
         "でしょう",
         "かもしれません",
@@ -1429,7 +1429,7 @@ const quizzes_31_35 = {
         "しない"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: Lời khuyên ほうがいい]\n• Dịch nghĩa: Bạn không nên làm việc quá sức.\n• Quy tắc & Loại trừ: (Trật tự đúng: 無理を → しない → ★ほうが → いいです)。"
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: V-ないほうがいいです]\n• Dịch nghĩa: Tốt hơn là không nên cố quá sức.\n• Quy tắc & Loại trừ: (Trật tự đúng: しない → ほうが → ★いい → です)."
     },
     {
       "id": "pq32-50",
@@ -2259,7 +2259,7 @@ const quizzes_31_35 = {
         "「<ruby>明日<rt>あした</rt></ruby>"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: ～と言っていました]\n• Dịch nghĩa: Trưởng phòng đã nói rằng \"Ngày mai hãy nghỉ đi\".\n• Quy tắc & Loại trừ: (Trật tự đúng: 「明日は → 休め」 → ★と - 「明日 → は → ★休め」 → と)"
+      "explanation": "[Phần 4 • Sắp xếp câu | Độ khó: Trung bình | Trọng tâm: ～と言っていました]\n• Dịch nghĩa: Trưởng phòng đã nói rằng \"Ngày mai hãy nghỉ đi\".\n• Quy tắc & Loại trừ: (Trật tự đúng: 「明日 → は → ★休め」 → と)."
     },
     {
       "id": "pq33-49",

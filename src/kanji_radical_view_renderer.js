@@ -425,7 +425,7 @@
             <div class="kfc-title-row">
               <span class="kfc-badge-icon">${icons.cards}</span>
               <div>
-                <h3 class="kfc-title">Kiểm Tra Flashcard Mẹo Nhớ Chữ Hán - Bài ${lesson.lesson}</h3>
+                <h3 class="kfc-title">Flashcard Kanji · Bài ${lesson.lesson}</h3>
               </div>
             </div>
           </div>
@@ -1549,7 +1549,7 @@
             <div class="kfc-title-row">
               <span class="kfc-badge-icon">${icons.cards}</span>
               <div>
-                <h3 class="kfc-title">Kiểm Tra Flashcard Bộ Thủ - ${rfcScope === 'all' ? 'Toàn Bộ 191 Bộ Thủ' : group.title}</h3>
+                <h3 class="kfc-title">Flashcard bộ thủ · ${rfcScope === 'all' ? '191 bộ thủ' : group.title}</h3>
               </div>
             </div>
           </div>

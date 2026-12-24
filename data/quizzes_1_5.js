@@ -11,7 +11,8 @@ const quizzes_1_5 = {
         "わたし"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 1A • Đọc Kanji | Độ khó: Dễ | Trọng tâm: Đại từ nhân xưng]\n• Dịch nghĩa: Tôi là Miller.\n• Quy tắc & Loại trừ: Chữ 「私」 trong trình độ N5 bài 1 được đọc là 「わたし」. Các phương án 「わたくし」 (lịch sự hơn), 「わたしたち」 (số nhiều) hoặc 「わだし」 (sai chính tả) đều không phù hợp."
+      "explanation": "[Phần 1A • Đọc Kanji | Độ khó: Dễ | Trọng tâm: Đại từ nhân xưng]\n• Dịch nghĩa: Tôi là Miller.\n• Quy tắc & Loại trừ: Chữ 「私」 trong trình độ N5 bài 1 được đọc là 「わたし」. Các phương án 「わたくし」 (lịch sự hơn), 「わたしたち」 (số nhiều) hoặc 「わだし」 (sai chính tả) đều không phù hợp.",
+      "cue": "Chọn cách đọc thông dụng khi tự giới thiệu, không dùng lối nói trang trọng."
     },
     {
       "id": "pq1-2",
@@ -191,7 +192,8 @@ const quizzes_1_5 = {
         "の"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Trợ từ は]\n• Dịch nghĩa: Tôi là Mike Miller.\n• Quy tắc & Loại trừ: Trợ từ 「は」 dùng để đánh dấu chủ đề của câu. 「も」 dùng khi có sự tương đồng, 「の」 dùng để sở hữu, 「が」 chưa học ở bài 1."
+      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Trợ từ は]\n• Dịch nghĩa: Tôi là Mike Miller.\n• Quy tắc & Loại trừ: Trợ từ 「は」 dùng để đánh dấu chủ đề của câu. 「も」 dùng khi có sự tương đồng, 「の」 dùng để sở hữu, 「が」 chưa học ở bài 1.",
+      "cue": "Bạn đang tự giới thiệu lần đầu. Hãy nêu chủ đề một cách trung tính."
     },
     {
       "id": "pq1-17",
@@ -203,7 +205,8 @@ const quizzes_1_5 = {
         "か"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Trợ từ も]\n• Dịch nghĩa: Anh Miller là nhân viên công ty. Anh Gupta cũng là nhân viên công ty.\n• Quy tắc & Loại trừ: Trợ từ 「も」 thay thế cho 「は」 khi thông tin vị ngữ giống với câu trước. 「は」 không sai ngữ pháp nhưng không hay bằng 「も」, 「の」 và 「か」 không phù hợp."
+      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Trợ từ も]\n• Dịch nghĩa: Anh Miller là nhân viên công ty. Anh Gupta cũng là nhân viên công ty.\n• Quy tắc & Loại trừ: Trợ từ 「も」 thay thế cho 「は」 khi thông tin vị ngữ giống với câu trước. 「は」 không sai ngữ pháp nhưng không hay bằng 「も」, 「の」 và 「か」 không phù hợp.",
+      "cue": "Nhấn mạnh người thứ hai cũng có cùng đặc điểm."
     },
     {
       "id": "pq1-18",
@@ -231,7 +234,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq1-20",
-      "question": "カリナさんは <ruby>学生<rt>がくせい</rt></ruby>です （　　　）。（　　　）はい、<ruby>学生<rt>がくせい</rt></ruby>です。",
+      "question": "カリナさんは <ruby>学生<rt>がくせい</rt></ruby>です （　　　）。\n……はい、<ruby>学生<rt>がくせい</rt></ruby>です。",
       "options": [
         "は",
         "か",
@@ -255,7 +258,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq1-22",
-      "question": "あの<ruby>方<rt>かた</rt></ruby>は <ruby>木村<rt>きむら</rt></ruby>さんです （　　　）。（　　　）いいえ、サントスさんです。",
+      "question": "あの<ruby>方<rt>かた</rt></ruby>は <ruby>木村<rt>きむら</rt></ruby>さんです （　　　）。\n……いいえ、サントスさんです。",
       "options": [
         "か",
         "の",
@@ -303,7 +306,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq1-26",
-      "question": "「お（　　　）は？」「２８<ruby>歳<rt>さい</rt></ruby>です。」",
+      "question": "「お（　　　）ですか。」「２８<ruby>歳<rt>さい</rt></ruby>です。」",
       "options": [
         "いくつ",
         "なまえ",
@@ -327,7 +330,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq1-28",
-      "question": "「ミラーさんは <ruby>学生<rt>がくせい</rt></ruby>ですか。」「いいえ、（　　　）。」",
+      "question": "「ミラーさんは <ruby>学生<rt>がくせい</rt></ruby>ですか。」「いいえ、<ruby>学生<rt>がくせい</rt></ruby>（　　　）。」",
       "options": [
         "そうです",
         "です",
@@ -447,7 +450,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq1-38",
-      "question": "ワンさんは（　　　）ですか。 （　　　）29<ruby>歳<rt>さい</rt></ruby>です。",
+      "question": "ワンさんは（　　　）ですか。\n……29<ruby>歳<rt>さい</rt></ruby>です。",
       "options": [
         "だれ",
         "おいくつ",
@@ -507,7 +510,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq1-43",
-      "question": "テレサちゃんは（　　　）ですか。 （　　　）9<ruby>歳<rt>さい</rt></ruby>です。",
+      "question": "テレサちゃんは（　　　）ですか。\n……9<ruby>歳<rt>さい</rt></ruby>です。",
       "options": [
         "どなた",
         "なん",
@@ -1687,7 +1690,7 @@ const quizzes_1_5 = {
   "quiz-3": [
     {
       "id": "pq3-1",
-      "question": "<u>教室</u>は どこですか。\n1. きょうしつ\n2. きょうじつ\n3. きょうしず\n4. きょうじず",
+      "question": "<u>教室</u>は どこですか。",
       "options": [
         "きょうしず",
         "きょうじず",
@@ -1699,7 +1702,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-2",
-      "question": "<u>電話</u>は あちらです。\n1. でんわ\n2. てんわ\n3. でんわあ\n4. てんわあ",
+      "question": "<u>電話</u>は あちらです。",
       "options": [
         "てんわあ",
         "てんわ",
@@ -1711,7 +1714,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-3",
-      "question": "<u>地下</u>は どこですか。\n1. ちか\n2. じか\n3. ちが\n4. じが",
+      "question": "<u>地下</u>は どこですか。",
       "options": [
         "じが",
         "ちが",
@@ -1723,7 +1726,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-4",
-      "question": "<u>会社</u>は どちらですか。\n1. かいしゃ\n2. がいしゃ\n3. かいじゃ\n4. がいじゃ",
+      "question": "<u>会社</u>は どちらですか。",
       "options": [
         "かいじゃ",
         "がいじゃ",
@@ -1735,7 +1738,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-5",
-      "question": "<u>階段</u>は あそこです。\n1. かいだん\n2. かいたん\n3. がいだん\n4. がいたん",
+      "question": "<u>階段</u>は あそこです。",
       "options": [
         "がいだん",
         "かいたん",
@@ -1747,7 +1750,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-6",
-      "question": "<u>受付</u>は こちらです。\n1. うけつけ\n2. うけづけ\n3. うげつけ\n4. うげづけ",
+      "question": "<u>受付</u>は こちらです。",
       "options": [
         "うげつけ",
         "うけつけ",
@@ -1759,7 +1762,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-7",
-      "question": "<u>へや</u>は どこですか。\n1. <ruby>部屋<rt>へや</rt></ruby>\n2. <ruby>教室<rt>きょうしつ</rt></ruby>\n3. <ruby>会社<rt>かいしゃ</rt></ruby>\n4. <ruby>受付<rt>うけつけ</rt></ruby>",
+      "question": "<u>へや</u>は どこですか。",
       "options": [
         "教室",
         "受付",
@@ -1771,7 +1774,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-8",
-      "question": "<u>くつ</u>は いくらですか。\n1. <ruby>靴<rt>くつ</rt></ruby>\n2. <ruby>階<rt>かい</rt></ruby>\n3. <ruby>国<rt>くに</rt></ruby>\n4. <ruby>家<rt>いえ</rt></ruby>",
+      "question": "<u>くつ</u>は いくらですか。",
       "options": [
         "靴",
         "国",
@@ -1783,7 +1786,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-9",
-      "question": "<u>くに</u>は どちらですか。\n1. <ruby>国<rt>くに</rt></ruby>\n2. <ruby>地下<rt>ちか</rt></ruby>\n3. <ruby>会議室<rt>かいぎしつ</rt></ruby>\n4. <ruby>事務所<rt>じむしょ</rt></ruby>",
+      "question": "<u>くに</u>は どちらですか。",
       "options": [
         "地下",
         "会議室",
@@ -1795,7 +1798,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-10",
-      "question": "<u>いえ</u>は どこですか。\n1. <ruby>家<rt>いえ</rt></ruby>\n2. <ruby>会社<rt>かいしゃ</rt></ruby>\n3. <ruby>教室<rt>きょうしつ</rt></ruby>\n4. <ruby>受付<rt>うけつけ</rt></ruby>",
+      "question": "<u>いえ</u>は どこですか。",
       "options": [
         "教室",
         "会社",
@@ -1807,19 +1810,20 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-11",
-      "question": "<ruby>会議室<rt>かいぎしつ</rt></ruby>は （　　　）ですか。\n1. どこ\n2. こちら\n3. どちら\n4. あちら",
+      "question": "すみません、<ruby>会議室<rt>かいぎしつ</rt></ruby>は （　　　）ですか。",
       "options": [
         "あちら",
-        "どちら",
+        "そこ",
         "どこ",
         "こちら"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 1C • Từ vựng ngữ cảnh | Độ khó: Dễ | Trọng tâm: Đại từ chỉ nơi chốn]\n• Dịch nghĩa: Phòng họp ở đâu vậy?\n• Quy tắc & Loại trừ: 「どこ」 dùng để hỏi vị trí, các phương án còn lại là đại từ chỉ thị vị trí không dùng để hỏi."
+      "explanation": "[Phần 1C • Từ vựng ngữ cảnh | Độ khó: Dễ | Trọng tâm: Đại từ chỉ nơi chốn]\n• Dịch nghĩa: Xin lỗi, phòng họp ở đâu ạ?\n• Quy tắc & Loại trừ: 「どこ」 dùng để hỏi vị trí, các phương án còn lại là đại từ chỉ thị vị trí không dùng để hỏi.",
+      "cue": "Hỏi vị trí bằng từ nghi vấn."
     },
     {
       "id": "pq3-12",
-      "question": "<ruby>受付<rt>うけつけ</rt></ruby>は （　　　）です。\n1. あそこ\n2. どこ\n3. どちら\n4. なんがい",
+      "question": "ホテルの<ruby>受付<rt>うけつけ</rt></ruby>は （　　　）です。",
       "options": [
         "あそこ",
         "どちら",
@@ -1827,11 +1831,11 @@ const quizzes_1_5 = {
         "どこ"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 1C • Từ vựng ngữ cảnh | Độ khó: Dễ | Trọng tâm: Đại từ chỉ nơi chốn]\n• Dịch nghĩa: Quầy tiếp tân ở chỗ kia.\n• Quy tắc & Loại trừ: 「あそこ」 là đại từ chỉ nơi chốn, các phương án còn lại là từ để hỏi."
+      "explanation": "[Phần 1C • Từ vựng ngữ cảnh | Độ khó: Dễ | Trọng tâm: Đại từ chỉ nơi chốn]\n• Dịch nghĩa: Quầy tiếp tân của khách sạn ở chỗ kia.\n• Quy tắc & Loại trừ: 「あそこ」 là đại từ chỉ nơi chốn, các phương án còn lại là từ để hỏi."
     },
     {
       "id": "pq3-13",
-      "question": "この<ruby>靴<rt>くつ</rt></ruby>は （　　　）ですか。\n1. いくら\n2. どこ\n3. どちら\n4. なんがい",
+      "question": "この<ruby>靴<rt>くつ</rt></ruby>は （　　　）ですか。",
       "options": [
         "なんがい",
         "どちら",
@@ -1843,7 +1847,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-14",
-      "question": "<ruby>新大阪<rt>しんおおさか</rt></ruby>は （　　　）ですか。\n1. どちら\n2. いくら\n3. どこ\n4. なんがい",
+      "question": "<ruby>新大阪<rt>しんおおさか</rt></ruby>は （　　　）ですか。",
       "options": [
         "どちら",
         "なんがい",
@@ -1855,7 +1859,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-15",
-      "question": "<ruby>食堂<rt>しょくどう</rt></ruby>は （　　　）です。\n1. あちら\n2. どこ\n3. どちら\n4. いくら",
+      "question": "<ruby>大学<rt>だいがく</rt></ruby>の<ruby>食堂<rt>しょくどう</rt></ruby>は （　　　）です。",
       "options": [
         "あちら",
         "いくら",
@@ -1863,11 +1867,11 @@ const quizzes_1_5 = {
         "どこ"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 1C • Từ vựng ngữ cảnh | Độ khó: Dễ | Trọng tâm: Đại từ chỉ phương hướng lịch sự]\n• Dịch nghĩa: Nhà ăn ở phía kia.\n• Quy tắc & Loại trừ: 「あちら」 là đại từ chỉ phương hướng lịch sự, các phương án còn lại là từ để hỏi."
+      "explanation": "[Phần 1C • Từ vựng ngữ cảnh | Độ khó: Dễ | Trọng tâm: Đại từ chỉ phương hướng lịch sự]\n• Dịch nghĩa: Nhà ăn của trường đại học ở phía kia.\n• Quy tắc & Loại trừ: 「あちら」 là đại từ chỉ phương hướng lịch sự, các phương án còn lại là từ để hỏi."
     },
     {
       "id": "pq3-16",
-      "question": "<ruby>教室<rt>きょうしつ</rt></ruby> （　　　） どこですか。\n1. は\n2. が\n3. の\n4. も",
+      "question": "<ruby>教室<rt>きょうしつ</rt></ruby> （　　　） どこですか。",
       "options": [
         "も",
         "が",
@@ -1879,7 +1883,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-17",
-      "question": "<ruby>事務所<rt>じむしょ</rt></ruby>は <ruby>地下<rt>ちか</rt></ruby> （　　　） です。\n1. です\n2. は\n3. が\n4. の",
+      "question": "<ruby>事務所<rt>じむしょ</rt></ruby>は <ruby>地下<rt>ちか</rt></ruby> （　　　）。",
       "options": [
         "は",
         "です",
@@ -1891,7 +1895,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-18",
-      "question": "<ruby>電話<rt>でんわ</rt></ruby>は （　　　） ですか。\n1. どこ\n2. こちら\n3. あちら\n4. そちら",
+      "question": "ロビーの<ruby>電話<rt>でんわ</rt></ruby>は （　　　） ですか。",
       "options": [
         "どこ",
         "そちら",
@@ -1899,11 +1903,12 @@ const quizzes_1_5 = {
         "あちら"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Từ để hỏi nơi chốn]\n• Dịch nghĩa: Điện thoại ở đâu vậy?\n• Quy tắc & Loại trừ: 「どこ」 là từ để hỏi vị trí, các phương án còn lại là đại từ chỉ thị."
+      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Từ để hỏi nơi chốn]\n• Dịch nghĩa: Điện thoại ở sảnh nằm ở đâu?\n• Quy tắc & Loại trừ: 「どこ」 là từ để hỏi vị trí, các phương án còn lại là đại từ chỉ thị.",
+      "cue": "Hỏi vị trí bằng từ nghi vấn chỉ nơi chốn."
     },
     {
       "id": "pq3-19",
-      "question": "この<ruby>靴<rt>くつ</rt></ruby>は <ruby>千<rt>せん</rt></ruby><ruby>円<rt>えん</rt></ruby> （　　　） です。\n1. です\n2. は\n3. が\n4. の",
+      "question": "この<ruby>靴<rt>くつ</rt></ruby>は <ruby>千<rt>せん</rt></ruby><ruby>円<rt>えん</rt></ruby> （　　　）。",
       "options": [
         "の",
         "です",
@@ -1915,7 +1920,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-20",
-      "question": "<ruby>会議室<rt>かいぎしつ</rt></ruby>は <ruby>何階<rt>なんがい</rt></ruby> （　　　） ですか。\n1. です\n2. は\n3. が\n4. の",
+      "question": "<ruby>会議室<rt>かいぎしつ</rt></ruby>は <ruby>何階<rt>なんがい</rt></ruby> （　　　）か。",
       "options": [
         "の",
         "です",
@@ -1927,7 +1932,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-21",
-      "question": "<ruby>受付<rt>うけつけ</rt></ruby>は <ruby>二階<rt>にかい</rt></ruby> （　　　） です。\n1. です\n2. は\n3. が\n4. の",
+      "question": "<ruby>受付<rt>うけつけ</rt></ruby>は <ruby>二階<rt>にかい</rt></ruby> （　　　）。",
       "options": [
         "が",
         "の",
@@ -1939,7 +1944,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-22",
-      "question": "その<ruby>時計<rt>とけい</rt></ruby>は （　　　） ですか。\n1. いくら\n2. どこ\n3. どちら\n4. なんがい",
+      "question": "その<ruby>時計<rt>とけい</rt></ruby>は （　　　） ですか。",
       "options": [
         "どちら",
         "なんがい",
@@ -1947,11 +1952,12 @@ const quizzes_1_5 = {
         "どこ"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Hỏi giá cả]\n• Dịch nghĩa: Cái đồng hồ đó giá bao nhiêu tiền?\n• Quy tắc & Loại trừ: 「いくら」 dùng để hỏi giá, các phương án còn lại dùng để hỏi vị trí."
+      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Hỏi giá cả]\n• Dịch nghĩa: Cái đồng hồ đó giá bao nhiêu tiền?\n• Quy tắc & Loại trừ: 「いくら」 dùng để hỏi giá, các phương án còn lại dùng để hỏi vị trí.",
+      "cue": "Hỏi giá tiền."
     },
     {
       "id": "pq3-23",
-      "question": "<ruby>会社<rt>かいしゃ</rt></ruby>は <ruby>大阪<rt>おおさか</rt></ruby> （　　　） です。\n1. です\n2. は\n3. が\n4. の",
+      "question": "<ruby>会社<rt>かいしゃ</rt></ruby>は <ruby>大阪<rt>おおさか</rt></ruby> （　　　）。",
       "options": [
         "です",
         "が",
@@ -1963,7 +1969,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-24",
-      "question": "<ruby>お手洗い<rt>おてあらい</rt></ruby>は （　　　） ですか。\n1. どこ\n2. こちら\n3. あちら\n4. そちら",
+      "question": "<ruby>お手洗い<rt>おてあらい</rt></ruby>は （　　　） ですか。",
       "options": [
         "こちら",
         "そちら",
@@ -1971,11 +1977,12 @@ const quizzes_1_5 = {
         "あちら"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Từ để hỏi nơi chốn]\n• Dịch nghĩa: Nhà vệ sinh ở đâu vậy?\n• Quy tắc & Loại trừ: 「どこ」 là từ để hỏi vị trí, các phương án còn lại là đại từ chỉ thị."
+      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Từ để hỏi nơi chốn]\n• Dịch nghĩa: Nhà vệ sinh ở đâu vậy?\n• Quy tắc & Loại trừ: 「どこ」 là từ để hỏi vị trí, các phương án còn lại là đại từ chỉ thị.",
+      "cue": "Hỏi vị trí bằng từ nghi vấn chỉ nơi chốn."
     },
     {
       "id": "pq3-25",
-      "question": "このワインは イタリア （　　　） です。\n1. です\n2. は\n3. が\n4. の",
+      "question": "このワインは イタリアの （　　　）。",
       "options": [
         "です",
         "は",
@@ -1983,11 +1990,11 @@ const quizzes_1_5 = {
         "の"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Cấu trúc N1 は N2 です]\n• Dịch nghĩa: Rượu vang này là của Ý.\n• Quy tắc & Loại trừ: 「です」 kết thúc câu khẳng định, các phương án khác là trợ từ."
+      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Cấu trúc N1 は N2 です]\n• Dịch nghĩa: Rượu vang này là của Ý.\n• Quy tắc & Loại trừ: 「イタリアの」 thay cho 「イタリアのワイン」. Kết thúc câu khẳng định lịch sự bằng 「です」."
     },
     {
       "id": "pq3-26",
-      "question": "<ruby>階段<rt>かいだん</rt></ruby>は （　　　） ですか。\n1. どちら\n2. いくら\n3. どこ\n4. なんがい",
+      "question": "<ruby>階段<rt>かいだん</rt></ruby>は （　　　） ですか。",
       "options": [
         "なんがい",
         "どちら",
@@ -1995,11 +2002,12 @@ const quizzes_1_5 = {
         "どこ"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Hỏi phương hướng lịch sự]\n• Dịch nghĩa: Cầu thang ở phía nào vậy?\n• Quy tắc & Loại trừ: 「どちら」 là cách hỏi lịch sự về phương hướng, phù hợp với ngữ cảnh hỏi vị trí."
+      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Hỏi phương hướng lịch sự]\n• Dịch nghĩa: Cầu thang ở phía nào vậy?\n• Quy tắc & Loại trừ: 「どちら」 là cách hỏi lịch sự về phương hướng, phù hợp với ngữ cảnh hỏi vị trí.",
+      "cue": "Hỏi đường bằng cách nói lịch sự hơn cách hỏi thông thường."
     },
     {
       "id": "pq3-27",
-      "question": "その<ruby>靴<rt>くつ</rt></ruby>は <ruby>五千<rt>ごせん</rt></ruby><ruby>円<rt>えん</rt></ruby> （　　　） です。\n1. です\n2. は\n3. が\n4. の",
+      "question": "その<ruby>靴<rt>くつ</rt></ruby>は <ruby>五千<rt>ごせん</rt></ruby><ruby>円<rt>えん</rt></ruby> （　　　）。",
       "options": [
         "の",
         "が",
@@ -2011,7 +2019,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-28",
-      "question": "<ruby>研修センター<rt>けんしゅうせんたー</rt></ruby>は （　　　） ですか。\n1. どこ\n2. こちら\n3. あちら\n4. そちら",
+      "question": "<ruby>研修センター<rt>けんしゅうせんたー</rt></ruby>は （　　　） ですか。",
       "options": [
         "こちら",
         "あちら",
@@ -2019,11 +2027,12 @@ const quizzes_1_5 = {
         "どこ"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Từ để hỏi nơi chốn]\n• Dịch nghĩa: Trung tâm thực tập ở đâu vậy?\n• Quy tắc & Loại trừ: 「どこ」 là từ để hỏi vị trí, các phương án còn lại là đại từ chỉ thị."
+      "explanation": "[Phần 2 • Trợ từ | Độ khó: Dễ | Trọng tâm: Từ để hỏi nơi chốn]\n• Dịch nghĩa: Trung tâm thực tập ở đâu vậy?\n• Quy tắc & Loại trừ: 「どこ」 là từ để hỏi vị trí, các phương án còn lại là đại từ chỉ thị.",
+      "cue": "Hỏi vị trí bằng từ nghi vấn chỉ nơi chốn."
     },
     {
       "id": "pq3-29",
-      "question": "<ruby>部屋<rt>へや</rt></ruby>は <ruby>三階<rt>さんかい</rt></ruby> （　　　） です。\n1. です\n2. は\n3. が\n4. の",
+      "question": "<ruby>部屋<rt>へや</rt></ruby>は <ruby>三階<rt>さんかい</rt></ruby> （　　　）。",
       "options": [
         "です",
         "は",
@@ -2035,7 +2044,7 @@ const quizzes_1_5 = {
     },
     {
       "id": "pq3-30",
-      "question": "<ruby>会議室<rt>かいぎしつ</rt></ruby>は （　　　） です。\n1. あちら\n2. どこ\n3. どちら\n4. いくら",
+      "question": "<ruby>会議室<rt>かいぎしつ</rt></ruby>は （　　　） です。",
       "options": [
         "いくら",
         "あちら",
@@ -2422,7 +2431,7 @@ const quizzes_1_5 = {
       "question": "A：「<ruby>受付<rt>うけつけ</rt></ruby>は どちらですか。」\nB：「（　　　）。」",
       "options": [
         "イタリアです",
-        "<ruby>一<rt>いち</rt></ruby><ruby>階<rt>かい</rt></ruby>です",
+        "<ruby>一階<rt>いっかい</rt></ruby>です",
         "あそこです",
         "<ruby>五<rt>ご</rt></ruby><ruby>千<rt>せん</rt></ruby><ruby>円<rt>えん</rt></ruby>です"
       ],
@@ -2458,7 +2467,7 @@ const quizzes_1_5 = {
       "question": "A：「このワインは いくらですか。」\nB：「（　　　）。」",
       "options": [
         "あそこです",
-        "<ruby>三<rt>さん</rt></ruby><ruby>千<rt>せん</rt></ruby><ruby>円<rt>えん</rt></ruby>です",
+        "<ruby>三千<rt>さんぜん</rt></ruby><ruby>円<rt>えん</rt></ruby>です",
         "イタリアです",
         "<ruby>二<rt>に</rt></ruby><ruby>階<rt>かい</rt></ruby>です"
       ],
@@ -2482,7 +2491,7 @@ const quizzes_1_5 = {
       "question": "A：「<ruby>部屋<rt>へや</rt></ruby>は どこですか。」\nB：「（　　　）。」",
       "options": [
         "<ruby>受付<rt>うけつけ</rt></ruby>です",
-        "<ruby>三<rt>さん</rt></ruby><ruby>階<rt>かい</rt></ruby>です",
+        "<ruby>三階<rt>さんがい</rt></ruby>です",
         "イタリアです",
         "<ruby>五<rt>ご</rt></ruby><ruby>千<rt>せん</rt></ruby><ruby>円<rt>えん</rt></ruby>です"
       ],
@@ -2496,7 +2505,7 @@ const quizzes_1_5 = {
         "あそこです",
         "イタリアです",
         "<ruby>二<rt>に</rt></ruby><ruby>階<rt>かい</rt></ruby>です",
-        "はい、どうぞ。<ruby>三<rt>さん</rt></ruby><ruby>千<rt>せん</rt></ruby><ruby>円<rt>えん</rt></ruby>です"
+        "はい、どうぞ。<ruby>三千<rt>さんぜん</rt></ruby><ruby>円<rt>えん</rt></ruby>です"
       ],
       "correctIdx": 3,
       "explanation": "[Phần 5 • Hội thoại | Độ khó: Dễ | Trọng tâm: Mua sắm & Hỏi giá]\n• Dịch nghĩa: Xin lỗi, chiếc cà vạt này giá bao nhiêu ạ? Cho tôi xem một chút. - Vâng, mời anh/chị. 3000 yên ạ.\n• Quy tắc & Loại trừ: Khi khách hỏi giá và muốn xem hàng, nhân viên đáp 「はい、どうぞ」 kèm giá tiền."
@@ -2813,7 +2822,8 @@ const quizzes_1_5 = {
         "ましたか"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 2 • Chia thể động từ | Độ khó: Dễ | Trọng tâm: Quá khứ khẳng định Vました]\n• Dịch nghĩa: Hôm kia tôi đã làm việc.\n• Quy tắc & Loại trừ: 「一昨日」 (hôm kia) là mốc thời gian trong quá khứ, nên động từ phải chia về 「〜ました」."
+      "explanation": "[Phần 2 • Chia thể động từ | Độ khó: Dễ | Trọng tâm: Quá khứ khẳng định Vました]\n• Dịch nghĩa: Hôm kia tôi đã làm việc.\n• Quy tắc & Loại trừ: 「一昨日」 (hôm kia) là mốc thời gian trong quá khứ, nên động từ phải chia về 「〜ました」.",
+      "cue": "Kể lại việc mình đã làm hôm kia."
     },
     {
       "id": "pq4-25",
@@ -2945,7 +2955,8 @@ const quizzes_1_5 = {
         "ません"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Thì hiện tại/tương lai]\n• Dịch nghĩa: Tối nay tôi sẽ không làm việc.\n• Quy tắc & Loại trừ: 「今晩」 là thời điểm tương lai, nên dùng phủ định hiện tại/tương lai 「ません」, loại bỏ các thì quá khứ."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Thì hiện tại/tương lai]\n• Dịch nghĩa: Tối nay tôi sẽ không làm việc.\n• Quy tắc & Loại trừ: Phủ định lịch sự của 「働きます」 là 「働きません」. Dùng dạng này để nói về kế hoạch không làm việc tối nay.",
+      "cue": "Bạn được nghỉ nên tối nay sẽ không làm việc."
     },
     {
       "id": "pq4-36",
@@ -3735,11 +3746,11 @@ const quizzes_1_5 = {
       "options": [
         "で",
         "へ",
-        "に",
+        "の",
         "と"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Trợ từ へ]\n• Dịch nghĩa: Tuần trước bạn đã đi đâu vậy?\n• Quy tắc & Loại trừ: Trợ từ 「へ」 chỉ phương hướng di chuyển tới đích đến, đi kèm với các động từ di chuyển như 「行きます」, 「来ます」, 「帰ります」."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Trợ từ へ]\n• Dịch nghĩa: Tuần trước bạn đã đi đâu vậy?\n• Quy tắc & Loại trừ: 「へ」 (đọc là 「え」) đứng sau địa điểm để chỉ hướng di chuyển. Trong câu này cũng có thể dùng 「に」 để nhấn mạnh đích đến."
     },
     {
       "id": "pq5-32",

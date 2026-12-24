@@ -279,7 +279,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq16-24",
-      "question": "<ruby>仕事<rt>しごと</rt></ruby>を <ruby>終<rt>お</rt></ruby>わって （　　　）、<ruby>帰<rt>かえ</rt></ruby>ります。",
+      "question": "<ruby>仕事<rt>しごと</rt></ruby>が <ruby>終<rt>お</rt></ruby>わって （　　　）、<ruby>帰<rt>かえ</rt></ruby>ります。",
       "options": [
         "を",
         "から",
@@ -315,7 +315,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq16-27",
-      "question": "<ruby>昨日<rt>きのう</rt></ruby>は <ruby>映画<rt>えいが</rt></ruby>を （　　　） て、<ruby>食事<rt>しょくじ</rt></ruby>を しました。",
+      "question": "<ruby>昨日<rt>きのう</rt></ruby>は <ruby>映画<rt>えいが</rt></ruby>を （　　　）、<ruby>食事<rt>しょくじ</rt></ruby>を しました。",
       "options": [
         "<ruby>見<rt>み</rt></ruby>る",
         "<ruby>見<rt>み</rt></ruby>た",
@@ -823,7 +823,7 @@ const quizzes_16_20 = {
       "options": [
         "ボタンを <ruby>押<rt>お</rt></ruby>してください",
         "ボタンを <ruby>押<rt>お</rt></ruby>して います",
-        "ボタンを <ruby>押<rt>お</rt></ruby>して、ください",
+        "ボタンを <ruby>押<rt>お</rt></ruby>すでください",
         "ボタンを <ruby>押<rt>お</rt></ruby>してから、ください"
       ],
       "correctIdx": 0,
@@ -845,7 +845,7 @@ const quizzes_16_20 = {
   "quiz-17": [
     {
       "id": "pq17-1",
-      "question": "<u>忘</u>れないで ください。\n1. <u>忘</u>れないで ください。",
+      "question": "<u>忘</u>れないで ください。",
       "options": [
         "わす",
         "はら",
@@ -857,7 +857,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-2",
-      "question": "<u>大切</u>な <ruby>書類<rt>しょるい</rt></ruby>です。\n2. <u>大切</u>な <ruby>書類<rt>しょるい</rt></ruby>です。",
+      "question": "<u>大切</u>な <ruby>書類<rt>しょるい</rt></ruby>です。",
       "options": [
         "だいじょうぶ",
         "しんぱい",
@@ -869,7 +869,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-3",
-      "question": "<u>熱</u>が あります。\n3. <u>熱</u>が あります。",
+      "question": "<u>熱</u>が あります。",
       "options": [
         "かぜ",
         "ねつ",
@@ -881,7 +881,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-4",
-      "question": "<u>脱</u>いで ください。\n4. <u>脱</u>いで ください。",
+      "question": "<u>脱</u>いで ください。",
       "options": [
         "さわ",
         "の",
@@ -893,7 +893,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-5",
-      "question": "<u>残業</u>を します。\n5. <u>残業</u>を します。",
+      "question": "<u>残業</u>を します。",
       "options": [
         "ざんぎょう",
         "ほけんしょう",
@@ -905,7 +905,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-6",
-      "question": "<u>危</u>ない ですから、<ruby>触<rt>さわ</rt></ruby>らないで ください。\n6. <u>危</u>ない ですから、<ruby>触<rt>さわ</rt></ruby>らないで ください。",
+      "question": "<u>危</u>ない ですから、<ruby>触<rt>さわ</rt></ruby>らないで ください。",
       "options": [
         "あぶ",
         "たいせつ",
@@ -917,7 +917,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-7",
-      "question": "<u>くすり</u>を <ruby>飲<rt>の</rt></ruby>みます。\n7. <u>くすり</u>を <ruby>飲<rt>の</rt></ruby>みます。",
+      "question": "<u>くすり</u>を <ruby>飲<rt>の</rt></ruby>みます。",
       "options": [
         "禁煙",
         "薬",
@@ -929,7 +929,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-8",
-      "question": "<u>かえ</u>して ください。\n8. <u>かえ</u>して ください。",
+      "question": "<u>かえ</u>して ください。",
       "options": [
         "返",
         "忘",
@@ -941,7 +941,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-9",
-      "question": "<u>はら</u>います。\n9. <u>はら</u>います。",
+      "question": "<u>はら</u>います。",
       "options": [
         "払",
         "返",
@@ -953,7 +953,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-10",
-      "question": "<u>おぼ</u>えます。\n10. <u>おぼ</u>えます。",
+      "question": "<u>おぼ</u>えます。",
       "options": [
         "脱",
         "覚",
@@ -965,7 +965,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-11",
-      "question": "あした <ruby>会議<rt>かいぎ</rt></ruby>が ありますから、<ruby>資料<rt>しりょう</rt></ruby>を （　　　） ください。\n11. あした <ruby>会議<rt>かいぎ</rt></ruby>が ありますから、<ruby>資料<rt>しりょう</rt></ruby>を （　　　） ください。",
+      "question": "あした <ruby>会議<rt>かいぎ</rt></ruby>が ありますから、<ruby>資料<rt>しりょう</rt></ruby>を （　　　） ください。",
       "options": [
         "<ruby>忘<rt>わす</rt></ruby>れて",
         "<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>って",
@@ -977,7 +977,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-12",
-      "question": "この <ruby>部屋<rt>へや</rt></ruby>では <ruby>靴<rt>くつ</rt></ruby>を （　　　） ください。\n12. この <ruby>部屋<rt>へや</rt></ruby>では <ruby>靴<rt>くつ</rt></ruby>を （　　　） ください。",
+      "question": "この <ruby>部屋<rt>へや</rt></ruby>では <ruby>靴<rt>くつ</rt></ruby>を （　　　） ください。",
       "options": [
         "<ruby>覚<rt>おぼ</rt></ruby>えて",
         "<ruby>払<rt>はら</rt></ruby>って",
@@ -989,7 +989,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-13",
-      "question": "<ruby>金曜日<rt>きんようび</rt></ruby> （　　　）に <ruby>宿題<rt>しゅくだい</rt></ruby>を <ruby>出<rt>だ</rt></ruby>してください。\n13. <ruby>金曜日<rt>きんようび</rt></ruby> （　　　）に <ruby>宿題<rt>しゅくだい</rt></ruby>を <ruby>出<rt>だ</rt></ruby>してください。",
+      "question": "<ruby>金曜日<rt>きんようび</rt></ruby> （　　　） <ruby>宿題<rt>しゅくだい</rt></ruby>を <ruby>出<rt>だ</rt></ruby>してください。",
       "options": [
         "から",
         "まで",
@@ -1001,7 +1001,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-14",
-      "question": "<ruby>熱<rt>ねつ</rt></ruby>が ありますから、<ruby>今日<rt>きょう</rt></ruby>は <ruby>会社<rt>かいしゃ</rt></ruby>を （　　　） ください。\n14. <ruby>熱<rt>ねつ</rt></ruby>が ありますから、<ruby>今日<rt>きょう</rt></ruby>は <ruby>会社<rt>かいしゃ</rt></ruby>を （　　　） ください。",
+      "question": "<ruby>熱<rt>ねつ</rt></ruby>が ありますから、<ruby>今日<rt>きょう</rt></ruby>は <ruby>会社<rt>かいしゃ</rt></ruby>を （　　　） ください。",
       "options": [
         "<ruby>休<rt>やす</rt></ruby>まないで",
         "<ruby>休<rt>やす</rt></ruby>まなければなりません",
@@ -1013,7 +1013,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-15",
-      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>休み<rt>やすみ</rt></ruby>ですから、<ruby>早<rt>はや</rt></ruby>く （　　　） ください。\n15. <ruby>明日<rt>あした</rt></ruby>は <ruby>休み<rt>やすみ</rt></ruby>ですから、<ruby>早<rt>はや</rt></ruby>く （　　　） ください。",
+      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>休み<rt>やすみ</rt></ruby>ですから、<ruby>早<rt>はや</rt></ruby>く （　　　） ください。",
       "options": [
         "<ruby>起<rt>お</rt></ruby>きなくて",
         "<ruby>起<rt>お</rt></ruby>きないで",
@@ -1025,7 +1025,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-16",
-      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>仕事<rt>しごと</rt></ruby>が ありますから、<ruby>遅<rt>おそ</rt></ruby>く （　　　） ください。\n16. <ruby>明日<rt>あした</rt></ruby>は <ruby>仕事<rt>しごと</rt></ruby>が ありますから、<ruby>遅<rt>おそ</rt></ruby>く （　　　） ください。",
+      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>仕事<rt>しごと</rt></ruby>が ありますから、<ruby>遅<rt>おそ</rt></ruby>く （　　　） ください。",
       "options": [
         "<ruby>起<rt>お</rt></ruby>きなくて",
         "<ruby>起<rt>お</rt></ruby>きない",
@@ -1037,7 +1037,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-17",
-      "question": "<ruby>薬<rt>くすり</rt></ruby>を （　　　） なりません。\n17. <ruby>薬<rt>くすり</rt></ruby>を （　　　） なりません。",
+      "question": "<ruby>薬<rt>くすり</rt></ruby>を （　　　） なりません。",
       "options": [
         "<ruby>飲<rt>の</rt></ruby>まないで",
         "<ruby>飲<rt>の</rt></ruby>まない",
@@ -1049,7 +1049,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-18",
-      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>学校<rt>がっこう</rt></ruby>へ （　　　） いいです。\n18. <ruby>明日<rt>あした</rt></ruby>は <ruby>学校<rt>がっこう</rt></ruby>へ （　　　） いいです。",
+      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>学校<rt>がっこう</rt></ruby>へ （　　　） いいです。",
       "options": [
         "<ruby>行<rt>い</rt></ruby>かない",
         "<ruby>行<rt>い</rt></ruby>かなくても",
@@ -1061,7 +1061,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-19",
-      "question": "<ruby>宿題<rt>しゅくだい</rt></ruby>は <ruby>今日<rt>きょう</rt></ruby>の 5 <ruby>時<rt>じ</rt></ruby> （　　　）に <ruby>出<rt>だ</rt></ruby>してください。\n19. <ruby>宿題<rt>しゅくだい</rt></ruby>は <ruby>今日<rt>きょう</rt></ruby>の 5 <ruby>時<rt>じ</rt></ruby> （　　　）に <ruby>出<rt>だ</rt></ruby>してください。",
+      "question": "<ruby>宿題<rt>しゅくだい</rt></ruby>は <ruby>今日<rt>きょう</rt></ruby>の 5 <ruby>時<rt>じ</rt></ruby> （　　　） <ruby>出<rt>だ</rt></ruby>してください。",
       "options": [
         "までに",
         "まで",
@@ -1073,7 +1073,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-20",
-      "question": "<ruby>傘<rt>かさ</rt></ruby>を （　　　） ください。\n20. <ruby>傘<rt>かさ</rt></ruby>を （　　　） ください。",
+      "question": "<ruby>傘<rt>かさ</rt></ruby>を （　　　） ください。",
       "options": [
         "<ruby>忘<rt>わす</rt></ruby>れて",
         "<ruby>忘<rt>わす</rt></ruby>らなくて",
@@ -1085,7 +1085,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-21",
-      "question": "<ruby>毎日<rt>まいにち</rt></ruby> <ruby>漢字<rt>かんじ</rt></ruby>を （　　　） なりません。\n21. <ruby>毎日<rt>まいにち</rt></ruby> <ruby>漢字<rt>かんじ</rt></ruby>を （　　　） なりません。",
+      "question": "<ruby>毎日<rt>まいにち</rt></ruby> <ruby>漢字<rt>かんじ</rt></ruby>を （　　　） なりません。",
       "options": [
         "<ruby>覚<rt>おぼ</rt></ruby>えなくて",
         "<ruby>覚<rt>おぼ</rt></ruby>えなければ",
@@ -1097,7 +1097,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-22",
-      "question": "<ruby>日曜日<rt>にちようび</rt></ruby>は <ruby>働<rt>はたら</rt></ruby>かなくても （　　　）。\n22. <ruby>日曜日<rt>にちようび</rt></ruby>は <ruby>働<rt>はたら</rt></ruby>かなくても （　　　）。",
+      "question": "<ruby>日曜日<rt>にちようび</rt></ruby>は <ruby>働<rt>はたら</rt></ruby>かなくても （　　　）。",
       "options": [
         "ください",
         "いけません",
@@ -1109,7 +1109,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-23",
-      "question": "<ruby>明日<rt>あした</rt></ruby>の <ruby>朝<rt>あさ</rt></ruby> 8 <ruby>時<rt>じ</rt></ruby> （　　　）に <ruby>来<rt>き</rt></ruby>てください。\n23. <ruby>明日<rt>あした</rt></ruby>の <ruby>朝<rt>あさ</rt></ruby> 8 <ruby>時<rt>じ</rt></ruby> （　　　）に <ruby>来<rt>き</rt></ruby>てください。",
+      "question": "<ruby>明日<rt>あした</rt></ruby>の <ruby>朝<rt>あさ</rt></ruby> 8 <ruby>時<rt>じ</rt></ruby> （　　　） <ruby>来<rt>き</rt></ruby>てください。",
       "options": [
         "までに",
         "ぐらい",
@@ -1121,7 +1121,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-24",
-      "question": "<ruby>熱<rt>ねつ</rt></ruby>が ありますから、<ruby>お風呂<rt>おふろ</rt></ruby>に （　　　） ください。\n24. <ruby>熱<rt>ねつ</rt></ruby>が ありますから、<ruby>お風呂<rt>おふろ</rt></ruby>に （　　　） ください。",
+      "question": "<ruby>熱<rt>ねつ</rt></ruby>が ありますから、<ruby>お風呂<rt>おふろ</rt></ruby>に （　　　） ください。",
       "options": [
         "<ruby>入<rt>はい</rt></ruby>らなければ",
         "<ruby>入<rt>はい</rt></ruby>らなくて",
@@ -1133,7 +1133,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-25",
-      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>出張<rt>しゅっちょう</rt></ruby>ですから、<ruby>早<rt>はや</rt></ruby>く （　　　） なりません。\n25. <ruby>明日<rt>あした</rt></ruby>は <ruby>出張<rt>しゅっちょう</rt></ruby>ですから、<ruby>早<rt>はや</rt></ruby>く （　　　） なりません。",
+      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>出張<rt>しゅっちょう</rt></ruby>ですから、<ruby>早<rt>はや</rt></ruby>く （　　　） なりません。",
       "options": [
         "<ruby>起<rt>お</rt></ruby>きなくて",
         "<ruby>起<rt>お</rt></ruby>きない",
@@ -1145,7 +1145,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-26",
-      "question": "<ruby>宿題<rt>しゅくだい</rt></ruby>は <ruby>明日<rt>あした</rt></ruby>までに （　　　） なりません。\n26. <ruby>宿題<rt>しゅくだい</rt></ruby>は <ruby>明日<rt>あした</rt></ruby>までに （　　　） なりません。",
+      "question": "<ruby>宿題<rt>しゅくだい</rt></ruby>は <ruby>明日<rt>あした</rt></ruby>までに （　　　） なりません。",
       "options": [
         "<ruby>出<rt>だ</rt></ruby>さないで",
         "<ruby>出<rt>だ</rt></ruby>さなければ",
@@ -1157,7 +1157,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-27",
-      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>休<rt>やす</rt></ruby>みですから、<ruby>会社<rt>かいしゃ</rt></ruby>へ （　　　） いいです。\n27. <ruby>明日<rt>あした</rt></ruby>は <ruby>休<rt>やす</rt></ruby>みですから、<ruby>会社<rt>かいしゃ</rt></ruby>へ （　　　） いいです。",
+      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>休<rt>やす</rt></ruby>みですから、<ruby>会社<rt>かいしゃ</rt></ruby>へ （　　　） いいです。",
       "options": [
         "<ruby>行<rt>い</rt></ruby>かなくても",
         "<ruby>行<rt>い</rt></ruby>かなければ",
@@ -1169,7 +1169,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-28",
-      "question": "<ruby>危<rt>あぶ</rt></ruby>ないですから、<ruby>触<rt>さわ</rt></ruby>らないで （　　　）。\n28. <ruby>危<rt>あぶ</rt></ruby>ないですから、<ruby>触<rt>さわ</rt></ruby>らないで （　　　）。",
+      "question": "<ruby>危<rt>あぶ</rt></ruby>ないですから、<ruby>触<rt>さわ</rt></ruby>らないで （　　　）。",
       "options": [
         "いいです",
         "ください",
@@ -1181,7 +1181,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-29",
-      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>試験<rt>しけん</rt></ruby>ですから、<ruby>遅<rt>おそ</rt></ruby>く （　　　） なりません。\n29. <ruby>明日<rt>あした</rt></ruby>は <ruby>試験<rt>しけん</rt></ruby>ですから、<ruby>遅<rt>おそ</rt></ruby>く （　　　） なりません。",
+      "question": "<ruby>明日<rt>あした</rt></ruby>は <ruby>試験<rt>しけん</rt></ruby>ですから、<ruby>早<rt>はや</rt></ruby>く （　　　） なりません。",
       "options": [
         "<ruby>寝<rt>ね</rt></ruby>なければ",
         "<ruby>寝<rt>ね</rt></ruby>ない",
@@ -1193,7 +1193,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-30",
-      "question": "<ruby>今日<rt>きょう</rt></ruby>は <ruby>雨<rt>あめ</rt></ruby>ですから、<ruby>出<rt>で</rt></ruby>かけなくても （　　　）。\n30. <ruby>今日<rt>きょう</rt></ruby>は <ruby>雨<rt>あめ</rt></ruby>ですから、<ruby>出<rt>で</rt></ruby>かけなくても （　　　）。",
+      "question": "<ruby>今日<rt>きょう</rt></ruby>は <ruby>雨<rt>あめ</rt></ruby>ですから、<ruby>出<rt>で</rt></ruby>かけなくても （　　　）。",
       "options": [
         "ください",
         "なりません",
@@ -1253,7 +1253,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-35",
-      "question": "あしたは <ruby>日曜日<rt>にちようび</rt></ruby>ですから、<ruby>会社<rt>かいしゃ</rt></ruby>へ <ruby>来<rt>こ</rt></ruby>（　　　）もいいです。",
+      "question": "あしたは <ruby>日曜日<rt>にちようび</rt></ruby>ですから、<ruby>会社<rt>かいしゃ</rt></ruby>へ <ruby>来<rt>こ</rt></ruby>（　　　）いいです。",
       "options": [
         "ないで",
         "なくて",
@@ -1301,7 +1301,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-39",
-      "question": "らいしゅうの <ruby>金曜日<rt>きんようび</rt></ruby>（　　　）に レポートを <ruby>出<rt>だ</rt></ruby>してください。",
+      "question": "らいしゅうの <ruby>金曜日<rt>きんようび</rt></ruby>（　　　） レポートを <ruby>出<rt>だ</rt></ruby>してください。",
       "options": [
         "までに",
         "まで",
@@ -1349,7 +1349,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq17-43",
-      "question": "この <ruby>書類<rt>しょるい</rt></ruby>は あしたの <ruby>朝<rt>あさ</rt></ruby>（　　　）に <ruby>出<rt>だ</rt></ruby>してください。",
+      "question": "この <ruby>書類<rt>しょるい</rt></ruby>は あしたの <ruby>朝<rt>あさ</rt></ruby>（　　　） <ruby>出<rt>だ</rt></ruby>してください。",
       "options": [
         "までに",
         "まで",
@@ -1987,7 +1987,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq18-26",
-      "question": "<ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>料理<rt>りょうり</rt></ruby> （　　　） です。",
+      "question": "<ruby>趣味<rt>しゅみ</rt></ruby>は <ruby>料理<rt>りょうり</rt></ruby> （　　　）。",
       "options": [
         "を",
         "です",
@@ -2035,7 +2035,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq18-30",
-      "question": "<ruby>寝<rt>ね</rt></ruby>る まえに、<ruby>何<rt>なに</rt></ruby>を （　　　） ますか。",
+      "question": "<ruby>寝<rt>ね</rt></ruby>る まえに、<ruby>何<rt>なに</rt></ruby>を （　　　）か。",
       "options": [
         "する",
         "しない",
@@ -2733,7 +2733,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq19-18",
-      "question": "<ruby>日本語<rt>にほんご</rt></ruby>は <ruby>段々<rt>だんだん</rt></ruby> （　　　） なります。",
+      "question": "<ruby>春<rt>はる</rt></ruby>に なると、だんだん <ruby>暖<rt>あたた</rt></ruby>かく （　　　）。",
       "options": [
         "なりました",
         "なります",
@@ -2741,7 +2741,8 @@ const quizzes_16_20 = {
         "なって"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 2 • Trợ từ & Chia thể cốt lõi | Độ khó: Trung bình | Trọng tâm: A-く なります]\n• Dịch nghĩa: Từ mùa lạnh trở nên ấm dần lên.\n• Quy tắc & Loại trừ: Mẫu 「A-く なります」 biểu thị sự biến đổi trạng thái. Động từ kết thúc là 「なります」. Các phương án khác sai thể."
+      "explanation": "[Phần 2 • Trợ từ & Chia thể cốt lõi | Độ khó: Trung bình | Trọng tâm: A-く なります]\n• Dịch nghĩa: Khi xuân đến, trời dần ấm lên.\n• Quy tắc & Loại trừ: 「暖かい」 chuyển thành 「暖かく」 trước 「なります」 để nói về sự thay đổi thường xảy ra.",
+      "cue": "Diễn tả quy luật chung bằng thể lịch sự."
     },
     {
       "id": "pq19-19",
@@ -2925,7 +2926,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq19-34",
-      "question": "<ruby>寒<rt>さむ</rt></ruby>く （　　　） なりましたね。",
+      "question": "<ruby>寒<rt>さむ</rt></ruby>く （　　　）ね。",
       "options": [
         "なりました",
         "ならない",
@@ -2933,7 +2934,8 @@ const quizzes_16_20 = {
         "なる"
       ],
       "correctIdx": 0,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: A-く なります]\n• Dịch nghĩa: Trời đã trở nên lạnh rồi nhỉ.\n• Quy tắc & Loại trừ: Với tính từ đuôi い, ta dùng 「く なります」. Vì câu kết thúc bằng 「ね」 mang tính xác nhận trạng thái đã thay đổi nên dùng 「なりました」."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: A-く なります]\n• Dịch nghĩa: Trời đã trở nên lạnh rồi nhỉ.\n• Quy tắc & Loại trừ: Với tính từ đuôi い, ta dùng 「く なります」. Vì câu kết thúc bằng 「ね」 mang tính xác nhận trạng thái đã thay đổi nên dùng 「なりました」.",
+      "cue": "Kể lại sự việc đã xảy ra bằng thể lịch sự."
     },
     {
       "id": "pq19-35",
@@ -2949,7 +2951,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq19-36",
-      "question": "<ruby>休<rt>やす</rt></ruby>みは <ruby>映画<rt>えいが</rt></ruby>を （　　　） たり、<ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んだり します。",
+      "question": "<ruby>休<rt>やす</rt></ruby>みは <ruby>映画<rt>えいが</rt></ruby>を （　　　）、<ruby>本<rt>ほん</rt></ruby>を <ruby>読<rt>よ</rt></ruby>んだり します。",
       "options": [
         "<ruby>見<rt>み</rt></ruby>",
         "<ruby>見<rt>み</rt></ruby>ます",
@@ -2973,7 +2975,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq19-38",
-      "question": "<ruby>最近<rt>さいきん</rt></ruby>、<ruby>暖<rt>あたた</rt></ruby>かく （　　　） なりました。",
+      "question": "<ruby>最近<rt>さいきん</rt></ruby>、<ruby>暖<rt>あたた</rt></ruby>かく （　　　）。",
       "options": [
         "なる",
         "なって",
@@ -2981,7 +2983,8 @@ const quizzes_16_20 = {
         "ならない"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: A-く なります]\n• Dịch nghĩa: Gần đây, trời đã trở nên ấm áp hơn.\n• Quy tắc & Loại trừ: Cấu trúc biến đổi trạng thái với tính từ đuôi い. 「暖かく なりました」 diễn tả sự thay đổi đã hoàn tất."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: A-く なります]\n• Dịch nghĩa: Gần đây, trời đã trở nên ấm áp hơn.\n• Quy tắc & Loại trừ: Cấu trúc biến đổi trạng thái với tính từ đuôi い. 「暖かく なりました」 diễn tả sự thay đổi đã hoàn tất.",
+      "cue": "Kể lại sự việc đã xảy ra bằng thể lịch sự."
     },
     {
       "id": "pq19-39",
@@ -2997,7 +3000,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq19-40",
-      "question": "<ruby>元気<rt>げんき</rt></ruby>に （　　　） なりました。",
+      "question": "<ruby>元気<rt>げんき</rt></ruby>に （　　　）。",
       "options": [
         "なって",
         "ならない",
@@ -3005,7 +3008,8 @@ const quizzes_16_20 = {
         "なる"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Na-に なります]\n• Dịch nghĩa: Tôi đã trở nên khỏe mạnh rồi.\n• Quy tắc & Loại trừ: Với tính từ đuôi な, ta dùng 「に なりました」. 「元気」 là tính từ đuôi な."
+      "explanation": "[Phần 3 • Ngữ pháp | Độ khó: Dễ | Trọng tâm: Na-に なります]\n• Dịch nghĩa: Tôi đã trở nên khỏe mạnh rồi.\n• Quy tắc & Loại trừ: Với tính từ đuôi な, ta dùng 「に なりました」. 「元気」 là tính từ đuôi な.",
+      "cue": "Kể lại sự việc đã xảy ra bằng thể lịch sự."
     },
     {
       "id": "pq19-41",
@@ -3273,7 +3277,7 @@ const quizzes_16_20 = {
     },
     {
       "id": "pq19-63",
-      "question": "A：「<ruby>今度<rt>こんど</rt></ruby>の <ruby>日曜日<rt>にちようび</rt></ruby>、<ruby>一緒<rt>いっしょ</rt></ruby>に <ruby>映画<rt>えいが</rt></ruby>を（　　　）か。」\nB：「いいですね、ぜひ <ruby>行<rt>い</rt></ruby>きましょう。」",
+      "question": "A：「<ruby>今度<rt>こんど</rt></ruby>の <ruby>日曜日<rt>にちようび</rt></ruby>、<ruby>一緒<rt>いっしょ</rt></ruby>に <ruby>映画<rt>えいが</rt></ruby>を（　　　）。」\nB：「いいですね、ぜひ <ruby>行<rt>い</rt></ruby>きましょう。」",
       "options": [
         "みませんか",
         "みることができますか",
@@ -3655,7 +3659,8 @@ const quizzes_16_20 = {
         "ね"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 2 • Hội thoại thân mật | Độ khó: Trung bình | Trọng tâm: Trợ từ cuối câu]\n• Dịch nghĩa: Hôm qua lạnh nhỉ.\n• Quy tắc & Loại trừ: 「ね」 dùng để xác nhận sự đồng tình trong hội thoại thân mật."
+      "explanation": "[Phần 2 • Hội thoại thân mật | Độ khó: Trung bình | Trọng tâm: Trợ từ cuối câu]\n• Dịch nghĩa: Hôm qua lạnh nhỉ.\n• Quy tắc & Loại trừ: 「ね」 dùng để xác nhận sự đồng tình trong hội thoại thân mật.",
+      "cue": "Thân mật bày tỏ cảm nhận và mong người nghe đồng tình."
     },
     {
       "id": "pq20-25",
@@ -3715,7 +3720,8 @@ const quizzes_16_20 = {
         "です"
       ],
       "correctIdx": 1,
-      "explanation": "[Phần 2 • Chia thể thông thường | Độ khó: Trung bình | Trọng tâm: Danh từ]\n• Dịch nghĩa: Anh ấy là học sinh.\n• Quy tắc & Loại trừ: Khẳng định danh từ ở thể thông thường dùng 「だ」."
+      "explanation": "[Phần 2 • Chia thể thông thường | Độ khó: Trung bình | Trọng tâm: Danh từ]\n• Dịch nghĩa: Anh ấy là học sinh.\n• Quy tắc & Loại trừ: Khẳng định danh từ ở thể thông thường dùng 「だ」.",
+      "cue": "Dùng câu khẳng định ở thể thông thường khi nói với bạn thân."
     },
     {
       "id": "pq20-30",
@@ -3751,7 +3757,8 @@ const quizzes_16_20 = {
         "じゃありません"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 3 • Thể thông thường | Độ khó: Dễ | Trọng tâm: Tính từ đuôi な]\n• Dịch nghĩa: Ngày mai tớ rảnh.\n• Quy tắc & Loại trừ: Tính từ đuôi な ở thể thông thường khẳng định kết thúc bằng 「だ」, loại bỏ 「です」."
+      "explanation": "[Phần 3 • Thể thông thường | Độ khó: Dễ | Trọng tâm: Tính từ đuôi な]\n• Dịch nghĩa: Ngày mai tớ rảnh.\n• Quy tắc & Loại trừ: Tính từ đuôi な ở thể thông thường khẳng định kết thúc bằng 「だ」, loại bỏ 「です」.",
+      "cue": "Dùng câu khẳng định ở thể thông thường khi nói với bạn thân."
     },
     {
       "id": "pq20-33",
@@ -3787,7 +3794,8 @@ const quizzes_16_20 = {
         "だ"
       ],
       "correctIdx": 3,
-      "explanation": "[Phần 3 • Thể thông thường | Độ khó: Dễ | Trọng tâm: Danh từ ở 普通体 vs 丁寧体]\n• Dịch nghĩa: Hôm nay là Chủ nhật.\n• Quy tắc & Loại trừ: Khác với thể lịch sự (丁寧体) dùng 「です」, danh từ ở thể thông thường (普通体) khẳng định kết thúc bằng 「だ」."
+      "explanation": "[Phần 3 • Thể thông thường | Độ khó: Dễ | Trọng tâm: Danh từ ở 普通体 vs 丁寧体]\n• Dịch nghĩa: Hôm nay là Chủ nhật.\n• Quy tắc & Loại trừ: Khác với thể lịch sự (丁寧体) dùng 「です」, danh từ ở thể thông thường (普通体) khẳng định kết thúc bằng 「だ」.",
+      "cue": "Dùng câu khẳng định ở thể thông thường khi nói với bạn thân."
     },
     {
       "id": "pq20-36",
@@ -3799,7 +3807,8 @@ const quizzes_16_20 = {
         "だ"
       ],
       "correctIdx": 2,
-      "explanation": "[Phần 3 • Thể thông thường | Độ khó: Dễ | Trọng tâm: Quá khứ danh từ ở 普通体]\n• Dịch nghĩa: Hôm kia là kỳ thi.\n• Quy tắc & Loại trừ: Quá khứ khẳng định của danh từ ở thể thông thường (普通体) là 「だった」 (thay cho 「でした」 của thể lịch sự 丁寧体)."
+      "explanation": "[Phần 3 • Thể thông thường | Độ khó: Dễ | Trọng tâm: Quá khứ danh từ ở 普通体]\n• Dịch nghĩa: Hôm kia là kỳ thi.\n• Quy tắc & Loại trừ: Quá khứ khẳng định của danh từ ở thể thông thường (普通体) là 「だった」 (thay cho 「でした」 của thể lịch sự 丁寧体).",
+      "cue": "Dùng câu khẳng định ở thể thông thường khi nói với bạn thân."
     },
     {
       "id": "pq20-37",

@@ -110,6 +110,25 @@
       return null;
     },
 
+    /**
+     * Tra cứu đường dẫn chunk Bộ đề 2 — Chuyên sâu Ngữ pháp (nạp on-demand)
+     */
+    getGrammarQuizScriptUrl(idOrNum) {
+      let num = NaN;
+      if (typeof idOrNum === 'number') {
+        num = idOrNum;
+      } else if (typeof idOrNum === 'string') {
+        const clean = idOrNum.trim().replace(/^#/, '').trim();
+        const m = clean.match(/^(?:g?quiz-)?(\d+)$/);
+        if (m) num = parseInt(m[1], 10);
+      }
+      const quizMax = this.getSectionCount('quiz-', 50);
+      if (!Number.isFinite(num) || num < 1 || num > quizMax) return null;
+      const start = Math.floor((num - 1) / 5) * 5 + 1;
+      const end = start + 4;
+      return `data/grammar_quizzes_${start}_${end}.js`;
+    },
+
     getTotalModulesCount() {
       if (Array.isArray(this.sections) && this.sections.length > 0) {
         const sectionSum = this.sections.reduce((acc, sec) => {
