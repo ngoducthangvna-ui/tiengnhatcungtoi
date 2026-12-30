@@ -110,7 +110,7 @@
     const link = document.createElement('link');
     link.id = 'exam-engine-styles';
     link.rel = 'stylesheet';
-    link.href = 'src/exam_style.css?v=20261225_05';
+    link.href = 'src/exam_style.css?v=20261230_04';
     document.head.appendChild(link);
   }
 
@@ -120,12 +120,12 @@
   function ensureFuriganaMapLoaded() {
     if (root.EXAM_FURIGANA && typeof root.EXAM_FURIGANA === 'object') return Promise.resolve();
     if (root.NavigationEngine && typeof root.NavigationEngine.loadScriptAsync === 'function') {
-      return root.NavigationEngine.loadScriptAsync('data/exam_furigana.js?v=20261225_05');
+      return root.NavigationEngine.loadScriptAsync('data/exam_furigana.js?v=20261230_04');
     }
     return new Promise((resolve) => {
       if (typeof document === 'undefined') return resolve();
       const s = document.createElement('script');
-      s.src = 'data/exam_furigana.js?v=20261225_05';
+      s.src = 'data/exam_furigana.js?v=20261230_04';
       s.onload = () => resolve();
       s.onerror = () => resolve();
       document.head.appendChild(s);
@@ -147,7 +147,7 @@
       return Promise.all(promises);
     }
 
-    const scriptUrl = isN5 ? 'data/exams_n5.js?v=20261225_05' : 'data/exams_n4.js?v=20261225_05';
+    const scriptUrl = isN5 ? 'data/exams_n5.js?v=20261230_04' : 'data/exams_n4.js?v=20261230_04';
     if (root.NavigationEngine && typeof root.NavigationEngine.loadScriptAsync === 'function') {
       promises.push(root.NavigationEngine.loadScriptAsync(scriptUrl));
       return Promise.all(promises);
@@ -560,7 +560,12 @@
     }
   }
 
+  // Scores and locked answers belong to a specific question bank.
+  const n4Edition = '20261225';
+  const bankKey = code => /^N4-/.test(code) ? code + '@' + n4Edition : code;
+
   function saveExamResultToStorage(result) {
+    if (/^N4-/.test(result.examCode)) result.edition = n4Edition;
     const history = getExamHistory();
     history.unshift(result);
     const trimmed = history.slice(0, 50);
@@ -568,9 +573,10 @@
     if (root.StorageEngine && root.StorageEngine.KEYS) {
       root.StorageEngine.secureSet(root.StorageEngine.KEYS.EXAM_HISTORY, JSON.stringify(trimmed));
       const bests = root.StorageEngine.secureGetJson(root.StorageEngine.KEYS.EXAM_BESTS, {}) || {};
-      const curBest = bests[result.examCode];
+      const key = bankKey(result.examCode);
+      const curBest = bests[key];
       if (curBest === undefined || result.score > curBest) {
-        bests[result.examCode] = result.score;
+        bests[key] = result.score;
         root.StorageEngine.secureSet(root.StorageEngine.KEYS.EXAM_BESTS, JSON.stringify(bests));
       }
     } else {
@@ -584,7 +590,12 @@
     if (root.StorageEngine && root.StorageEngine.KEYS) {
       const bests = root.StorageEngine.secureGetJson(root.StorageEngine.KEYS.EXAM_BESTS, {}) || {};
       // Earlier versions omitted first attempts scoring zero.
+      for (let i = 1; i <= 25; i++) {
+        const code = 'N4-' + String(i).padStart(2, '0');
+        bests[code] = bests[bankKey(code)];
+      }
       for (const result of getExamHistory()) {
+        if (/^N4-/.test(result?.examCode) && result.edition !== n4Edition) continue;
         if (result?.status === 'SUBMITTED' && result.score === 0 && bests[result.examCode] === undefined) {
           bests[result.examCode] = 0;
         }
@@ -646,8 +657,9 @@
   function isExamSessionLocked(examCode) {
     const code = normalizeExamCode(examCode);
     const locked = getLockedSessions();
-    if (locked && locked[code] && locked[code].locked) {
-      return locked[code];
+    const key = bankKey(code);
+    if (locked && locked[key] && locked[key].locked) {
+      return locked[key];
     }
     return null;
   }
@@ -655,8 +667,9 @@
   function unlockExamSession(examCode) {
     const code = normalizeExamCode(examCode);
     const locked = getLockedSessions();
-    if (locked && locked[code]) {
-      delete locked[code];
+    const key = bankKey(code);
+    if (locked && locked[key]) {
+      delete locked[key];
       saveLockedSessions(locked);
     }
   }
@@ -771,7 +784,7 @@
     saveExamResultToStorage(resultObj);
 
     const lockedMap = getLockedSessions();
-    lockedMap[code] = resultObj;
+    lockedMap[bankKey(code)] = resultObj;
     saveLockedSessions(lockedMap);
 
     // 4. Đảm bảo truyền dữ liệu lên server bằng sendBeacon() hoặc fetch keepalive: true
@@ -888,9 +901,13 @@
                    tabindex="0" 
                    title="Xem danh sách 25 đề JLPT N4">
                 <span class="stat-badge accent-indigo">JLPT N4</span>
-                <span class="stat-info">25 Đề (Bài 26–50) • Đã làm: <strong>${n4Done}/25</strong></span>
+                <span class="stat-info">25 đề tổng hợp • Đã làm: <strong>${n4Done}/25</strong></span>
               </div>
             </div>
+            <button type="button" class="exam-stat-chip" onclick="window.switchModule('ref-n4prep')">
+              <span class="stat-badge accent-indigo">Ôn N4</span>
+              <span class="stat-info">Từ mới · Ngữ pháp · Tự kiểm tra</span>
+            </button>
           </div>
 
           <!-- 2. Khu vực Lịch Sử Thi Gần Đây -->
@@ -1859,7 +1876,7 @@
       saveExamResultToStorage(resultObj);
 
       const lockedMap = getLockedSessions();
-      lockedMap[code] = resultObj;
+      lockedMap[bankKey(code)] = resultObj;
       saveLockedSessions(lockedMap);
 
       transmitExamSubmissionBeacon({

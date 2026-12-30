@@ -18,7 +18,31 @@ const url = require('url');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const zlib = require('zlib');
 const { Readable } = require('node:stream');
+
+const COMPRESSIBLE_EXTS = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg', '.xml', '.txt']);
+const COMPRESSED_CACHE = new Map();
+const MAX_COMPRESSED_CACHE_ENTRIES = 120;
+
+function getCompressedBuffer(cacheKey, content, encoding) {
+  const cached = COMPRESSED_CACHE.get(cacheKey);
+  if (cached) return cached;
+  let out;
+  if (encoding === 'br') {
+    out = zlib.brotliCompressSync(content, {
+      params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 }
+    });
+  } else {
+    out = zlib.gzipSync(content, { level: 6 });
+  }
+  if (COMPRESSED_CACHE.size >= MAX_COMPRESSED_CACHE_ENTRIES) {
+    const oldestKey = COMPRESSED_CACHE.keys().next().value;
+    COMPRESSED_CACHE.delete(oldestKey);
+  }
+  COMPRESSED_CACHE.set(cacheKey, out);
+  return out;
+}
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -73,7 +97,7 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(self), geolocation=(), payment=(), usb=(), interest-cohort=()',
   'Cross-Origin-Opener-Policy': 'same-origin',
   'Cross-Origin-Resource-Policy': 'same-origin',
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; media-src 'self' blob: https://speechgen.io https://translate.google.com https://dict.youdao.com data:; connect-src 'self' https://mazii.net https://speechgen.io https://inputtools.google.com https://www.google.com https://translate.google.com https://translate.googleapis.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self';"
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; media-src 'self' blob: https://speechgen.io https://translate.google.com https://dict.youdao.com data:; connect-src 'self' https://mazii.net https://speechgen.io https://inputtools.google.com https://www.google.com https://translate.google.com https://translate.googleapis.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self';"
 };
 
 // Danh sách MIME Types chuẩn
@@ -1161,8 +1185,8 @@ async function handleRequest(req, res) {
   try {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-    const content = fs.readFileSync(filePath);
-    const totalLength = content.length;
+    const stat = fs.statSync(filePath);
+    const totalLength = stat.size;
 
     const headers = {
       'Content-Type': contentType,
@@ -1179,6 +1203,7 @@ async function handleRequest(req, res) {
         headers['Set-Cookie'] = `${MEDIA_COOKIE_NAME}=${mediaToken}; Path=/; HttpOnly; SameSite=Strict${secureAttr}; Max-Age=7200`;
       }
     }
+    const isHtmlOrMutable = (ext === '.html' || ext === '.mp3' || pathname.startsWith('/data/kaiwa_'));
     if (isProtectedAudio) {
       headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive';
       headers['Content-Disposition'] = 'inline';
@@ -1186,11 +1211,21 @@ async function handleRequest(req, res) {
       headers['Cache-Control'] = (ext === '.json')
         ? 'private, max-age=3600'
         : 'private, no-cache, no-store, must-revalidate';
-    } else if (ext === '.html' || ext === '.mp3' || pathname.startsWith('/data/kaiwa_')) {
+    } else if (isHtmlOrMutable) {
       headers['Cache-Control'] = 'no-cache, no-store, must-revalidate';
     } else {
-      headers['Cache-Control'] = 'public, max-age=86400';
+      const hasVersionQuery = Boolean(parsedUrl.searchParams && parsedUrl.searchParams.get('v'));
+      headers['Cache-Control'] = hasVersionQuery
+        ? 'public, max-age=31536000, immutable'
+        : 'public, max-age=86400';
+      const etag = `W/"${totalLength.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+      headers['ETag'] = etag;
+      if ((req.method === 'GET' || req.method === 'HEAD') && req.headers['if-none-match'] === etag) {
+        return sendResponse(res, 304, headers, null);
+      }
     }
+
+    const content = fs.readFileSync(filePath);
 
     // Hỗ trợ HTTP Byte-Range (206 Partial Content) để trình duyệt tua chính xác Audio Sprite (audio.currentTime = startSec)
     const rangeHeader = req.headers['range'];
@@ -1216,8 +1251,27 @@ async function handleRequest(req, res) {
       }
     }
 
-    headers['Content-Length'] = String(totalLength);
-    return sendResponse(res, 200, headers, req.method === 'HEAD' ? null : content);
+    // Nén Brotli/Gzip cho tài nguyên văn bản >= 1KB (bỏ qua audio mp3 & range request)
+    let responseBody = content;
+    if (COMPRESSIBLE_EXTS.has(ext) && totalLength >= 1024 && !rangeHeader) {
+      const acceptEnc = String(req.headers['accept-encoding'] || '').toLowerCase();
+      let encoding = null;
+      if (acceptEnc.includes('br')) encoding = 'br';
+      else if (acceptEnc.includes('gzip')) encoding = 'gzip';
+
+      if (encoding) {
+        const cacheKey = `${filePath}|${stat.mtimeMs}|${totalLength}|${encoding}`;
+        const compressed = getCompressedBuffer(cacheKey, content, encoding);
+        if (compressed.length < totalLength) {
+          responseBody = compressed;
+          headers['Content-Encoding'] = encoding;
+          headers['Vary'] = headers['Vary'] ? `${headers['Vary']}, Accept-Encoding` : 'Accept-Encoding';
+        }
+      }
+    }
+
+    headers['Content-Length'] = String(responseBody.length);
+    return sendResponse(res, 200, headers, req.method === 'HEAD' ? null : responseBody);
   } catch (err) {
     return sendResponse(res, 500, { 'Content-Type': 'text/plain' }, '500 Internal Server Error');
   }

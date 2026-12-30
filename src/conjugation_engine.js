@@ -523,11 +523,18 @@
     return getAdjContextualFormula(reading, adjType, cleanKey);
   }
 
+  function _getRefData() {
+    if (refData) return refData;
+    const g = (typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : null));
+    return (g && g.REFERENCE_HUB_DATA) ? g.REFERENCE_HUB_DATA : null;
+  }
+
   function generateConjugationDrill(count = 10, customBank = null) {
     const safeCount = Math.max(1, Math.min(50, Number(count) || 10));
+    const activeRef = _getRefData();
     const bank = Array.isArray(customBank) && customBank.length > 0
       ? customBank
-      : (refData && Array.isArray(refData.verbBank) ? refData.verbBank : [
+      : (activeRef && Array.isArray(activeRef.verbBank) ? activeRef.verbBank : [
           { kanji: '書く', reading: 'かく', group: 1, meaning: 'Viết' },
           { kanji: '行く', reading: 'いく', group: 1, meaning: 'Đi' },
           { kanji: '食べる', reading: 'たべる', group: 2, meaning: 'Ăn' },
@@ -603,7 +610,8 @@
 
   function generateNumberReflexDrill(count = 10) {
     const safeCount = Math.max(1, Math.min(50, Number(count) || 10));
-    const counters = refData && Array.isArray(refData.counters) ? refData.counters : [];
+    const activeRef = _getRefData();
+    const counters = activeRef && Array.isArray(activeRef.counters) ? activeRef.counters : [];
     if (counters.length === 0) return [];
 
     const drills = [];

@@ -955,6 +955,94 @@ function loadScriptAsync(src) {
   return promise;
 }
 
+function ensurePhrasebookLoaded() {
+  if (typeof _rootScope !== 'undefined' && Array.isArray(_rootScope.PHRASEBOOK_DATA)) {
+    return Promise.resolve();
+  }
+  return loadScriptAsync('data/phrasebook_data.js');
+}
+
+function getMissingRuntimeAssetsForModule(id) {
+  if (!id || typeof id !== 'string') return { parallel: [], sequential: [] };
+  const cleanId = id.trim().replace(/^#/, '').trim();
+  const root = _rootScope || (typeof window !== 'undefined' ? window : {});
+  const parallel = [];
+  const sequential = [];
+
+  if (cleanId.startsWith('bai-') || cleanId.startsWith('lesson-')) {
+    if (typeof root.LessonViewRenderer === 'undefined') {
+      parallel.push('src/lesson_view_renderer.js');
+    }
+    const lNum = parseInt(cleanId.replace(/^(?:bai|lesson)-/, ''), 10);
+    if (lNum >= 1 && lNum <= 5 && typeof lessons_1_5 === 'undefined') {
+      parallel.push('data/lessons_1_5.js');
+    }
+  } else if (cleanId.startsWith('kanji') || cleanId.startsWith('radicals')) {
+    if (typeof root.KanjiRadicalViewRenderer === 'undefined') {
+      parallel.push('src/kanji_radical_view_renderer.js');
+    }
+    if (typeof root.EXAM_FURIGANA === 'undefined') {
+      parallel.push('data/exam_furigana.js');
+    }
+  } else if (cleanId === 'mazii-dict' || cleanId.startsWith('mazii-dict')) {
+    if (typeof root.MaziiDictViewRenderer === 'undefined') {
+      parallel.push('src/mazii_dict_view_renderer.js');
+    }
+  } else if (/^g?quiz-/.test(cleanId) || cleanId.startsWith('dokkai-')) {
+    if (typeof root.QuizDokkaiViewRenderer === 'undefined') {
+      parallel.push('src/quiz_dokkai_view_renderer.js');
+    }
+  } else if (
+    cleanId === 'master-hub' ||
+    cleanId === 'conjugation-lab' ||
+    cleanId === 'mistake-notebook' ||
+    cleanId === 'reference-hub' ||
+    cleanId === 'analytics-hub' ||
+    cleanId === 'streak-zen' ||
+    cleanId.startsWith('master-hub-') ||
+    cleanId.startsWith('ref-')
+  ) {
+    if (!root.REFERENCE_HUB_DATA) {
+      parallel.push('data/reference_hub_data.js');
+    }
+    if (typeof root.ConjugationEngine === 'undefined') {
+      parallel.push('src/conjugation_engine.js');
+    }
+    if (typeof root.NotebookEngine === 'undefined') {
+      parallel.push('src/notebook_engine.js');
+    }
+    if (typeof root.AnalyticsStreakEngine === 'undefined') {
+      parallel.push('src/analytics_streak_engine.js');
+    }
+    if (typeof root.StudyWorker === 'undefined') {
+      sequential.push('src/study_worker.js');
+    }
+    if (typeof root.DomainServices === 'undefined') {
+      sequential.push('src/domain_services.js');
+    }
+    if (cleanId === 'ref-n4prep') {
+      if (!root.N4_EXTENSION) sequential.push('data/n4_extension.js');
+      if (!root.N4Prep) sequential.push('src/n4_prep.js');
+    }
+  }
+  return { parallel, sequential };
+}
+
+function ensureRuntimeAssetsForModule(id) {
+  const { parallel, sequential } = getMissingRuntimeAssetsForModule(id);
+  if (parallel.length === 0 && sequential.length === 0) return Promise.resolve();
+  const parallelStep = parallel.length > 0
+    ? Promise.all(parallel.map(u => loadScriptAsync(u).catch(() => null)))
+    : Promise.resolve();
+  return parallelStep
+    .then(() => sequential.reduce((chain, url) => chain.then(() => loadScriptAsync(url).catch(() => null)), Promise.resolve()))
+    .then(() => { syncLoadedData(); });
+}
+if (typeof window !== 'undefined') {
+  window.ensureRuntimeAssetsForModule = ensureRuntimeAssetsForModule;
+  window.ensurePhrasebookLoaded = ensurePhrasebookLoaded;
+}
+
 function isModuleDataReady(id) {
   if (/^gquiz-\d+$/.test(id)) {
     syncLoadedData();
@@ -1038,28 +1126,37 @@ function ensureKaiwaCompanionLoaded(id) {
 }
 
 function ensureModuleDataLoaded(id) {
+  const runtimePromise = ensureRuntimeAssetsForModule(id);
+  if (id === 'mazii-dict' || String(id).startsWith('mazii-dict')) {
+    ensurePhrasebookLoaded();
+  }
   if (/^gquiz-\d+$/.test(id)) {
     const url = CURRICULUM_MANIFEST.getGrammarQuizScriptUrl(id);
-    return url ? loadScriptAsync(url).then(syncLoadedData) : Promise.resolve();
+    const dataPromise = url ? loadScriptAsync(url).then(syncLoadedData) : Promise.resolve();
+    return Promise.all([runtimePromise, dataPromise]);
   }
   if (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.ensureModuleDataLoaded === 'function') {
-    return NavigationEngine.ensureModuleDataLoaded(id, {
-      getUrl: getScriptUrlForModule,
-      getCompanionUrls: getKaiwaCompanionUrls,
-      onSync: syncLoadedData,
-      context: _rootScope,
-      syncsPlugins: true
-    });
+    return Promise.all([
+      runtimePromise,
+      NavigationEngine.ensureModuleDataLoaded(id, {
+        getUrl: getScriptUrlForModule,
+        getCompanionUrls: getKaiwaCompanionUrls,
+        onSync: syncLoadedData,
+        context: _rootScope,
+        syncsPlugins: true
+      })
+    ]);
   }
   const companionPromise = ensureKaiwaCompanionLoaded(id);
   if (isModuleDataReady(id)) {
-    return companionPromise;
+    return Promise.all([runtimePromise, companionPromise]);
   }
   const url = getScriptUrlForModule(id);
   if (!url) {
-    return companionPromise;
+    return Promise.all([runtimePromise, companionPromise]);
   }
   return Promise.all([
+    runtimePromise,
     loadScriptAsync(url).then(() => { syncLoadedData(); }),
     companionPromise
   ]);
@@ -1134,7 +1231,7 @@ function prefetchRemainingDataForSearch() {
   const pluginUrls = (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.getRegisteredPrefetchUrls === 'function')
     ? NavigationEngine.getRegisteredPrefetchUrls()
     : [];
-  const allUrls = Array.from(new Set([...baseUrls, ...pluginUrls]));
+  const allUrls = Array.from(new Set([...baseUrls, 'data/phrasebook_data.js', ...pluginUrls]));
 
   let i = 0;
   const scheduleNextSearch = () => {
@@ -1162,6 +1259,8 @@ let lastUserInteractionAt = 0;
 function startIdlePrefetch() {
   if (typeof window === 'undefined') return;
   const fallbackQueue = [
+    'data/lessons_1_5.js',
+    'src/lesson_view_renderer.js',
     'data/lessons_6_10.js',
     'data/quizzes_1_5.js',
     'data/radicals_data.js',
@@ -1991,7 +2090,7 @@ function renderSidebar(options = {}) {
         return {
           id: dId,
           label: d ? d.title.replace('Bài Đọc Hiểu - ', '') : `Bài Đọc Hiểu ${num}`,
-          sub: "1 Bài • 5 Câu",
+          sub: "3 đoạn • 12 câu",
           isCurrent: dId === currentActiveId
         };
       })
@@ -2039,6 +2138,13 @@ function renderSidebar(options = {}) {
       icon: sidebarIcons.masterSuite || APP_ICONS.radicalsGrid,
       isOpenDefault: false,
       items: [
+        {
+          id: 'ref-n4prep',
+          label: 'Ôn thi N4 · Bổ sung',
+          sub: 'Từ mới · Ngữ pháp · Tự kiểm tra',
+          icon: APP_ICONS.newspaper,
+          isCurrent: currentActiveId === 'ref-n4prep'
+        },
         {
           id: 'ref-kana',
           label: 'Bảng Kana & Biến Âm',
@@ -2604,7 +2710,9 @@ function renderContent(id, options = {}) {
 
   syncMobileBottomNav(id);
 
-  if (!isModuleDataReady(id)) {
+  const missingRuntime = getMissingRuntimeAssetsForModule(id);
+  const needsRuntime = missingRuntime.parallel.length > 0 || missingRuntime.sequential.length > 0;
+  if (!isModuleDataReady(id) || needsRuntime) {
     if (options && options.skipLoadRetry) {
       renderLazyLoadError(id, content);
       return;
@@ -2752,8 +2860,6 @@ function renderContent(id, options = {}) {
       renderLazyLoadError(id, content, 'Không tìm thấy bài đọc hiểu cho mục này.');
       return;
     }
-    const dObj = (typeof dokkaiData !== 'undefined' && Array.isArray(dokkaiData)) ? dokkaiData.find(d => d && d.id === id) : null;
-    if (dObj && dObj.passage) scheduleModuleAudioPreload(dObj.passage);
     restoreScrollPosition(getModuleScroll(id));
     return;
   }
@@ -2790,6 +2896,7 @@ function renderContent(id, options = {}) {
   }
 
   if (id === 'mazii-dict' || id.startsWith('mazii-dict')) {
+    ensurePhrasebookLoaded();
     const qMatch = id.match(/mazii-dict\?(?:q=([^&]*))?(?:&type=([^&]*))?/);
     const initialQuery = qMatch && qMatch[1] ? decodeURIComponent(qMatch[1]) : '';
     const initialType = qMatch && qMatch[2] ? decodeURIComponent(qMatch[2]) : 'word';
@@ -3579,9 +3686,7 @@ window.toggleQuizAutoAdvance = function() {
 window.triggerQuizAutoAdvance = function(moduleId, questionId, isDokkai = false) {
   let questions = [];
   if (isDokkai) {
-    const dokkai = (typeof dokkaiData !== 'undefined' && Array.isArray(dokkaiData)) 
-      ? dokkaiData.find(d => d.id === moduleId) 
-      : null;
+    const dokkai = QuizDokkaiViewRenderer.getDokkaiItem(moduleId, _buildViewRendererDeps());
     if (dokkai) questions = dokkai.questions || [];
   } else if (String(moduleId || '').startsWith('gquiz-')) {
     const gMap = _rootScope.grammarPracticeQuizData || {};
@@ -3717,1422 +3822,93 @@ window.resetDokkaiProgress = function(dokkaiId) {
 
 // ZONE 10: SCROLL MEMORY, MODULE ROUTER (switchModule), THEME, COVER PAGE & MODALS
 
+// Adapter Facade delegating Quick Search V2 logic to src/quick_search_engine.js
+const QUICK_SEARCH_HISTORY_KEY = 'minna_quick_search_history_v1';
+
+function getQuickSearchDeps() {
+  return {
+    escapeHtml,
+    scoreDictMatch,
+    getMasterSearchContext,
+    cleanSpeechText,
+    hasKanjiCharacter,
+    stripRubyText,
+    searchInternalDictionary,
+    openMaziiWithQuery: (typeof openMaziiWithQuery === 'function') ? openMaziiWithQuery : undefined,
+    switchModule: (typeof switchModule === 'function') ? switchModule : undefined,
+    stopMaziiVoiceSearch: (typeof stopMaziiVoiceSearch === 'function') ? stopMaziiVoiceSearch : undefined,
+    prefetchRemainingDataForSearch: (typeof prefetchRemainingDataForSearch === 'function') ? prefetchRemainingDataForSearch : undefined,
+    ensurePhrasebookLoaded: (typeof ensurePhrasebookLoaded === 'function') ? ensurePhrasebookLoaded : undefined,
+    speakJapanese: (typeof speakJapanese === 'function') ? speakJapanese : undefined,
+    showToast: (typeof showToast === 'function') ? showToast : undefined,
+    getMaziiVoiceLang: () => (typeof maziiVoiceLang === 'string' && maziiVoiceLang) ? maziiVoiceLang : 'ja-JP',
+    NavigationEngine: (typeof NavigationEngine !== 'undefined') ? NavigationEngine : undefined,
+    DictionaryEngine: (typeof DictionaryEngine !== 'undefined') ? DictionaryEngine : undefined,
+    APP_ICONS: (typeof APP_ICONS !== 'undefined') ? APP_ICONS : {},
+    rootScope: _rootScope,
+    getLessonsData: () => (typeof lessonsData !== 'undefined') ? lessonsData : [],
+    getKaiwaLessonsData: () => (typeof kaiwaLessonsData !== 'undefined') ? kaiwaLessonsData : [],
+    getKanjiLessonsData: () => (typeof kanjiLessonsData !== 'undefined') ? kanjiLessonsData : [],
+    getRadicalsData: () => (typeof radicalsData !== 'undefined') ? radicalsData : [],
+    getDokkaiData: () => (typeof dokkaiData !== 'undefined') ? dokkaiData : [],
+    getPracticeQuizData: () => (typeof practiceQuizData !== 'undefined') ? practiceQuizData : {},
+    getReferenceHubData: () => (typeof REFERENCE_HUB_DATA !== 'undefined' && REFERENCE_HUB_DATA) ? REFERENCE_HUB_DATA : null,
+    getSearchIndex: () => (typeof SEARCH_INDEX !== 'undefined') ? SEARCH_INDEX : null
+  };
+}
+window.getQuickSearchDeps = getQuickSearchDeps;
+
 function normalizeSearch(str) {
+  if (typeof QuickSearchEngine !== 'undefined' && typeof QuickSearchEngine.normalizeSearch === 'function') {
+    return QuickSearchEngine.normalizeSearch(str);
+  }
   if (!str) return '';
   return String(str).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
 }
 
-const QUICK_SEARCH_HISTORY_KEY = 'minna_quick_search_history_v1';
-
 function getQuickSearchHistory() {
-  try {
-    if (typeof StorageEngine !== 'undefined' && typeof StorageEngine.secureGetJson === 'function') {
-      const arr = StorageEngine.secureGetJson(QUICK_SEARCH_HISTORY_KEY, []);
-      return Array.isArray(arr) ? arr.slice(0, 8) : [];
-    }
-    const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(QUICK_SEARCH_HISTORY_KEY) : null;
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.slice(0, 8) : [];
-  } catch (_e) {
-    return [];
+  if (typeof QuickSearchEngine !== 'undefined' && typeof QuickSearchEngine.getQuickSearchHistory === 'function') {
+    return QuickSearchEngine.getQuickSearchHistory();
   }
+  return [];
 }
 
 function saveQuickSearchHistory(term) {
-  if (!term || typeof term !== 'string') return;
-  const clean = term.trim();
-  if (!clean || clean.length < 1) return;
-  try {
-    const list = getQuickSearchHistory().filter(x => x && x.toLowerCase() !== clean.toLowerCase());
-    list.unshift(clean);
-    const trimmed = list.slice(0, 8);
-    if (typeof StorageEngine !== 'undefined' && typeof StorageEngine.secureSet === 'function') {
-      StorageEngine.secureSet(QUICK_SEARCH_HISTORY_KEY, JSON.stringify(trimmed));
-    } else if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(QUICK_SEARCH_HISTORY_KEY, JSON.stringify(trimmed));
-    }
-  } catch (_e) {}
+  if (typeof QuickSearchEngine !== 'undefined' && typeof QuickSearchEngine.saveQuickSearchHistory === 'function') {
+    QuickSearchEngine.saveQuickSearchHistory(term);
+  }
 }
 
 function clearQuickSearchHistory() {
-  try {
-    if (typeof StorageEngine !== 'undefined' && typeof StorageEngine.secureSet === 'function') {
-      StorageEngine.secureSet(QUICK_SEARCH_HISTORY_KEY, JSON.stringify([]));
-    } else if (typeof localStorage !== 'undefined') {
-      localStorage.removeItem(QUICK_SEARCH_HISTORY_KEY);
-    }
-  } catch (_e) {}
+  if (typeof QuickSearchEngine !== 'undefined' && typeof QuickSearchEngine.clearQuickSearchHistory === 'function') {
+    QuickSearchEngine.clearQuickSearchHistory();
+  }
 }
 
 function highlightMatchedSnippet(text, query) {
-  const safeText = escapeHtml(String(text || ''));
-  if (!query || typeof query !== 'string') return safeText;
-  const cleanQ = query.trim().replace(/^(?:@[a-z0-9_-]+|[a-z0-9_-]+:)\s*/i, '');
-  if (!cleanQ || cleanQ.length < 2) return safeText;
-  try {
-    const escapedQ = escapeHtml(cleanQ).replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-    const rx = new RegExp(`(${escapedQ})`, 'ig');
-    return safeText.replace(rx, '<mark class="search-hl-mark">$1</mark>');
-  } catch (_e) {
-    return safeText;
+  if (typeof QuickSearchEngine !== 'undefined' && typeof QuickSearchEngine.highlightMatchedSnippet === 'function') {
+    return QuickSearchEngine.highlightMatchedSnippet(text, query, getQuickSearchDeps());
   }
+  return escapeHtml(String(text || ''));
 }
 
 function scoreMasterTextField(text, ctx, weight = 1.0) {
-  if (!text) return 0;
-  const rawStr = String(text);
-  const lower = rawStr.toLowerCase();
-  const norm = normalizeSearch(rawStr);
-  const { queryLower, queryNoTone, hasTone, phonetics, deinflected } = ctx;
-  if (!queryNoTone && !queryLower) return 0;
-
-  let base = scoreDictMatch(lower, queryLower, norm, queryNoTone, hasTone);
-  if (phonetics) {
-    if (phonetics.hira && phonetics.hira !== queryLower) {
-      base = Math.max(base, scoreDictMatch(lower, phonetics.hira, lower, phonetics.hira, true));
-    }
-    if (phonetics.kata && phonetics.kata !== queryLower) {
-      base = Math.max(base, scoreDictMatch(lower, phonetics.kata, lower, phonetics.kata, true));
-    }
-    if (phonetics.kataLong && phonetics.kataLong !== phonetics.kata) {
-      base = Math.max(base, scoreDictMatch(lower, phonetics.kataLong, lower, phonetics.kataLong, true));
-    }
+  if (typeof QuickSearchEngine !== 'undefined' && typeof QuickSearchEngine.scoreMasterTextField === 'function') {
+    return QuickSearchEngine.scoreMasterTextField(text, ctx, weight, getQuickSearchDeps());
   }
-  if (Array.isArray(deinflected) && deinflected.length > 0) {
-    for (const d of deinflected) {
-      if (d.root && (lower === d.root || lower.includes(d.root))) {
-        base = Math.max(base, lower === d.root ? 185 : 115);
-      }
-    }
-  }
-  return Math.round(base * weight);
+  return 0;
 }
 
 function searchEverything(keyword, scopeOverride = null) {
-  if (!keyword || typeof keyword !== 'string') return [];
-  const ctx = getMasterSearchContext(keyword);
-  const activeScope = (scopeOverride && scopeOverride !== 'all') ? scopeOverride : (ctx.dsl.scope || 'all');
-  const query = ctx.queryNoTone;
-  const raw = ctx.queryLower;
-  const hiraQ = (ctx.phonetics && ctx.phonetics.hira) || raw;
-
-  const results = [];
-  const seenKeys = new Set();
-
-  const pushScored = (item) => {
-    if (!item || !item.title || !item.targetId) return;
-    if (activeScope !== 'all' && item.scope && item.scope !== activeScope && item.scope !== 'direct') return;
-    const dedupKey = `${item.category}|${item.targetId}|${item.title}`;
-    if (seenKeys.has(dedupKey)) return;
-    seenKeys.add(dedupKey);
-    results.push(item);
-  };
-
-  // 0. Lệnh điều hướng trực tiếp (VD: "bài 12", "kaiwa 5", "kanji 10")
-  if (ctx.dsl.directCommand) {
-    const cmd = ctx.dsl.directCommand;
-    pushScored({
-      category: cmd.category,
-      scope: 'direct',
-      title: cmd.title,
-      sub: `Nhảy thẳng tới ${cmd.badge} • Phím tắt điều hướng Master`,
-      targetId: cmd.targetId,
-      highlight: '',
-      score: 2500
-    });
+  if (typeof QuickSearchEngine !== 'undefined' && typeof QuickSearchEngine.searchEverything === 'function') {
+    return QuickSearchEngine.searchEverything(keyword, scopeOverride, getQuickSearchDeps());
   }
-
-  // Nếu người dùng chỉ gõ tiền tố lệnh (VD: "@kaiwa", "@ref", "@kanji") mà chưa gõ từ khóa phụ
-  if (!query && activeScope !== 'all') {
-    const scopeDefaults = {
-      vocab: { category: 'Bài Học', title: 'Từ Vựng & Ngữ Pháp Bài 1', sub: 'Gõ thêm từ vựng, Romaji hoặc nghĩa tiếng Việt', targetId: 'bai-1' },
-      kanji: { category: 'Chữ Hán & Mẹo Nhớ', title: 'Chữ Hán & Mẹo Nhớ Bài 1', sub: 'Gõ chữ Hán, âm Hán-Việt hoặc nghĩa để lọc', targetId: 'kanji-1' },
-      grammar: { category: 'Ngữ Pháp', title: 'Ngữ Pháp Trọng Tâm Bài 1', sub: 'Gõ mẫu câu ngữ pháp N5 - N4 để tra cứu', targetId: 'bai-1' },
-      kaiwa: { category: 'Hội Thoại Kaiwa', title: 'Hội Thoại Kaiwa Bài 1: はじめまして', sub: '50 bài hội thoại thực tế & Luyện tập C', targetId: 'kaiwa-1' },
-      ref: { category: 'Bảng Tra Cứu', title: 'Tra Cứu Kiến Thức Nhanh (5 Chuyên Đề)', sub: 'Kana, Lượng từ, 16 cặp Trợ từ, Thời gian & Kính ngữ', targetId: 'ref-kana' },
-      exam: { category: 'Đề Thi JLPT', title: 'Phòng Thi Thử JLPT N5 & N4 (50 Đề)', sub: 'Luyện đề chuẩn cấu trúc JLPT có bấm giờ', targetId: 'exam' },
-      dokkai: { category: 'Đọc Hiểu', title: 'Đọc Hiểu Dokkai Bài 1', sub: '50 bài đọc hiểu song ngữ Nhật - Việt', targetId: 'dokkai-1' },
-      quiz: { category: 'Luyện Tập', title: 'Bài Tập Trắc Nghiệm Bài 1', sub: '3.500 câu tổng hợp và 5.000 câu ngữ pháp', targetId: 'quiz-1' },
-      radical: { category: 'Bộ Thủ', title: '214 Bộ Thủ Kanji Chuẩn Quốc Tế', sub: 'Học bộ thủ kèm hoạt họa thứ tự nét viết', targetId: 'radicals-1' }
-    };
-    if (scopeDefaults[activeScope]) {
-      pushScored(Object.assign({ scope: activeScope, highlight: '', score: 1000 }, scopeDefaults[activeScope]));
-    } else if (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.runRegisteredSearchProviders === 'function') {
-      const scopePluginResults = NavigationEngine.runRegisteredSearchProviders({
-        keyword, effectiveRaw: ctx.effectiveRaw, queryLower: raw, queryNoTone: query,
-        hasTone: ctx.hasTone, phonetics: ctx.phonetics, deinflected: ctx.deinflected,
-        activeScope, dsl: ctx.dsl, scoreText: (txt, weight) => scoreMasterTextField(txt, ctx, weight),
-        root: _rootScope
-      });
-      if (Array.isArray(scopePluginResults)) scopePluginResults.forEach(item => pushScored(item));
-    }
-    return results;
-  }
-
-  if (!query) return results;
-
-  // 1. Quét Bảng Tra Cứu Kiến Thức Nhanh (5 Chuyên đề Reference Hub)
-  const refShortcuts = [
-    { kw: ['kana', 'hiragana', 'katakana', 'bang chu cai', 'bien am', 'dakuon', 'yoon', '50 am'], title: 'Bảng Chữ Cái Kana & Biến Âm (150 chữ)', sub: 'Tra Cứu Nhanh • Hiragana, Katakana, Đục âm & Ảo âm', targetId: 'ref-kana' },
-    { kw: ['luong tu', 'dem', 'counter', 'rendaku', 'josuushi', 'tsu', 'nin', 'hon', 'mai', 'hiki', 'dai'], title: 'Bảng Đếm Lượng Từ & Biến Âm Rendaku (10 nhóm)', sub: 'Tra Cứu Nhanh • Đồ vật, người, vật thon dài, máy móc, tầng lầu', targetId: 'ref-counters' },
-    { kw: ['tro tu', 'particle', 'wa ga', 'ni de', 'ni e', 'dake shika', 'kara node', 'tara nara'], title: 'Bảng Đối Chiếu 16 Cặp Trợ Từ Trọng Tâm N5 – N4', sub: 'Tra Cứu Nhanh • Phân biệt は/が, に/で, に/へ, から/ので, だけ/しか...', targetId: 'ref-particles' },
-    { kw: ['thoi gian', '5w1h', 'pho tu', 'hom nay', 'ngay mai', 'hom qua', 'tuan', 'thang', 'nam', 'itsu', 'doko', 'dare', 'nani', 'dou'], title: 'Hệ Thống Mốc Thời Gian, Phó Từ & Từ Hỏi 5W1H', sub: 'Tra Cứu Nhanh • Quá khứ - Hiện tại - Tương lai & Phó từ tần suất', targetId: 'ref-time' },
-    { kw: ['kinh ngu', 'keigo', 'sonkeigo', 'kenjougo', 'teineigo', 'tu dong tu', 'tha dong tu', 'jidoushi', 'tadoushi', 'ton trong', 'khiem nhuong'], title: 'Cặp Tự – Tha Động Từ & Bảng Kính Ngữ N4 Trọng Tâm', sub: 'Tra Cứu Nhanh • 12 cặp Tự-Tha động từ & Tôn kính ngữ / Khiêm nhường ngữ', targetId: 'ref-keigo' },
-    { kw: ['chia the', 'bang chia the', 'so tay chia the', 'cach chia', 'godan', 'ichidan', 'the te', 'the ta', 'the nai', 'the ba', 'sai khien', 'bi dong', 'menh lenh', 'cam chi'], title: 'Sổ Tay Quy Tắc & Bảng Tra Cứu Chia Thể (12 ĐT • 7 TT)', sub: 'Hướng dẫn nhận biết 3 nhóm, cách chia chi tiết & tra cứu 58 từ mẫu', targetId: 'ref-conjugation' }
-  ];
-  for (const rs of refShortcuts) {
-    if (rs.kw.some(k => k.includes(query) || query.includes(k))) {
-      pushScored({
-        category: 'Bảng Tra Cứu',
-        scope: 'ref',
-        title: rs.title,
-        sub: rs.sub,
-        targetId: rs.targetId,
-        highlight: raw,
-        score: 680
-      });
-    }
-  }
-
-  const refData = (typeof REFERENCE_HUB_DATA !== 'undefined' && REFERENCE_HUB_DATA) ? REFERENCE_HUB_DATA : null;
-  if (refData) {
-    // Quét Lượng từ
-    for (const c of (refData.counters || [])) {
-      const s = Math.max(
-        scoreMasterTextField(c.kanji, ctx, 1.5),
-        scoreMasterTextField(c.reading, ctx, 1.4),
-        scoreMasterTextField(c.meaning, ctx, 1.2)
-      );
-      if (s >= 45) {
-        pushScored({
-          category: 'Bảng Tra Cứu',
-          scope: 'ref',
-          title: `Lượng từ ${c.kanji} (${c.reading}) - ${c.meaning}`,
-          sub: `${c.usage || 'Bảng đếm lượng từ'} • Chuyên đề Lượng Từ`,
-          targetId: 'ref-counters',
-          highlight: c.kanji,
-          score: s + 120
-        });
-      }
-    }
-    // Quét 16 cặp Trợ từ
-    const allParticles = [...(refData.particles || []), ...(refData.extraParticles || []), ...(refData.focusedAdvancedParticles || [])];
-    for (const p of allParticles) {
-      if (!p) continue;
-      const s = Math.max(
-        scoreMasterTextField(p.pairTitle, ctx, 1.5),
-        scoreMasterTextField(p.keyRule, ctx, 1.1),
-        scoreMasterTextField(p.formula, ctx, 1.1)
-      );
-      if (s >= 45) {
-        pushScored({
-          category: 'Bảng Tra Cứu',
-          scope: 'ref',
-          title: `Trợ từ: ${p.pairTitle}`,
-          sub: `${(p.keyRule || '').slice(0, 58)}... • Chuyên đề Trợ Từ`,
-          targetId: 'ref-particles',
-          highlight: p.pairTitle,
-          score: s + 110
-        });
-      }
-    }
-    // Quét Kính ngữ & Tự-Tha động từ
-    for (const k of (refData.keigoTable || [])) {
-      const plain = k.dict || k.plain || '';
-      const s = Math.max(
-        scoreMasterTextField(plain, ctx, 1.4),
-        scoreMasterTextField(k.sonkeigo, ctx, 1.5),
-        scoreMasterTextField(k.kenjougo, ctx, 1.5),
-        scoreMasterTextField(k.meaning, ctx, 1.2)
-      );
-      if (s >= 45) {
-        pushScored({
-          category: 'Bảng Tra Cứu',
-          scope: 'ref',
-          title: `Kính ngữ: ${plain} ➔ ${k.sonkeigo} / ${k.kenjougo}`,
-          sub: `${k.meaning} • Bảng Kính Ngữ N4`,
-          targetId: 'ref-keigo',
-          highlight: plain,
-          score: s + 120
-        });
-      }
-    }
-    for (const tp of (refData.transitivityPairs || [])) {
-      const intr = (tp.intransitive && tp.intransitive.jp) || '';
-      const tr = (tp.transitive && tp.transitive.jp) || '';
-      const s = Math.max(
-        scoreMasterTextField(intr, ctx, 1.5),
-        scoreMasterTextField(tr, ctx, 1.5),
-        scoreMasterTextField(tp.meaning, ctx, 1.2)
-      );
-      if (s >= 45) {
-        pushScored({
-          category: 'Bảng Tra Cứu',
-          scope: 'ref',
-          title: `Tự – Tha động từ: ${intr} ⇄ ${tr}`,
-          sub: `${tp.meaning} • ${tp.ruleHint || 'Cặp động từ đối ứng'}`,
-          targetId: 'ref-keigo',
-          highlight: intr,
-          score: s + 115
-        });
-      }
-    }
-  }
-
-  // 2. Quét Bài Học, Từ Vựng & Ngữ Pháp (lessonsData)
-  if (Array.isArray(lessonsData)) {
-    lessonsData.forEach(l => {
-      const sTitle = scoreMasterTextField(l.title, ctx, 1.3);
-      if (sTitle >= 45) {
-        pushScored({ category: 'Bài Học', scope: 'vocab', title: l.title, sub: l.level, targetId: l.id, highlight: raw, score: sTitle + 80 });
-      }
-      (l.vocabulary || []).forEach(v => {
-        const cleanK = cleanSpeechText(v.kanji);
-        const sKanji = scoreMasterTextField(cleanK, ctx, 1.6);
-        const sHira = scoreMasterTextField(v.hiragana, ctx, 1.5);
-        const sMean = scoreMasterTextField(v.meaning, ctx, 1.2);
-        const bestV = Math.max(sKanji, sHira, sMean);
-        if (bestV >= 40) {
-          const hasKanji = hasKanjiCharacter(v.kanji);
-          const displayTitle = hasKanji ? `${v.kanji.replace(/<[^>]*>?/gm, '')} (${v.hiragana})` : v.hiragana;
-          const hl = sKanji >= sMean ? cleanK : (sHira >= sMean ? v.hiragana : raw);
-          pushScored({
-            category: 'Từ Vựng',
-            scope: 'vocab',
-            title: displayTitle,
-            sub: `${v.meaning} • ${l.title.split(':')[0]}`,
-            targetId: l.id,
-            highlight: hl,
-            score: bestV + 100
-          });
-        }
-      });
-      (l.grammar || []).forEach(g => {
-        const sStruct = scoreMasterTextField(g.structure, ctx, 1.5);
-        const sExp = scoreMasterTextField(g.explanation, ctx, 1.1);
-        const bestG = Math.max(sStruct, sExp);
-        if (bestG >= 40) {
-          pushScored({
-            category: 'Ngữ Pháp',
-            scope: 'grammar',
-            title: g.structure,
-            sub: `${(g.explanation || '').slice(0, 52)}...`,
-            targetId: l.id,
-            highlight: g.structure || raw,
-            score: bestG + 90
-          });
-        } else if (g.examples && Array.isArray(g.examples)) {
-          for (const ex of g.examples) {
-            if (ex.type === 'dialogue' && Array.isArray(ex.lines)) {
-              const foundLine = ex.lines.find(line =>
-                scoreMasterTextField(line.vi, ctx, 1.0) >= 45 ||
-                scoreMasterTextField(line.rawJp, ctx, 1.2) >= 45
-              );
-              if (foundLine) {
-                pushScored({
-                  category: 'Ví Dụ Ngữ Pháp',
-                  scope: 'grammar',
-                  title: foundLine.rawJp || (foundLine.jp || '').replace(/<[^>]*>?/gm, ''),
-                  sub: `${foundLine.vi} • ${g.structure.split(' ')[1] || g.structure}`,
-                  targetId: l.id,
-                  highlight: hiraQ || raw,
-                  score: 110
-                });
-                break;
-              }
-            } else {
-              if (scoreMasterTextField(ex.vi, ctx, 1.0) >= 45 || scoreMasterTextField(ex.rawJp, ctx, 1.2) >= 45) {
-                pushScored({
-                  category: 'Ví Dụ Ngữ Pháp',
-                  scope: 'grammar',
-                  title: ex.rawJp || (ex.jp || '').replace(/<[^>]*>?/gm, ''),
-                  sub: `${ex.vi} • ${g.structure.split(' ')[1] || g.structure}`,
-                  targetId: l.id,
-                  highlight: hiraQ || raw,
-                  score: 110
-                });
-                break;
-              }
-            }
-          }
-        }
-      });
-    });
-  }
-
-  // 3. Quét 50 Bài Hội Thoại Kaiwa (KAIWA_DATA / kaiwaLessonsData)
-  const kaiwaSearchMap = new Map();
-  if (typeof kaiwaLessonsData !== 'undefined' && Array.isArray(kaiwaLessonsData)) {
-    kaiwaLessonsData.forEach(kl => { if (kl && (kl.id || kl.lesson)) kaiwaSearchMap.set(kl.id || `kaiwa-${kl.lesson}`, kl); });
-  }
-  if (_rootScope && _rootScope.KAIWA_DATA && typeof _rootScope.KAIWA_DATA === 'object') {
-    Object.values(_rootScope.KAIWA_DATA).forEach(kl => { if (kl && (kl.id || kl.lesson)) kaiwaSearchMap.set(kl.id || `kaiwa-${kl.lesson}`, kl); });
-  }
-  if (kaiwaSearchMap.size > 0) {
-    kaiwaSearchMap.forEach(kl => {
-      const cleanTitleJp = stripRubyText(kl.titleJp || '');
-      const cleanContext = stripRubyText(kl.context || '');
-      const sTitle = Math.max(
-        scoreMasterTextField(cleanTitleJp, ctx, 1.5),
-        scoreMasterTextField(kl.titleVi, ctx, 1.3),
-        scoreMasterTextField(cleanContext, ctx, 1.0)
-      );
-      if (sTitle >= 45) {
-        pushScored({
-          category: 'Hội Thoại Kaiwa',
-          scope: 'kaiwa',
-          title: kl.titleVi ? `Kaiwa Bài ${kl.lesson}: ${cleanTitleJp} (${kl.titleVi})` : `Kaiwa Bài ${kl.lesson}: ${cleanTitleJp}`,
-          sub: `${cleanContext.slice(0, 56)}... • ${kl.level || 'Minna'}`,
-          targetId: kl.id || `kaiwa-${kl.lesson}`,
-          highlight: cleanTitleJp,
-          score: sTitle + 95
-        });
-      } else if (Array.isArray(kl.dialogue)) {
-        for (const dLine of kl.dialogue) {
-          const cleanLineJp = dLine.rawJp || stripRubyText(dLine.jp || '');
-          const sLine = Math.max(
-            scoreMasterTextField(cleanLineJp, ctx, 1.3),
-            scoreMasterTextField(dLine.vi, ctx, 1.1)
-          );
-          if (sLine >= 50) {
-            pushScored({
-              category: 'Hội Thoại Kaiwa',
-              scope: 'kaiwa',
-              title: cleanLineJp,
-              sub: `${dLine.vi} • Kaiwa Bài ${kl.lesson}`,
-              targetId: kl.id || `kaiwa-${kl.lesson}`,
-              highlight: cleanLineJp || raw,
-              score: sLine + 75
-            });
-            break;
-          }
-        }
-      }
-    });
-  }
-
-  // 3b. Quét các kịch bản Hội thoại Mở rộng 問題 (KAIWA_MONDAI_DATA)
-  if (_rootScope && _rootScope.KAIWA_MONDAI_DATA && typeof _rootScope.KAIWA_MONDAI_DATA === 'object') {
-    Object.entries(_rootScope.KAIWA_MONDAI_DATA).forEach(([lessonId, scenarios]) => {
-      if (!Array.isArray(scenarios)) return;
-      const lMatch = String(lessonId).match(/^kaiwa-(\d+)$/);
-      const lessonNum = lMatch ? parseInt(lMatch[1], 10) : 0;
-      for (const sc of scenarios) {
-        if (!sc || !Array.isArray(sc.dialogue)) continue;
-        const scLabel = sc.tabLabel || `問題 ${sc.mondaiNum || ''}`;
-        for (const dLine of sc.dialogue) {
-          if (!dLine || dLine.isMetaPrompt) continue;
-          const cleanLineJp = dLine.rawJp || stripRubyText(dLine.jp || '');
-          const sLine = Math.max(
-            scoreMasterTextField(cleanLineJp, ctx, 1.35),
-            scoreMasterTextField(dLine.vi, ctx, 1.15)
-          );
-          if (sLine >= 50) {
-            pushScored({
-              category: 'Hội Thoại 問題',
-              scope: 'kaiwa',
-              title: cleanLineJp,
-              sub: `${dLine.vi} • Kaiwa Bài ${lessonNum} (${scLabel})`,
-              targetId: lessonId,
-              scenarioId: sc.id,
-              highlight: cleanLineJp || raw,
-              score: sLine + 78
-            });
-            break;
-          }
-        }
-      }
-    });
-  }
-
-  // 4. Quét Chữ Hán & Mẹo Nhớ (kanjiLessonsData)
-  if (typeof kanjiLessonsData !== 'undefined' && Array.isArray(kanjiLessonsData)) {
-    kanjiLessonsData.forEach(kl => {
-      if (normalizeSearch(kl.title).includes(query) || 'chu han'.includes(query) || 'kanji'.includes(query) || 'meo nho'.includes(query)) {
-        pushScored({
-          category: 'Chữ Hán & Mẹo Nhớ',
-          scope: 'kanji',
-          title: kl.title,
-          sub: `${kl.items.length} chữ Hán • ${kl.level}`,
-          targetId: kl.id,
-          highlight: raw,
-          score: 120
-        });
-      }
-      (kl.items || []).forEach(item => {
-        const itemWord = item.word || item.kanji || '';
-        const sChar = scoreMasterTextField(itemWord, ctx, 1.7);
-        const sRead = scoreMasterTextField(item.reading, ctx, 1.5);
-        const sHV = scoreMasterTextField(item.hanViet, ctx, 1.5);
-        const sMean = scoreMasterTextField(item.meaning, ctx, 1.2);
-        const sMnem = scoreMasterTextField(item.mnemonic, ctx, 0.9);
-        const bestK = Math.max(sChar, sRead, sHV, sMean, sMnem);
-        if (bestK >= 40) {
-          const displayWord = item.word || item.kanji;
-          const displayReading = item.reading ? ` [${item.reading}]` : '';
-          const cleanMnemonic = (item.mnemonic || '').replace(/【.*?】\s*:?/g, '').replace(/\n/g, ' ').replace(/\s+/g, ' ').trim();
-          pushScored({
-            category: 'Chữ Hán & Mẹo Nhớ',
-            scope: 'kanji',
-            title: `${displayWord}${displayReading} (${item.hanViet}) - ${(item.meaning || '').slice(0, 35)}`,
-            sub: `Mẹo nhớ: ${cleanMnemonic.slice(0, 50)}... • Bài ${kl.lesson}`,
-            targetId: kl.id,
-            highlight: displayWord,
-            score: bestK + 95
-          });
-        }
-      });
-    });
-  }
-
-  // 5. Quét Bộ Thủ (radicalsData)
-  if (typeof radicalsData !== 'undefined' && Array.isArray(radicalsData)) {
-    radicalsData.forEach(group => {
-      if (normalizeSearch(group.title).includes(query) || 'bo thu'.includes(query)) {
-        pushScored({ category: 'Bộ Thủ', scope: 'radical', title: group.title, sub: `${group.items.length} bộ thủ chuẩn`, targetId: group.id, highlight: raw, score: 115 });
-      }
-      (group.items || []).forEach(rad => {
-        const sChar = rad.character === raw ? 350 : (rad.character.includes(raw) ? 180 : 0);
-        const sName = scoreMasterTextField(rad.name, ctx, 1.5);
-        const sMean = scoreMasterTextField(rad.meaning, ctx, 1.3);
-        const bestR = Math.max(sChar, sName, sMean);
-        if (bestR >= 45) {
-          pushScored({
-            category: 'Bộ Thủ',
-            scope: 'radical',
-            title: `${rad.character} ${rad.name} - ${rad.meaning}`,
-            sub: `${group.title} • ${(rad.kanjiMeaning || '').slice(0, 45)}...`,
-            targetId: group.id,
-            highlight: rad.character,
-            score: bestR + 90
-          });
-        }
-      });
-    });
-  }
-
-  // 6. Quét Đọc Hiểu Dokkai (dokkaiData)
-  if (Array.isArray(dokkaiData)) {
-    dokkaiData.forEach(d => {
-      const sTitle = Math.max(scoreMasterTextField(d.title, ctx, 1.3), scoreMasterTextField(d.subTitle, ctx, 1.3));
-      const sPass = scoreMasterTextField(d.passage, ctx, 1.1);
-      const sTrans = scoreMasterTextField(d.translation, ctx, 1.0);
-      const bestD = Math.max(sTitle, sPass, sTrans);
-      if (bestD >= 45) {
-        let snippet = d.subTitle;
-        if (sPass >= sTitle && d.passage) {
-          snippet = d.passage.replace(/<[^>]*>?/gm, '').slice(0, 50) + '...';
-        } else if (sTrans >= sTitle && d.translation) {
-          snippet = d.translation.slice(0, 50) + '...';
-        }
-        pushScored({ category: 'Đọc Hiểu', scope: 'dokkai', title: d.title, sub: snippet, targetId: d.id, highlight: raw, score: bestD + 70 });
-      }
-    });
-  }
-
-  // 7. Quét Bài Tập Trắc Nghiệm (practiceQuizData) & Phòng Thi JLPT
-  if (typeof practiceQuizData !== 'undefined') {
-    Object.keys(practiceQuizData).forEach(qId => {
-      const i = qId.replace('quiz-', '');
-      const qList = practiceQuizData[qId] || [];
-      if ('bai tap'.includes(query) || 'quiz'.includes(query) || 'luyen tap'.includes(query) || `bai ${i}` === query) {
-        pushScored({ category: 'Luyện Tập', scope: 'quiz', title: `Bài Tập Trắc Nghiệm Bài ${i}`, sub: `${qList.length} câu • Trọng tâm bài ${i}`, targetId: qId, highlight: raw, score: 110 });
-      } else {
-        for (let idx = 0; idx < qList.length; idx++) {
-          const q = qList[idx];
-          const sQ = Math.max(scoreMasterTextField(q.question, ctx, 1.1), scoreMasterTextField(q.explanation, ctx, 0.9));
-          if (sQ >= 50) {
-            pushScored({ category: 'Câu Hỏi Trắc Nghiệm', scope: 'quiz', title: `Bài ${i} - Câu ${idx + 1}`, sub: (q.question || '').slice(0, 50) + '...', targetId: qId, highlight: raw, score: sQ + 55 });
-            break;
-          }
-        }
-      }
-    });
-  }
-
-  if ('jlpt'.includes(query) || 'de thi'.includes(query) || 'thi thu'.includes(query) || query === 'n5' || query === 'n4') {
-    pushScored({
-      category: 'Đề Thi JLPT',
-      scope: 'exam',
-      title: 'Phòng Thi Thử & Khảo Thí JLPT N5 – N4 (50 Đề)',
-      sub: '25 đề N5 & 25 đề N4 có đồng hồ đếm ngược và giải thích chi tiết',
-      targetId: 'exam',
-      highlight: '',
-      score: 450
-    });
-  }
-
-  // 8. Quét Chỉ mục nén SEARCH_INDEX cho các bài học chưa nạp
-  if (typeof SEARCH_INDEX !== 'undefined' && Array.isArray(SEARCH_INDEX)) {
-    const loadedLessonIds = new Set((Array.isArray(lessonsData) ? lessonsData : []).map(l => l.id));
-    SEARCH_INDEX.forEach(([type, lessonId, text1, text2, meaning]) => {
-      if (loadedLessonIds.has(lessonId)) return;
-      const lessonNum = lessonId.replace(/^(?:bai|lesson)-/, '');
-      if (type === 'v') {
-        const sK = scoreMasterTextField(text1, ctx, 1.6);
-        const sH = scoreMasterTextField(text2, ctx, 1.5);
-        const sM = scoreMasterTextField(meaning, ctx, 1.2);
-        const best = Math.max(sK, sH, sM);
-        if (best >= 40) {
-          const displayTitle = text1 ? `${text1} (${text2})` : text2;
-          pushScored({ category: 'Từ Vựng', scope: 'vocab', title: displayTitle, sub: `${meaning} • Bài ${lessonNum}`, targetId: lessonId, highlight: text1 || text2 || raw, score: best + 95 });
-        }
-      } else if (type === 'g') {
-        const sG = Math.max(scoreMasterTextField(text1, ctx, 1.5), scoreMasterTextField(meaning, ctx, 1.1));
-        if (sG >= 40) {
-          pushScored({ category: 'Ngữ Pháp', scope: 'grammar', title: text1, sub: `${(meaning || '').slice(0, 45)}... • Bài ${lessonNum}`, targetId: lessonId, highlight: text1 || raw, score: sG + 85 });
-        }
-      }
-    });
-  }
-
-  // 9. Quét các phân hệ mở rộng đã đăng ký qua ModuleRegistry (Plugin Architecture)
-  if (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.runRegisteredSearchProviders === 'function') {
-    const pluginResults = NavigationEngine.runRegisteredSearchProviders({
-      keyword,
-      effectiveRaw: ctx.effectiveRaw,
-      queryLower: raw,
-      queryNoTone: query,
-      hasTone: ctx.hasTone,
-      phonetics: ctx.phonetics,
-      deinflected: ctx.deinflected,
-      activeScope,
-      dsl: ctx.dsl,
-      scoreText: (txt, weight) => scoreMasterTextField(txt, ctx, weight),
-      root: _rootScope
-    });
-    if (Array.isArray(pluginResults)) {
-      pluginResults.forEach(item => pushScored(item));
-    }
-  }
-
-  results.sort((a, b) => (b.score || 0) - (a.score || 0));
-  return results;
+  return [];
 }
 
 function initQuickSearch() {
-  const container = document.getElementById('header-search-container');
-  const input = document.getElementById('quick-search-input');
-  const dropdown = document.getElementById('search-dropdown');
-  const list = document.getElementById('search-results-list');
-  const label = document.getElementById('search-count-label');
-  const clearBtn = document.getElementById('search-clear-btn');
-  const voiceBtn = document.getElementById('search-voice-btn');
-  const hwBtn = document.getElementById('search-dropdown-hw-btn');
-  if (!input || !dropdown || !list) return;
-
-  let headerSpeechRecognition = null;
-  let isHeaderVoiceListening = false;
-  let headerSilenceTimer = null;
-
-  const resetHeaderSilenceTimer = () => {
-    if (headerSilenceTimer) clearTimeout(headerSilenceTimer);
-    headerSilenceTimer = setTimeout(() => {
-      stopHeaderVoiceSearch();
-    }, 5000);
-  };
-
-  const stopHeaderVoiceSearch = () => {
-    isHeaderVoiceListening = false;
-    if (headerSilenceTimer) {
-      clearTimeout(headerSilenceTimer);
-      headerSilenceTimer = null;
-    }
-    if (voiceBtn) {
-      voiceBtn.classList.remove('listening');
-      voiceBtn.title = 'Tra cứu bằng giọng nói (Tiếng Nhật / Tiếng Việt)';
-    }
-    if (headerSpeechRecognition) {
-      try {
-        headerSpeechRecognition.onend = null;
-        headerSpeechRecognition.onerror = null;
-        headerSpeechRecognition.onresult = null;
-        headerSpeechRecognition.abort();
-      } catch (err) {}
-      headerSpeechRecognition = null;
-    }
-    if (container && !input.value.trim() && !dropdown.classList.contains('active')) {
-      container.classList.remove('mobile-active');
-    }
-  };
-
-  window.stopHeaderVoiceSearch = stopHeaderVoiceSearch;
-
-  const isMobileVoiceDevice = () => {
-    const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
-    return /Android|iPhone|iPad|iPod/i.test(ua) ||
-      (/Macintosh/i.test(ua) && typeof navigator !== 'undefined' && navigator.maxTouchPoints > 1);
-  };
-
-  const getVoiceInsecureMessage = () => {
-    if (typeof window === 'undefined' || !window.location) return '';
-    if (window.location.protocol === 'file:') {
-      return 'Trình duyệt chặn Micro khi mở file://. Hãy chạy qua web server cục bộ hoặc HTTPS.';
-    }
-    const host = window.location.hostname;
-    if (window.isSecureContext === false && host !== 'localhost' && host !== '127.0.0.1') {
-      return 'Micro trên điện thoại/tablet yêu cầu kết nối HTTPS bảo mật.';
-    }
-    return '';
-  };
-
-  const startHeaderVoiceSearch = () => {
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) {
-      const msg = 'Trình duyệt của bạn chưa hỗ trợ nhận giọng nói. Bạn có thể dùng micro trên bàn phím ảo hoặc trình duyệt Chrome/Safari.';
-      if (typeof showToast === 'function') showToast(msg);
-      else alert(msg);
-      return;
-    }
-
-    const insecureMsg = getVoiceInsecureMessage();
-    if (insecureMsg) {
-      if (typeof showToast === 'function') showToast(insecureMsg);
-      else alert(insecureMsg);
-      return;
-    }
-
-    stopHeaderVoiceSearch();
-    window.KaiwaEngine?.cancelRecording?.();
-    stopMaziiVoiceSearch(true);
-
-    try {
-      const isMobileVoice = isMobileVoiceDevice();
-      headerSpeechRecognition = new SpeechRec();
-      headerSpeechRecognition.lang = (typeof maziiVoiceLang === 'string' && maziiVoiceLang) ? maziiVoiceLang : 'ja-JP';
-      headerSpeechRecognition.continuous = true;
-      if (isMobileVoice) headerSpeechRecognition.continuous = false;
-      headerSpeechRecognition.interimResults = true;
-      headerSpeechRecognition.maxAlternatives = 3;
-
-      isHeaderVoiceListening = true;
-      if (voiceBtn) {
-        voiceBtn.classList.add('listening');
-        voiceBtn.title = 'Đang lắng nghe... Bấm để dừng';
-      }
-
-      if (container && window.innerWidth <= 768) {
-        container.classList.add('mobile-active');
-      }
-
-      headerSpeechRecognition.onstart = () => {
-        resetHeaderSilenceTimer();
-      };
-
-      headerSpeechRecognition.onresult = (event) => {
-        resetHeaderSilenceTimer();
-        let interim = '';
-        let final = '';
-        for (let i = 0; i < event.results.length; ++i) {
-          const item = event.results[i];
-          if (item.isFinal) {
-            final += (item[0] && item[0].transcript) || '';
-          } else {
-            interim += (item[0] && item[0].transcript) || '';
-          }
-        }
-        const text = (final || interim).trim();
-        if (text) {
-          input.value = text;
-          if (clearBtn) clearBtn.style.display = 'inline-flex';
-          input.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-      };
-
-      headerSpeechRecognition.onerror = (event) => {
-        const code = event && event.error;
-        console.warn('[HeaderVoiceSearch] Lỗi nhận diện:', code);
-        if (code === 'no-speech') {
-          if (isMobileVoice && typeof showToast === 'function') {
-            showToast('Chưa nghe thấy giọng nói. Hãy chạm Micro và nói lại gần hơn.');
-          }
-          if (!isMobileVoice) return;
-        } else if (code === 'not-allowed' || code === 'service-not-allowed') {
-          if (typeof showToast === 'function') {
-            showToast('Micro đang bị chặn quyền. Vui lòng cấp quyền Micro trong cài đặt trình duyệt.');
-          }
-        } else if (code === 'audio-capture') {
-          if (typeof showToast === 'function') {
-            showToast('Không thể mở Micro. Hãy kiểm tra mic có đang bị ứng dụng khác sử dụng.');
-          }
-        } else if (code === 'network') {
-          if (typeof showToast === 'function') {
-            showToast('Không kết nối được dịch vụ nhận giọng. Hãy kiểm tra mạng.');
-          }
-        }
-        stopHeaderVoiceSearch();
-      };
-
-      headerSpeechRecognition.onend = () => {
-        stopHeaderVoiceSearch();
-      };
-
-      headerSpeechRecognition.start();
-      resetHeaderSilenceTimer();
-    } catch (err) {
-      console.warn('[HeaderVoiceSearch] Không thể khởi động mic:', err);
-      if (typeof showToast === 'function') {
-        showToast('Không thể khởi động Micro trên trình duyệt này.');
-      }
-      stopHeaderVoiceSearch();
-    }
-  };
-
-  if (voiceBtn && voiceBtn.addEventListener) {
-    voiceBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (isHeaderVoiceListening) {
-        stopHeaderVoiceSearch();
-      } else {
-        startHeaderVoiceSearch();
-      }
-    });
-  }
-
-  if (hwBtn && hwBtn.addEventListener) {
-    hwBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      stopHeaderVoiceSearch();
-      dropdown.classList.remove('active');
-      if (container) container.classList.remove('mobile-active');
-      const curVal = input.value.trim();
-      if (typeof openMaziiWithQuery === 'function') {
-        openMaziiWithQuery(curVal, 'kanji', true);
-      } else if (typeof switchModule === 'function') {
-        switchModule('mazii-dict');
-      }
-    });
-  }
-
-  let searchTimer = null;
-  let selectedIndex = -1;
-  let searchRequestId = 0;
-  let activeSearchScope = 'all';
-
-  const SEARCH_SCOPE_TABS = [
-    { id: 'all', label: 'Tất cả' },
-    { id: 'vocab', label: 'Từ vựng' },
-    { id: 'kanji', label: 'Chữ Hán' },
-    { id: 'grammar', label: 'Ngữ pháp' },
-    { id: 'kaiwa', label: 'Kaiwa' },
-    { id: 'ref', label: 'Tra cứu' }
-  ];
-
-  const renderScopeChipsBar = (currentScope) => {
-    const pluginTabs = (typeof NavigationEngine !== 'undefined' && typeof NavigationEngine.getRegisteredSearchScopes === 'function')
-      ? NavigationEngine.getRegisteredSearchScopes().filter(p => !SEARCH_SCOPE_TABS.some(b => b.id === p.id))
-      : [];
-    const allTabs = pluginTabs.length > 0 ? [...SEARCH_SCOPE_TABS, ...pluginTabs] : SEARCH_SCOPE_TABS;
-    const chips = allTabs.map(t => (
-      `<button type="button" class="search-scope-chip ${currentScope === t.id ? 'is-active' : ''}" data-search-scope="${escapeHtml(t.id)}">${escapeHtml(t.label)}</button>`
-    )).join('');
-    return `<div class="search-scope-bar" role="tablist" aria-label="Bộ lọc chuyên mục tìm kiếm">${chips}</div>`;
-  };
-
-  const renderIdleSearchPalette = () => {
-    const history = getQuickSearchHistory();
-    const historyHtml = history.length > 0 ? `
-      <div class="search-section-divider">
-        <div class="search-section-title" style="justify-content:space-between;">
-          <span>Tra cứu gần đây</span>
-          <button type="button" class="search-clear-history-btn" data-action="clear-search-history">Xóa lịch sử</button>
-        </div>
-      </div>
-      <div class="search-history-chips">
-        ${history.map(h => `<button type="button" class="search-history-pill" data-history-query="${escapeHtml(h)}">${escapeHtml(h)}</button>`).join('')}
-      </div>
-    ` : '';
-
-    const quickShortcuts = [
-      { label: 'Bảng Kana (150 chữ)', target: 'ref-kana', badge: 'Tra cứu' },
-      { label: '16 Cặp Trợ Từ N5–N4', target: 'ref-particles', badge: 'Tra cứu' },
-      { label: 'Lượng Từ & Biến Âm', target: 'ref-counters', badge: 'Tra cứu' },
-      { label: 'Tự–Tha Động Từ & Kính Ngữ', target: 'ref-keigo', badge: 'Tra cứu' },
-      { label: 'Sổ Tay Chia Thể (12 ĐT • 7 TT)', target: 'ref-conjugation', badge: 'Tra cứu' },
-      { label: 'Hội Thoại Kaiwa Bài 1', target: 'kaiwa-1', badge: 'Kaiwa' },
-      { label: 'Phòng Thi Thử JLPT N5–N4', target: 'exam', badge: 'Thi thử' }
-    ];
-
-    return `
-      ${renderScopeChipsBar(activeSearchScope)}
-      ${historyHtml}
-      <div class="search-section-divider">
-        <div class="search-section-title">
-          <span>Lối Tắt &amp; Cú Pháp Tìm Kiếm Master</span>
-        </div>
-      </div>
-      <div class="search-dsl-hints">
-        <span class="search-dsl-tag" data-dsl-insert="watashi">Gõ Romaji: <strong>watashi</strong> ➔ わたし</span>
-        <span class="search-dsl-tag" data-dsl-insert="食べて">Gõ thể chia: <strong>食べて</strong> ➔ 食べる</span>
-        <span class="search-dsl-tag" data-dsl-insert="bài 15">Lệnh nhanh: <strong>bài 15</strong>, <strong>kaiwa 5</strong></span>
-      </div>
-      ${quickShortcuts.map((s, idx) => `
-        <div class="search-result-item" data-index="${idx}" data-target="${s.target}" data-highlight="">
-          <div class="search-item-left">
-            <div class="search-item-main">${escapeHtml(s.label)}</div>
-          </div>
-          <span class="search-badge">${escapeHtml(s.badge)}</span>
-        </div>
-      `).join('')}
-    `;
-  };
-
-  if (input.addEventListener) {
-    input.addEventListener('focus', () => {
-      if (typeof SEARCH_INDEX === 'undefined' && typeof NavigationEngine !== 'undefined') {
-        NavigationEngine.loadScriptAsync('data/search_index.js');
-      }
-      prefetchRemainingDataForSearch();
-      if (window.innerWidth <= 768 && container) {
-        container.classList.add('mobile-active');
-      }
-
-      if (input.value.trim()) {
-        dropdown.classList.add('active');
-      } else {
-        list.innerHTML = renderIdleSearchPalette();
-        dropdown.classList.add('active');
-      }
-    });
-
-    input.addEventListener('blur', () => {
-      setTimeout(() => {
-        if (!input.value.trim() && container && !dropdown.classList.contains('active')) {
-          container.classList.remove('mobile-active');
-        }
-      }, 200);
-    });
-  }
-
-  if (clearBtn && clearBtn.addEventListener) {
-    clearBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      stopHeaderVoiceSearch();
-      input.value = '';
-      activeSearchScope = 'all';
-      clearBtn.style.display = 'none';
-      list.innerHTML = renderIdleSearchPalette();
-      if (label) label.textContent = 'Nhập từ khóa để tra cứu';
-      input.focus();
-    });
-  }
-
-  const renderAutoTranslationContent = (card, meanEl, trans) => {
-    const isJapaneseTarget = trans.targetLang === 'ja';
-    const pillEl = card ? card.querySelector('.search-hero-pill') : null;
-    if (pillEl) {
-      if (trans.source === 'phrasebook') {
-        pillEl.textContent = 'Chuẩn ngữ cảnh';
-        pillEl.classList.add('search-hero-pill--curated');
-      } else {
-        pillEl.textContent = 'Dịch tự động';
-        pillEl.classList.remove('search-hero-pill--curated');
-      }
-    }
-
-    if (isJapaneseTarget) {
-      const termEl = card ? card.querySelector('.search-dict-term--hero') : null;
-      if (termEl) {
-        termEl.textContent = trans.translated;
-        termEl.setAttribute('lang', 'ja');
-      }
-      const subReading = [trans.kana, trans.transliteration].filter(Boolean).join(' • ');
-      let meanHtml = subReading ? `<div class="search-dict-trans-romaji">${escapeHtml(subReading)}</div>` : '';
-      if (trans.nuance) {
-        meanHtml += `<div class="search-dict-trans-note">${escapeHtml(trans.nuance)}</div>`;
-      }
-      meanEl.innerHTML = meanHtml;
-    } else {
-      let meanHtml = `<div class="search-dict-trans-result">${escapeHtml(trans.translated)}</div>`;
-      const subReading = [trans.kana && trans.kana !== trans.original ? trans.kana : '', trans.transliteration].filter(Boolean).join(' • ');
-      if (subReading) {
-        meanHtml += `<div class="search-dict-trans-romaji">${escapeHtml(subReading)}</div>`;
-      }
-      if (trans.nuance) {
-        meanHtml += `<div class="search-dict-trans-note">${escapeHtml(trans.nuance)}</div>`;
-      }
-      meanEl.innerHTML = meanHtml;
-    }
-
-    if (card) {
-      const audioBtn = card.querySelector('.search-dict-audio-btn');
-      if (audioBtn) {
-        const speakWord = isJapaneseTarget ? trans.translated : (trans.ja || trans.kana || trans.original);
-        audioBtn.setAttribute('data-speak-word', speakWord);
-        audioBtn.setAttribute('data-speak-lang', 'ja');
-        audioBtn.setAttribute('title', `Phát âm tiếng Nhật: ${speakWord}`);
-        audioBtn.style.display = 'inline-flex';
-      }
-    }
-  };
-
-  const classifyQuickSearchHero = (effectiveQuery, dictWords, dictKanjis, topDictScore) => {
-    const de = typeof DictionaryEngine !== 'undefined' ? DictionaryEngine : null;
-    const phraseHit = (de && typeof de.lookupContextualPhrase === 'function')
-      ? de.lookupContextualPhrase(effectiveQuery)
-      : null;
-    if (phraseHit) {
-      return { mode: 'phrasebook', phraseHit };
-    }
-
-    const hasJp = /[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf]/.test(effectiveQuery);
-    const isRomaji = !hasJp && Boolean(de && typeof de.isLikelyRomaji === 'function' && de.isLikelyRomaji(effectiveQuery));
-    const wordTokens = effectiveQuery.trim().split(/\s+/).filter(Boolean);
-    const hasDictHits = dictWords.length > 0 || dictKanjis.length > 0;
-    const hasStrongDictHit = hasDictHits && topDictScore >= 140;
-
-    const isGenuineSentence =
-      (hasJp && (effectiveQuery.length >= 7 || /[。、？！?!]/.test(effectiveQuery)) && topDictScore < 200)
-      || (!hasJp && !isRomaji && wordTokens.length >= 3)
-      || (isRomaji && wordTokens.length >= 2);
-
-    if (isGenuineSentence) return { mode: 'auto-translate', phraseHit: null };
-    if (hasStrongDictHit) return { mode: 'dict-first', phraseHit: null };
-    if (!hasDictHits) return { mode: 'auto-translate', phraseHit: null };
-    return { mode: 'dict-first', phraseHit: null };
-  };
-
-  const triggerSearchAutoTranslate = (queryText, reqId) => {
-    if (typeof DictionaryEngine === 'undefined' || typeof DictionaryEngine.translateText !== 'function') {
-      return;
-    }
-    const safeQuery = queryText.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-    const fallbackHtml = `<span style="color:var(--text-muted);font-size:12px;">Tra cứu nghĩa đầy đủ, chữ Hán &amp; ngữ pháp trực tuyến</span>`;
-    DictionaryEngine.translateText(queryText).then(trans => {
-      if (reqId !== searchRequestId) return;
-      const meanEl = list.querySelector(`.search-dict-auto-mean[data-query="${safeQuery}"]`);
-      if (!meanEl) return;
-      if (!trans || !trans.translated) {
-        meanEl.innerHTML = fallbackHtml;
-        return;
-      }
-
-      const card = meanEl.closest('.search-dict-card');
-      renderAutoTranslationContent(card, meanEl, trans);
-    }).catch(() => {
-      if (reqId !== searchRequestId) return;
-      const meanEl = list.querySelector(`.search-dict-auto-mean[data-query="${safeQuery}"]`);
-      if (meanEl) {
-        meanEl.innerHTML = fallbackHtml;
-      }
-    });
-  };
-
-  const updateSelectedIndex = (items) => {
-    items.forEach((item, idx) => {
-      const isSelected = idx === selectedIndex;
-      item.classList.toggle('keyboard-selected', isSelected);
-      if (isSelected && item.scrollIntoView) {
-        item.scrollIntoView({ block: 'nearest' });
-      }
-    });
-  };
-
-  if (list.addEventListener) {
-    list.addEventListener('click', (e) => {
-      const scopeChip = e.target.closest ? e.target.closest('.search-scope-chip') : null;
-      if (scopeChip) {
-        e.stopPropagation();
-        const nextScope = scopeChip.getAttribute('data-search-scope') || 'all';
-        activeSearchScope = nextScope;
-        if (input.value.trim()) {
-          input.dispatchEvent(new Event('input', { bubbles: true }));
-        } else {
-          list.innerHTML = renderIdleSearchPalette();
-        }
-        return;
-      }
-
-      const clearHistoryBtn = e.target.closest ? e.target.closest('[data-action="clear-search-history"]') : null;
-      if (clearHistoryBtn) {
-        e.stopPropagation();
-        clearQuickSearchHistory();
-        list.innerHTML = renderIdleSearchPalette();
-        return;
-      }
-
-      const historyPill = e.target.closest ? e.target.closest('.search-history-pill') : null;
-      if (historyPill) {
-        e.stopPropagation();
-        const q = historyPill.getAttribute('data-history-query') || '';
-        if (q) {
-          input.value = q;
-          if (clearBtn) clearBtn.style.display = 'inline-flex';
-          input.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-        return;
-      }
-
-      const dslTag = e.target.closest ? e.target.closest('.search-dsl-tag') : null;
-      if (dslTag) {
-        e.stopPropagation();
-        const sample = dslTag.getAttribute('data-dsl-insert') || '';
-        if (sample) {
-          input.value = sample;
-          if (clearBtn) clearBtn.style.display = 'inline-flex';
-          input.focus();
-          input.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-        return;
-      }
-
-      const audioBtn = e.target.closest ? e.target.closest('.search-dict-audio-btn') : null;
-      if (audioBtn) {
-        e.stopPropagation();
-        const wordToSpeak = audioBtn.getAttribute('data-speak-word');
-        const speakLang = audioBtn.getAttribute('data-speak-lang');
-        if (speakLang === 'vi') {
-          if (typeof window !== 'undefined' && window.speechSynthesis) {
-            try {
-              window.speechSynthesis.cancel();
-              const u = new SpeechSynthesisUtterance(wordToSpeak);
-              u.lang = 'vi-VN';
-              window.speechSynthesis.speak(u);
-            } catch (err) {
-              console.warn('[Search] TTS Vi error:', err);
-            }
-          }
-        } else if (wordToSpeak && typeof speakJapanese === 'function') {
-          speakJapanese(wordToSpeak, audioBtn, e);
-        }
-        return;
-      }
-
-      const dictOpenBtn = e.target.closest ? e.target.closest('.search-dict-open-btn') : null;
-      const dictCard = e.target.closest ? e.target.closest('.search-dict-card') : null;
-      if (dictOpenBtn || dictCard) {
-        const query = (dictOpenBtn && dictOpenBtn.getAttribute('data-mazii-query'))
-          || (dictCard && dictCard.getAttribute('data-dict-word'))
-          || input.value.trim();
-        saveQuickSearchHistory(query);
-        dropdown.classList.remove('active');
-        if (container) container.classList.remove('mobile-active');
-        if (typeof openMaziiWithQuery === 'function') {
-          openMaziiWithQuery(query);
-        } else {
-          switchModule('mazii-dict');
-        }
-        return;
-      }
-
-      const item = e.target.closest ? e.target.closest('.search-result-item') : null;
-      if (!item) return;
-
-      if (input.value.trim()) {
-        saveQuickSearchHistory(input.value.trim());
-      }
-
-      const maziiQuery = item.getAttribute('data-mazii-query');
-      if (maziiQuery) {
-        dropdown.classList.remove('active');
-        if (container) container.classList.remove('mobile-active');
-        if (typeof openMaziiWithQuery === 'function') {
-          openMaziiWithQuery(maziiQuery);
-        } else {
-          switchModule('mazii-dict');
-        }
-        return;
-      }
-
-      const targetId = item.getAttribute('data-target');
-      const highlight = decodeURIComponent(item.getAttribute('data-highlight') || '');
-      const scenarioId = item.getAttribute('data-scenario') || '';
-      if (container) container.classList.remove('mobile-active');
-      handleSearchClick(targetId, highlight, { scenarioId });
-    });
-  }
-
-  if (input.addEventListener) {
-    input.addEventListener('input', (e) => {
-      clearTimeout(searchTimer);
-      const val = e.target.value.trim();
-      selectedIndex = -1;
-
-      if (clearBtn) {
-        clearBtn.style.display = val ? 'inline-flex' : 'none';
-      }
-
-      if (!val) {
-        list.innerHTML = renderIdleSearchPalette();
-        dropdown.classList.add('active');
-        if (label) label.textContent = 'Nhập từ khóa để tra cứu';
-        return;
-      }
-
-      searchTimer = setTimeout(() => {
-        const currentReqId = ++searchRequestId;
-        const ctx = getMasterSearchContext(val);
-        const effectiveScope = ctx.dsl.scope !== 'all' ? ctx.dsl.scope : activeSearchScope;
-        const effectiveQuery = ctx.effectiveRaw || val;
-
-        let dictWords = [];
-        let dictKanjis = [];
-        let topDictScore = 0;
-        let deinflectedHints = ctx.deinflected || [];
-        if (typeof searchInternalDictionary === 'function') {
-          if (effectiveScope === 'all' || effectiveScope === 'vocab') {
-            const dictRes = searchInternalDictionary(effectiveQuery, 'word');
-            if (dictRes && Array.isArray(dictRes.data)) {
-              dictWords = dictRes.data.slice(0, 3);
-              if (typeof dictRes.topScore === 'number') {
-                topDictScore = Math.max(topDictScore, dictRes.topScore);
-              }
-            }
-          }
-          if (effectiveScope === 'all' || effectiveScope === 'kanji') {
-            const kanjiRes = searchInternalDictionary(effectiveQuery, 'kanji');
-            if (kanjiRes && Array.isArray(kanjiRes.data)) {
-              dictKanjis = kanjiRes.data.slice(0, 2);
-              if (dictKanjis.length > 0 && topDictScore < 140) {
-                topDictScore = Math.max(topDictScore, 140);
-              }
-            }
-          }
-        }
-
-        const lessonResults = searchEverything(val, activeSearchScope);
-
-        dropdown.classList.add('active');
-
-        const heroDecision = classifyQuickSearchHero(effectiveQuery, dictWords, dictKanjis, topDictScore);
-        const showHeroCard = (effectiveScope === 'all' || effectiveScope === 'vocab' || effectiveScope === 'kanji')
-          && (heroDecision.mode === 'phrasebook' || heroDecision.mode === 'auto-translate');
-        const needAutoTranslate = heroDecision.mode === 'auto-translate' && showHeroCard;
-
-        const totalMatches = dictWords.length + dictKanjis.length + lessonResults.length + (showHeroCard ? 1 : 0);
-        if (label) {
-          label.textContent = totalMatches > 0
-            ? `Tìm thấy ${totalMatches} kết quả cho "${val}":`
-            : `Kết quả cho "${val}":`;
-        }
-
-        let html = renderScopeChipsBar(effectiveScope);
-
-        const topD = deinflectedHints.find(d => d && d.verified)
-          || deinflectedHints.find(d => d && (d.confidence || 0) >= 0.85);
-        const isSingleWordDeinflect = !/\s/.test(effectiveQuery) && !/[。、？！?!]/.test(effectiveQuery);
-        if (isSingleWordDeinflect && heroDecision.mode !== 'phrasebook' && topD && (effectiveScope === 'all' || effectiveScope === 'vocab' || effectiveScope === 'grammar')) {
-          html += `
-            <div class="search-deinflect-banner" data-mazii-query="${escapeHtml(topD.root)}">
-              <span class="search-deinflect-badge">Khử chia thể AI</span>
-              <span class="search-deinflect-text">
-                <strong lang="ja">${escapeHtml(effectiveQuery)}</strong> ➔ Gốc từ điển: <strong class="search-deinflect-root" lang="ja">${escapeHtml(topD.root)}</strong>
-                <small>(${escapeHtml(topD.formLabel)})</small>
-              </span>
-            </div>
-          `;
-        }
-
-        if (effectiveScope === 'all' || effectiveScope === 'vocab' || effectiveScope === 'kanji') {
-          if (showHeroCard) {
-            const initialHeroTerm = (heroDecision.mode === 'phrasebook' && heroDecision.phraseHit && heroDecision.phraseHit.targetLang === 'ja')
-              ? heroDecision.phraseHit.translated
-              : effectiveQuery;
-            html += `
-              <div class="search-dict-card search-dict-card--hero" data-dict-word="${escapeHtml(effectiveQuery)}">
-                <div class="search-hero-layout">
-                  <div class="search-hero-left">
-                    <span class="search-hero-pill">${heroDecision.mode === 'phrasebook' ? 'Chuẩn ngữ cảnh' : 'Dịch tự động'}</span>
-                    <div class="search-dict-term search-dict-term--hero">${escapeHtml(initialHeroTerm)}</div>
-                    <div class="search-dict-mean-row search-dict-auto-mean" data-query="${escapeHtml(effectiveQuery)}">
-                      <span style="color:var(--text-muted);font-style:italic;">Đang dịch...</span>
-                    </div>
-                    <div class="search-hero-footer">
-                      <button type="button" class="search-dict-open-btn search-dict-open-btn--hero" data-mazii-query="${escapeHtml(effectiveQuery)}" title="Xem chi tiết &amp; nét viết trong Từ điển">Mở từ điển đầy đủ →</button>
-                    </div>
-                  </div>
-                  <div class="search-hero-right">
-                    <button type="button" class="search-dict-audio-btn search-dict-audio-btn--hero" data-speak-word="" title="Phát âm" aria-label="Phát âm" style="display:none;">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            `;
-          } else if (dictWords.length > 0 || dictKanjis.length > 0) {
-            html += `
-              <div class="search-section-divider">
-                <div class="search-section-title">
-                  <span class="search-section-icon">${APP_ICONS.book || '📖'}</span>
-                  <span>Từ Điển Nhật - Việt</span>
-                </div>
-              </div>
-            `;
-          }
-
-          if (dictWords.length > 0 || dictKanjis.length > 0) {
-            dictWords.forEach(dw => {
-              const primaryMean = (dw.means && dw.means[0] && dw.means[0].mean) || '';
-              const kindTag = (dw.means && dw.means[0] && dw.means[0].kind && dw.means[0].kind !== 'Từ vựng') ? `[${dw.means[0].kind}] ` : '';
-              const deinflectTag = dw.deinflectNote ? `<span class="search-deinflect-mini">${escapeHtml(dw.deinflectNote)}</span>` : '';
-              html += `
-                <div class="search-dict-card" data-dict-word="${escapeHtml(dw.word)}">
-                  <div class="search-dict-main-row">
-                    <div class="search-dict-term-wrap">
-                      <span class="search-dict-term" lang="ja">${escapeHtml(dw.word)}</span>
-                      ${dw.phonetic && dw.phonetic !== dw.word ? `<span class="search-dict-phonetic" lang="ja">${escapeHtml(dw.phonetic)}</span>` : ''}
-                      ${dw.han ? `<span class="search-dict-han">[${escapeHtml(dw.han)}]</span>` : ''}
-                      ${deinflectTag}
-                    </div>
-                    <div class="search-dict-actions">
-                      <button type="button" class="search-dict-audio-btn" data-speak-word="${escapeHtml(dw.word)}" title="Phát âm tiếng Nhật" aria-label="Phát âm">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                        </svg>
-                      </button>
-                      <button type="button" class="search-dict-open-btn" data-mazii-query="${escapeHtml(dw.word)}" title="Xem chi tiết &amp; nét viết trong Từ điển">Mở từ điển →</button>
-                    </div>
-                  </div>
-                  ${primaryMean ? `<div class="search-dict-mean-row">${highlightMatchedSnippet(kindTag + primaryMean, effectiveQuery)}</div>` : ''}
-                </div>
-              `;
-            });
-
-            dictKanjis.forEach(dk => {
-              html += `
-                <div class="search-dict-card" data-dict-word="${escapeHtml(dk.kanji)}">
-                  <div class="search-dict-main-row">
-                    <div class="search-dict-term-wrap">
-                      <span class="search-dict-term" lang="ja" style="color:var(--accent-primary);font-size:18px;">${escapeHtml(dk.kanji)}</span>
-                      <span class="search-dict-han">Hán-Việt: ${escapeHtml(dk.mean || '')}</span>
-                      ${dk.on ? `<span class="search-dict-phonetic" lang="ja">Âm đọc: ${escapeHtml(dk.on)}</span>` : ''}
-                    </div>
-                    <div class="search-dict-actions">
-                      <button type="button" class="search-dict-audio-btn" data-speak-word="${escapeHtml(dk.kanji)}" title="Phát âm tiếng Nhật" aria-label="Phát âm">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                        </svg>
-                      </button>
-                      <button type="button" class="search-dict-open-btn" data-mazii-query="${escapeHtml(dk.kanji)}" title="Xem cách viết Hán tự trong Từ điển">Nét viết →</button>
-                    </div>
-                  </div>
-                </div>
-              `;
-            });
-          }
-        }
-
-        if (lessonResults.length > 0) {
-          html += `
-            <div class="search-section-divider">
-              <div class="search-section-title">
-                <span>Kết Quả Giáo Trình (${lessonResults.length})</span>
-              </div>
-            </div>
-            <div class="search-lesson-group">
-          `;
-
-          html += lessonResults.slice(0, 15).map((r, idx) => `
-            <div class="search-result-item" data-index="${idx}" data-target="${escapeHtml(r.targetId)}" data-scenario="${escapeHtml(r.scenarioId || '')}" data-highlight="${encodeURIComponent(r.highlight || '')}">
-              <div class="search-item-left">
-                <div class="search-item-main">${highlightMatchedSnippet(r.title, effectiveQuery)}</div>
-                <div class="search-item-sub">${highlightMatchedSnippet(r.sub, effectiveQuery)}</div>
-              </div>
-              <span class="search-badge">${escapeHtml(r.category)}</span>
-            </div>
-          `).join('');
-          html += `</div>`;
-        } else {
-          html += `
-            <div class="search-empty-sub">Không có mục giáo trình nào khớp với "${escapeHtml(val)}"</div>
-          `;
-        }
-
-        list.innerHTML = html;
-
-        if (showHeroCard && heroDecision.mode === 'phrasebook' && heroDecision.phraseHit) {
-          const heroCard = list.querySelector('.search-dict-card--hero');
-          const meanEl = heroCard ? heroCard.querySelector('.search-dict-auto-mean') : null;
-          if (heroCard && meanEl) {
-            renderAutoTranslationContent(heroCard, meanEl, heroDecision.phraseHit);
-          }
-        } else if (needAutoTranslate) {
-          triggerSearchAutoTranslate(effectiveQuery, currentReqId);
-        }
-      }, 45);
-    });
-
-    input.addEventListener('keydown', (e) => {
-      const items = list.querySelectorAll ? list.querySelectorAll('.search-result-item, .search-dict-card') : [];
-      if (!dropdown.classList.contains('active') || items.length === 0) {
-        if (e.key === 'Enter') {
-          const rawVal = input.value.trim();
-          if (rawVal) {
-            e.preventDefault();
-            dropdown.classList.remove('active');
-            if (container) container.classList.remove('mobile-active');
-            if (typeof openMaziiWithQuery === 'function') {
-              openMaziiWithQuery(rawVal);
-            }
-          }
-        }
-        return;
-      }
-
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        selectedIndex = (selectedIndex + 1) % items.length;
-        updateSelectedIndex(items);
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        selectedIndex = (selectedIndex - 1 + items.length) % items.length;
-        updateSelectedIndex(items);
-      } else if (e.key === 'Enter') {
-        e.preventDefault();
-        if (selectedIndex >= 0 && selectedIndex < items.length) {
-          items[selectedIndex].click();
-        } else {
-          const rawVal = input.value.trim();
-          if (rawVal) {
-            dropdown.classList.remove('active');
-            if (container) container.classList.remove('mobile-active');
-            if (typeof openMaziiWithQuery === 'function') {
-              openMaziiWithQuery(rawVal);
-            }
-          }
-        }
-      }
-    });
-  }
-
-  if (document && document.addEventListener) {
-    document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
-        e.preventDefault();
-        if (input.focus) input.focus();
-        if (input.select) input.select();
-      }
-      if (e.key === 'Escape') {
-        stopHeaderVoiceSearch();
-        dropdown.classList.remove('active');
-        if (container) container.classList.remove('mobile-active');
-      }
-    });
-
-    document.addEventListener('click', (e) => {
-      if (e.target && e.target.closest && !e.target.closest('.header-search-container')) {
-        stopHeaderVoiceSearch();
-        dropdown.classList.remove('active');
-        if (container && (!input.value.trim() || window.innerWidth > 768)) {
-          container.classList.remove('mobile-active');
-        }
-      }
-    });
-  }
-
-  if (typeof window !== 'undefined' && window.addEventListener) {
-    window.addEventListener('hashchange', () => {
-      stopHeaderVoiceSearch();
-      dropdown.classList.remove('active');
-      if (container) container.classList.remove('mobile-active');
-    });
+  if (typeof QuickSearchEngine !== 'undefined' && typeof QuickSearchEngine.initQuickSearch === 'function') {
+    QuickSearchEngine.initQuickSearch(getQuickSearchDeps());
   }
 }
 
@@ -5598,6 +4374,12 @@ function syncSidebarActiveItem(targetId) {
 
 function switchModule(targetId, updateHash = true) {
   if (!targetId) return;
+  const reading = /^(dokkai-\d+)-(start|core|plus)$/.exec(targetId);
+  if (reading) {
+    targetId = reading[1];
+    safeSetStorage('minna_reading_' + targetId, reading[2] === 'core' ? targetId : reading[0]);
+    saveModuleScroll(targetId, 0);
+  }
   cancelAllViewRendererTimers();
   ++mobileNavNavigationToken;
   const navigationToken = ++moduleNavigationToken;
@@ -7608,8 +6390,17 @@ function renderMaziiDictSection(initialQuery = '', initialType = 'word') {
 }
 window.openMaziiWithQuery = function(query, type = 'word', autoOpenHw = false) {
   if (typeof MaziiDictViewRenderer !== 'undefined') {
+    ensurePhrasebookLoaded();
     MaziiDictViewRenderer.openMaziiWithQuery(query, type, autoOpenHw, _buildViewRendererDeps());
+    return;
   }
+  ensureRuntimeAssetsForModule('mazii-dict').then(() => {
+    if (typeof MaziiDictViewRenderer !== 'undefined') {
+      MaziiDictViewRenderer.openMaziiWithQuery(query, type, autoOpenHw, _buildViewRendererDeps());
+    } else if (typeof switchModule === 'function') {
+      switchModule('mazii-dict');
+    }
+  });
 };
 
 window.toggleMaziiVoiceSearch = toggleMaziiVoiceSearch;

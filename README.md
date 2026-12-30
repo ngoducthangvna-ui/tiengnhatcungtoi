@@ -18,7 +18,7 @@
 | **Hội thoại (Kaiwa) & Mondai** | **50 bài Kaiwa** · Bài **1–25 Mondai** · `162` tệp MP3 gốc trong `audio/kaiwa/` | Trình phát Audio Sprite theo từng câu thoại đa nhân vật (Sato, Miller, Yamada, Karina, Maria, Santos...), đồ thị cao độ (Pitch Graph), chế độ Zen tối giản và phân tích âm học giọng nói ngoại tuyến (`src/acoustic_analyzer.js`) có ngưỡng im lặng 5 giây. |
 | **Luyện thi JLPT N5 & N4** | **50 đề thi** (`25` đề N5 × `67` câu + `25` đề N4 × `70` câu) | Giao diện làm bài chia block thời gian chuẩn JLPT (Từ vựng, Ngữ pháp & Đọc hiểu), đồng hồ đếm ngược, tự động chuyển câu thông minh, khóa phiên chống gian lận khi thoát bài và chấm điểm chuẩn hóa phía máy chủ (`/api/exam/submit`). |
 | **Kanji, 191 Bộ Thủ & Flashcard 3D** | **50 bài Kanji** (`1.825` chữ Hán + `1.825` câu ví dụ) · **191 bộ thủ** (`661` mục & ví dụ) | Tra cứu bộ thủ kèm mẹo nhớ, hoạt họa nét viết, thẻ lật 3D theo thuật toán lặp lại ngắt quãng (**Spaced Repetition — SRS**) và chế độ xáo trộn / đặt lại bộ thẻ. |
-| **Đọc hiểu (Dokkai)** | **50 bài đọc** · `250` câu hỏi đọc hiểu | Đoạn văn ngắn, trung bình và bảng biểu tìm kiếm thông tin kèm từ vựng trọng tâm, bản dịch đối chiếu và lưu kết quả tự động. |
+| **Đọc hiểu (Dokkai)** | **150 đoạn đọc** (50 bài × 3 mức) | Đoạn văn ngắn, trung bình và bảng biểu tìm kiếm thông tin kèm từ vựng trọng tâm, bản dịch đối chiếu và lưu kết quả tự động. |
 | **Trắc nghiệm Phản xạ** | **3.500 câu hỏi** (50 bài × 70 câu) | Kết hợp thuật toán sinh phương án nhiễu thông minh (**Lookalike Kanji Distractors**), bài luyện phản xạ nhanh và kiểm tra chuyển đổi Romaji ↔ Kana. |
 | **Từ điển Mazii V2 & Viết tay AI** | Tra cứu Việt–Nhật–Kanji + **Phrasebook** & **Reference Hub** | Tìm kiếm thông minh V2 có **tách hậu tố động từ đệ quy (Recursive De-inflection)**, dịch ngữ cảnh, tra cứu Mazii, vẽ chữ Hán trên Canvas nhận diện qua Google Handwriting AI và sổ câu giao tiếp (`data/phrasebook_data.js`, `data/reference_hub_data.js`). |
 | **Master Suite V4** | Phòng Lab chia thể · Sổ tay SRS · Streak & Nhiệm vụ ngày | Luyện chia động từ/tính từ (`src/conjugation_engine.js`), ngân hàng lỗi sai & ghi chú cá nhân (`src/notebook_engine.js`), chuỗi ngày học (Daily Streak), bản đồ nhiệt (Heatmap) và nhiệm vụ hằng ngày (`src/analytics_streak_engine.js`). |
@@ -52,7 +52,7 @@
 ├── style.css                   # Hệ thống giao diện cốt lõi (Glassmorphism, Responsive, Dark/Light)
 ├── sw.js                       # Service Worker Offline-First (Stale-While-Revalidate + Range 206)
 ├── manifest.json               # Cấu hình PWA (biểu tượng, theme, standalone)
-├── src/                        # 26 tệp engine & renderer tách rời theo domain
+├── src/                        # 28 tệp engine & renderer tách rời theo domain
 │   ├── security_engine.js      # Phòng thủ XSS, IDOR, CSPRNG, HMAC Attestation, AES-256-GCM, Rate Limiter
 │   ├── storage_engine.js       # LocalStorage có checksum FNV-1a, chống Prototype Pollution, phân lập namespace
 │   ├── auth_engine.js          # Quản lý tài khoản, huy hiệu, XP & đồng bộ tiến độ
@@ -67,9 +67,11 @@
 │   ├── notebook_engine.js      # Sổ tay từ vựng SRS & ngân hàng lỗi sai
 │   ├── analytics_streak_engine.js # Theo dõi Streak, Heatmap & Daily Quests
 │   ├── dictionary_engine.js    # Từ điển tích hợp, tìm kiếm thông minh V2 & viết tay
+│   ├── quick_search_engine.js  # Bộ tìm kiếm nhanh V2 (lịch sử, chấm điểm, DSL, voice header)
+│   ├── n4_prep.js              # Phân hệ ôn tập N4 mở rộng (tích hợp StorageEngine & Cloud Sync)
 │   ├── acoustic_analyzer.js    # Phân tích âm học phát âm ngoại tuyến
 │   └── *_view_renderer.js      # Các bộ kết xuất giao diện tách biệt (Lesson, Kanji, Quiz/Dokkai, Mazii)
-├── data/                       # 59 tệp dữ liệu giáo trình, 50 đề thi JLPT, từ điển & audio manifest
+├── data/                       # Tệp dữ liệu giáo trình, 50 đề thi JLPT, N4 mở rộng (n4_extension.js), từ điển & audio manifest
 ├── audio/
 │   ├── kaiwa/                  # 162 tệp MP3 hội thoại & Mondai (bảo vệ chỉ-đọc)
 │   └── study/                  # 82 gói MP3 Audio Sprite giọng nữ cho học liệu

@@ -4,8 +4,8 @@
  */
 'use strict';
 
-const ASSET_VERSION = '20261225_05';
-const CACHE_VERSION = 'minna-pwa-v20261225_05' + '-order11';
+const ASSET_VERSION = '20261230_04';
+const CACHE_VERSION = 'minna-pwa-v20261230_04' + '-perf56';
 
 const CORE_ASSETS = [
   './',
@@ -29,14 +29,10 @@ const CORE_ASSETS = [
   `./data/ui_icons.js?v=${ASSET_VERSION}`,
   `./data/curriculum_manifest.js?v=${ASSET_VERSION}`,
   `./data/exams_manifest.js?v=${ASSET_VERSION}`,
-  `./data/exam_furigana.js?v=${ASSET_VERSION}`,
   `./data/data_normalizer.js?v=${ASSET_VERSION}`,
   `./data/audio_prosody_rules.js?v=${ASSET_VERSION}`,
   `./data/romaji_kana_map.js?v=${ASSET_VERSION}`,
-  `./data/phrasebook_data.js?v=${ASSET_VERSION}`,
   `./data/kanji_lookalikes.js?v=${ASSET_VERSION}`,
-  `./data/reference_hub_data.js?v=${ASSET_VERSION}`,
-  `./data/lessons_1_5.js?v=${ASSET_VERSION}`,
   `./data/study_audio_manifest.json?v=${ASSET_VERSION}`,
   `./src/security_engine.js?v=${ASSET_VERSION}`,
   `./src/storage_engine.js?v=${ASSET_VERSION}`,
@@ -50,18 +46,10 @@ const CORE_ASSETS = [
   `./src/exam_engine.js?v=${ASSET_VERSION}`,
   `./src/acoustic_analyzer.js?v=${ASSET_VERSION}`,
   `./src/kaiwa_engine.js?v=${ASSET_VERSION}`,
-  `./src/conjugation_engine.js?v=${ASSET_VERSION}`,
-  `./src/notebook_engine.js?v=${ASSET_VERSION}`,
-  `./src/analytics_streak_engine.js?v=${ASSET_VERSION}`,
-  `./src/study_worker.js?v=${ASSET_VERSION}`,
-  `./src/domain_services.js?v=${ASSET_VERSION}`,
   `./src/study_tools_engine.js?v=${ASSET_VERSION}`,
   `./src/sentence_order.js?v=${ASSET_VERSION}&order=11`,
   `./src/sentence_order.css?v=${ASSET_VERSION}&order=11`,
-  `./src/lesson_view_renderer.js?v=${ASSET_VERSION}&order=2`,
-  `./src/kanji_radical_view_renderer.js?v=${ASSET_VERSION}`,
-  `./src/quiz_dokkai_view_renderer.js?v=${ASSET_VERSION}&order=2`,
-  `./src/mazii_dict_view_renderer.js?v=${ASSET_VERSION}`,
+  `./src/quick_search_engine.js?v=${ASSET_VERSION}`,
   `./src/study_voice_engine.js?v=${ASSET_VERSION}`,
   `./app.js?v=${ASSET_VERSION}`
 ];
@@ -100,7 +88,7 @@ function isCacheableRequest(request) {
   }
 }
 
-// Phase 3 Pure Helper: Detect immutable versioned static assets (?v=20261225_05)
+// Phase 3 Pure Helper: Detect immutable versioned static assets (?v=20261230_04)
 function isImmutableVersionedAsset(requestUrl) {
   if (!requestUrl) return false;
   try {

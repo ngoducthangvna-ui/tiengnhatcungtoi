@@ -30,7 +30,7 @@
         title: 'Đọc Hiểu',
         prefix: 'dokkai-',
         count: 50,
-        subtext: () => '1 Bài • 5 Câu'
+        subtext: () => '3 đoạn • 12 câu'
       },
       {
         id: 'group-kanji',

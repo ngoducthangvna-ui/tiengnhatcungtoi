@@ -116,16 +116,18 @@
 
         if (pomodoroState.mode === 'focus') {
           pomodoroState.sessionsCompleted += 1;
-          if (analyticsEngine && typeof analyticsEngine.recordStudyActivity === 'function') {
-            analyticsEngine.recordStudyActivity('review', 25);
+          const ae = analyticsEngine || root.AnalyticsStreakEngine;
+          if (ae && typeof ae.recordStudyActivity === 'function') {
+            ae.recordStudyActivity('review', 25);
           }
           nextMode = 'break';
           duration = 5 * 60;
           chimeFreq = 432;
         } else if (pomodoroState.mode === 'deep') {
           pomodoroState.sessionsCompleted += 1;
-          if (analyticsEngine && typeof analyticsEngine.recordStudyActivity === 'function') {
-            analyticsEngine.recordStudyActivity('review', 45);
+          const ae = analyticsEngine || root.AnalyticsStreakEngine;
+          if (ae && typeof ae.recordStudyActivity === 'function') {
+            ae.recordStudyActivity('review', 45);
           }
           nextMode = 'break';
           duration = 5 * 60;
@@ -352,7 +354,7 @@
   }
 
   function initHubState(initialTab) {
-    const validSubs = ['kana', 'counters', 'particles', 'time', 'keigo', 'conjugation', 'n4grammar'];
+    const validSubs = ['kana', 'counters', 'particles', 'time', 'keigo', 'conjugation', 'n4grammar', 'n4prep'];
     let safeSub = 'kana';
     if (typeof initialTab === 'string') {
       const clean = initialTab === 'conjugation-lab' ? 'conjugation' : initialTab.replace(/^ref-/, '');
@@ -958,6 +960,11 @@
       heroTitle: 'Sổ Tay Quy Tắc &amp; Bảng Tra Cứu Chia Thể N5 – N4',
       heroBadge: '12 ĐT • 7 TT'
     },
+    n4prep: {
+      id: 'n4prep', showInTabs: false,
+      heroTitle: 'Ôn thi N4 · Từ mới và ngữ pháp',
+      heroBadge: 'Luyện tập tổng hợp'
+    },
     n4grammar: {
       id: 'n4grammar',
       icon: 'sparkles',
@@ -967,17 +974,10 @@
     }
   };
 
+  const referenceTabs = Object.values(referenceTopicsMeta).filter(topic => topic.showInTabs !== false);
+
   function renderReferenceSubTabsNav(activeSub) {
-    const subs = [
-      referenceTopicsMeta.kana,
-      referenceTopicsMeta.counters,
-      referenceTopicsMeta.particles,
-      referenceTopicsMeta.time,
-      referenceTopicsMeta.keigo,
-      referenceTopicsMeta.conjugation,
-      referenceTopicsMeta.n4grammar
-    ];
-    const buttons = subs.map((s) => (
+    const buttons = referenceTabs.map((s) => (
       `<button type="button" role="tab" aria-selected="${activeSub === s.id ? 'true' : 'false'}" class="ms-subtab-btn ${activeSub === s.id ? 'is-active' : ''}" data-ms-action="ref-subtab" data-sub="${s.id}">${getMsIcon(s.icon)} <span>${s.label}</span></button>`
     )).join('');
     return `<div class="ms-subtab-bar" role="tablist" aria-label="Chuyên đề tra cứu tiếng Nhật">${buttons}</div>`;
@@ -990,7 +990,7 @@
         <div class="hero-top-row">
           <div class="hero-meta">
             <span class="badge badge-sakura">Tra Cứu Nhanh</span>
-            <span class="badge badge-green">${Object.keys(referenceTopicsMeta).length} Chuyên Đề</span>
+            <span class="badge badge-green">${referenceTabs.length} Chuyên Đề</span>
             <span class="badge badge-primary">${meta.heroBadge}</span>
           </div>
         </div>
@@ -1530,7 +1530,11 @@
     const sub = state.refSubTab || 'kana';
 
     let bodyHtml = '';
-    if (sub === 'kana') bodyHtml = renderKanaTopic(ref);
+    if (sub === 'n4prep') {
+      bodyHtml = root.N4Prep?.render(escapeHtml, renderReferenceAudio)
+        || '<div class="module-lazy-loader" role="status" aria-live="polite"><div class="lazy-loader-spinner" aria-hidden="true"></div><div class="lazy-loader-text">Đang tải bộ ôn tập N4 mở rộng...</div></div>';
+    }
+    else if (sub === 'kana') bodyHtml = renderKanaTopic(ref);
     else if (sub === 'counters') bodyHtml = renderCountersTopic(ref);
     else if (sub === 'particles') bodyHtml = renderParticlesTopic(ref);
     else if (sub === 'time') bodyHtml = renderTimeTopic(ref, state.timeSection);
@@ -1799,7 +1803,8 @@
         state.conjCombo = (state.conjCombo || 0) + 1;
         state.conjStreak = (state.conjStreak || 0) + 1;
         state.conjFeedback = { ok: true, msg: `Chính xác! ${current.kanji || current.prompt || current.question || ''} → ${current.answer}` };
-        if (analyticsEngine) analyticsEngine.recordStudyActivity('conjugation', 15);
+        const ae = analyticsEngine || root.AnalyticsStreakEngine;
+        if (ae) ae.recordStudyActivity('conjugation', 15);
         if (ne && (current.isRedemption || String(current.id || '').indexOf('m_') === 0)) {
           ne.resolveMistake(current.id, true);
         }
@@ -1910,7 +1915,8 @@
     }
     if (action === 'resolve-mistake' && ne) {
       ne.resolveMistake(actionBtn.getAttribute('data-id'), true);
-      if (analyticsEngine) analyticsEngine.recordStudyActivity('review', 15);
+      const ae = analyticsEngine || root.AnalyticsStreakEngine;
+      if (ae) ae.recordStudyActivity('review', 15);
       updateView();
       return true;
     }
@@ -2053,7 +2059,8 @@
       return true;
     }
     if (action === 'quick-checkin' || action === 'analytics-checkin') {
-      if (analyticsEngine) analyticsEngine.recordStudyActivity('review', 15);
+      const ae = analyticsEngine || root.AnalyticsStreakEngine;
+      if (ae) ae.recordStudyActivity('review', 15);
       state.checkedInToday = true;
       updateView();
       return true;
@@ -2063,7 +2070,7 @@
 
   function activateRefSubtab(actionBtn, state, updateView) {
     const sub = actionBtn.getAttribute('data-sub') || 'kana';
-    const validSubs = ['kana', 'counters', 'particles', 'time', 'keigo', 'conjugation', 'n4grammar'];
+    const validSubs = ['kana', 'counters', 'particles', 'time', 'keigo', 'conjugation', 'n4grammar', 'n4prep'];
     const safeSub = validSubs.includes(sub) ? sub : 'kana';
     if (state.refSubTab === safeSub) return true;
     const prevSubIdx = validSubs.indexOf(state.refSubTab || 'kana');
@@ -2072,6 +2079,12 @@
     state._shouldAnimateTab = true;
     state.refSubTab = safeSub;
     updateView();
+
+    if (safeSub === 'n4prep' && !root.N4Prep && typeof root.ensureRuntimeAssetsForModule === 'function') {
+      root.ensureRuntimeAssetsForModule('ref-n4prep').then(() => {
+        if (state.refSubTab === 'n4prep') updateView();
+      }).catch(() => {});
+    }
 
     const modId = `ref-${safeSub}`;
     if (typeof root.syncActiveModuleRoute === 'function') {

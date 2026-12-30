@@ -59,7 +59,8 @@
     'minna_mistake_bank_v1',
     'minna_daily_streak_v1',
     'minna_study_heatmap_v1',
-    'minna_daily_quests_v1'
+    'minna_daily_quests_v1',
+    'minna_n4_prep_v1'
   ];
   for (let i = 1; i <= 50; i++) {
     PROGRESS_KEY_PATTERNS.push('minna_kfc_learned_l' + i);
@@ -463,7 +464,18 @@
           const arrA = Array.isArray(valA) ? valA : [];
           const arrB = Array.isArray(valB) ? valB : [];
 
-          if (k === 'minna_bookmarks_v1') {
+          if (k === 'minna_n4_prep_v1') {
+            const prepMap = new Map();
+            const idPattern = /^(words|grammar|texts)-\d+$/;
+            for (const entry of [...arrA, ...arrB]) {
+              if (!Array.isArray(entry) || entry.length !== 2) continue;
+              const [id, answer] = entry;
+              if (typeof id === 'string' && idPattern.test(id) && [0, 1, 2, 3].includes(answer)) {
+                prepMap.set(id, answer);
+              }
+            }
+            result[k] = Array.from(prepMap.entries());
+          } else if (k === 'minna_bookmarks_v1') {
             const bookmarks = new Map();
             for (const entry of [...arrA, ...arrB]) {
               const id = typeof entry === 'string' ? entry : entry?.id;

@@ -578,20 +578,21 @@
     const targetCount = Math.max(1, Math.min(50, Number(opts.count) || 10));
 
     // Phase 2: Resolve Data Sources
-    const verbs = opts.verbs || (refHub && refHub.verbBank) || [
+    const activeRefHub = refHub || (typeof globalThis !== 'undefined' ? globalThis.REFERENCE_HUB_DATA : null);
+    const verbs = opts.verbs || (activeRefHub && activeRefHub.verbBank) || [
       { kanji: '書く', reading: 'かく', group: 1, meaning: 'Viết' },
       { kanji: '行く', reading: 'いく', group: 1, meaning: 'Đi' },
       { kanji: '食べる', reading: 'たべる', group: 2, meaning: 'Ăn' },
       { kanji: '来る', reading: 'くる', group: 3, meaning: 'Đến' },
       { kanji: 'する', reading: 'する', group: 3, meaning: 'Làm' }
     ];
-    const adjectives = opts.adjectives || (refHub && refHub.adjectiveBank) || [
+    const adjectives = opts.adjectives || (activeRefHub && activeRefHub.adjectiveBank) || [
       { kanji: '大きい', reading: 'おおきい', type: 'i', meaning: 'To lớn' },
       { kanji: 'いい', reading: 'いい', type: 'i', meaning: 'Tốt' },
       { kanji: '静か', reading: 'しずか', type: 'na', meaning: 'Yên tĩnh' },
       { kanji: '元気', reading: 'げんき', type: 'na', meaning: 'Khỏe mạnh' }
     ];
-    const counters = opts.counters || (refHub && refHub.counters) || [];
+    const counters = opts.counters || (activeRefHub && activeRefHub.counters) || [];
 
     // Phase 3: Pure Deterministic Drill Generation
     const drills = [];
@@ -631,14 +632,15 @@
     const cleanKey = topicKey.trim().toLowerCase();
 
     // Phase 2 & 3: Pure Mapping
+    const activeRefHub = refHub || (typeof globalThis !== 'undefined' ? globalThis.REFERENCE_HUB_DATA : null);
     if (cleanKey === 'kana') {
       return {
         topic: 'kana',
         title: 'Bảng Chữ Cái & Âm Tiết Toàn Thư (92 Chữ + 25 Đục + 33 Ghép)',
-        hiragana: (refHub && refHub.hiragana) || [],
-        katakana: (refHub && refHub.katakana) || [],
-        dakuon: (refHub && refHub.dakuon) || [],
-        yoon: (refHub && refHub.yoon) || []
+        hiragana: (activeRefHub && activeRefHub.hiragana) || [],
+        katakana: (activeRefHub && activeRefHub.katakana) || [],
+        dakuon: (activeRefHub && activeRefHub.dakuon) || [],
+        yoon: (activeRefHub && activeRefHub.yoon) || []
       };
     }
 
@@ -646,8 +648,8 @@
       return {
         topic: 'counters',
         title: '10 Nhóm Lượng Từ Kinh Điển & Hộp Quy Tắc Rendaku',
-        counters: (refHub && refHub.counters) || [],
-        rendakuRules: (refHub && refHub.rendakuRules) || null
+        counters: (activeRefHub && activeRefHub.counters) || [],
+        rendakuRules: (activeRefHub && activeRefHub.rendakuRules) || null
       };
     }
 
@@ -655,9 +657,9 @@
       return {
         topic: 'particles',
         title: '8 Cặp Trợ Từ Đối Chiếu Gốc & 4 Cặp Nâng Cao N4',
-        standardPairs: (refHub && refHub.particles) || [],
-        extraPairs: (refHub && refHub.extraParticles) || [],
-        focusedAdvancedPairs: (refHub && refHub.focusedAdvancedParticles) || []
+        standardPairs: (activeRefHub && activeRefHub.particles) || [],
+        extraPairs: (activeRefHub && activeRefHub.extraParticles) || [],
+        focusedAdvancedPairs: (activeRefHub && activeRefHub.focusedAdvancedParticles) || []
       };
     }
 
@@ -665,7 +667,7 @@
       return {
         topic: 'time',
         title: 'Ma Trận Thời Gian, 10 Phó Từ Tần Suất & 8 Nghi Vấn Từ 5W1H',
-        matrix: (refHub && refHub.timeAdverbsMatrix) || null
+        matrix: (activeRefHub && activeRefHub.timeAdverbsMatrix) || null
       };
     }
 
@@ -673,8 +675,8 @@
       return {
         topic: 'keigo',
         title: '12 Động Từ Kính Ngữ N4 & 12 Cặp Tự/Tha Động Từ',
-        keigoVerbs: (refHub && refHub.keigoTable) || [],
-        transitivityPairs: (refHub && refHub.transitivityPairs) || []
+        keigoVerbs: (activeRefHub && activeRefHub.keigoTable) || [],
+        transitivityPairs: (activeRefHub && activeRefHub.transitivityPairs) || []
       };
     }
 
@@ -688,23 +690,24 @@
     const term = searchTerm.trim().toLowerCase();
 
     // Phase 2 & 3: Multi-topic O(N) In-memory search
+    const activeRefHub = refHub || (typeof globalThis !== 'undefined' ? globalThis.REFERENCE_HUB_DATA : null);
     const results = [];
-    if (refHub && refHub.verbBank) {
-      refHub.verbBank.forEach(function (v) {
+    if (activeRefHub && activeRefHub.verbBank) {
+      activeRefHub.verbBank.forEach(function (v) {
         if (v.kanji.includes(term) || v.reading.includes(term) || v.meaning.toLowerCase().includes(term)) {
           results.push({ category: 'verb', item: v });
         }
       });
     }
-    if (refHub && refHub.adjectiveBank) {
-      refHub.adjectiveBank.forEach(function (a) {
+    if (activeRefHub && activeRefHub.adjectiveBank) {
+      activeRefHub.adjectiveBank.forEach(function (a) {
         if (a.kanji.includes(term) || a.reading.includes(term) || a.meaning.toLowerCase().includes(term)) {
           results.push({ category: 'adj', item: a });
         }
       });
     }
-    if (refHub && refHub.counters) {
-      refHub.counters.forEach(function (c) {
+    if (activeRefHub && activeRefHub.counters) {
+      activeRefHub.counters.forEach(function (c) {
         if (c.kanji.includes(term) || c.meaning.toLowerCase().includes(term)) {
           results.push({ category: 'counter', item: c });
         }

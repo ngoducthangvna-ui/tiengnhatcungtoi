@@ -1,3 +1,21 @@
+.n4-prep { scroll-margin-top: 7rem; color: var(--text-primary); line-height: 1.65; min-width: 0; overflow-wrap: anywhere; }
+.n4-prep .ms-card { margin-block: 1rem; padding: clamp(.8rem, 3vw, 1.5rem); }
+.n4-prep .n4-tools, .n4-prep .n4-question { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-block:.7rem; }
+.n4-prep .n4-question strong { font-size:1.16rem; }
+.n4-prep input[type=search] { flex:1 1 12rem; min-width:0; min-height:44px; border-radius:12px; border:1px solid var(--border-color,#94a3b8); background:var(--bg-card-inner); color:inherit; padding:.55rem .85rem; font-size:1rem; }
+.n4-prep .n4-text { line-height:2; font-size:1.08rem; }
+.n4-prep .n4-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:.55rem; }
+.n4-prep :is(button:not(.speak-btn),select) { background:var(--bg-card-inner); font:inherit; border:1px solid var(--border-color,#94a3b8); border-radius:12px; padding:.55rem .85rem; min-height:44px; color:inherit; cursor:pointer; }
+.n4-prep summary { cursor:pointer; padding:.55rem 0; font-weight:600; }
+.n4-prep .n4-tools button[aria-pressed=true], .n4-prep button:enabled:hover:not(.speak-btn) { background:#20554b; color:#fff; }
+.n4-prep .n4-options button { text-align:left; }
+.n4-prep button:disabled { cursor:default; }
+.n4-prep .n4-tools button:disabled { opacity:.5; }
+.n4-prep .n4-options .n4-right { background:#d5f5e7; color:#144d3a; }
+.n4-prep .n4-options .n4-wrong { background:#ffdfd9; color:#8a2619; }
+.n4-prep [role=status]:not(:empty) { margin-top:.8rem; }
+.n4-prep [data-retry] { display:block; margin-top:.6rem; }
+.n4-prep :focus-visible { outline:3px solid var(--primary); outline-offset:2px; }
 /* ==========================================================================
    Minna no Nihongo N5-N4 — All-In-One Master Suite V4 Stylesheet
    Neo-Edo Dark Glassmorphism, Bento Grid UI & Open UI/UX Design System

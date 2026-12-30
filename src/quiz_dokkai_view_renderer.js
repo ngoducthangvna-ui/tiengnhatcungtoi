@@ -4,7 +4,7 @@
  * --------------------------------------------------------------------------
  * Extracted & deduplicated View Renderer for:
  *  - 50 Practice Quiz arenas (50-question sets + matrix palette + auto-advance)
- *  - 50 Dokkai Reading rooms (split passage + translation + 5-question comprehension)
+ *  - 50 Dokkai Reading rooms with graded passages and independent answers
  *  - Shared submission grading, answer restoration & NotebookEngine mistake recording
  */
 (function(root) {
@@ -97,10 +97,28 @@
     return Array.isArray(map[quizId]) ? map[quizId] : [];
   }
 
-  function getDokkaiItem(dokkaiId, deps = null) {
+  // The middle passage keeps the original lesson ID and its saved answers.
+  function dokkaiLessonId(id) {
+    return String(id).replace(/-(start|core|plus)$/, '');
+  }
+
+  function getDokkaiLevels(id, deps) {
+    const dokkaiId = dokkaiLessonId(id);
     const list = (deps && Array.isArray(deps.dokkaiData) ? deps.dokkaiData : null)
       || (Array.isArray(root.dokkaiData) ? root.dokkaiData : []);
-    return list.find(d => d && d.id === dokkaiId) || null;
+    const lesson = list.find(d => d && d.id === dokkaiId);
+    return lesson ? [lesson.intro, lesson, lesson.challenge].filter(Boolean) : [];
+  }
+
+  function getDokkaiItem(id, deps = null) {
+    return getDokkaiLevels(id, deps).find(item => item.id === id) || null;
+  }
+
+  function readingProgress(item, state = getModuleState(item.id, true)) {
+    const total = item.questions.length;
+    if (state.submitted && Number.isInteger(state.score?.correct)) return 'Đúng ' + state.score.correct + '/' + total;
+    const chosen = Object.keys(state.selections || {}).length;
+    return chosen ? chosen + '/' + total + ' câu' : total + ' câu';
   }
 
   function getQuestionsForModule(moduleId, isDokkai, deps = null) {
@@ -115,7 +133,13 @@
     if (!isSafeKey(moduleId)) return { submitted: false, selections: {}, score: null };
     const storageKey = getPracticeStorageKey(moduleId, isDokkai);
     const all = getJsonStorage(storageKey, {}, d => typeof d === 'object' && !Array.isArray(d));
-    return (all && all[moduleId]) || { submitted: false, selections: {}, score: null };
+    const state = all && all[moduleId];
+    // Reopen the former two-question challenges without grading unseen questions.
+    // Only a subsequent answer or submission writes the expanded attempt to storage.
+    if (isDokkai && /^dokkai-\d+-plus$/.test(moduleId) && state?.submitted && state.score?.total === 2) {
+      return { ...state, submitted: false, score: null };
+    }
+    return state || { submitted: false, selections: {}, score: null };
   }
 
   function saveModuleState(moduleId, state, isDokkai) {
@@ -211,6 +235,10 @@
     const answeredCount = Object.keys(selections).length;
 
     if (typeof document === 'undefined') return;
+    if (isDokkai) {
+      const progress = document.getElementById('reading-progress-' + moduleId);
+      if (progress) progress.textContent = readingProgress({questions}, state);
+    }
     const counter = document.getElementById('practice-count');
     if (counter && !isDokkai) {
       const visible = state.part ? questions.filter(q => q.part === state.part) : questions;
@@ -309,9 +337,12 @@
     delete state.part;
     saveModuleState(moduleId, state, isDokkai);
 
-    if (percentage >= 60 && typeof d.getCompletedModules === 'function') {
+    const passed = !isDokkai || getDokkaiLevels(moduleId, d).every(item =>
+      getModuleState(item.id, true).score?.percentage >= 60);
+    if (percentage >= 60 && passed && typeof d.getCompletedModules === 'function') {
       const list = d.getCompletedModules();
-      const completionId = isGrammarSetId(moduleId) ? `quiz-${extractQuizNum(moduleId)}` : moduleId;
+      const completionId = isDokkai ? dokkaiLessonId(moduleId)
+        : isGrammarSetId(moduleId) ? `quiz-${extractQuizNum(moduleId)}` : moduleId;
       if (Array.isArray(list) && !list.includes(completionId)) {
         list.push(completionId);
         setSecureStorage(STORAGE_COMPLETED_KEY, JSON.stringify(list));
@@ -650,18 +681,25 @@
     return true;
   }
 
-  function renderDokkaiRoom(dokkaiId, deps = null) {
+  function renderDokkaiRoom(dokkaiId, deps = null, selectedId = null) {
     cancelPendingTimers();
     if (typeof document === 'undefined') return false;
     const content = document.getElementById('lesson-content');
     if (!content) return false;
 
     const d = getDeps(deps);
-    const dokkai = getDokkaiItem(dokkaiId, d);
-    if (!dokkai) return false;
+    const levels = getDokkaiLevels(dokkaiId, d);
+    if (!levels.length) return false;
+    const prefKey = 'minna_reading_' + dokkaiId;
+    const last = selectedId || root.safeGetStorage?.(prefKey);
+    const original = getModuleState(dokkaiId, true);
+    const started = original.submitted || Object.keys(original.selections || {}).length > 0;
+    const dokkai = levels.find(p => p.id === last)
+      || (started && levels.find(p => p.id === dokkaiId)) || levels[0];
+    const index = levels.indexOf(dokkai);
+    const names = ['Cơ bản', 'Vận dụng', 'Nâng cao'];
 
     const icons = d.APP_ICONS || root.APP_ICONS || {};
-    const speakerIcon = d.SPEAKER_ICON_HTML || '';
     const renderSyncBar = d.renderModuleSyncBar || (() => '');
     const renderFooterNav = d.renderModuleFooterNav || (() => '');
     const lessonNum = String(dokkaiId).replace('dokkai-', '');
@@ -672,14 +710,23 @@
 
       <div class="lesson-hero-card">
         <div class="hero-meta">
-          <span class="badge badge-sakura">Luyện Đọc Hiểu</span>
-          <span class="badge badge-primary">1 Bài Đọc</span>
-          <span class="badge badge-green">${Array.isArray(dokkai.questions) ? dokkai.questions.length : 0} Câu Hỏi Đi Kèm</span>
-          <button class="btn-redo" onclick="resetDokkaiProgress('${dokkai.id}')" title="Làm lại bài đọc hiểu này">
-            <span style="display:inline-flex;align-items:center;gap:4px;">${icons.refresh} <span>Làm lại bài</span></span>
+          <span class="badge badge-sakura">Đọc hiểu · Bài ${lessonNum}</span>
+          <span class="badge badge-green">Đoạn ${index + 1}/${levels.length}</span>
+          <button class="btn-redo" onclick="resetDokkaiProgress('${dokkai.id}')" title="Làm lại đoạn này">
+            <span style="display:inline-flex;align-items:center;gap:4px;">${icons.refresh} <span>Làm lại</span></span>
           </button>
         </div>
-        <h2 class="lesson-title">${dokkai.title}</h2>
+        <h2 class="lesson-title">${escapeSimple((dokkai.subTitle || dokkai.title).split(' (')[0])}</h2>
+        ${levels.length > 1 ? `<div class="reading-levels" role="group" aria-label="Chọn đoạn đọc theo độ khó">
+          ${levels.map((p, i) => {
+            const length = p.passage.replace(/<rt>.*?<\/rt>|<[^>]*>|\s/g, '').length;
+            return `<button type="button" class="reading-level" data-reading="${p.id}" aria-pressed="${p === dokkai}">
+              <b>${i + 1}. ${names[i]}</b>
+              <span>${length} ký tự</span>
+              <span id="reading-progress-${p.id}">${readingProgress(p)}</span>
+            </button>`;
+          }).join('')}
+        </div>` : ''}
       </div>
 
       <div class="dokkai-split-view">
@@ -688,11 +735,8 @@
             <div class="section-header">
               <h3 class="section-title">Nội Dung Bài Đọc</h3>
             </div>
-            <div class="dokkai-passage">${dokkai.passage}</div>
+            <div class="dokkai-passage" lang="ja">${dokkai.passage}</div>
             <div class="dokkai-actions-bar">
-              <button class="btn-dokkai-tool" onclick="speakDokkaiPassage('${dokkai.id}', this, event)" title="Nghe phát âm toàn bài đọc">
-                ${speakerIcon} <span>Nghe Bài Đọc</span>
-              </button>
               <button class="btn-dokkai-tool" onclick="toggleDokkaiTranslation('${dokkai.id}', this)" title="Xem bản dịch nghĩa Tiếng Việt đầy đủ">
                 <span style="display:inline-flex;align-items:center;gap:5px;">${icons.eye} <span>Xem Dịch Nghĩa</span></span>
               </button>
@@ -728,9 +772,6 @@
                       <span class="quiz-q-badge">Câu ${qIdx + 1}</span>
                       <span class="quiz-q-text">${q.question}</span>
                     </div>
-                    <button class="speak-btn-mini" onclick="speakDokkaiQuestion('${dokkai.id}', '${q.id}', this, event)" title="Nghe câu hỏi này">
-                      ${speakerIcon}
-                    </button>
                   </div>
                   <div class="options-grid">
                     ${q.options.map((opt, optIdx) => `
@@ -766,9 +807,22 @@
         </div>
       </div>
 
+      ${levels[index + 1] ? `<div class="reading-next"><button type="button" class="btn-dokkai-tool" data-reading="${levels[index + 1].id}">Đọc đoạn ${index + 2} · ${names[index + 1]} →</button></div>` : ''}
       ${renderFooterNav(lessonNum, 'dokkai')}
     `;
 
+    content.querySelectorAll?.('[data-reading]').forEach(button => {
+      button.onclick = () => {
+        const id = button.dataset.reading;
+        if (id === dokkai.id) return;
+        root.safeSetStorage?.(prefKey, id);
+        d.cancelScrollRestoration?.();
+        d.saveModuleScroll?.(dokkaiId, 0);
+        renderDokkaiRoom(dokkaiId, d, id);
+        content.querySelector('.reading-level[aria-pressed="true"]')?.focus({preventScroll: true});
+        content.querySelector('.lesson-hero-card')?.scrollIntoView({block: 'start'});
+      };
+    });
     restoreModuleAnswers(dokkai.id, true, d);
     if (typeof d.initScrollReveal === 'function') d.initScrollReveal();
     return true;
@@ -840,7 +894,7 @@
       quizAutoAdvanceTimeout = setTimeout(() => {
         quizAutoAdvanceTimeout = null;
         const activeId = root.currentActiveId || d.currentActiveId;
-        if (activeId && activeId !== moduleId) return;
+        if (activeId && activeId !== (isDokkai ? dokkaiLessonId(moduleId) : moduleId)) return;
         const latestState = getModuleState(moduleId, isDokkai);
         if (latestState && latestState.submitted) return;
         if (typeof root.triggerQuizAutoAdvance === 'function') {
@@ -885,9 +939,10 @@
   function resetModuleProgress(moduleId, isDokkai, deps = null) {
     const d = getDeps(deps);
     const targetId = moduleId || d.currentActiveId;
-    const title = isDokkai ? 'Làm lại bài đọc hiểu?' : 'Làm lại bài trắc nghiệm?';
+    const routeId = isDokkai ? dokkaiLessonId(targetId) : targetId;
+    const title = isDokkai ? 'Làm lại đoạn này?' : 'Làm lại bài trắc nghiệm?';
     const message = isDokkai
-      ? 'Bạn có chắc muốn làm lại bài đọc hiểu này không?\nCác đáp án đã chọn sẽ được xóa để bạn làm lại từ đầu.'
+      ? 'Chỉ đáp án và điểm của đoạn đang mở sẽ được xóa. Bạn muốn tiếp tục không?'
       : 'Bạn có chắc muốn làm lại bộ câu hỏi trắc nghiệm này không?\nToàn bộ đáp án đã chọn sẽ được xóa để bạn làm lại từ đầu.';
 
     const executeReset = () => {
@@ -909,15 +964,15 @@
         }
       } catch (_e) {}
 
-      if (typeof d.saveModuleScroll === 'function') d.saveModuleScroll(targetId, 0);
+      if (typeof d.saveModuleScroll === 'function') d.saveModuleScroll(routeId, 0);
 
       resetModuleTimer = setTimeout(() => {
         resetModuleTimer = null;
         const activeId = root.currentActiveId || d.currentActiveId;
-        if (activeId && activeId !== targetId) return;
+        if (activeId && activeId !== routeId) return;
         if (isDokkai) {
-          renderDokkaiRoom(targetId, d);
-          if (typeof d.showToast === 'function') d.showToast('Đã đặt lại bài đọc hiểu! Bạn có thể làm lại từ đầu.');
+          renderDokkaiRoom(routeId, d, targetId);
+          if (typeof d.showToast === 'function') d.showToast('Bạn có thể làm lại đoạn này từ đầu.');
         } else if (isGrammarSetId(targetId)) {
           const content = typeof document !== 'undefined' ? document.getElementById('lesson-content') : null;
           if (content) renderQuizView(targetId, content, d);
@@ -937,6 +992,7 @@
   }
 
   const QuizDokkaiViewRenderer = {
+    getDokkaiItem,
     cancelPendingTimers,
     isGrammarSetId,
     switchPracticeQuizSet,
